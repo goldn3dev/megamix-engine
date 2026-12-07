@@ -14,27 +14,27 @@ None of these mods are ours. All songs, art, charts and code belong to the peopl
 
 | Mod | Made by |
 |---|---|
-| Animania | KerSive, d4rkwinged and G (directors); naisonji, pursnake and simnstar (co-directors) and team |
-| Bikini Horrors | SPONGEPHANES (director) and team: Spongelord Xquarepants, Fatal Bob, Bubbletwister and others |
+| [Animania](https://gamebanana.com/mods/563168) | KerSive, d4rkwinged and G (directors); naisonji, pursnake and simnstar (co-directors) and team |
+| [Bikini Horrors](https://gamebanana.com/mods/601739) | SPONGEPHANES (director) and team: Spongelord Xquarepants, Fatal Bob, Bubbletwister and others |
 | DeltaTune | The DeltaTune team (not named in the mod's files) |
-| FNF Doors | Yosibu and Leetram (owners), Catimbas and Callu (directors), PurpleDerple, Puppet Master and team |
-| catfight (from FNF Rivals) | The FNF Rivals team (not named in the mod's files) |
-| Friday Night Dashing | The Friday Night Dashing team ([GameBanana](https://gamebanana.com/mods/399300)) |
-| Gorefield V2 | Jloor, Zero Artist and BitfoxOriginal (directors) and team |
-| Halloween Mod | Rozebud ([GameBanana](https://gamebanana.com/mods/549207)) |
-| Hypno's Lullaby (and V2) | The Hypno's Lullaby team; V2 Psych port by Drawoon_ |
-| Mario's Madness | Marco Antonio (director), DewottDev (main coder), Kenny L and team |
+| [FNF Doors](https://gamebanana.com/mods/615165) | Yosibu and Leetram (owners), Catimbas and Callu (directors), PurpleDerple, Puppet Master and team |
+| catfight (from [FNF Rivals](https://gamebanana.com/mods/514364)) | The FNF Rivals team (not named in the mod's files) |
+| [Friday Night Dashing](https://gamebanana.com/mods/399300) | The Friday Night Dashing team |
+| [Gorefield V2](https://gamebanana.com/mods/501201) | Jloor, Zero Artist and BitfoxOriginal (directors) and team |
+| [Halloween Mod](https://gamebanana.com/mods/549207) | Rozebud |
+| [Hypno's Lullaby](https://gamebanana.com/mods/332345) (and [V2](https://gamebanana.com/mods/444912)) | The Hypno's Lullaby team; V2 Psych port by Drawoon_ |
+| [Mario's Madness](https://gamebanana.com/mods/359554) | Marco Antonio (director), DewottDev (main coder), Kenny L and team |
 | Mid-Fight Masses | kuroao-anomal (programming, animation), dokki.doodlez (art), Mike Geno (music); Psych port by toastergoldie |
 | Mistful Crimson Morning | Stonesteve (owner, director), VanillaaVani (co-owner, director) and team |
 | CAR | Not named in the mod's files |
-| TENNATUNES (Deltarune: Shattered Harmony demo) | MiracleWeaver and Vibreee (directors) and team; DELTARUNE by Toby Fox |
+| [TENNATUNES](https://gamebanana.com/mods/611554) (Deltarune: Shattered Harmony demo) | MiracleWeaver and Vibreee (directors) and team; DELTARUNE by Toby Fox |
 | Topload | Not named in the mod's files |
-| Vs Chara | SnowTheFox (director) and team; original VS CHARA by s0kudo |
-| Vs Sonic.exe (unofficial) | RightBurstUltra (creator), Treno (lead director), MeDicenKay, Kiv.FLP, ComGamingNZ, Saster and team |
-| Vs Tabi Revival (V-Slice port) | The Vs Tabi team; port by SangMzG |
-| Voiid Chronicles | LordVoiid (owner), RhysRJJ (co-director) and team |
-| VS Zardy | SwankyBox (lead), Rozebud, StarnyArt and KadeDev; from Zardy's Maze |
-| Wii Funkin' (VS Matt V2) | TheOnlyVolume (creator, director), Sulayre and SamTheSly (directors) and team |
+| [Vs Chara](https://gamebanana.com/mods/506807) | SnowTheFox (director) and team; original VS CHARA by s0kudo |
+| [Vs Sonic.exe (unofficial)](https://gamebanana.com/mods/504520) | RightBurstUltra (creator), Treno (lead director), MeDicenKay, Kiv.FLP, ComGamingNZ, Saster and team |
+| [Vs Tabi Revival (V-Slice port)](https://gamebanana.com/mods/587524) | The Vs Tabi team; port by SangMareZG |
+| [Voiid Chronicles](https://gamebanana.com/mods/372018) | LordVoiid (owner), RhysRJJ (co-director) and team |
+| [VS Zardy](https://gamebanana.com/mods/44366) | SwankyBox (lead), Rozebud, StarnyArt and KadeDev; from Zardy's Maze |
+| [Wii Funkin' (VS Matt V2)](https://gamebanana.com/mods/44511) | TheOnlyVolume (creator, director), Sulayre and SamTheSly (directors) and team |
 
 Friday Night Funkin' is by ninjamuffin99, PhantomArcade, evilsk8r and Kawai Sprite. The engine is Psych Engine by Shadow Mario and team (credits below); Codename Engine mods run through a compatibility layer modeled on Codename Engine by its team.
 
