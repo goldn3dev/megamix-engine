@@ -17,7 +17,7 @@ MANIFEST = os.path.join(HERE, 'manifest.json')
 ZIP = os.path.join(HERE, '..', 'export', 'release', 'update.zip')
 EXE = 'FNFMegaPack.exe'
 # test builds and outputs, and the player's own settings and state
-SKIP_TOP = {'smoke', 'smoke_run', 'crash', 'FNFSmoke.exe', 'version.txt', 'update-cleanup.txt', 'modsList.txt', 'port.out', 'smoke.err'}
+SKIP_TOP = {'smoke', 'smoke_run', 'crash', 'FNFSmoke.exe', 'FNFSmokeDev.exe', 'FNFDev.exe', 'version.txt', 'update-cleanup.txt', 'modsList.txt', 'port.out', 'smoke.err'}
 SKIP_EXT = ('.old', '.new', '.log')
 
 
@@ -28,6 +28,8 @@ def scan(old):
         if rel_root == '.':
             dirs[:] = [d for d in dirs if d not in SKIP_TOP]
             names = [n for n in names if n not in SKIP_TOP]
+        elif rel_root == 'mods':
+            dirs[:] = [d for d in dirs if not d.endswith('(Psych port)')]  # ports under test, not offered in the downloader
         for name in names:
             if name.endswith(SKIP_EXT):
                 continue

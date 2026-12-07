@@ -308,6 +308,7 @@ class PauseSubState extends MusicBeatSubstate
 					modifiersBefore = [for (key in RESTART_MODIFIERS) ClientPrefs.getGameplaySetting(key)];
 					var modifiers:GameplayChangersSubstate = new GameplayChangersSubstate();
 					modifiers.cameras = cameras;
+					grpMenuShit.visible = false; // the modifier list draws over the same spot
 					openSubState(modifiers);
 				case 'Options':
 					PlayState.instance.paused = true; // For lua
@@ -359,6 +360,7 @@ class PauseSubState extends MusicBeatSubstate
 	override function closeSubState()
 	{
 		super.closeSubState();
+		grpMenuShit.visible = true;
 		if(modifiersBefore == null) return;
 		var before:Array<Dynamic> = modifiersBefore;
 		modifiersBefore = null;

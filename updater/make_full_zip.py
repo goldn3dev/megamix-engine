@@ -11,7 +11,7 @@ from make_release import BIN, EXE
 
 TOP = 'FNF Mega Mix Psych'  # the folder players get when they unzip
 # test builds and their output; the rest of the folder is part of the game
-SKIP_TOP = {'smoke', 'smoke_run', 'crash', 'FNFSmoke.exe', 'update-cleanup.txt', 'port.out', 'smoke.err', 'smoke.log', 'install.log', 'install.txt', 'version.txt'}
+SKIP_TOP = {'smoke', 'smoke_run', 'crash', 'FNFSmoke.exe', 'FNFSmokeDev.exe', 'FNFDev.exe', 'update-cleanup.txt', 'port.out', 'smoke.err', 'smoke.log', 'install.log', 'install.txt', 'version.txt'}
 SKIP_EXT = ('.old', '.new', '.log')
 STORE = ('.ogg', '.mp3', '.wav', '.png', '.jpg', '.jpeg', '.mp4', '.webm', '.zip')  # already compressed
 
@@ -29,6 +29,8 @@ def build(out, version, with_mods):
             if rel_root == '.':
                 dirs[:] = [d for d in dirs if d not in SKIP_TOP]
                 names = [n for n in names if n not in SKIP_TOP and (with_mods or n != 'modsList.txt')]
+            elif rel_root == 'mods' and with_mods:
+                dirs[:] = [d for d in dirs if not d.endswith('(Psych port)')]  # ports under test
             elif rel_root == 'mods' and not with_mods:
                 dirs[:] = []  # the mod downloader gets them
             for name in names:

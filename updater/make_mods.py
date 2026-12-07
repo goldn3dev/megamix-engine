@@ -29,11 +29,12 @@ TITLES = {
     'Snoopy mod': "Funkin' Peanuts", 'Sonic': 'SONIC', 'TENNATUNES': 'TENNATUNES', 'topload': 'Topload', 'Tricky': 'Tricky One Shot',
     'tricky erect': 'Tricky Erect', 'Voiid Chronicles': 'Voiid Chronicles', 'Vs Sonic': 'Vs Sonic.exe', 'VS Zardy': 'VS Zardy',
     'Vs Tabi Revival V-Slice Port': 'Vs Tabi Revival', "Wii Funkin' - VS Matt": "Wii Funkin' (VS Matt V2)", 'wiik3-v100-05x': 'Vs Matt Wiik3',
+    'YOURSELF': 'Silly Billy (Hit Single)', 'CAR': "Car's Little Song (Hit Single)",
 }
 # the "By ..." line on each card; the README has the full credits
 BY = {
     'animania060': 'KerSive, d4rkwinged and G', 'bikini-horrors': 'SPONGEPHANES and team', 'catfight': 'The FNF Rivals team',
-    'CHARA': 'SnowTheFox and team', 'DELTATUNE': 'Toastworth', 'CAR': 'From Silly Billy, by Churgney Gurgney', 'topload': 'btoad, sire_kirbz and the RERUN team', 'fnf doors': 'Yosibu, Leetram and team',
+    'CHARA': 'SnowTheFox and team', 'DELTATUNE': 'Toastworth', 'CAR': 'Churgney Gurgney and the Hit Single team', 'YOURSELF': 'Churgney Gurgney and the Hit Single team', 'topload': 'btoad, sire_kirbz and the RERUN team', 'fnf doors': 'Yosibu, Leetram and team',
     'friday_night_dashing_102': 'The Friday Night Dashing team', 'gorefield': 'Jloor, Zero Artist and BitfoxOriginal',
     'Halloween Mod': 'Rozebud', 'Hypnos Lullaby': "The Hypno's Lullaby team", 'Hypnos Lullaby V2': 'Psych port by Drawoon_',
     'Marios Madness': 'Marco Antonio and team', 'MCM': 'Stonesteve and VanillaaVani', 'mid-fight masses': 'kuroao-anomal and team',

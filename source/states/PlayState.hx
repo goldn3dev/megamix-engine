@@ -2652,6 +2652,7 @@ class PlayState extends MusicBeatState
 	public var transitioning = false;
 	public function endSong()
 	{
+		if(FlxG.state != this) return false; // a late callback (an end video, a script timer) of a song that was already left
 		//Should kill you if you tried to cheat
 		if(!startingSong)
 		{

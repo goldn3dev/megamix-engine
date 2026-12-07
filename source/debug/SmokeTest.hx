@@ -13,6 +13,7 @@ import states.FreeplayState;
  *   FNFMegaPack.exe --smoke [first] [mod]   plays a few seconds of every song and writes smoke.log and smoke/*.png
 **/
 @:access(states.PlayState)
+@:access(substates.PauseSubState)
 class SmokeTest
 {
 	static final SHOTS:Array<Float> = Sys.getEnv("SMOKE_SHOTS") == null ? [12, 40, 72, 112, 152] : Sys.getEnv("SMOKE_SHOTS").split(",").map(Std.parseFloat); // seconds into the song
@@ -33,6 +34,7 @@ class SmokeTest
 	static var ending:String = null; // SMOKE_END: pause after the last screenshot, then die
 	static var windowState:String;
 	static var resting:Bool = false;
+	static var restingIn:flixel.FlxState = null;
 	static var windowX:Int;
 	static var windowY:Int;
 
@@ -99,7 +101,9 @@ class SmokeTest
 		}
 		if(resting)
 		{
-			if(elapsed > 1) next();
+			// a song that ended on its own leaves a menu switch with a transition behind: wait until the menu has been settled for 2 s
+			if(FlxG.state != restingIn || FlxG.state.subState != null) { restingIn = FlxG.state; elapsed = 0; }
+			if(elapsed > 2) next();
 			return;
 		}
 		if(!running) return;
@@ -110,7 +114,15 @@ class SmokeTest
 			if(elapsed < (Sys.getEnv("SMOKE_WAIT") == null ? 4 : Std.parseFloat(Sys.getEnv("SMOKE_WAIT")))) return;
 			save(ending);
 			elapsed = 0;
-			if(ending == 'dead') finish('OK');
+			if(ending == 'paused' && Sys.getEnv('SMOKE_PAUSE_MODS') != null && game.subState != null) // the pause menu's Gameplay Modifiers tab
+			{
+				var modifiers = new options.GameplayChangersSubstate();
+				modifiers.cameras = game.subState.cameras;
+				if(game.subState is substates.PauseSubState) (cast game.subState:substates.PauseSubState).grpMenuShit.visible = false; // as choosing it does
+				game.subState.openSubState(modifiers);
+				ending = 'modifiers';
+			}
+			else if(ending == 'dead') finish('OK');
 			else
 			{
 				ending = 'dead';

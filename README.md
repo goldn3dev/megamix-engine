@@ -28,7 +28,7 @@ None of these mods are ours. All songs, art, charts and code belong to the peopl
 | [Mario's Madness](https://gamebanana.com/mods/359554) | Marco Antonio (director), DewottDev (main coder), Kenny L and team |
 | Mid-Fight Masses | kuroao-anomal (programming, animation), dokki.doodlez (art), Mike Geno (music); Psych port by toastergoldie |
 | Mistful Crimson Morning | Stonesteve (owner, director), VanillaaVani (co-owner, director) and team |
-| CAR (Car's Little Song, from [Silly Billy V-Slice Port](https://gamebanana.com/mods/516010)) | Silly Billy from Hit Single Real by Churgney Gurgney; port by radpas1213 |
+| Silly Billy and Car's Little Song (from [Hit Single](https://gamebanana.com/mods/395039)) | Sturm/Churgney Gurgney (director, composer), SPACENAUTICA (co-director, artist) and the Hit Single team |
 | [TENNATUNES](https://gamebanana.com/mods/611554) (Deltarune: Shattered Harmony demo) | MiracleWeaver and Vibreee (directors) and team; DELTARUNE by Toby Fox |
 | Topload ([Top-Loader Fanmade](https://gamebanana.com/mods/485944)) | btoad (code), sire_kirbz (charts); music by NayuKhrome, Joey Animations and Checkty; mid-song animation by Floombo; assets from the Vs Sonic.EXE RERUN team |
 | [Vs Chara](https://gamebanana.com/mods/506807) | SnowTheFox (director) and team; original VS CHARA by s0kudo |
