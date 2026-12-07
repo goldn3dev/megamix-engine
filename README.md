@@ -22,8 +22,7 @@ None of these mods are ours. All songs, art, charts and code belong to the peopl
 | Friday Night Dashing | The Friday Night Dashing team ([GameBanana](https://gamebanana.com/mods/399300)) |
 | Gorefield V2 | Jloor, Zero Artist and BitfoxOriginal (directors) and team |
 | Halloween Mod | Rozebud ([GameBanana](https://gamebanana.com/mods/549207)) |
-| Hypno's Lullaby | The Hypno's Lullaby team |
-| Hypno's Lullaby V2 (Psych port) | Port by Drawoon_ |
+| Hypno's Lullaby (and V2) | The Hypno's Lullaby team; V2 Psych port by Drawoon_ |
 | Mario's Madness | Marco Antonio (director), DewottDev (main coder), Kenny L and team |
 | Mid-Fight Masses | kuroao-anomal (programming, animation), dokki.doodlez (art), Mike Geno (music); Psych port by toastergoldie |
 | Mistful Crimson Morning | Stonesteve (owner, director), VanillaaVani (co-owner, director) and team |
