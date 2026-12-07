@@ -65,6 +65,64 @@ index c1313c17..bef22924 100644
  	/**
  	 * Internal method to create a new instance of `_initialState` and reset the game.
  	 * This gets called when the game is created, as well as when a new state is requested.
+diff --git a/flixel/FlxSprite.hx b/flixel/FlxSprite.hx
+index 71d41276..cd2979d1 100644
+--- a/flixel/FlxSprite.hx
++++ b/flixel/FlxSprite.hx
+@@ -1401,6 +1401,13 @@ class FlxSprite extends FlxObject
+ 	 */
+ 	public function getGraphicMidpoint(?point:FlxPoint):FlxPoint
+ 	{
++		// megapack: Psych's mods have numbers for what flixel 5.6 gave
++		if (!FlxG.codename)
++		{
++			if (point == null) point = FlxPoint.get();
++			return point.set(x + frameWidth * 0.5, y + frameHeight * 0.5);
++		}
++
+ 		final rect = getGraphicBounds();
+ 		point = rect.getMidpoint(point);
+ 		rect.put();
+diff --git a/flixel/effects/particles/FlxEmitter.hx b/flixel/effects/particles/FlxEmitter.hx
+index 9babfa0a..4c8d9302 100644
+--- a/flixel/effects/particles/FlxEmitter.hx
++++ b/flixel/effects/particles/FlxEmitter.hx
+@@ -660,8 +660,8 @@ class FlxTypedEmitter<T:FlxSprite & IFlxParticle> extends FlxTypedGroup<T>
+ 	}
+ }
+ 
+-enum abstract FlxEmitterMode(ByteUInt)
++enum FlxEmitterMode // megapack: not abstract, so that scripts can use it
+ {
+-	var SQUARE;
+-	var CIRCLE;
++	SQUARE;
++	CIRCLE;
+ }
+diff --git a/flixel/graphics/tile/FlxDrawBaseItem.hx b/flixel/graphics/tile/FlxDrawBaseItem.hx
+index 17e7f5cf..7226e3f3 100644
+--- a/flixel/graphics/tile/FlxDrawBaseItem.hx
++++ b/flixel/graphics/tile/FlxDrawBaseItem.hx
+@@ -185,11 +185,17 @@ class FlxDrawBaseItem<T> {
+ 		shader.hasTransform.value = hasTransformValue;
+ 		shader.hasColorTransform.value = hasColorTransformValue;
+ 
+-		shader.alpha.value = colored ? null : alphas;
++		if (colored && shader.alphaWithColor) shader.alpha.value = [for (i in 0...colorMultipliers.length >> 2) 1.0]; // it's in the colors
++		else shader.alpha.value = colored ? null : alphas;
+ 		shader.colorMultiplier.value = colored ? colorMultipliers : null;
+ 		shader.colorOffset.value = hasColorOffsets ? colorOffsets : null;
+ 
+-		camera.canvas.graphics.overrideBlendMode(blend);
++		// megapack: OpenFL 9.3 drew the others as NORMAL, which is how Psych's mods were made to look
++		camera.canvas.graphics.overrideBlendMode(FlxG.codename ? blend : switch (blend)
++		{
++			case ADD, MULTIPLY, SCREEN, SUBTRACT, DARKEN, LIGHTEN: blend;
++			default: NORMAL;
++		});
+ 		camera.canvas.graphics.overrideDepthTest(depthCompareMode != ALWAYS, depthCompareMode);
+ 		camera.canvas.graphics.beginShaderFill(shader);
+ 	}
 diff --git a/flixel/graphics/tile/FlxDrawQuadsItem.hx b/flixel/graphics/tile/FlxDrawQuadsItem.hx
 index 83176ed7..f4ec79c5 100644
 --- a/flixel/graphics/tile/FlxDrawQuadsItem.hx
@@ -91,8 +149,80 @@ index 83176ed7..f4ec79c5 100644
  		#if js
  		rects.push(frame.frame.x); rects.push(frame.frame.y);
  		rects.push(frame.frame.width); rects.push(frame.frame.height);
+diff --git a/flixel/graphics/tile/FlxDrawTrianglesItem.hx b/flixel/graphics/tile/FlxDrawTrianglesItem.hx
+index 73faa9ed..ce5fe65a 100644
+--- a/flixel/graphics/tile/FlxDrawTrianglesItem.hx
++++ b/flixel/graphics/tile/FlxDrawTrianglesItem.hx
+@@ -127,7 +127,7 @@ class FlxDrawTrianglesItem extends FlxDrawBaseItem<FlxDrawTrianglesItem> {
+ 		verticesArray.resize((tempIndex = verticesArray.length) + verticesLength);
+ 		uvtDataArray.resize((tempIndex2 = uvtDataArray.length) + verticesLength);
+ 		tempIndex3 = 0;
+-		while (tempIndex2 < verticesLength) {
++		while (tempIndex3 < verticesLength) { // megapack: or only the first of a batch is drawn
+ 			uvtDataArray[tempIndex2++] = uvtData[tempIndex3];
+ 			verticesArray[tempIndex++] = position.x + vertices[tempIndex3++];
+ 			uvtDataArray[tempIndex2++] = uvtData[tempIndex3];
+@@ -191,7 +191,7 @@ class FlxDrawTrianglesItem extends FlxDrawBaseItem<FlxDrawTrianglesItem> {
+ 		verticesArray.resize((tempIndex = verticesArray.length) + verticesLength);
+ 		uvtDataArray.resize((tempIndex2 = uvtDataArray.length) + verticesLength);
+ 		tempIndex3 = 0;
+-		while (tempIndex2 < verticesLength) {
++		while (tempIndex3 < verticesLength) { // megapack: or only the first of a batch is drawn
+ 			uvtDataArray[tempIndex2++] = uvtData[tempIndex3];
+ 			verticesArray[tempIndex++] = position.x + vertices[tempIndex3++];
+ 			uvtDataArray[tempIndex2++] = uvtData[tempIndex3];
+diff --git a/flixel/graphics/tile/FlxGraphicsShader.hx b/flixel/graphics/tile/FlxGraphicsShader.hx
+index 80988f53..7fb63c56 100644
+--- a/flixel/graphics/tile/FlxGraphicsShader.hx
++++ b/flixel/graphics/tile/FlxGraphicsShader.hx
+@@ -130,8 +130,11 @@ void main(void) {
+ 		super();
+ 	}
+ 
++	/** megapack: whether its vertex shader multiplies by alpha when there are colors too, as in flixel 5 **/
++	public var alphaWithColor:Bool = false;
++
+ 	public function setCamSize(x:Float, y:Float, width:Float, height:Float)
+ 	{
+-		data._camSize.value = [x, y, width, height];
++		if (data._camSize != null) data._camSize.value = [x, y, width, height];
+ 	}
+ }
+diff --git a/flixel/group/FlxSpriteGroup.hx b/flixel/group/FlxSpriteGroup.hx
+index ee2986b3..00d721f3 100644
+--- a/flixel/group/FlxSpriteGroup.hx
++++ b/flixel/group/FlxSpriteGroup.hx
+@@ -1076,7 +1076,8 @@ class FlxTypedSpriteGroup<T:FlxSprite> extends FlxSprite
+ 		Sprite.offset.copyFrom(Offset);
+ 
+ 	inline function originTransform(Sprite:FlxSprite, Origin:FlxPoint)
+-		Sprite.origin.set(x + origin.x - Sprite.x, y + origin.y - Sprite.y);
++		if (!FlxG.codename) Sprite.origin.copyFrom(Origin); // megapack: as in flixel 5
++		else Sprite.origin.set(x + origin.x - Sprite.x, y + origin.y - Sprite.y);
+ 
+ 	inline function scaleTransform(Sprite:FlxSprite, Scale:FlxPoint)
+ 		Sprite.scale.copyFrom(Scale);
+diff --git a/flixel/math/FlxAngle.hx b/flixel/math/FlxAngle.hx
+index b2207d6c..5aa3dd29 100644
+--- a/flixel/math/FlxAngle.hx
++++ b/flixel/math/FlxAngle.hx
+@@ -49,12 +49,12 @@ class FlxAngle
+ 	/**
+ 	 * Convert radians to degrees by multiplying it with this value.
+ 	 */
+-	public static inline final TO_DEG:Float = 57.29577951308232; // 180 / Math.PI;
++	public static final TO_DEG:Float = 57.29577951308232; // 180 / Math.PI;
+ 
+ 	/**
+ 	 * Convert degrees to radians by multiplying it with this value.
+ 	 */
+-	public static inline final TO_RAD:Float = 0.017453292519943295; // Math.PI / 180;
++	public static final TO_RAD:Float = 0.017453292519943295; // Math.PI / 180;
+ 
+ 	#if !macro
+ 	/**
 diff --git a/flixel/sound/FlxSound.hx b/flixel/sound/FlxSound.hx
-index 9707458b..cb8c6760 100644
+index 9707458b..5f79ae90 100644
 --- a/flixel/sound/FlxSound.hx
 +++ b/flixel/sound/FlxSound.hx
 @@ -612,8 +612,19 @@ class FlxSound extends FlxBasic
@@ -116,7 +246,21 @@ index 9707458b..cb8c6760 100644
  		return init(asset == null ? null : FlxSoundData.fromAsset(asset), looped, loopTime, endTime, autoDestroy, onComplete);
  	}
  
-@@ -1336,7 +1347,8 @@ class FlxSound extends FlxBasic
+@@ -754,11 +765,13 @@ class FlxSound extends FlxBasic
+ 		{
+ 			if (data != null && !data.isDestroyed)
+ 			{
++				final oldData = this.data;
+ 				this.data = data;
+ 				data.incrementUseCount();
+ 
+ 				source.buffer = data.buffer;
+ 				source.load();
++				if (oldData != null) oldData.decrementUseCount(); // megapack: FlxG.sound.music kept every song in memory
+ 
+ 				loaded = true;
+ 			}
+@@ -1336,7 +1349,8 @@ class FlxSound extends FlxBasic
  		if (!loaded) return 0.0;
  		else if (_completed) return source.length - offset;
  

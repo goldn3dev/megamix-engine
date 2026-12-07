@@ -1679,12 +1679,17 @@ class CodenameShader extends FlxRuntimeShader
 	var values:Map<String, Dynamic> = [];
 	var name:String;
 
+	// Codename gives shaders these for when the camera isn't the whole picture, which here it is
+	static final CAMERA_FUNCTIONS:String = 'vec2 getCamPos(vec2 pos) {return pos;} vec2 camToOg(vec2 pos) {return pos;} vec4 textureCam(sampler2D bitmap, vec2 pos) {return flixel_texture2D(bitmap, pos);}';
+
 	public function new(name:String, ?version:Dynamic)
 	{
 		this.name = name;
 		var frag:String = read('$name.frag'), vert:String = read('$name.vert');
 		broken = (frag == null && vert == null);
-		super(frag, vert, '120');
+		if(frag != null) frag = frag.replace('#pragma header', '#pragma header
+$CAMERA_FUNCTIONS');
+		super(frag, vert);
 		try @:privateAccess __init() catch(e:Dynamic) broken = true; // so a faulty one is known before it's shown
 
 		// OpenFL sets these to 0

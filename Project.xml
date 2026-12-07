@@ -210,6 +210,11 @@
 		<haxelib name="foxlite" />
 		<assets path="${haxelib:foxlite}/shaders/foxlite" rename="assets/codename/shaders/foxlite" /> <!-- its own puts them in assets/shaders -->
 
+		<haxelib name="funkin-modchart" /> <!-- part of Codename 1.0.1, though no longer of 1.1 -->
+		<haxedef name="FM_ENGINE" value="CODENAME" />
+		<haxedef name="FM_ENGINE_VERSION" value="1.0" />
+		<haxeflag name="--macro" value="modchart.backend.macros.Macro.includeFiles()" />
+
 		<define name="cne" />
 		<define name="CUSTOM_CLASSES" />
 		<define name="HSCRIPT_ABSTRACT_SUPPORT" />

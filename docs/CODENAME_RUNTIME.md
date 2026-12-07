@@ -1,6 +1,6 @@
 # Codename runtime
 
-The game plays Codename Engine mods as they are, next to Psych's. Codename Engine **1.0.1** is compiled into the same program, and the two engines take turns.
+The game plays Codename Engine mods as they are, next to Psych's. Codename Engine **1.1** (8f56593a) is compiled into the same program, and the two engines take turns. It plays mods made for 1.0.1 too.
 What works and what doesn't is in [CODENAME_COMPATIBILITY.md](CODENAME_COMPATIBILITY.md). The task this came from is [CODENAME_RUNTIME_BRIEF.md](CODENAME_RUNTIME_BRIEF.md).
 
 ## Playing a Codename mod
@@ -16,12 +16,12 @@ If the engine was guessed wrong, **C** in the Mods menu changes it. That is kept
 
 Nothing here has been published. Two things to settle first:
 
-- **Ask the Codename team.** The licences allow this (Codename is Apache-2.0; hscript-improved, flxanimate and flixel are MIT; the licence files are in `codename/`).
+- **Ask the Codename team.** The licences allow this (Codename is Apache-2.0; FunkinModchart too; flixel and the other libraries are MIT).
   But Codename's README asks people not to make a "side/new" engine with its code, and not to release all of Codename. It asks to be contacted about anything else, and their CONTRIBUTING refuses AI-generated code (for pull requests).
   That is not part of the licence, but a public release of this is arguably what they ask not to do.
-- **The art and music in `assets/codename`** (80 MB, what mods expect to find in the base game) are mostly Friday Night Funkin's, which no code licence covers.
+- **The art and music in `assets/codename`** (what mods expect to find in the base game) are mostly Friday Night Funkin's, which no code licence covers.
 
-Apache-2.0 also wants changed files to be marked as such: `git diff dd6e671 -- codename` is every change, and `codename/README.md` says where each folder is from.
+Apache-2.0 also wants changed files to be marked as such: `git log -p 882568a.. -- codename` is every change, and `codename/README.md` says where each folder is from.
 
 ## How it fits together
 
@@ -55,38 +55,54 @@ Both at once count as Psych, so that no mod that worked stops working, and the M
 
 ## Why this way
 
-**Version 1.0.1 and not the newest.** Codename 1.1 needs its own forks of flixel 6.1, openfl 9.5 and lime 8.3. Psych needs 5.6.1, 9.3.3 and 8.1.2, and one program can only have one of each. 1.0.1 is from the flixel 5 time.
+**Psych was moved to Codename 1.1's libraries, not Codename to Psych's.** One program can only have one flixel, openfl and lime.
 
-| | Psych (this fork) | Codename 1.0.1 | Here |
+| | Psych before | Codename 1.1 | Here |
 |---|---|---|---|
-| Haxe / hxcpp | 4.3.6 / 4.3.2 | 4.3 / own fork | Psych's |
-| flixel | 5.6.1 | own fork of 5.x | Psych's, with the fork's additions (`codename/flixel`) |
-| flixel-addons | 3.2.2 | own fork | Psych's |
-| openfl, lime | 9.3.3, 8.1.2 | own fork, 8.1.2 | Psych's. The fork's GPU-only bitmaps are off |
+| flixel, flixel-addons | 5.6.1, 3.2.2 | its own forks of 6.1.2, 4.0.0 | Codename's |
+| openfl, lime | 9.3.3, 8.1.2 (SDL 2) | its own forks of 9.5.2, 8.3.1 (SDL 3) | Codename's |
+| hxcpp | 4.3.2 | its own fork | Codename's |
+| hxvlc | 2.0.1 | its own fork of 2.3.1 | Codename's |
 | hscript | hscript-iris (`crowplexus.*`) | hscript-improved (`hscript.*`) | both, the packages differ |
-| flxanimate | its own | own fork | both; Codename's is renamed to `cneflxanimate`, and scripts' imports are redirected |
-| hxvlc | 2.0.1 | 1.9.3 | Psych's |
-| hxdiscord_rpc | 1.2.4 | own fork | Psych's. A mod's own Discord status is off |
-| FunkinModchart, away3d, markdown | no | yes | left out |
-| States, gameplay, notes, input, score | `states`, `objects`, `backend` | `funkin.*` | both, untouched by each other. Hits are judged by Codename's 250 ms window in Codename and by Psych's 45/90/135 in Psych |
-| Charts | sections (`psych_v1`) | strumlines, with events | each its own |
-| Characters, stages | JSON, Lua | XML, HScript | each its own |
-| Assets | `Paths`, files in `mods` | `Paths`, openfl libraries for `assets` + the mod | each its own |
-| Native extensions | no | `.ndll` | left out: they are compiled for the other lime, and are programs that came with a download |
+| Animate atlases | flxanimate | flixel-animate | both |
+| 3D | no | foxlite | Codename's |
+| Modcharts | no | no (1.0.1: FunkinModchart) | FunkinModchart 1.2.5, for both engines |
+| States, gameplay, charts, characters, assets | `states`, `objects`, `backend` | `funkin.*` | both, untouched by each other |
 
-**Flixel.** `codename/flixel` has copies of Psych's own flixel files, with what cne-flixel adds. Additions are always there; anything that *behaves* differently asks `FlxG.codename`, which is false under Psych.
+`setup/libraries.sh` installs them all. Their changes are in `setup/patches`: additions are always there, and what *behaves* differently asks `FlxG.codename`, which is false under Psych.
 
-**Considered and not chosen:**
-- *Two programs behind one menu*, the brief's fallback. No conflicts, but the window closes and opens on every switch, two copies of everything are shipped, and settings have to go through files. There was no need.
-- *Codename's forks for both engines*: Psych and its 54 installed mods would run on a flixel they were never tested with.
-- *Converting mods* (`ModConverter`, `CodenameScripts`): what the game did before. It's still there for mods that were installed that way, and on platforms other than Windows. A Codename mod installed on Windows from now on is left as it is.
+- *Putting 1.1 on Psych's libraries* was the other way. It needs flixel 6, SDL 3, openfl's new shaders and 3D, ImGui and streamed sound all rewritten for versions that their authors have left, again for every version of Codename. The other way round, Psych needed edits in about 40 places once.
+- *Both 1.0.1 and 1.1*: not needed. 1.1 has a compatibility mode of its own for mods without `MOD_API_VERSION` (`Flags.MOD_API_VERSION`), which is how it tells 1.0.1's.
+- *Two programs behind one menu*, the brief's fallback: the window closes and opens on every switch. There was no need.
+- *Converting mods* (`ModConverter`, `CodenameScripts`): what the game did before. It's still there for mods that were installed that way, and on platforms other than Windows.
+
+**MeguminBOT's [FNF-PsychEngine-Template](https://github.com/MeguminBOT/FNF-PsychEngine-Template)** has moved Psych to flixel 6 too, and was read for this. Taken from it: hxvlc's own options at the start, and the caret that can't be past the end of a text. Not taken: its libraries (the usual flixel, which Codename doesn't run on), and its script libraries (hxluajit, hxscript), which would change how Psych's mods run. Its [SCRIPT_MIGRATION.md](https://github.com/MeguminBOT/FNF-PsychEngine-Template/blob/main/docs/SCRIPT_MIGRATION.md) tells modders what to change; here nothing has to be, because Codename's flixel has kept most of what flixel 6 removed, and the rest was put back.
+
+### What was put back for Psych's mods
+
+Found by comparing every public name of the old and the new libraries with what the installed mods use, and flixel's main classes and changelog for what behaves differently.
+
+| | |
+|---|---|
+| Shaders | those of mods are compiled with flixel-addons 3's headers, as version 1.20 unless they use `texture()`; `.vert` files get its vertex header and body; `setSampler2D` |
+| `FlxSound.loadEmbedded(sound, looped, autoDestroy, onComplete)` | the order of 5.6 |
+| `FlxSound.time` | without the sound device's delay, which 5.6 didn't know |
+| `FlxAngle.TO_RAD`, `TO_DEG`, `FlxEmitterMode` | had become constants that scripts can't see |
+| `new FlxVideoSprite(x, y)`, `volumeAdjust` | hxvlc 2.0's |
+| `window.alert(message, title)` | lime 8.1's |
+| Sounds | volume without a curve; `FlxG.timeScale` doesn't change their speed |
+| `FlxTrail` | its delay is in frames, not seconds |
+| `getGraphicMidpoint`, the origin of a sprite group | what they give, which mods have numbers for |
+| Blend modes | overlay, hardlight and others that OpenFL 9.3 couldn't draw are still drawn as normal |
+
+Not put back, and not used by any of the 54 installed mods: `FlxG.addPostProcess`, `FlxGraphic.dump`, `FlxSoundTray.volumeUpSound`, `FlxMouseControl`, `lime.ui.FileDialog`'s old functions.
 
 ## Limits that are about the design
 
 - **Windows only** (`CODENAME_ALLOWED` in `Project.xml`). Nothing is known to prevent the others, it's untested.
 - **Mods' scripts can do anything the game can**, files and network included, as in Codename itself. Psych's scripts are no different. Only play mods you trust.
 - What a mod's script adds to the openfl stage, or the icon it gives the window, stays after leaving.
-- `-dce no` keeps all classes for scripts to use, and makes the program bigger (65 MB).
+- `-dce no` keeps all classes for scripts to use, and makes the program bigger.
 
 ## Testing
 
@@ -100,5 +116,5 @@ The smoke bot (`source/debug/SmokeTest.hx`, builds with `-DSMOKE_TEST`) plays Co
 | `SMOKE_END=1`, `SMOKE_END=song` | pauses and dies after the last shot; or plays the song to its end |
 | `SMOKE_UI=mods/<mod>`, `SMOKE_UI=freeplay/<search>` | starts it from that menu with ENTER, and leaves with F10 |
 
-`codename/testmod` is a Codename mod made for this. Copy it to `mods`; its scripts write `PASS` or `FAIL` to the output for each thing that they try.
+`codename/testmod` is a Codename 1.0.1 mod made for this, and with `codename/testmod11` copied over it, a 1.1 one. Copy it to `mods`; its scripts write `PASS` or `FAIL` to the output for each thing that they try.
 `--detect <mods folder> <output file>` tells which engine each mod is for.

@@ -1,0 +1,32 @@
+diff --git a/source/hxvlc/flixel/FlxVideoSprite.hx b/source/hxvlc/flixel/FlxVideoSprite.hx
+index e041219..3079222 100644
+--- a/source/hxvlc/flixel/FlxVideoSprite.hx
++++ b/source/hxvlc/flixel/FlxVideoSprite.hx
+@@ -34,6 +34,12 @@ import openfl.display.BitmapData;
+  */
+ class FlxVideoSprite extends FlxSprite
+ {
++	/** megapack: hxvlc 2.0's, which is bitmap's now. */
++	public var volumeAdjust(get, set):Float;
++
++	function get_volumeAdjust():Float return bitmap != null ? bitmap.volumeAdjust : 1;
++	function set_volumeAdjust(value:Float):Float return bitmap != null ? bitmap.volumeAdjust = value : value;
++
+ 	/** The video bitmap object. */
+ 	public var bitmap:Null<FlxInternalVideo>;
+ 
+@@ -44,9 +50,12 @@ class FlxVideoSprite extends FlxSprite
+ 	 * @param x The initial X position of the sprite.
+ 	 * @param y The initial Y position of the sprite.
+ 	 */
+-	public function new(?instance:hxvlc.impl.Instance, ?x:Float = 0, ?y:Float = 0):Void
++	public function new(?instance:Dynamic, ?x:Float = 0, ?y:Float = 0):Void
+ 	{
+-		super(x, y);
++		// megapack: scripts pass only x and y, as in hxvlc 2.0
++		final onlyPosition:Bool = Std.isOfType(instance, Float);
++		super(onlyPosition ? instance : x, onlyPosition ? x : y);
++		if (onlyPosition) instance = null;
+ 
+ 		makeGraphic(1, 1, FlxColor.TRANSPARENT);
+ 

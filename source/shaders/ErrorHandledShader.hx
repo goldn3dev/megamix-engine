@@ -71,12 +71,7 @@ class ErrorHandledRuntimeShader extends FlxRuntimeShader implements IErrorHandle
 	public function new(?shaderName:String, ?fragmentSource:String, ?vertexSource:String)
 	{
 		this.shaderName = shaderName;
-		super(fragmentSource, vertexSource, '120'); // what mods wrote their shaders for
-		// names Codename adds to the header, that mods define themselves
-		var header:String = glFragmentHeaderRaw;
-		__glFragmentPragmas = __glFragmentPragmas.copy();
-		__glFragmentPragmas.set('header', header.substr(0, header.indexOf('#define map(')));
-		__setDirty();
+		super(fragmentSource, vertexSource);
 	}
 
 	override function __initProgram(id:String)

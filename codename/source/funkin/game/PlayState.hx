@@ -1206,6 +1206,7 @@ class PlayState extends MusicBeatState
 		curSongID = curSong.replace(" ", "-");
 
 		FlxG.sound.setMusic(inst = FlxG.sound.load(Paths.inst(SONG.meta.name, difficulty, SONG.meta.instSuffix)));
+		if (!inst.loaded) Logs.error('There is no instrumental for ${SONG.meta.name}: ${Paths.inst(SONG.meta.name, difficulty, SONG.meta.instSuffix)}');
 
 		var vocalsPath = Paths.voices(SONG.meta.name, difficulty, SONG.meta.vocalsSuffix);
 		if (SONG.meta.needsVoices && Assets.exists(vocalsPath))

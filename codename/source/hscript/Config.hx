@@ -10,6 +10,7 @@ class Config {
 		#if foxlite 
 		"foxlite", 
 		#end
+		"modchart.engine", // megapack: as in Codename 1.0.1
 		#end
 	];
 

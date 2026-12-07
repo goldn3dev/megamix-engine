@@ -18,6 +18,7 @@ github flixel-animate CodenameCrew/cne-flixel-animate 49cd4753f3227ab89e148f3c73
 github hscript-improved CodenameCrew/hscript-improved 336f826b72b0b7fc9b23fe0f5fac9fb5c9082a64
 github hxvlc CodenameCrew/cne-hxvlc 4908c7ca391184688bb639c820bb865d692acd2e
 github foxlite CodenameCrew/cne-foxlite 279010734d5ae40afc879cbd122b96fbe7ed1e2b
+github funkin-modchart TheoDevelops/FunkinModchart f25bad05291666afde690d9285348880f2311781 # 1.0.1's
 get hxWebSockets 1.4.0
 get markdown 1.1.3
 get format 3.8.0

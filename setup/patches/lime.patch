@@ -1,0 +1,17 @@
+diff --git a/src/lime/ui/Window.hx b/src/lime/ui/Window.hx
+index aeccfac4..086ad89d 100644
+--- a/src/lime/ui/Window.hx
++++ b/src/lime/ui/Window.hx
+@@ -445,8 +445,11 @@ class Window
+ 		#end
+ 	}
+ 
+-	public function alert(?type:MessageBoxType = INFORMATION, message:String = null, title:String = null, buttons:Array<String> = null):Int
++	public function alert(?type:Dynamic, message:String = null, title:String = null, buttons:Array<String> = null):Int
+ 	{
++		// megapack: scripts pass only the message and the title, as in Lime 8.1
++		if (Std.isOfType(type, String)) return alert(MessageBoxType.INFORMATION, type, message, buttons);
++		if (type == null) type = MessageBoxType.INFORMATION;
+ 		return __backend.alert(type, message, title, buttons);
+ 	}
+ 

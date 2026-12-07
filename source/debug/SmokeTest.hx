@@ -72,6 +72,7 @@ class SmokeTest
 		if(args[1] != null) index = Std.parseInt(args[1]);
 		only = args[2];
 		if(Sys.getEnv('SMOKE_HIDE') != null) FlxG.stage.window.x = -4000;
+		if(Sys.getEnv('SMOKE_UNFOCUSED') != null) haxe.Timer.delay(() -> @:privateAccess FlxG.game.onFocusLost(null), 2000);
 		if(Sys.getEnv('SMOKE_MODIFIERS') != null) for (key in Sys.getEnv('SMOKE_MODIFIERS').split(',')) ClientPrefs.data.gameplaySettings.set(key, true); // e.g. opponentplay; not saved
 		if(Sys.getEnv('SMOKE_SIZE') != null) // e.g. 1920x1080: a bigger window, as players have
 		{
@@ -106,7 +107,7 @@ class SmokeTest
 
 	static function update()
 	{
-		FlxG.autoPause = false;
+		FlxG.autoPause = ClientPrefs.data.autoPause = false;
 		FlxG.sound.muted = true;
 		elapsed += FlxG.elapsed;
 		#if CODENAME_ALLOWED
@@ -220,6 +221,8 @@ class SmokeTest
 			}
 			if(game.startedCountdown && !game.startingSong)
 			{
+				if(inSong > 0) jump = Math.max(jump, Conductor.songPosition - lastPosition);
+				lastPosition = Conductor.songPosition;
 				inSong += FlxG.elapsed;
 				FlxG.timeScale = SPEED; // unlike playbackRate, also speeds up what scripts do
 				FlxG.sound.music.pitch = game.vocals.pitch = game.opponentVocals.pitch = SPEED;
@@ -380,8 +383,18 @@ class SmokeTest
 
 	static var retried:Bool = false;
 
+	// how far the song went in one frame at most, in milliseconds
+	static var jump:Float = 0;
+	static var lastPosition:Float = 0;
+
 	static function finish(result:String)
 	{
+		if(PlayState.instance != null && PlayState.instance.ratingsData != null)
+		{
+			cpp.vm.Gc.run(true);
+			notes.push('ratings ${[for (rating in PlayState.instance.ratingsData) rating.hits]} jump ${Math.round(jump)} ms ${Main.fpsVar.currentFPS} fps ${Math.round(cpp.vm.Gc.memInfo64(cpp.vm.Gc.MEM_INFO_USAGE) / 1048576)} MB');
+			jump = 0;
+		}
 		// a song that "ends" before its first shot was usually switched away by the previous song's leftover menu switch: play it once more
 		var retry:Bool = result == 'OK' && EVERY > 0 && shot == 0 && !retried;
 		write('$out/smoke.log', '$index\t${retry ? 'RETRY' : result}\t${queue[index].folder}\t${queue[index].songName}\t${notes.join(" ~ ")}');

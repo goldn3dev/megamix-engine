@@ -82,7 +82,7 @@ class Main extends Sprite
 		Sys.setCwd(lime.system.System.applicationStorageDirectory);
 		#end
 		#if VIDEOS_ALLOWED
-		hxvlc.util.Handle.init(#if (hxvlc >= "1.8.0")  ['--no-lua'] #end);
+		hxvlc.util.Handle.init();
 		#end
 
 		#if LUA_ALLOWED
@@ -157,7 +157,12 @@ class Main extends Sprite
 		Controls.instance = new Controls();
 		ClientPrefs.loadDefaultKeys();
 		#if ACHIEVEMENTS_ALLOWED Achievements.load(); #end
-		addChild(new FlxGame(game.width, game.height, game.initialState, game.framerate, game.framerate, game.skipSplash, game.startFullscreen));
+		var flxGame:FlxGame = new FlxGame(game.width, game.height, game.initialState, game.framerate, game.framerate, game.skipSplash, game.startFullscreen);
+		// as in flixel 5; Codename turns these on and off by what its mod is made for
+		flixel.sound.FlxSound.defaultTimeScaledPitch = false;
+		flixel.addons.effects.FlxTrail.defaultDelayBackwardCompatibility = true;
+		FlxG.sound.applySoundCurve = FlxG.sound.reverseSoundCurve = volume -> volume;
+		addChild(flxGame);
 		#if MODS_ALLOWED states.ModInstallState.listen(); #end
 		#if SMOKE_TEST debug.SmokeTest.start(); #end
 
