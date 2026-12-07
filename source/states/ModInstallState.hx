@@ -83,7 +83,7 @@ class ModInstallState extends MusicBeatState
 			FlxG.autoPause = ClientPrefs.data.autoPause;
 			Mods.updatedOnState = false;
 			Mods.pushGlobalMods();
-			MusicBeatState.switchState(new FreeplayModsState());
+			MusicBeatState.switchState(new FreeplayState());
 		}
 	}
 

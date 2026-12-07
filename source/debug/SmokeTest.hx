@@ -76,6 +76,14 @@ class SmokeTest
 		FlxG.autoPause = false;
 		FlxG.sound.muted = true;
 		elapsed += FlxG.elapsed;
+		if(Sys.getEnv('SMOKE_FREEPLAY') != null) // screenshots of freeplay: every song, one mod, a search
+		{
+			if(elapsed > 1 && !running) { running = true; MusicBeatState.switchState(new states.FreeplayState()); }
+			else if(elapsed > 4 && shot == 0) { save('freeplay_all'); shot = 1; @:privateAccess (cast FlxG.state:states.FreeplayState).pickMod(3); }
+			else if(elapsed > 7 && shot == 1) { save('freeplay_mod'); shot = 2; @:privateAccess { var f = (cast FlxG.state:states.FreeplayState); f.search.text = 'sonic'; f.refreshList(true); } }
+			else if(elapsed > 10 && shot == 2) { save('freeplay_search'); Sys.exit(0); }
+			return;
+		}
 		if(Sys.getEnv('SMOKE_DOWNLOADER') != null) // a screenshot of the mod downloader once its covers are in
 		{
 			if(elapsed > 1 && !running) { running = true; MusicBeatState.switchState(new states.ModDownloaderState()); }
@@ -221,7 +229,7 @@ class SmokeTest
 		resting = true;
 		elapsed = 0;
 		FlxTransitionableState.skipNextTransIn = FlxTransitionableState.skipNextTransOut = true;
-		MusicBeatState.switchState(new states.FreeplayModsState());
+		MusicBeatState.switchState(new states.FreeplayState());
 	}
 
 	static function next()

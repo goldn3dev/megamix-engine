@@ -3,6 +3,7 @@ package states;
 import backend.WeekData;
 import backend.Highscore;
 import backend.Song;
+import backend.ui.PsychUIInputText;
 
 import objects.HealthIcon;
 import objects.MusicPlayer;
@@ -12,13 +13,28 @@ import substates.ResetScoreSubState;
 
 import flixel.math.FlxMath;
 import flixel.util.FlxDestroyUtil;
+import flixel.group.FlxSpriteGroup;
 
 import openfl.utils.Assets;
+import openfl.display.BitmapData;
 
 import haxe.Json;
 
+// Mods in a column on the left, the chosen mod's songs as big cards on the right, a search box over them.
+// Mouse: click a mod, click a song to pick it and again to play, wheel scrolls whichever column the mouse is over.
 class FreeplayState extends MusicBeatState
 {
+	static inline var TOP:Int = 124; // where the columns start
+	static inline var BOTTOM:Int = 668; // where the footer starts
+	static inline var BAR:FlxColor = 0xFF15102A; // same bars as the mod downloader
+	static inline var MOD_X:Int = 24;
+	static inline var MOD_W:Int = 320;
+	static inline var MOD_ROW:Int = 62; // row height with the gap
+	static inline var SONG_X:Int = 368;
+	static inline var SONG_W:Int = 888;
+	static inline var SONG_H:Int = 112;
+	static inline var SONG_ROW:Int = 126;
+
 	var songs:Array<SongMetadata> = [];
 	var allSongs:Array<SongMetadata> = [];
 
@@ -30,9 +46,7 @@ class FreeplayState extends MusicBeatState
 		return category = value;
 	}
 
-	var selector:FlxText;
 	private static var curSelected:Int = 0;
-	var lerpSelected:Float = 0;
 	var curDifficulty:Int = -1;
 	private static var lastDifficultyName:String = Difficulty.getDefault();
 
@@ -44,28 +58,33 @@ class FreeplayState extends MusicBeatState
 	var intendedScore:Int = 0;
 	var intendedRating:Float = 0;
 
-	private var grpSongs:FlxTypedGroup<Alphabet>;
-	private var curPlaying:Bool = false;
-
-	private var iconArray:Array<HealthIcon> = [];
-
 	var bg:FlxSprite;
 	var intendedColor:Int;
 
 	var missingTextBG:FlxSprite;
 	var missingText:FlxText;
 
-	var bottomString:String;
-	var bottomText:FlxText;
-	var bottomBG:FlxSprite;
-
 	var player:MusicPlayer;
+	var bottomText:FlxText; // the music player swaps its own tip in
+	var bottomString:String;
+
+	var mods:Array<FreeplayModEntry> = [];
+	var modRows:Array<FreeplayModRow> = [];
+	var modScroll:Float = 0;
+	var modScrollTarget:Float = 0;
+	var cards:Array<FreeplaySongCard> = []; // a few cards reused as the list scrolls
+	var songScroll:Float = 0;
+	var songScrollTarget:Float = 0;
+	var modNames:Map<String, String> = [];
+
+	var search:PsychUIInputText;
+	var searchHint:FlxText;
+	var searchWasOn:Bool = false;
+	var listTitle:FlxText;
+	var countText:FlxText;
 
 	override function create()
 	{
-		//Paths.clearStoredMemory();
-		//Paths.clearUnusedMemory();
-		
 		persistentUpdate = true;
 		PlayState.isStoryMode = false;
 		WeekData.reloadWeekFiles(false);
@@ -102,80 +121,92 @@ class FreeplayState extends MusicBeatState
 		}
 		Mods.loadTopMod();
 
-		songs = allSongs.filter(song -> Mods.root(song.folder) == category);
+		for (song in allSongs)
+		{
+			var root:String = Mods.root(song.folder);
+			var entry:FreeplayModEntry = Lambda.find(mods, m -> m.folder == root);
+			if(entry == null)
+			{
+				entry = {folder: root, name: modName(song.folder), songs: 0, icon: song.songCharacter};
+				mods.push(entry);
+			}
+			entry.songs++;
+		}
+		mods.sort((a, b) -> Reflect.compare(a.name.toLowerCase(), b.name.toLowerCase()));
+		mods.unshift({folder: null, name: 'All Songs', songs: listFor(null, '').length, icon: 'bf'});
+
+		songs = listFor(category, '');
 		if(songs.length < 1)
 		{
 			category = null;
-			var seen:Array<String> = [];
-			for (song in allSongs)
-			{
-				var path:String = Paths.formatToSongPath(song.songName);
-				if(seen.contains(path)) continue;
-				seen.push(path);
-				songs.push(song);
-			}
-			songs.sort((a, b) -> Reflect.compare(a.songName.toLowerCase(), b.songName.toLowerCase()));
+			songs = listFor(null, '');
 		}
 
+		FlxG.mouse.visible = true;
 		bg = new FlxSprite().loadGraphic(Paths.image('menuDesat'));
+		bg.setGraphicSize(FlxG.width, FlxG.height);
+		bg.updateHitbox();
 		bg.antialiasing = ClientPrefs.data.antialiasing;
 		add(bg);
-		bg.screenCenter();
 
-		grpSongs = new FlxTypedGroup<Alphabet>();
-		add(grpSongs);
-
-		for (i in 0...songs.length)
+		for (i => entry in mods)
 		{
-			Mods.currentModDirectory = ''; // a mod's own font may lack letters
-			var songText:Alphabet = new Alphabet(90, 320, songs[i].songName, true);
-			songText.targetY = i;
-			grpSongs.add(songText);
-
-			songText.scaleX = Math.min(1, 980 / songText.width);
-			songText.snapToPosition();
-
-			Mods.currentModDirectory = songs[i].folder;
-			var icon:HealthIcon = new HealthIcon(songs[i].songCharacter);
-			icon.sprTracker = songText;
-
-			
-			// too laggy with a lot of songs, so i had to recode the logic for it
-			songText.visible = songText.active = songText.isMenuItem = false;
-			icon.visible = icon.active = false;
-
-			// using a FlxGroup is too much fuss!
-			iconArray.push(icon);
-			add(icon);
-
-			// songText.x += 40;
-			// DONT PUT X IN THE FIRST PARAMETER OF new ALPHABET() !!
-			// songText.screenCenter(X);
+			var row:FreeplayModRow = new FreeplayModRow(entry);
+			modRows.push(row);
+			add(row);
 		}
-		WeekData.setDirectoryFromWeek();
+		for (i in 0...Math.ceil((BOTTOM - TOP) / SONG_ROW) + 1)
+		{
+			var card:FreeplaySongCard = new FreeplaySongCard(SONG_W, SONG_H);
+			cards.push(card);
+			add(card);
+		}
 
-		scoreText = new FlxText(FlxG.width * 0.7, 5, 0, "", 32);
-		scoreText.setFormat(Paths.font("vcr.ttf"), 32, FlxColor.WHITE, RIGHT);
+		// header and footer sit over the columns, so rows scroll under them
+		add(new FlxSprite().makeGraphic(FlxG.width, TOP - 10, BAR));
+		add(new FlxSprite(0, BOTTOM).makeGraphic(FlxG.width, FlxG.height - BOTTOM, BAR));
 
-		scoreBG = new FlxSprite(scoreText.x - 6, 0).makeGraphic(1, 66, 0xFF000000);
-		scoreBG.alpha = 0.6;
+		Mods.currentModDirectory = ''; // a mod's own font may lack letters
+		var title:Alphabet = new Alphabet(MOD_X - 6, 14, 'Freeplay', true);
+		title.setScale(0.7);
+		add(title);
+		listTitle = ModDownloaderState.label(MOD_X, 80, MOD_W, 20, FlxColor.WHITE);
+		add(listTitle);
+
+		search = new PsychUIInputText(SONG_X, 74, 420, '', 20);
+		search.textObj.font = Paths.font('vcr.ttf');
+		search.textObj.color = FlxColor.WHITE;
+		search.behindText.color = 0xFF000000;
+		search.bg.color = FlxColor.WHITE;
+		search.setGraphicSize(422, Std.int(search.textObj.height) + 6);
+		search.updateHitbox();
+		search.textObj.y = search.y + 3;
+		search.onChange = (old, now) -> refreshList(true);
+		add(search);
+		searchHint = ModDownloaderState.label(SONG_X + 6, 78, 420, 18, 0xFF888888);
+		searchHint.text = 'Search songs or mods (click or TAB)';
+		add(searchHint);
+
+		scoreText = ModDownloaderState.label(0, 18, 0, 24, FlxColor.WHITE);
+		scoreBG = new FlxSprite().makeGraphic(1, 1, FlxColor.TRANSPARENT); // the music player hides it with the texts
 		add(scoreBG);
-
-		diffText = new FlxText(scoreText.x, scoreText.y + 36, 0, "", 24);
-		diffText.font = scoreText.font;
+		diffText = ModDownloaderState.label(0, 56, 0, 24, 0xFFFFD84A);
 		add(diffText);
-
 		add(scoreText);
 
-		var categoryText:FlxText = new FlxText(10, 40, 800, category == null ? 'All Songs' : Mods.displayName(category), 24);
-		categoryText.setFormat(Paths.font("vcr.ttf"), 24, FlxColor.WHITE, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-		add(categoryText);
+		bottomText = ModDownloaderState.label(0, BOTTOM + 8, FlxG.width, 15, FlxColor.WHITE);
+		bottomText.alignment = CENTER;
+		bottomString = bottomText.text = 'CLICK a song: pick, again: play   ARROWS: song/difficulty   SPACE: listen   CTRL: modifiers   RESET: reset score   Q/E: mod   ESCAPE: back';
+		add(bottomText);
+		countText = ModDownloaderState.label(0, BOTTOM + 30, FlxG.width, 13, 0xFFBBBBBB);
+		countText.alignment = CENTER;
+		add(countText);
 
 		missingTextBG = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, FlxColor.BLACK);
 		missingTextBG.alpha = 0.6;
 		missingTextBG.visible = false;
 		add(missingTextBG);
-		
+
 		missingText = new FlxText(50, 0, FlxG.width - 100, '', 24);
 		missingText.setFormat(Paths.font("vcr.ttf"), 24, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		missingText.scrollFactor.set();
@@ -185,27 +216,17 @@ class FreeplayState extends MusicBeatState
 		if(curSelected >= songs.length) curSelected = 0;
 		bg.color = songs[curSelected].color;
 		intendedColor = bg.color;
-		lerpSelected = curSelected;
 
 		curDifficulty = Math.round(Math.max(0, Difficulty.defaultList.indexOf(lastDifficultyName)));
 
-		bottomBG = new FlxSprite(0, FlxG.height - 26).makeGraphic(FlxG.width, 26, 0xFF000000);
-		bottomBG.alpha = 0.6;
-		add(bottomBG);
-
-		var leText:String = Language.getPhrase("freeplay_tip", "Press SPACE to listen to the Song / Press CTRL to open the Gameplay Changers Menu / Press RESET to Reset your Score and Accuracy.");
-		bottomString = leText;
-		var size:Int = 16;
-		bottomText = new FlxText(bottomBG.x, bottomBG.y + 4, FlxG.width, leText, size);
-		bottomText.setFormat(Paths.font("vcr.ttf"), size, FlxColor.WHITE, CENTER);
-		bottomText.scrollFactor.set();
-		add(bottomText);
-		
 		player = new MusicPlayer(this);
 		add(player);
-		
-		changeSelection();
-		updateTexts();
+
+		refreshList(false);
+		revealSong(true);
+		var modIndex:Int = Std.int(Math.max(0, Lambda.findIndex(mods, m -> m.folder == category)));
+		modScroll = modScrollTarget = FlxMath.bound(modIndex * MOD_ROW - (BOTTOM - TOP) / 2, 0, maxModScroll());
+		changeSelection(0, false);
 		super.create();
 	}
 
@@ -223,6 +244,115 @@ class FreeplayState extends MusicBeatState
 			if(song.folder == Mods.currentModDirectory && Paths.formatToSongPath(song.songName) == Paths.formatToSongPath(songName)) return;
 
 		allSongs.push(new SongMetadata(songName, weekNum, songCharacter, color));
+	}
+
+	function modName(folder:String):String
+	{
+		var root:String = Mods.root(folder);
+		if(!modNames.exists(root)) modNames.set(root, Mods.displayName(root));
+		return modNames.get(root);
+	}
+
+	// A search looks through every mod; 'All Songs' shows each song once
+	function listFor(cat:String, query:String):Array<SongMetadata>
+	{
+		var q:String = query.trim().toLowerCase();
+		var list:Array<SongMetadata> = [];
+		var seen:Array<String> = [];
+		for (song in allSongs)
+		{
+			if(q.length > 0)
+			{
+				if(!song.songName.toLowerCase().contains(q) && !modName(song.folder).toLowerCase().contains(q)) continue;
+			}
+			else if(cat != null)
+			{
+				if(Mods.root(song.folder) != cat) continue;
+			}
+			else
+			{
+				var path:String = Paths.formatToSongPath(song.songName);
+				if(seen.contains(path)) continue;
+				seen.push(path);
+			}
+			list.push(song);
+		}
+		if(cat == null || q.length > 0) list.sort((a, b) -> Reflect.compare(a.songName.toLowerCase(), b.songName.toLowerCase()));
+		return list;
+	}
+
+	// newList: the search or mod changed, so the cards start over at the top
+	function refreshList(newList:Bool)
+	{
+		var query:String = search.text;
+		if(newList)
+		{
+			var picked:SongMetadata = songs[curSelected];
+			songs = listFor(category, query);
+			curSelected = Std.int(Math.max(0, songs.indexOf(picked)));
+			songScroll = songScrollTarget = 0;
+			revealSong(true);
+			for (card in cards) card.index = -1;
+		}
+		searchHint.visible = query.length < 1 && PsychUIInputText.focusOn != search;
+		listTitle.text = query.trim().length > 0 ? 'Search results' : (category == null ? 'All Songs' : modName(category));
+		countText.text = songs.length + (songs.length == 1 ? ' song' : ' songs') + '   -   To add a mod, drag its folder or a whole FNF game folder onto this window';
+		for (i => row in modRows) row.highlight(query.trim().length < 1 && mods[i].folder == category);
+		if(newList && songs.length > 0) changeSelection(0, false);
+	}
+
+	function pickMod(index:Int)
+	{
+		index = FlxMath.wrap(index, 0, mods.length - 1);
+		FlxG.sound.play(Paths.sound('scrollMenu'), 0.4);
+		category = mods[index].folder;
+		curSelected = 0;
+		search.text = '';
+		var top:Float = index * MOD_ROW;
+		if(top < modScrollTarget) modScrollTarget = top;
+		if(top + MOD_ROW > modScrollTarget + (BOTTOM - TOP) - 10) modScrollTarget = top + MOD_ROW - (BOTTOM - TOP) + 10;
+		songs = []; // nothing to keep selected
+		refreshList(true);
+	}
+
+	function maxModScroll():Float
+		return Math.max(0, mods.length * MOD_ROW - (BOTTOM - TOP) + 10);
+
+	function maxSongScroll():Float
+		return Math.max(0, songs.length * SONG_ROW - (BOTTOM - TOP) + 10);
+
+	// keeps the picked song on screen after a keyboard move
+	function revealSong(instant:Bool = false)
+	{
+		var top:Float = curSelected * SONG_ROW;
+		if(top < songScrollTarget) songScrollTarget = top;
+		if(top + SONG_H > songScrollTarget + (BOTTOM - TOP) - 20) songScrollTarget = top + SONG_H - (BOTTOM - TOP) + 20;
+		songScrollTarget = FlxMath.bound(songScrollTarget, 0, maxSongScroll());
+		if(instant) songScroll = songScrollTarget;
+	}
+
+	function placeRows(elapsed:Float)
+	{
+		modScroll = FlxMath.lerp(modScrollTarget, modScroll, Math.exp(-elapsed * 14));
+		for (i => row in modRows) row.place(MOD_X, TOP + 4 + i * MOD_ROW - modScroll);
+
+		songScroll = FlxMath.lerp(songScrollTarget, songScroll, Math.exp(-elapsed * 14));
+		var first:Int = Math.floor(songScroll / SONG_ROW);
+		for (s => card in cards)
+		{
+			var index:Int = first + s;
+			card.visible = card.active = index < songs.length;
+			if(!card.visible) continue;
+			if(card.index != index)
+			{
+				card.index = index;
+				var song:SongMetadata = songs[index];
+				card.show(song.songName, song.songCharacter, song.folder, modName(song.folder));
+			}
+			card.place(SONG_X, TOP + 4 + index * SONG_ROW - songScroll);
+			card.highlight(index == curSelected);
+		}
+		if(songs.length > 0) Mods.currentModDirectory = songs[curSelected].folder;
 	}
 
 	var instPlaying:Int = -1;
@@ -250,9 +380,24 @@ class FreeplayState extends MusicBeatState
 		var ratingSplit:Array<String> = Std.string(CoolUtil.floorDecimal(lerpRating * 100, 2)).split('.');
 		if(ratingSplit.length < 2) //No decimals, add an empty space
 			ratingSplit.push('');
-		
+
 		while(ratingSplit[1].length < 2) //Less than 2 decimals in it, add decimals then
 			ratingSplit[1] += '0';
+
+		// typing in the search box: keys are letters, not menu controls (and ESCAPE/ENTER only leave the box)
+		var searching:Bool = PsychUIInputText.focusOn == search;
+		if(searching || searchWasOn)
+		{
+			if(searching && FlxG.keys.justPressed.ESCAPE) PsychUIInputText.focusOn = null;
+			searchWasOn = PsychUIInputText.focusOn == search;
+			ClientPrefs.toggleVolumeKeys(!searchWasOn);
+			searchHint.visible = search.text.length < 1 && !searchWasOn;
+			if(!player.playingMusic) mouseControls();
+			clickedPicked = false;
+			placeRows(elapsed);
+			super.update(elapsed);
+			return;
+		}
 
 		var shiftMult:Int = 1;
 		if(FlxG.keys.pressed.SHIFT) shiftMult = 3;
@@ -261,20 +406,18 @@ class FreeplayState extends MusicBeatState
 		{
 			scoreText.text = Language.getPhrase('personal_best', 'PERSONAL BEST: {1} ({2}%)', [lerpScore, ratingSplit.join('.')]);
 			positionHighscore();
-			
+
 			if(songs.length > 1)
 			{
 				if(FlxG.keys.justPressed.HOME)
 				{
-					curSelected = 0;
-					changeSelection();
-					holdTime = 0;	
+					changeSelection(-curSelected);
+					holdTime = 0;
 				}
 				else if(FlxG.keys.justPressed.END)
 				{
-					curSelected = songs.length - 1;
-					changeSelection();
-					holdTime = 0;	
+					changeSelection(songs.length - 1 - curSelected);
+					holdTime = 0;
 				}
 				if (controls.UI_UP_P)
 				{
@@ -296,12 +439,6 @@ class FreeplayState extends MusicBeatState
 					if(holdTime > 0.5 && checkNewHold - checkLastHold > 0)
 						changeSelection((checkNewHold - checkLastHold) * (controls.UI_UP ? -shiftMult : shiftMult));
 				}
-
-				if(FlxG.mouse.wheel != 0)
-				{
-					FlxG.sound.play(Paths.sound('scrollMenu'), 0.2);
-					changeSelection(-shiftMult * FlxG.mouse.wheel, false);
-				}
 			}
 
 			if (controls.UI_LEFT_P)
@@ -314,6 +451,16 @@ class FreeplayState extends MusicBeatState
 				changeDiff(1);
 				_updateSongLastDifficulty();
 			}
+
+			if(FlxG.keys.justPressed.Q || FlxG.keys.justPressed.E)
+			{
+				var cur:Int = Std.int(Math.max(0, Lambda.findIndex(mods, m -> m.folder == category)));
+				pickMod(cur + (FlxG.keys.justPressed.Q ? -1 : 1));
+			}
+			else if(FlxG.keys.justPressed.TAB)
+				PsychUIInputText.focusOn = search;
+
+			mouseControls();
 		}
 
 		if (controls.BACK)
@@ -331,15 +478,16 @@ class FreeplayState extends MusicBeatState
 				FlxG.sound.playMusic(Paths.music('freakyMenu'), 0);
 				FlxTween.tween(FlxG.sound.music, {volume: 1}, 1);
 			}
-			else 
+			else
 			{
 				persistentUpdate = false;
 				FlxG.sound.play(Paths.sound('cancelMenu'));
-				MusicBeatState.switchState(new FreeplayModsState());
+				MusicBeatState.switchState(new MainMenuState());
 			}
 		}
 
-		if(FlxG.keys.justPressed.CONTROL && !player.playingMusic)
+		if(songs.length < 1) {} // nothing found: only the search, the mods and BACK work
+		else if(FlxG.keys.justPressed.CONTROL && !player.playingMusic)
 		{
 			persistentUpdate = false;
 			openSubState(new GameplayChangersSubstate());
@@ -419,7 +567,7 @@ class FreeplayState extends MusicBeatState
 				player.pauseOrResume(!player.playing);
 			}
 		}
-		else if (controls.ACCEPT && !player.playingMusic)
+		else if ((controls.ACCEPT || clickedPicked) && !player.playingMusic)
 		{
 			var selected:SongMetadata = songs[curSelected];
 			var path:String = Paths.formatToSongPath(selected.songName);
@@ -441,9 +589,47 @@ class FreeplayState extends MusicBeatState
 			openSubState(new ResetScoreSubState(songs[curSelected].songName, curDifficulty, songs[curSelected].songCharacter));
 			FlxG.sound.play(Paths.sound('scrollMenu'));
 		}
+		clickedPicked = false;
 
-		updateTexts(elapsed);
+		placeRows(elapsed);
 		super.update(elapsed);
+	}
+
+	var clickedPicked:Bool = false; // the picked song was clicked again: play it
+	function mouseControls()
+	{
+		var inColumns:Bool = FlxG.mouse.y > TOP - 10 && FlxG.mouse.y < BOTTOM;
+		var overMods:Bool = inColumns && FlxG.mouse.x < SONG_X - 12;
+		var overSongs:Bool = inColumns && FlxG.mouse.x >= SONG_X - 12;
+
+		if(FlxG.mouse.wheel != 0)
+		{
+			if(overMods) modScrollTarget = FlxMath.bound(modScrollTarget - FlxG.mouse.wheel * MOD_ROW * 2, 0, maxModScroll());
+			else songScrollTarget = FlxMath.bound(songScrollTarget - FlxG.mouse.wheel * SONG_ROW, 0, maxSongScroll());
+		}
+
+		for (i => row in modRows) row.hover(overMods && FlxG.mouse.overlaps(row.bg));
+		var hovered:Int = -1;
+		for (card in cards)
+		{
+			var over:Bool = overSongs && card.visible && FlxG.mouse.overlaps(card.bg);
+			card.hovered = over;
+			if(over) hovered = card.index;
+		}
+
+		if(!FlxG.mouse.justPressed) return;
+		if(overMods)
+		{
+			for (i => row in modRows) if(FlxG.mouse.overlaps(row.bg)) pickMod(i);
+		}
+		else if(hovered == curSelected) clickedPicked = true;
+		else if(hovered > -1) changeSelection(hovered - curSelected);
+		else if(FlxG.mouse.overlaps(diffText) && Difficulty.list.length > 1)
+		{
+			changeDiff(FlxG.mouse.x < diffText.x + diffText.width / 2 ? -1 : 1);
+			_updateSongLastDifficulty();
+			FlxG.sound.play(Paths.sound('scrollMenu'), 0.4);
+		}
 	}
 
 	function playSong(song:SongMetadata)
@@ -552,7 +738,7 @@ class FreeplayState extends MusicBeatState
 
 	function changeDiff(change:Int = 0)
 	{
-		if (player.playingMusic)
+		if (player.playingMusic || songs.length < 1)
 			return;
 
 		curDifficulty = FlxMath.wrap(curDifficulty + change, 0, Difficulty.list.length-1);
@@ -575,10 +761,11 @@ class FreeplayState extends MusicBeatState
 
 	function changeSelection(change:Int = 0, playSound:Bool = true)
 	{
-		if (player.playingMusic)
+		if (player.playingMusic || songs.length < 1)
 			return;
 
 		curSelected = FlxMath.wrap(curSelected + change, 0, songs.length-1);
+		revealSong();
 		_updateSongLastDifficulty();
 		if(playSound) FlxG.sound.play(Paths.sound('scrollMenu'), 0.4);
 
@@ -590,18 +777,6 @@ class FreeplayState extends MusicBeatState
 			FlxTween.color(bg, 1, bg.color, intendedColor);
 		}
 
-		for (num => item in grpSongs.members)
-		{
-			var icon:HealthIcon = iconArray[num];
-			item.alpha = 0.6;
-			icon.alpha = 0.6;
-			if (item.targetY == curSelected)
-			{
-				item.alpha = 1;
-				icon.alpha = 1;
-			}
-		}
-		
 		loadDifficulties(songs[curSelected]);
 
 		var savedDiff:String = songs[curSelected].lastDifficulty;
@@ -620,52 +795,135 @@ class FreeplayState extends MusicBeatState
 	}
 
 	inline private function _updateSongLastDifficulty()
-		songs[curSelected].lastDifficulty = Difficulty.getString(curDifficulty, false);
+		if(songs.length > 0) songs[curSelected].lastDifficulty = Difficulty.getString(curDifficulty, false);
 
 	private function positionHighscore()
 	{
-		scoreText.x = FlxG.width - scoreText.width - 6;
-		scoreBG.scale.x = FlxG.width - scoreText.x + 6;
-		scoreBG.x = FlxG.width - (scoreBG.scale.x / 2);
-		diffText.x = Std.int(scoreBG.x + (scoreBG.width / 2));
-		diffText.x -= diffText.width / 2;
-	}
-
-	var _drawDistance:Int = 4;
-	var _lastVisibles:Array<Int> = [];
-	public function updateTexts(elapsed:Float = 0.0)
-	{
-		lerpSelected = FlxMath.lerp(curSelected, lerpSelected, Math.exp(-elapsed * 9.6));
-		for (i in _lastVisibles)
-		{
-			grpSongs.members[i].visible = grpSongs.members[i].active = false;
-			iconArray[i].visible = iconArray[i].active = false;
-		}
-		_lastVisibles = [];
-
-		var min:Int = Math.round(Math.max(0, Math.min(songs.length, lerpSelected - _drawDistance)));
-		var max:Int = Math.round(Math.max(0, Math.min(songs.length, lerpSelected + _drawDistance)));
-		for (i in min...max)
-		{
-			var item:Alphabet = grpSongs.members[i];
-			item.visible = item.active = true;
-			item.x = ((item.targetY - lerpSelected) * item.distancePerItem.x) + item.startPosition.x;
-			item.y = ((item.targetY - lerpSelected) * 1.3 * item.distancePerItem.y) + item.startPosition.y;
-
-			var icon:HealthIcon = iconArray[i];
-			icon.visible = icon.active = true;
-			_lastVisibles.push(i);
-		}
+		scoreText.x = FlxG.width - scoreText.width - 24;
+		diffText.x = FlxG.width - diffText.width - 24;
 	}
 
 	override function destroy():Void
 	{
 		super.destroy();
 
+		if(PsychUIInputText.focusOn == search) PsychUIInputText.focusOn = null;
+		ClientPrefs.toggleVolumeKeys(true);
+		FlxG.mouse.visible = false;
 		FlxG.autoPause = ClientPrefs.data.autoPause;
 		if (!FlxG.sound.music.playing && !stopMusicPlay)
 			FlxG.sound.playMusic(Paths.music('freakyMenu'));
-	}	
+	}
+}
+
+typedef FreeplayModEntry = {folder:String, name:String, songs:Int, icon:String};
+
+// One mod in the left column: its pack.png (or its first song's icon), name and song count
+class FreeplayModRow extends FlxSpriteGroup
+{
+	public var bg:FlxSprite;
+	var picked:Bool = false;
+
+	public function new(entry:FreeplayModEntry)
+	{
+		super();
+		bg = ModDownloaderState.box(320, 54, 8, 0xD0000000, FlxColor.WHITE);
+		add(bg);
+		var icon:FlxSprite = makeIcon(entry);
+		icon.setPosition(7, 4);
+		add(icon);
+		var name:FlxText = ModDownloaderState.label(62, 8, 248, 18, FlxColor.WHITE);
+		name.text = entry.name;
+		add(name);
+		var count:FlxText = ModDownloaderState.label(62, 31, 248, 13, 0xFFBBBBBB);
+		count.text = entry.songs + (entry.songs == 1 ? ' song' : ' songs');
+		add(count);
+		highlight(false);
+	}
+
+	static function makeIcon(entry:FreeplayModEntry):FlxSprite
+	{
+		#if MODS_ALLOWED
+		var file:String = Paths.mods('${entry.folder}/pack.png');
+		if(entry.folder != null && entry.folder.length > 0 && FileSystem.exists(file))
+		{
+			var bmp:BitmapData = BitmapData.fromFile(file);
+			if(bmp != null)
+			{
+				// pack.png may be a strip of animated frames, so only the first square is shown
+				var size:Int = Std.int(Math.min(bmp.width, bmp.height));
+				var icon:FlxSprite = new FlxSprite().loadGraphic(Paths.cacheBitmap(file, bmp), true, size, size);
+				icon.setGraphicSize(46, 46);
+				icon.updateHitbox();
+				icon.antialiasing = ClientPrefs.data.antialiasing;
+				return icon;
+			}
+		}
+		#end
+		Mods.currentModDirectory = entry.folder == null ? '' : entry.folder;
+		var icon:HealthIcon = new HealthIcon(entry.icon);
+		icon.autoAdjustOffset = false;
+		icon.setGraphicSize(0, 46);
+		icon.updateHitbox();
+		return icon;
+	}
+
+	public function place(x:Float, y:Float)
+		setPosition(x, y);
+
+	public function highlight(on:Bool)
+	{
+		picked = on;
+		bg.color = on ? FlxColor.WHITE : 0xFF555555;
+	}
+
+	public function hover(on:Bool)
+		if(!picked) bg.color = on ? 0xFF999999 : 0xFF555555;
+}
+
+// A big song row: icon, name and the mod it is from
+class FreeplaySongCard extends FlxSpriteGroup
+{
+	public var bg:FlxSprite;
+	public var index:Int = -1; // which song it shows
+	var icon:HealthIcon;
+	var title:FlxText;
+	var from:FlxText;
+	var h:Int;
+
+	public function new(w:Int, h:Int)
+	{
+		super();
+		this.h = h;
+		bg = ModDownloaderState.box(w, h, 12, 0xD0000000, FlxColor.WHITE);
+		add(bg);
+		icon = new HealthIcon('bf');
+		icon.autoAdjustOffset = false;
+		add(icon);
+		title = ModDownloaderState.label(136, 24, w - 156, 32, FlxColor.WHITE);
+		add(title);
+		from = ModDownloaderState.label(138, 68, w - 156, 16, 0xFFBBBBBB);
+		add(from);
+	}
+
+	public function show(song:String, character:String, folder:String, modName:String)
+	{
+		title.text = song;
+		from.text = modName;
+		Mods.currentModDirectory = folder; // the icon comes from the song's mod
+		@:privateAccess icon.char = ''; // two mods can have different icons under one name
+		icon.changeIcon(character);
+		icon.setGraphicSize(0, h - 8);
+		icon.updateHitbox();
+		icon.setPosition(x + 12, y + 4);
+	}
+
+	public function place(x:Float, y:Float)
+		setPosition(x, y);
+
+	public var hovered:Bool = false; // set by the mouse
+	public function highlight(picked:Bool)
+		bg.color = picked ? FlxColor.WHITE : (hovered ? 0xFF999999 : 0xFF555555);
 }
 
 class SongMetadata
