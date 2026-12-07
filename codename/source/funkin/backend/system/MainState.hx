@@ -27,10 +27,8 @@ typedef AddonInfo = {
  * Simple state used for loading the game
  */
 class MainState extends FlxState {
-	public static var initiated:Bool = false;
 	public override function create() {
 		super.create();
-		if (!initiated) Main.loadGameSettings();
 
 		#if sys
 		CoolUtil.deleteFolder('./.temp/'); // delete temp folder
@@ -178,16 +176,11 @@ class MainState extends FlxState {
 			if (cast(lib, ZipFolderLibrary).PRELOAD_VIDEOS) cast(lib, ZipFolderLibrary).precacheVideos();
 		}
 
-		if (!initiated) {
-			if (Main.goToSong != null) {
-				if (Main.goToCharter) FlxG.switchState(new funkin.editors.charter.Charter(Main.goToSong, Main.goToDifficulty, Main.goToVariation));
-				else {
-					PlayState.loadSong(Main.goToSong, Main.goToDifficulty, Main.goToVariation);
-					FlxG.switchState(new PlayState());
-				}
-			}
+		var song = backend.CodenameRuntime.song;
+		if (song != null) {
+			PlayState.loadSong(song.name, song.difficulty, song.variation);
+			FlxG.switchState(new PlayState());
 		}
-		initiated = true;
 
 		if (@:privateAccess FlxG.game._nextState == null) {
 			var startState:Class<FlxState> = Flags.DISABLE_WARNING_SCREEN ? TitleState : funkin.menus.WarningState;

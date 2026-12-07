@@ -1,0 +1,162 @@
+diff --git a/flixel/FlxG.hx b/flixel/FlxG.hx
+index 723eb45d..9ace215b 100644
+--- a/flixel/FlxG.hx
++++ b/flixel/FlxG.hx
+@@ -329,6 +329,11 @@ class FlxG
+ 	 */
+ 	public static var plugins(default, null):PluginFrontEnd;
+ 
++	/**
++	 * megapack: whether a Codename mod is running, rather than Psych. Gates what would change for Psych's mods.
++	 */
++	public static var codename:Bool = false;
++
+ 	/**
+ 	 * Whenever rendering with antialiasing should be enabled. If `false`, no sprite will render with antialiasing.
+ 	 */
+diff --git a/flixel/FlxGame.hx b/flixel/FlxGame.hx
+index c1313c17..bef22924 100644
+--- a/flixel/FlxGame.hx
++++ b/flixel/FlxGame.hx
+@@ -520,13 +520,16 @@ class FlxGame extends Sprite
+ 				}
+ 			}
+ 
+-			step(deltaTime);
+-
+-			#if FLX_DEBUG
+-			FlxBasic.visibleCount = 0;
+-			#end
+-
+-			draw();
++			if (onError == null) stepAndDraw(deltaTime);
++			else
++			{
++				try stepAndDraw(deltaTime)
++				catch (e:haxe.Exception)
++				{
++					if (onError == null) throw e; // since then
++					onError(e);
++				}
++			}
+ 
+ 			#if FLX_DEBUG
+ 			debugger.stats.visibleObjects(FlxBasic.visibleCount);
+@@ -538,6 +541,22 @@ class FlxGame extends Sprite
+ 		#end
+ 	}
+ 
++	/**
++	 * megapack: gets the errors of the game loop, which end the game if it's null.
++	 */
++	public var onError:haxe.Exception->Void;
++
++	function stepAndDraw(deltaTime:Float):Void
++	{
++		step(deltaTime);
++
++		#if FLX_DEBUG
++		FlxBasic.visibleCount = 0;
++		#end
++
++		draw();
++	}
++
+ 	/**
+ 	 * Internal method to create a new instance of `_initialState` and reset the game.
+ 	 * This gets called when the game is created, as well as when a new state is requested.
+diff --git a/flixel/graphics/tile/FlxDrawQuadsItem.hx b/flixel/graphics/tile/FlxDrawQuadsItem.hx
+index 83176ed7..f4ec79c5 100644
+--- a/flixel/graphics/tile/FlxDrawQuadsItem.hx
++++ b/flixel/graphics/tile/FlxDrawQuadsItem.hx
+@@ -52,6 +52,10 @@ class FlxDrawQuadsItem extends FlxDrawBaseItem<FlxDrawQuadsItem> {
+ 	}
+ 
+ 	override function addQuad(frame:FlxFrame, matrix:FlxMatrix, ?transform:ColorTransform) {
++		// megapack: OpenFL skips a zero-size quad without clearing its buffer slot, which then draws the last
++		// frame's quad again, so blank animation frames (blinking warnings, empty Animate frames) never blank
++		if (frame.frame.width <= 0 || frame.frame.height <= 0) return;
++
+ 		#if js
+ 		rects.push(frame.frame.x); rects.push(frame.frame.y);
+ 		rects.push(frame.frame.width); rects.push(frame.frame.height);
+@@ -72,6 +76,10 @@ class FlxDrawQuadsItem extends FlxDrawBaseItem<FlxDrawQuadsItem> {
+ 	}
+ 
+ 	public function addColoredQuad(frame:FlxFrame, matrix:FlxMatrix, ?transforms:Array<ColorTransform>) {
++		// megapack: OpenFL skips a zero-size quad without clearing its buffer slot, which then draws the last
++		// frame's quad again, so blank animation frames (blinking warnings, empty Animate frames) never blank
++		if (frame.frame.width <= 0 || frame.frame.height <= 0) return;
++
+ 		#if js
+ 		rects.push(frame.frame.x); rects.push(frame.frame.y);
+ 		rects.push(frame.frame.width); rects.push(frame.frame.height);
+diff --git a/flixel/sound/FlxSound.hx b/flixel/sound/FlxSound.hx
+index 9707458b..cb8c6760 100644
+--- a/flixel/sound/FlxSound.hx
++++ b/flixel/sound/FlxSound.hx
+@@ -612,8 +612,19 @@ class FlxSound extends FlxBasic
+ 	 */
+ 	//public function load
+ 	// funkin.audio.FunkinSound already defined load as a static function.
+-	public function loadEmbedded(asset:FlxSoundAsset, ?looped:Bool, ?loopTime:Float, ?endTime:Float, autoDestroy = false, ?onComplete:Void->Void):FlxSound
++	public function loadEmbedded(asset:FlxSoundAsset, ?looped:Bool, ?loopTime:Dynamic, ?endTime:Dynamic, autoDestroy = false, ?onComplete:Void->Void):FlxSound
+ 	{
++		// megapack: scripts for flixel 5 give (asset, looped, autoDestroy, onComplete)
++		if (loopTime is Bool)
++		{
++			autoDestroy = loopTime;
++			loopTime = null;
++		}
++		if (Reflect.isFunction(endTime))
++		{
++			onComplete = endTime;
++			endTime = null;
++		}
+ 		return init(asset == null ? null : FlxSoundData.fromAsset(asset), looped, loopTime, endTime, autoDestroy, onComplete);
+ 	}
+ 
+@@ -1336,7 +1347,8 @@ class FlxSound extends FlxBasic
+ 		if (!loaded) return 0.0;
+ 		else if (_completed) return source.length - offset;
+ 
+-		final currentTime = Math.max(source.currentTime - source.latency, _loopTime) - offset;
++		// megapack: Psych's note offset setting is from when this left the latency out
++		final currentTime = Math.max(source.currentTime - (FlxG.codename ? source.latency : 0), _loopTime) - offset;
+ 		if (!source.playing)
+ 		{
+ 			_timeTicks = null;
+diff --git a/flixel/sound/FlxSoundData.hx b/flixel/sound/FlxSoundData.hx
+index 5bd0a102..fb3673ec 100644
+--- a/flixel/sound/FlxSoundData.hx
++++ b/flixel/sound/FlxSoundData.hx
+@@ -191,7 +191,9 @@ class FlxSoundData implements IFlxDestroyable
+ 		// Maybe make it also load pending buffer too...?
+ 		if (source == null || source.__buffer == null) return null;
+ 
+-		return fromAudioBuffer(source.__buffer, key, cache);
++		var soundData = fromAudioBuffer(source.__buffer, key, cache);
++		if (!FlxG.codename) soundData.keepBuffer = true;
++		return soundData;
+ 	}
+ 
+ 	/**
+@@ -328,6 +330,9 @@ class FlxSoundData implements IFlxDestroyable
+ 	public var isStreamable(get, never):Bool;
+ 
+ 	var _buffer:AudioBuffer;
++
++	/** megapack: Psych plays the same Sound again long after this, so leave the buffer to be garbage collected with that **/
++	var keepBuffer:Bool = false;
+ 	#if native
+ 	var _samples:Int64;
+ 	#end
+@@ -364,7 +369,7 @@ class FlxSoundData implements IFlxDestroyable
+ 		#if FLX_SOUND_SYSTEM
+ 		if (key != null) FlxG.sound.removeCache(key, false);
+ 		#end
+-		if (_buffer != null) _buffer.dispose();
++		if (_buffer != null && !keepBuffer) _buffer.dispose();
+ 		_buffer = null;
+ 	}
+ 

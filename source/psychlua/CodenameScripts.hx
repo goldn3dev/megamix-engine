@@ -1577,9 +1577,9 @@ class CodenameSprite extends FlxSprite
 
 	override function draw()
 	{
-		if(onDraw != null && !_drawOverridden) // calls onDraw, which calls this again
+		if(onDraw != null && __drawOverrided) // calls onDraw, which calls this again
 		{
-			try super.draw() catch(e:Dynamic) _drawOverridden = false;
+			try super.draw() catch(e:Dynamic) __drawOverrided = true;
 			return;
 		}
 		try
@@ -1679,17 +1679,12 @@ class CodenameShader extends FlxRuntimeShader
 	var values:Map<String, Dynamic> = [];
 	var name:String;
 
-	// Codename gives shaders these for when the camera isn't the whole picture, which here it is
-	static final CAMERA_FUNCTIONS:String = 'vec2 getCamPos(vec2 pos) {return pos;} vec2 camToOg(vec2 pos) {return pos;} vec4 textureCam(sampler2D bitmap, vec2 pos) {return flixel_texture2D(bitmap, pos);}';
-
 	public function new(name:String, ?version:Dynamic)
 	{
 		this.name = name;
 		var frag:String = read('$name.frag'), vert:String = read('$name.vert');
 		broken = (frag == null && vert == null);
-		if(frag != null) frag = frag.replace('#pragma header', '#pragma header
-$CAMERA_FUNCTIONS');
-		super(frag, vert);
+		super(frag, vert, '120');
 		try @:privateAccess __init() catch(e:Dynamic) broken = true; // so a faulty one is known before it's shown
 
 		// OpenFL sets these to 0
@@ -1708,15 +1703,13 @@ $CAMERA_FUNCTIONS');
 		return FileSystem.exists(path) ? File.getContent(path) : null;
 	}
 
-	override function __createGLProgram(vertexSource:String, fragmentSource:String):GLProgram
+	override function __initProgram(id:String)
 	{
-		try return super.__createGLProgram(vertexSource, fragmentSource)
-		catch(e:Dynamic)
+		shaders.ErrorHandledShader.compile(this, id, function(e:Dynamic)
 		{
 			broken = true;
 			trace('Shader "$name" does not work: ' + Std.string(e).substr(0, 300));
-		}
-		return null;
+		});
 	}
 
 	public function get(field:String):Dynamic

@@ -181,6 +181,7 @@ class Main extends Sprite
 		FlxG.mouse.visible = false;
 		#end
 
+		Lib.application.window.framePacerMode = OFF; // the framerate setting alone decides
 		FlxG.fixedTimestep = false;
 		FlxG.game.focusLostFramerate = 60;
 		FlxG.keys.preventDefaultKeys = [TAB];

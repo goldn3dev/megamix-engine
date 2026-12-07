@@ -75,8 +75,6 @@ class Character extends FlxSprite
 	public var library(get, never):Dynamic;
 	function get_library():Dynamic
 		return atlas == null ? null : atlas.library;
-	public function getGraphicBounds()
-		return flixel.math.FlxRect.get(x - offset.x + origin.x * (1 - scale.x), y - offset.y + origin.y * (1 - scale.y), frameWidth * scale.x, frameHeight * scale.y);
 
 	/** The animation to sing with. **/
 	public function singAnim(anim:String):String

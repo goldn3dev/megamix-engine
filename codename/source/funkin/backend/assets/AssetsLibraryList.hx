@@ -15,7 +15,7 @@ class AssetsLibraryList extends AssetLibrary {
 		return [for (l in libraries) getCleanLibrary(l)];
 	}
 
-	public var rootDirectory:String = "./assets";
+	public var rootDirectory:String = "./assets/codename";
 	
 	// is true if any library in `libraries` contains some kind of compressed library. 
 	public var hasCompressedLibrary(get, never):Bool;

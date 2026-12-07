@@ -1,0 +1,18 @@
+diff --git a/flixel/addons/display/FlxRuntimeShader.hx b/flixel/addons/display/FlxRuntimeShader.hx
+index b76b95e..6888151 100644
+--- a/flixel/addons/display/FlxRuntimeShader.hx
++++ b/flixel/addons/display/FlxRuntimeShader.hx
+@@ -180,6 +180,13 @@ class FlxRuntimeShader extends FlxGraphicsShader
+ 		prop.value = value;
+ 	}
+ 
++	// megapack: flixel-addons 3's names for these, which mod scripts use
++	public function setSampler2D(name:String, value:openfl.display.BitmapData):Void
++		setBitmapData(name, value);
++
++	public function getSampler2D(name:String):Null<openfl.display.BitmapData>
++		return getBitmapData(name);
++
+ 	/**
+ 	 * Modify a bitmap data parameter of the shader.
+ 	 * @param name The name of the parameter to modify.

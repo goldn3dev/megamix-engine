@@ -17,7 +17,7 @@ class ModInstallState extends MusicBeatState
 
 	public static function listen()
 	{
-		lime.app.Application.current.window.onDropFile.add(function(path:String)
+		lime.app.Application.current.window.onDropFile.add(function(path:String, _, _, _)
 		{
 			// Never throw away a song in progress or unsaved editor work
 			var state:String = Type.getClassName(Type.getClass(FlxG.state));

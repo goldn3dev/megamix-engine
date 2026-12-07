@@ -36,104 +36,65 @@ import lime.tools.imgui.ImGuiFlags;
 import lime.tools.imgui.ImGuiTypes;
 #end
 
-class Main extends Sprite
+/**
+ * Codename's Main, without the application: that is Psych's Main, and `backend.CodenameRuntime` is what calls this.
+ */
+class Main
 {
-	public static var instance:Main;
+	public static var instance(get, never):Sprite;
 
-	public static var modToLoad:String = null;
 	public static var forceGPUOnlyBitmapsOff:Bool = false;
 	public static var noTerminalColor:Bool = false;
 	public static var verbose:Bool = false;
-	public static var goToSong:String = null;
-	public static var goToDifficulty:String = null;
-	public static var goToVariation:String = null;
-	public static var goToCharter:Bool = false;
-
 	public static var scaleMode:FunkinRatioScaleMode;
 	#if !mobile
 	public static var framerateSprite:Framerate;
 	#end
 
-	var gameWidth:Int = 1280; // Width of the game in pixels (might be less / more in actual pixels).
-	var gameHeight:Int = 720; // Height of the game in pixels (might be less / more in actual pixels).
-	var skipSplash:Bool = true; // Whether to skip the flixel splash screen that appears in release mode.
-	var startFullscreen:Bool = false; // Whether to start the game in fullscreen on desktop targets
-
-	public static var game:FunkinGame;
+	public static var game(get, never):flixel.FlxGame;
 
 	/**
 	 * The time since the game was focused last time in seconds.
 	 */
 	public static var timeSinceFocus(get, never):Float;
-	public static var time:Int = 0;
-
-	// You can pretty much ignore everything from here on - your code should go in your states.
-
-	public static function preInit() {
-		#if sys
-		funkin.backend.utils.NativeAPI.registerAsDPICompatible();
-		funkin.backend.system.CommandLineHandler.parseCommandLine(Sys.args());
-		funkin.backend.system.Main.fixWorkingDirectory();
-		funkin.backend.system.Logs.init();
-		#end
-	}
-
-	public function new()
-	{
-		super();
-
-		instance = this;
-
-		#if IMGUI_ENABLED
-		initImGui();
-		addChild(ImGuiHandler.instance);
-		#end
-		// Before the game loop, so an uncaught error is drawn in-game instead of closing the window.
-		CrashHandler.init();
-		ConsoleUI.init();
-
-		// i hate you hxcpp
-		FakeCamera.instance = new FakeCamera();
-		FakeCallCamera.instance = new FakeCallCamera();
-
-		addChild(game = new FunkinGame(gameWidth, gameHeight, MainState, Options.framerate, Options.framerate, skipSplash, startFullscreen));
-
-		#if (!mobile && !web)
-		addChild(framerateSprite = new Framerate());
-		SystemInfo.init();
-		#end
-	}
+	public static var time(get, never):Int;
 
 	@:dox(hide)
 	public static var audioDisconnected:Bool = false;
 
 	public static var changeID:Int = 0;
-	public static var pathBack = #if (windows || linux)
-			"../../../../"
-		#elseif mac
-			"../../../../../../../"
-		#else
-			"../../../../"
-		#end;
-	public static var startedFromSource:Bool = #if TEST_BUILD true #else false #end;
+	public static var pathBack = "";
+	public static var startedFromSource:Bool = false;
 
 	// DEPRECATED
 	@:dox(hide) public static function execAsync(func:Void->Void) ThreadUtil.execAsync(func);
 
-	public static function loadGameSettings() {
+	/**
+	 * Sets Codename up, every time the game switches over to it. What it changes about the game, CodenameRuntime puts back.
+	 */
+	public static function loadGameSettings(mod:String) {
+		Logs.init();
+		if (FakeCamera.instance == null) {
+			FakeCamera.instance = new FakeCamera();
+			FakeCallCamera.instance = new FakeCallCamera();
+			initImGui();
+			ConsoleUI.init();
+			framerateSprite = new Framerate();
+			SystemInfo.init();
+		}
+		#if IMGUI_ENABLED instance.addChild(ImGuiHandler.instance); #end
+
 		WindowUtils.init();
 		SaveWarning.init();
 		MemoryUtil.init();
 		FunkinCache.init();
 		Paths.assetsTree = new AssetsLibraryList();
 
-		#if UPDATE_CHECKING
-		funkin.backend.system.updating.UpdateUtil.init();
-		#end
 		Paths.init();
 
 		hscript.Interp.importRedirects = funkin.backend.scripting.Script.getDefaultImportRedirects();
 
+		ModsFolder.onModSwitch.removeAll();
 		#if GLOBAL_SCRIPT
 		funkin.backend.scripting.GlobalScript.init();
 		#end
@@ -160,17 +121,8 @@ class Main extends Sprite
 		FlxG.signals.postUpdate.add(onUpdate);
 
 		FlxG.mouse.useSystemCursor = true;
-		#if DARK_MODE_WINDOW
-		if(funkin.backend.utils.NativeAPI.hasVersion("Windows 10")) funkin.backend.utils.NativeAPI.redrawWindowHeader();
-		#end
-
 		ModsFolder.init();
-		#if MOD_SUPPORT
-		if (FileSystem.exists("mods/autoload.txt"))
-			modToLoad = File.getContent("mods/autoload.txt").trim();
-
-		ModsFolder.switchMod(modToLoad.getDefault(Options.lastLoadedMod));
-		#end
+		Options.lastLoadedMod = ModsFolder.currentModFolder = mod;
 
 		initTransition();
 	}
@@ -202,20 +154,6 @@ class Main extends Sprite
 	public static function refreshAssets() @:privateAccess {
 		FunkinCache.instance.clearSecondLayer();
 
-		var game = FlxG.game;
-		var daSndTray = Type.createInstance(game._customSoundTray = funkin.menus.ui.FunkinSoundTray, []);
-		var index:Int = game.numChildren - 1;
-
-		if(game.soundTray != null)
-		{
-			var newIndex:Int = game.getChildIndex(game.soundTray);
-			if(newIndex != -1) index = newIndex;
-			game.removeChild(game.soundTray);
-			game.soundTray.__cleanup();
-		}
-
-		game.addChildAt(game.soundTray = daSndTray, index);
-
 		refreshShaders();
 	}
 
@@ -238,10 +176,6 @@ class Main extends Sprite
 		scaleMode.resetSize();
 	}
 	public static function onUpdate() {
-		if (#if IMGUI_ENABLED Options.useNativeConsole && #end
-			PlayerSettings.solo.controls.DEV_CONSOLE)
-			NativeAPI.allocConsole();
-
 		#if IMGUI_ENABLED
 		if ((ImGuiIO.configFlags & ImGuiConfigFlags.ViewportsEnable) != 0)
 		{
@@ -272,18 +206,14 @@ class Main extends Sprite
 		MemoryUtil.clearMajor();
 	}
 
-	public static var noCwdFix:Bool = false;
-	public static function fixWorkingDirectory() {
-		#if windows
-		if (!noCwdFix && !sys.FileSystem.exists('manifest/default.json')) {
-			Sys.setCwd(haxe.io.Path.directory(Sys.programPath()));
-		}
-		#elseif android
-		Sys.setCwd(haxe.io.Path.addTrailingSlash(VERSION.SDK_INT > 30 ? Context.getObbDir() : Context.getExternalFilesDir()));
-		#elseif (ios || switch)
-		Sys.setCwd(haxe.io.Path.addTrailingSlash(openfl.filesystem.File.applicationStorageDirectory.nativePath));
-		#end
-	}
+	private static function get_instance():Sprite
+		return cast FlxG.game.parent;
+
+	private static function get_game():flixel.FlxGame
+		return FlxG.game;
+
+	private static function get_time():Int
+		return Std.int(Lib.getTimer());
 
 	private static var _tickFocused:Float = 0;
 	public static function get_timeSinceFocus():Float {
@@ -296,7 +226,7 @@ class Main extends Sprite
 	private static function initImGui() {
 		#if IMGUI_ENABLED
 		//codename styled
-		var vcrFont = ImGuiIO.fonts.addFontFromFileTTF("assets/fonts/vcr.ttf");
+		var vcrFont = ImGuiIO.fonts.addFontFromFileTTF("assets/codename/fonts/vcr.ttf");
 		ImGuiIO.fontDefault = vcrFont;
 		var style = ImGui.getStyle();
 		style.windowBorderSize = 2;

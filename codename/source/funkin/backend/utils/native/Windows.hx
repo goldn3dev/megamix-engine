@@ -170,6 +170,15 @@ final class Windows {
 	')
 	public static function setWindowIconBytes(big:Bool, title:String, bytes:Bytes, width:Int, height:Int) {}
 
+	// back to the program's
+	@:functionCode('
+	HWND window = findTargetWindow(title.c_str());
+	if (window == NULL) return;
+	SendMessage(window, WM_SETICON, ICON_BIG, 0);
+	SendMessage(window, WM_SETICON, ICON_SMALL, 0);
+	')
+	public static function resetWindowIcon(title:String) {}
+
 	public static function setWindowIconImage(big:Bool, title:String, image:Image)
 	{
 		if (image.format != BGRA32 || image.premultiplied)

@@ -1828,8 +1828,8 @@ class ChartingState extends MusicBeatState implements PsychUIEventHandler.PsychU
 			return;
 		}
 
-		@:privateAccess vocals.cleanup(true);
-		@:privateAccess opponentVocals.cleanup(true);
+		vocals.unload();
+		opponentVocals.unload();
 		if (PlayState.SONG.needsVoices)
 		{
 			try

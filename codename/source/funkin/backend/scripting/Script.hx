@@ -195,6 +195,7 @@ class Script extends FlxBasic implements IFlxDestroyable
 
 		// Old State Names
 		redirects["funkin.menus.BetaWarningState"] = "funkin.menus.WarningState";
+		redirects["funkin.backend.FlxAnimate"] = "animate.FlxAnimate";
 
 		return redirects;
 	}

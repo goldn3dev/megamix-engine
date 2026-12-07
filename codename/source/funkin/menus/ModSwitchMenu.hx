@@ -45,7 +45,7 @@ class ModSwitchMenu extends MusicBeatSubstate {
 
 		disableConf = [
 			"Common" => [
-				"NAME" => TU.translate("mods.disableMods")
+				"NAME" => "Back to Psych Engine"
 			]
 		];
 
@@ -64,12 +64,12 @@ class ModSwitchMenu extends MusicBeatSubstate {
 		mods = ModsFolder.getModsList({
 		    descending: false,
 			mode: CLEAN,
-		});
+		}).filter(mod -> backend.ModRuntime.of(mod) == CODENAME);
 		mods.push(null);
 
 		alphabets = new FlxTypedGroup<Alphabet>();
 		for(mod in mods) {
-			var conf = (mod != null && Options.legacyModMenuNames) ? disableConf : ModsFolder.getModConfig(mod);
+			var conf = mod == null ? disableConf : ModsFolder.getModConfig(mod);
 			modConf.push(conf);
 
 			var name = (Options.legacyModMenuNames ? (mod ?? disableConf["Common"].get("NAME")) : ((conf.exists("Common") && conf["Common"].exists("NAME")) ? conf["Common"].get("NAME") : (mod ?? disableConf["Common"].get("NAME"))));

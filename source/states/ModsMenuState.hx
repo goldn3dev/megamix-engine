@@ -353,13 +353,12 @@ class ModsMenuState extends MusicBeatState
 
 		if(FlxG.keys.justPressed.I)
 		{
-			var dialog:lime.ui.FileDialog = new lime.ui.FileDialog();
-			dialog.onSelect.add(function(path:String)
+			lime.ui.FileDialog.openDirectory(FlxG.stage.window, 'Pick a mod or FNF game folder', function(paths:Array<String>)
 			{
+				if(FlxG.state != this || paths == null || paths.length < 1) return;
 				saveTxt();
-				ModInstallState.start(path);
+				ModInstallState.start(paths[0]);
 			});
-			dialog.browse(OPEN_DIRECTORY, null, null, 'Pick a mod or FNF game folder');
 		}
 
 		#if CODENAME_ALLOWED

@@ -13,17 +13,16 @@ import funkin.options.PlayerSettings;
 class GlobalScript {
 	public static var scripts:ScriptPack;
 
-	private static var initialized:Bool = false;
 	private static var reloading:Bool = false;
 	private static var _lastAllow_Reload:Bool = false;
 
 	public static function init() {
-		if(initialized) return;
-		initialized = true;
 		#if MOD_SUPPORT
 		ModsFolder.onModSwitch.add(onModSwitch);
 		#end
 
+		for (signal in [Conductor.onBeatHit, Conductor.onStepHit, Conductor.onMeasureHit])
+			signal.removeAll();
 		Conductor.onBeatHit.add(beatHit);
 		Conductor.onStepHit.add(stepHit);
 
@@ -73,6 +72,9 @@ class GlobalScript {
 
 			if (Flags.PATHS_CACHE_RESET_ON_SWITCH_STATE) Paths.assetsTree.resetAssetPathCache();
 
+			var next:Dynamic = @:privateAccess FlxG.game._requestedState;
+			if (!(next is FlxState) || next is backend.CodenameRuntime.CodenameSwitchState) return; // the latter leaves Codename, which a mod has no say in
+
 			var stateName = Type.getClassName(Type.getClass(@:privateAccess FlxG.game._requestedState));
 			stateName = stateName.substring(stateName.lastIndexOf(".") + 1);
 			if (Flags.MOD_REDIRECT_STATES.exists(stateName)) {
@@ -82,6 +84,7 @@ class GlobalScript {
 					else FlxG.game._requestedState = new funkin.backend.scripting.ModState(Flags.MOD_REDIRECT_STATES.get(stateName));
 				}
 			}
+			else @:privateAccess FlxG.game._requestedState = backend.CodenameRuntime.redirect(next);
 		});
 
 		FlxG.signals.preUpdate.add(function() {

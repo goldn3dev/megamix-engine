@@ -60,7 +60,7 @@ class Flags {
 
 	@:lazy public static var WINDOW_TITLE_USE_MOD_NAME:Null<Bool> = null;
 	@:lazy public static var TITLE:String = Application.current.meta.get('name');
-	@:lazy public static var VERSION:String = Application.current.meta.get('version');
+	@:lazy public static var VERSION:String = '1.1.0'; // not the app's
 
 	@:lazy public static var VERSION_MESSAGE:String = 'Codename Engine v$VERSION';
 
@@ -356,7 +356,7 @@ class Flags {
 	}
 
 	private static function loadPost() {
-		if (MOD_API_VERSION == null) MOD_API_VERSION = CURRENT_API_VERSION;
+		if (MOD_API_VERSION == null) MOD_API_VERSION = 1; // a mod for 1.0.1, where it did not have to say so
 		if (WINDOW_TITLE_USE_MOD_NAME == null) WINDOW_TITLE_USE_MOD_NAME = !overridenFlags.exists('TITLE') && overridenFlags.exists('MOD_NAME');
 		if (DEFAULT_GLSL_VERSION == null) DEFAULT_GLSL_VERSION = openfl.utils.GLSLSourceAssembler.getDefaultVersion();
 		if (PATHS_CASE_SENSITIVE_FIX == null) {

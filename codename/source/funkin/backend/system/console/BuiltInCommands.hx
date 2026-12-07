@@ -56,8 +56,7 @@ class BuiltInCommands {
 	});
 	static var clear = new FuncCommand("clear", "", "(Clears the console log)", function(args) { @:privateAccess ConsoleUI.instance.clearConsole(); });
 	static var pause = new FuncCommand("pause", "", "(Toggles pause on game)", function(args) { 
-		var game:FunkinGame = cast FlxG.game;
-		game.toggleManualPause();
+		Logs.error("The game here can not be paused like that.");
 	});
 	static var loadSong = new FuncCommand("loadSong", "[song] [diff] [variation] [opponentMode] [coopMode]", "(Loads a new song and switches to PlayState)", function(args) {
 		if (args.length == 0) {

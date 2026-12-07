@@ -80,6 +80,28 @@ class SmokeTest
 		}
 		
 		FlxG.signals.postUpdate.add(update);
+		if(Sys.getEnv('SMOKE_SHADERS') != null) // only compiles the shaders of every mod in a folder
+		{
+			var mods:String = Sys.getEnv('SMOKE_SHADERS');
+			for (mod in FileSystem.readDirectory(mods))
+			{
+				var folder:String = '$mods/$mod/shaders';
+				if(!FileSystem.exists(folder)) continue;
+				for (file in FileSystem.readDirectory(folder))
+				{
+					if(!file.endsWith('.frag')) continue;
+					var vert:String = '$folder/' + file.replace('.frag', '.vert');
+					var error:String = null;
+					var shader = new shaders.ErrorHandledShader.ErrorHandledRuntimeShader(file, sys.io.File.getContent('$folder/$file'), FileSystem.exists(vert) ? sys.io.File.getContent(vert) : null);
+					shader.onError = e -> error = Std.string(e);
+					@:privateAccess shader.__context = FlxG.stage.context3D;
+					@:privateAccess shader.__init();
+					write('$out/smoke.log', error == null ? 'SHADER OK	$mod/$file' : 'SHADER BROKEN	$mod/$file	' + error.replace('
+', ' '));
+				}
+			}
+			Sys.exit(0);
+		}
 	}
 
 	static function update()

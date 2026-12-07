@@ -184,10 +184,7 @@ class GitCommitMacro {
 		#else
 		try {
 			var process = new Process("git", ["status", "--porcelain"], false);
-			if (process.exitCode() != 0)
-				throw 'Could not fetch current branch';
-
-			return macro $v{process.stdout.readLine().toString() != ""};
+			return macro $v{process.stdout.readLine() != ""}; // before it exits, it may have more to say than fits
 		} catch(e) {}
 		return macro $v{false}
 		#end

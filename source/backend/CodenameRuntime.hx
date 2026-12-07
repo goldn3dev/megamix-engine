@@ -37,7 +37,7 @@ class CodenameRuntime
 		if(CodenameRuntime.mod != null) return;
 		if(!FileSystem.exists('assets/codename/data'))
 		{
-			Application.current.window.alert('The folder assets/codename is missing from the game, and Codename Engine mods need it.', 'Cannot start $mod');
+			showError('The folder assets/codename is missing from the game, and Codename Engine mods need it.', 'Cannot start $mod');
 			return;
 		}
 
@@ -48,7 +48,7 @@ class CodenameRuntime
 	}
 
 	public static function stop()
-		if(mod != null) FlxG.switchState(() -> new CodenameSwitchState(null)); // a maker and not a state, which a mod's script could refuse
+		if(mod != null) FlxG.game._nextState = new CodenameSwitchState(null); // not FlxG.switchState(), which a mod's script could refuse
 
 	/** What Codename should switch to when it wants to switch to `state`. **/
 	public static function redirect(state:FlxState):FlxState
@@ -80,6 +80,7 @@ class CodenameRuntime
 		Main.fpsVar.visible = false;
 		Main.fpsVar.parent.addChild(funkin.backend.system.Main.framerateSprite);
 		#if DISCORD_ALLOWED DiscordClient.changePresence('Playing a Codename Engine mod', mod); #end
+		FlxG.signals.preStateSwitch.add(foxlite.FoxCache.cleanup); // Foxlite adds it only once
 		FlxG.signals.postUpdate.add(() -> if(FlxG.keys.checkStatus(EXIT_KEY, JUST_PRESSED)) stop());
 	}
 
@@ -127,12 +128,18 @@ class CodenameRuntime
 		FlxG.game._state = new FlxState();
 		FlxG.game._nextState = new CodenameSwitchState(null);
 
-		#if SMOKE_TEST
-		debug.SmokeTest.codenameError(e.message);
-		#else
-		Application.current.window.alert('$mod had an error, so it was closed:
+		showError('$mod had an error, so it was closed:
 
 ${e.details()}', 'Codename Engine mod');
+	}
+
+	@:allow(backend.CodenameSwitchState)
+	static function showError(error:String, title:String)
+	{
+		#if SMOKE_TEST
+		debug.SmokeTest.codenameError('$title: $error');
+		#else
+		Application.current.window.alert(error, title);
 		#end
 	}
 
@@ -141,6 +148,7 @@ ${e.details()}', 'Codename Engine mod');
 	{
 		FlxG.sound.destroy(true);
 		FlxG.sound.music = null;
+		FlxG.sound.resetCache();
 		FlxG.game.setFilters([]);
 		FlxG.bitmap.reset();
 		Paths.currentTrackedAssets.clear();
@@ -181,13 +189,23 @@ ${e.details()}', 'Codename Engine mod');
 				keepField(event, field, true);
 
 		var title:String = window.title;
-		undo.push(() -> window.title = title);
+		var pacer = window.framePacerMode;
+		undo.push(() ->
+		{
+			window.title = title;
+			window.framePacerMode = pacer;
+			#if windows funkin.backend.utils.native.Windows.resetWindowIcon(title); #end
+			#if IMGUI_ENABLED
+			var imgui = lime.tools.imgui.ImGuiHandler.instance;
+			if(imgui.parent != null) imgui.parent.removeChild(imgui);
+			#end
+		});
 
 		for (field in ['defaultTransIn', 'defaultTransOut', 'skipNextTransIn', 'skipNextTransOut'])
 			keepField(FlxTransitionableState, field);
 		for (field in ['autoPause', 'enableAntialiasing', 'fixedTimestep', 'timeScale', 'animationTimeScale'])
 			keepField(FlxG, field);
-		for (field in ['volume', 'muted', 'volumeUpKeys', 'volumeDownKeys', 'muteKeys', 'soundTrayEnabled'])
+		for (field in ['volume', 'muted', 'volumeUpKeys', 'volumeDownKeys', 'muteKeys', 'soundTrayEnabled', 'keysAllowed', 'applySoundCurve', 'reverseSoundCurve'])
 			keepField(FlxG.sound, field);
 		keepField(FlxG.sound.defaultMusicGroup, 'volume');
 		keepField(FlxG.sound.defaultSoundGroup, 'volume');
@@ -197,6 +215,10 @@ ${e.details()}', 'Codename Engine mod');
 		keepField(FlxG.stage, 'quality');
 		keepField(Main.fpsVar, 'visible');
 		keepField(flixel.FlxSprite, 'defaultAntialiasing');
+		keepField(flixel.sound.FlxSound, 'defaultTimeScaledPitch');
+		keepField(flixel.sound.FlxSoundData, 'allowStreaming');
+		keepField(flixel.addons.effects.FlxTrail, 'defaultDelayBackwardCompatibility');
+		keepField(FlxG.game, 'focusLostFramerate');
 		keepField(haxe.Log, 'trace');
 
 		var scaleMode = FlxG.scaleMode;
@@ -205,7 +227,7 @@ ${e.details()}', 'Codename Engine mod');
 		var height:Int = FlxG.initialHeight;
 		undo.push(() ->
 		{
-			if(FlxG.width != width || FlxG.height != height) FlxG.resizeGame(width, height);
+			funkin.backend.utils.WindowUtils.setResolution(width, height);
 		});
 
 		// each of the two can't be lower than the other, so the order depends
@@ -262,6 +284,7 @@ ${e.details()}', 'Codename Engine mod');
 		Options.splashesEnabled = data.splashAlpha > 0;
 		Options.songOffset = data.noteOffset;
 		Options.framerate = data.framerate;
+		Options.framePacerMode = 0; // not the display's rate instead of that one
 		Options.quality = 2; // lets the next three be what they are
 		Options.antialiasing = data.antialiasing;
 		Options.lowMemoryMode = data.lowQuality;
@@ -316,7 +339,7 @@ class CodenameSwitchState extends FlxState
 		{
 			trace(e.details());
 			next = CodenameRuntime.leave();
-			Application.current.window.alert(e.message, 'Cannot start $mod');
+			CodenameRuntime.showError(e.message, 'Cannot start $mod');
 		}
 	}
 
