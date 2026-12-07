@@ -1,8 +1,8 @@
 {
 "FNFMegaPack.exe": [
-39101440,
-1796681833918825400,
-"7d2afe167eeb7b4f0440254146092318a5465cfc"
+39104000,
+1796684045168281700,
+"942baf55d8d03cbee705811917104b0116235219"
 ],
 "assets/fonts/fonts-go-here.txt": [
 0,
@@ -112680,9 +112680,9 @@
 "fcc19e4732653cc067d723f297e27a26f7baae58"
 ],
 "mods/bikini-horrors/characters/antena3.json": [
-662,
-1796603725512830900,
-"a01ce5e970cb3a771dd2405f1003809e1f48c46e"
+1054,
+1796673455673070200,
+"4ff240c3ad3a3413c08b1d0159e40aa87aa8d7b0"
 ],
 "mods/bikini-horrors/characters/antivirus.json": [
 704,
@@ -112690,9 +112690,9 @@
 "e659d5d8564761853c742c151bf7f2d52dd384dd"
 ],
 "mods/bikini-horrors/characters/aura_monster.json": [
-700,
-1796603725521076200,
-"5a415b168eaf01c1aab3fe6fc9eddda81fc3b241"
+1090,
+1796673455674583500,
+"24ff265f31c61938bb3f1c7b6cd76ab41c246bcf"
 ],
 "mods/bikini-horrors/characters/babidi.json": [
 863,
@@ -112835,9 +112835,9 @@
 "65205c21ffee98ccac2b45bfad4dc89a2a23949d"
 ],
 "mods/bikini-horrors/characters/bubblemangrandoote.json": [
-1083,
-1796603725654005700,
-"40f0175119796069b3b18cbe3c2b37c87104ae81"
+1717,
+1796673455677647700,
+"fbea3fa285b47f92aa27036a06434de846a14a93"
 ],
 "mods/bikini-horrors/characters/bubbletwister_1.json": [
 782,
@@ -113045,9 +113045,9 @@
 "16074bf985d9d595e656174da9703e1631c1ca3d"
 ],
 "mods/bikini-horrors/characters/dvdflintstone.json": [
-750,
-1796603725828859200,
-"25a5efff3d45a3340f20d51b2c766ab3bba13c1d"
+1203,
+1796673455679159400,
+"c2b3c22a46c3ac7568664ebe602713dac4fb457e"
 ],
 "mods/bikini-horrors/characters/dvdxd.json": [
 829,
@@ -113070,9 +113070,9 @@
 "fe8bfeea6585dd82238519247cc45363009fc3a6"
 ],
 "mods/bikini-horrors/characters/first_bf.json": [
-668,
-1796603725858400700,
-"530d3b668d5abfcae83d81eaf01830f43b796eb6"
+1060,
+1796673455680673200,
+"e423bf91e27d447315864b4a8848082f507e5a01"
 ],
 "mods/bikini-horrors/characters/fleetway_bob.json": [
 669,
@@ -113105,14 +113105,14 @@
 "70d01a100f734f57942aac2eb6857b84b8a34448"
 ],
 "mods/bikini-horrors/characters/fysd_phase_3.json": [
-331,
-1796603725889299900,
-"e753d6da07a4eb0bfc551ec04f99e63779b8580e"
+477,
+1796673455681702200,
+"7c5e7590cf5fd3850c1a5a2d7a731827fa559ec4"
 ],
 "mods/bikini-horrors/characters/fysd_phase_4_bob.json": [
-678,
-1796603725893300900,
-"e6cf9512da51ad375b0e8dd3f2b196495ce6a0cb"
+1068,
+1796673455681702200,
+"ce46b1bac3d9551db7bc3a0a8087fb10b08aacd6"
 ],
 "mods/bikini-horrors/characters/fysd_phase_4_lord.json": [
 668,
@@ -113120,9 +113120,9 @@
 "8ea442bb4aa83b86c76eb5845eb1eeeb8b96bcdd"
 ],
 "mods/bikini-horrors/characters/fysd_phase_5.json": [
-1037,
-1796603725901300300,
-"825c86c63b4bbf990820332e0f92ef7690790d4c"
+1671,
+1796673455683212800,
+"0ae7f80a9b6239239a52471169c624744c7c66ca"
 ],
 "mods/bikini-horrors/characters/fysd_subaru.json": [
 494,
@@ -113195,9 +113195,9 @@
 "c72b16a4336a54094ee495a8b179ceb500e43339"
 ],
 "mods/bikini-horrors/characters/horror_corrupt.json": [
-710,
-1796603725967593700,
-"96741110a5f5f38ec025eb109f9d458c548b466f"
+1100,
+1796673455684725900,
+"3d6342a99f6f5c71730079c5970b96912fda8c1c"
 ],
 "mods/bikini-horrors/characters/horrorbob.json": [
 693,
@@ -113205,14 +113205,14 @@
 "c2a64c866c9e70b74220ebeedff0e967488e3353"
 ],
 "mods/bikini-horrors/characters/hu_run.json": [
-662,
-1796603725980403500,
-"ff94bb7a156c93b91291b03115512dff10e5cd8a"
+1052,
+1796673455686245300,
+"9939abe19876ddc5fe91fbacc3ad8d78b6d39fb1"
 ],
 "mods/bikini-horrors/characters/hu_run_red.json": [
-667,
-1796603725984421900,
-"381f9c0e496aa22d9e58158f8a3d37973261d1c1"
+1057,
+1796673455686245300,
+"61ec736ad43dd1fc008c554f49d50aaad49446d0"
 ],
 "mods/bikini-horrors/characters/hutheman.json": [
 1043,
@@ -113220,9 +113220,9 @@
 "00472f196e4ea0e7e2a315d0c476f7f31647683a"
 ],
 "mods/bikini-horrors/characters/hutheman_red.json": [
-1676,
-1796603725975719100,
-"3151f0a9b86147198747ee43260d829a50d7ca55"
+2737,
+1796673455687756400,
+"8abc7c5915692ace83e88a147d0c72f598dd07bd"
 ],
 "mods/bikini-horrors/characters/hypnobob.json": [
 798,
@@ -113240,29 +113240,29 @@
 "977f907e76c1e74626c27c2e0532a3917f395567"
 ],
 "mods/bikini-horrors/characters/isaac2.json": [
-1055,
-1796603726004189200,
-"de44fe4598c097fe78d9b90d81389dd7d44e5956"
+1689,
+1796673455689271000,
+"e01fade1fd39ee95da11b06799839f90bd05bd91"
 ],
 "mods/bikini-horrors/characters/isaac3.json": [
-1058,
-1796603726008224300,
-"3163ec72930a546291b7732e6bbcf1edfb7337a4"
+1692,
+1796673455689271000,
+"b86fe4de9efc62220aabb1149645be46941cd70c"
 ],
 "mods/bikini-horrors/characters/isaac_pixel.json": [
-1468,
-1796603726014768100,
-"0375e2344d710173e254f78168805f7fbb4c67da"
+2413,
+1796673455691319400,
+"442fee2316fe5221c3f7036b658ca027ece4edef"
 ],
 "mods/bikini-horrors/characters/isaac_pov.json": [
-1059,
-1796603726020053800,
-"c08303d3e2be3058ff2d35024aaccf9b4be177c9"
+1693,
+1796673455691831600,
+"a77b2d3198f9764fa15e1a330d836aecffbd7b4a"
 ],
 "mods/bikini-horrors/characters/isaac_sad1.json": [
-1132,
-1796603726024955000,
-"eccb2b72d5541900d2b12ada93d0bdb2d753b2a1"
+1827,
+1796673455691831600,
+"4857b60eb9a4bb7cfcbd01a864293eb3036693ba"
 ],
 "mods/bikini-horrors/characters/isaac_sad2.json": [
 800,
@@ -113270,9 +113270,9 @@
 "aeacc45a5540c6d266561e369076a5834dd466d0"
 ],
 "mods/bikini-horrors/characters/isaac_steam.json": [
-676,
-1796603726034839600,
-"b0445da168d850dbb2c700d4c2d9d624c547c966"
+1066,
+1796673455693342900,
+"bbd0e3256ab3a957c0525484ad19d5183c3d9eb7"
 ],
 "mods/bikini-horrors/characters/jellyfield.json": [
 689,
@@ -113285,9 +113285,9 @@
 "167bb3eaf28702146d269330f9f5419a81c7ed3e"
 ],
 "mods/bikini-horrors/characters/jj_corrupted.json": [
-691,
-1796603726047475400,
-"58c307503b21414b584f2df1b0e6e1708e2dd3be"
+1081,
+1796673455694855500,
+"a0f53255c5eee7f7ce9c4f57b8033ad1ca945fc5"
 ],
 "mods/bikini-horrors/characters/jj_fake.json": [
 920,
@@ -113365,9 +113365,9 @@
 "f1fe96e7ffc383c71cab23314c0a5097c142ae92"
 ],
 "mods/bikini-horrors/characters/kevin_corrupt.json": [
-702,
-1796603726118439400,
-"2ecdc70a1c952002a82481eb70d40ab9417917ab"
+1092,
+1796673455694855500,
+"ac57c66232a77341bdb4b0ff7c29a1a9a7cbac50"
 ],
 "mods/bikini-horrors/characters/kevinklast.json": [
 433,
@@ -113385,9 +113385,9 @@
 "b0ed1272c46a667415f4934f84a619f25125a1fd"
 ],
 "mods/bikini-horrors/characters/lastbf.json": [
-690,
-1796603726130937100,
-"17cc10fb1252793076435a8e317718773488b5c9"
+1080,
+1796673455696374400,
+"2d43391872b03675165a32e4a0b254de67cb14ba"
 ],
 "mods/bikini-horrors/characters/lover.json": [
 1149,
@@ -113515,9 +113515,9 @@
 "0dfaf483fc469944ada275b06f3a2f519c00d8a4"
 ],
 "mods/bikini-horrors/characters/miniphaneslaugh.json": [
-425,
-1796603726232820600,
-"3d06cac7017fd86cefa168085805aa6cef163575"
+632,
+1796673455698895600,
+"3058f901a196f395a8cf6b937dee0657a481f4a2"
 ],
 "mods/bikini-horrors/characters/mr_jorgi.json": [
 806,
@@ -113675,9 +113675,9 @@
 "bd4170b268b9cf72beb0a7456e2bf52b920536d2"
 ],
 "mods/bikini-horrors/characters/pospos.json": [
-698,
-1796603726365270000,
-"ce3ac67e6e71b158fb2df38cb4559992c326e9d3"
+1088,
+1796673455700911300,
+"e3d8e6d2d273c183f02c98fdaae81cc52c4ec833"
 ],
 "mods/bikini-horrors/characters/pospos_calcetin.json": [
 418,
@@ -113685,19 +113685,19 @@
 "d7b9ed21b52c2a09b77383cde103df2c4135d484"
 ],
 "mods/bikini-horrors/characters/pospos_look.json": [
-1080,
-1796603726374396700,
-"a2d57fdcdfa3a821fcaed4c5480ba0c6d251b325"
+1714,
+1796673455702425600,
+"11e11cee8904dd4861472e2473ead1b955dc69e9"
 ],
 "mods/bikini-horrors/characters/r_daimago.json": [
-779,
-1796603726414234100,
-"fe87eda1f48337f811e76d2f777dd9b3e7fff136"
+1232,
+1796673455702425600,
+"e238a324d06730ccf70b8c44abf550da847c3392"
 ],
 "mods/bikini-horrors/characters/r_daimago_orange.json": [
-783,
-1796603726418820300,
-"1d26e8869e70e1fae4320f1dae3db110e7c12253"
+1236,
+1796673455703940300,
+"65a4090613652a0b4d7f7e9ef6a964615f0c1085"
 ],
 "mods/bikini-horrors/characters/r_expurgation.json": [
 696,
@@ -113725,9 +113725,9 @@
 "bc65af4825227cb86c2f113b5bbb043b263ee405"
 ],
 "mods/bikini-horrors/characters/r_pacma_hank.json": [
-786,
-1796603726441932100,
-"a43bc3c82440dfc441cc951d4982c3410f550995"
+1239,
+1796673455705454300,
+"a3bcefeb2e2beaea0eba00bad7fa03e8b4e8cc13"
 ],
 "mods/bikini-horrors/characters/r_tricky.json": [
 770,
@@ -113740,9 +113740,9 @@
 "93c1b40f812202377c5ed0ba54c65b1c9df36001"
 ],
 "mods/bikini-horrors/characters/rainbow-crashout.json": [
-325,
-1796603726378169400,
-"b405acff48f2db9cb3f9f22b46ac9004d0e460e8"
+471,
+1796673455706970500,
+"3fbb4737371ede636489ddbc5697879c77075f7d"
 ],
 "mods/bikini-horrors/characters/rainbowspatula.json": [
 658,
@@ -113750,9 +113750,9 @@
 "556a2200bc00143040c1c858641b246b139b314c"
 ],
 "mods/bikini-horrors/characters/rd.json": [
-658,
-1796603726388971200,
-"fd44a7088abfc672b25529cbb9722fcc73845d66"
+1048,
+1796673455708511000,
+"64cb1113c60ce4a5326d382fd6b82791b1933697"
 ],
 "mods/bikini-horrors/characters/rd_gacha.json": [
 656,
@@ -113760,19 +113760,19 @@
 "a0d528388fff570be7cfe0fb05f432b5dfbc9f5d"
 ],
 "mods/bikini-horrors/characters/rdangry.json": [
-1058,
-1796603726394493600,
-"e3b45d838880874b1ed17adbd7d9422b69dd881d"
+1692,
+1796673455708511000,
+"bf3eff97cf23deb754956afe9637a3259da3c723"
 ],
 "mods/bikini-horrors/characters/rdblanconegro.json": [
-674,
-1796603726398495100,
-"dbce596c88f97f3e8f9f7bd5b2e1df19f37f73cd"
+1064,
+1796673455710027000,
+"92834e2e5f2c458a0cf175a20429aba6866a29d5"
 ],
 "mods/bikini-horrors/characters/rdsad.json": [
-1159,
-1796603726403020400,
-"9adb9f8d178308f5c7c6561b02e79badcc1dbd91"
+1854,
+1796673455711534400,
+"84065cc0181240a10d86f348c3b413bfe0f2d94c"
 ],
 "mods/bikini-horrors/characters/realbob.json": [
 856,
@@ -113780,14 +113780,14 @@
 "7c065a18154aea66726393fff65494e8a29089f8"
 ],
 "mods/bikini-horrors/characters/sakuraisad.json": [
-680,
-1796603726458915100,
-"0f9305c758aaed23abb85fd1680f28a0d0863bcf"
+1072,
+1796673455711534400,
+"52e4d0c269a9cc80bff19c96d30eb9d6e6a479ad"
 ],
 "mods/bikini-horrors/characters/sakuraismas.json": [
-763,
-1796603726461932100,
-"d9424ab2572e652c5d91f1cafbd9ae477abd2794"
+1214,
+1796673455713047600,
+"62ea6f4c6f132b4a16436ad4dc8642f5eaf29bb6"
 ],
 "mods/bikini-horrors/characters/sandedbob.json": [
 760,
@@ -113800,19 +113800,19 @@
 "ddba5e9d827b72f3aa4df0de537f905685c8e9b9"
 ],
 "mods/bikini-horrors/characters/sandy_scared.json": [
-703,
-1796603726472068800,
-"f5430061fa007406c162ee4d20b433a51242ccb5"
+1093,
+1796673455714561800,
+"fc5d59393884077830a5eb5bcb1e16396546c241"
 ],
 "mods/bikini-horrors/characters/sandy_scared_lava.json": [
-702,
-1796603726476107800,
-"ec53e244e3599dcabc75be80fc6cf72085bedb98"
+1092,
+1796673455714561800,
+"7d90a9606b597883a5333bf7c4c7cf0625afcf8e"
 ],
 "mods/bikini-horrors/characters/sandy_worried.json": [
-888,
-1796603726480926700,
-"692440b3dffd8e413071f8c4aafb6d56f457f64f"
+1400,
+1796673455716074800,
+"45151414b58f0c184aa3293183074248bf52c349"
 ],
 "mods/bikini-horrors/characters/sans-antivirus.json": [
 886,
@@ -113985,9 +113985,9 @@
 "88217d17c68bf9dcfb278980f25f5a3486e13bdb"
 ],
 "mods/bikini-horrors/characters/squidwirdy_final.json": [
-1100,
-1796603726625586500,
-"415b1d343f76be3e3d38b0548d36b0093c5597eb"
+1736,
+1796673455717594700,
+"816d2fe4d3f1970b18dd01e00e1f124afdf17bfb"
 ],
 "mods/bikini-horrors/characters/squidwirdy_phase4.json": [
 689,
@@ -113995,14 +113995,14 @@
 "9b20af112cbf920e51ce66fe6dfcb2d8f0c8fa1b"
 ],
 "mods/bikini-horrors/characters/squidwirdy_second.json": [
-1079,
-1796603726633441400,
-"29175d32b2f4b4a2f5a5ba2d7712d443f145639b"
+1713,
+1796673455719107000,
+"1e5f311fbece26b7e225b853fa9d9dd4fc155766"
 ],
 "mods/bikini-horrors/characters/squiwirdy.json": [
-681,
-1796603726634947800,
-"9b912c694257981fbb530e6c173315e980f4323e"
+1071,
+1796673455719107000,
+"016daf28dc4e0e3fd40d31f53282752148aeba98"
 ],
 "mods/bikini-horrors/characters/squiwirdy_first.json": [
 1076,
@@ -114055,19 +114055,19 @@
 "b4830ad09f112a776106274fae69a4f8b0389d12"
 ],
 "mods/bikini-horrors/characters/sw_phase2.json": [
-704,
-1796603726675086300,
-"e22612cc5b1dd3d90f0feec68346bb0f241b70b7"
+1096,
+1796673455721642900,
+"a5ea5b8f28fc1b2b084fb5b7561d8ed605cecea1"
 ],
 "mods/bikini-horrors/characters/sw_phase3.json": [
-674,
-1796603726679211600,
-"7834f9284e56dd987e3ef74c713870286b32f7c3"
+1064,
+1796673455721642900,
+"57b7514b196b25848cdaaf9a61cb97038af42400"
 ],
 "mods/bikini-horrors/characters/sw_phase3_chain.json": [
-697,
-1796603726683235000,
-"ea8ae002903b148b0d552bd452ff1fedcfadaa61"
+1089,
+1796673455723157500,
+"d5bba22d8fa88249784d6033abe93956e082ec1e"
 ],
 "mods/bikini-horrors/characters/t_backsol.json": [
 410,
@@ -114165,9 +114165,9 @@
 "c0c29adfc812a82434336c0dedb1ebe14e8d0393"
 ],
 "mods/bikini-horrors/characters/ultrawarrior.json": [
-687,
-1796603726763491000,
-"0908784f136c47e2f31cffe61b195ed99d8deb74"
+1077,
+1796673455724717400,
+"fa7240f5928ccd1fc6f314e75df0efb3cb287861"
 ],
 "mods/bikini-horrors/characters/usa_faker.json": [
 773,
@@ -114230,34 +114230,34 @@
 "8fd497a5117645230c0e16fe4c77555edec8cd31"
 ],
 "mods/bikini-horrors/characters/warrior_corre_final.json": [
-689,
-1796603726819034200,
-"213a4fb3638bfd351f21605ed5ff857a4bae03d4"
+1079,
+1796673455726232300,
+"f75432b8879302497bfe2fbc797bf9aa2da0aee6"
 ],
 "mods/bikini-horrors/characters/warrior_corre_noche.json": [
-862,
-1796603726821047600,
-"84dfb8bfa387f654d7197b0170b22e1ffbc81373"
+1374,
+1796673455727763500,
+"e71f2737ee5b96fb91a30c76cae85df7ae364eca"
 ],
 "mods/bikini-horrors/characters/warrior_corre_salta.json": [
-600,
-1796603726825091400,
-"d875663bb61af9c8bd600072f30fa2fce8dff2c1"
+929,
+1796673455729277300,
+"7cde0c3a45cea6398843414097121c462d3f48a3"
 ],
 "mods/bikini-horrors/characters/warrior_corre_tarde.json": [
-699,
-1796603726829850000,
-"84135c6952decc97d18d46328ab631d69d71dc2b"
+1089,
+1796673455729277300,
+"ee17dc77cd8b9cf90bedcaaebee7341b9e296feb"
 ],
 "mods/bikini-horrors/characters/warrior_corrupted.json": [
-701,
-1796603726835430500,
-"ca6029f28a8320302d442d04bfb90ee0cc56fda7"
+1091,
+1796673455731306800,
+"574699409d2ed31fc5b56ed805fdc979bc968f4a"
 ],
 "mods/bikini-horrors/characters/warrior_parrilla.json": [
-694,
-1796603726839526100,
-"99e6ddfaeb039d003de61dd47298fc98ee9e24b5"
+1086,
+1796673455731818000,
+"d0378524e70070b3b2f41c4f5e67a2e6301e8d4f"
 ],
 "mods/bikini-horrors/characters/whatswrong.json": [
 333,
@@ -114270,9 +114270,9 @@
 "09d551a309a7459515ff7e38a9e682f11b05da31"
 ],
 "mods/bikini-horrors/characters/x-bf.json": [
-657,
-1796603726853433100,
-"119237bb454c48c6e738d61c45a5a5aa7130b04c"
+1049,
+1796673455733336000,
+"03ee7b2d492d0f6b844c13177ac72b1a9aef2d97"
 ],
 "mods/bikini-horrors/characters/x-bob.json": [
 656,
@@ -132345,9 +132345,9 @@
 "29403b01c4f8d55ae4d00bf161ae8b43e02e897e"
 ],
 "mods/dustin/characters/bf_guitar.json": [
-934,
-1796603731590067800,
-"958e3acd7d65d596d9e2f99a4dd73e179dd82980"
+1387,
+1796673518413844100,
+"7026b69daa392f64e281254e6b73239c6d13b930"
 ],
 "mods/dustin/characters/bf_haunted.json": [
 730,
@@ -132355,19 +132355,19 @@
 "9e734493bb57c7f537c17fffac49809ed8ade83e"
 ],
 "mods/dustin/characters/bf_haunted_end.json": [
-694,
-1796603731599128300,
-"570b60868de1fc5dfd5622a7c6446ab8d69bf789"
+1086,
+1796673518415362000,
+"e79d21b51cdb7362b512a2f3aadde54dcfb07e9f"
 ],
 "mods/dustin/characters/bf_haunted_sans.json": [
-694,
-1796603731603664800,
-"872275a8b2e932c3f42439a18aa58fc36c97a2a0"
+1084,
+1796673518415362000,
+"91acda51a9eacfdeec54a3db46081893ab6102bf"
 ],
 "mods/dustin/characters/bf_haunted_second.json": [
-702,
-1796603731608198500,
-"db0973c5d6d6fac26a30b4bbe3a431feb47f7434"
+1092,
+1796673518416896600,
+"b35622f8fb2319276d1ea05a626b30e55da160bf"
 ],
 "mods/dustin/characters/bf_heatwave.json": [
 676,
@@ -132380,9 +132380,9 @@
 "33738a377ba4ad06433994391d1a51bc251484a8"
 ],
 "mods/dustin/characters/bf_inopia_mad.json": [
-1384,
-1796603731621448800,
-"026c484dde680e09744d4c6cd603d63d48b8bf62"
+2203,
+1796673518417903200,
+"df56a74e2ecfdb73bafcf57ed7d4f3196fe72c73"
 ],
 "mods/dustin/characters/bf_itsover.json": [
 1600,
@@ -132395,9 +132395,9 @@
 "b1c1fbbbcc37c6c675cd0360307de4c9288f116f"
 ],
 "mods/dustin/characters/bf_soul.json": [
-774,
-1796603731631153000,
-"4e7546919aac95268ea4c4d5e63d54223a9e0a8e"
+1225,
+1796673518418406500,
+"4bde34ef2dcbd02cfd4efe5028c555daa937b210"
 ],
 "mods/dustin/characters/bf_uprising.json": [
 1117,
@@ -132410,9 +132410,9 @@
 "fdff7265312dd26ff3fcb8bc434851925743a5ae"
 ],
 "mods/dustin/characters/bf_vin_old.json": [
-726,
-1796603731643308000,
-"5ed1840352c70fdf97b127edd262e946f8743841"
+1116,
+1796673518419952600,
+"600538bfd3acbce403b75d841aca8dc62370880b"
 ],
 "mods/dustin/characters/chara.json": [
 755,
@@ -132510,9 +132510,9 @@
 "bb3be4a873e1e6753d03e29d7e99072ce9797cef"
 ],
 "mods/dustin/characters/inksans_sad.json": [
-675,
-1796603731723235800,
-"5a358c6a3ed88babe8de5b2d9836660438a4b6ff"
+1065,
+1796673518421467900,
+"05b7ca462455e3661dd55df0ac4be501a50d5486"
 ],
 "mods/dustin/characters/inopia_papyrus.json": [
 881,
@@ -132545,9 +132545,9 @@
 "05213e8ba8dab75c4daefc54b9717cb4e17354cc"
 ],
 "mods/dustin/characters/killer_gf_mad.json": [
-1180,
-1796603731755961900,
-"c188a9d0dfb79fa215350db2742e3c4e7d728992"
+1814,
+1796673518422980400,
+"ab5f8cf3e8d2fd679a2f0e84d3bf63e4fe3943f5"
 ],
 "mods/dustin/characters/killer_sans.json": [
 745,
@@ -132680,19 +132680,19 @@
 "cf24bcfb3a4e2c267bd63d9c862bbc6646e9abbd"
 ],
 "mods/dustin/characters/player_bf.json": [
-696,
-1796603731870940200,
-"e7a08222ab31eeef9ab96c01da4363d370621efe"
+1088,
+1796673518422980400,
+"34dcbde408ea1ce010d9d173a50d9e226e341737"
 ],
 "mods/dustin/characters/player_copy.json": [
-693,
-1796603731874449700,
-"641487ae037c68c6e368813d61b672ae496e534a"
+1085,
+1796673518424494500,
+"3f81faba272e96f3dfb83ab0775dc607a75c9b90"
 ],
 "mods/dustin/characters/player_finale.json": [
-696,
-1796603731877966600,
-"d2c05ff9f3d660e501f37e6818c544e1794179f0"
+1086,
+1796673518426011100,
+"58d95925fa62d863515c023cd35fcec8b974e601"
 ],
 "mods/dustin/characters/player_flowers.json": [
 685,
@@ -132705,9 +132705,9 @@
 "d64a91fdc2d8707cc2c64f098e65518fa37bba35"
 ],
 "mods/dustin/characters/player_playble.json": [
-681,
-1796603731891688100,
-"53933d47fd20d957aad9214ef94481d42b108bb0"
+1073,
+1796673518426011100,
+"a4f49ed359963d16b5be858738d5a245f621f984"
 ],
 "mods/dustin/characters/player_uprising.json": [
 691,
@@ -132820,9 +132820,9 @@
 "4c9ad365ae76c858c81e0d4965c7a528bb704171"
 ],
 "mods/dustin/characters/sans_homiecide_2.json": [
-1206,
-1796603731985044000,
-"65a926efd5724af4a1822c2d3a631c2c067c55a6"
+1842,
+1796673518427526500,
+"f41b3e963d3a1db91615e5a2ccbfa9ff1b88048c"
 ],
 "mods/dustin/characters/sans_homiecide_2_gameover.json": [
 573,
@@ -132865,14 +132865,14 @@
 "2bf9a43768f401e20bcc627452272dbf1df4b75c"
 ],
 "mods/dustin/characters/senpai_player_crazy.json": [
-677,
-1796603732020169400,
-"9f98dc423a54b15c00b7e33d152c0da311c00285"
+1069,
+1796673518429044400,
+"ff23fddf7f6e1494aac2094518b69bf9bccac9ad"
 ],
 "mods/dustin/characters/spirit_player.json": [
-681,
-1796603732028656300,
-"3abc339dbec9e4f4bca0c44bd265e5781949ef2a"
+1073,
+1796673518430557400,
+"c656aca6ec55736aeb50d114ab3dc151c41a86a5"
 ],
 "mods/dustin/characters/spirits.json": [
 691,
@@ -132900,19 +132900,19 @@
 "347bace88733e36c7f5dc94435da6d7a6a029795"
 ],
 "mods/dustin/characters/swapPapsPlayRed.json": [
-736,
-1796603732048384900,
-"31eae1556bedc0ebbf122f1f1bb3a9fc7e14a046"
+1128,
+1796673518430557400,
+"5c42c4da3ccd41e85673c98c1237f835ce5daa79"
 ],
 "mods/dustin/characters/swapSansPlay.json": [
-750,
-1796603732051896200,
-"44adc7524b39b9410aa8605273da437a945e537d"
+1142,
+1796673518433588600,
+"141ad41c86c91649f747ddddc0dac85e7fec0fcd"
 ],
 "mods/dustin/characters/swapsans_pixel.json": [
-705,
-1796603732056421800,
-"9f661a8d6b2bab0bd1f9129b326cf8bc8824b6c5"
+1097,
+1796673518432072100,
+"0e41f6b1b6f7a98c9c96287b617acf07e0ee6fab"
 ],
 "mods/dustin/characters/tankman.json": [
 951,
@@ -154825,9 +154825,9 @@
 "38df5f3163a9a079c9bb88c93d82f19094500a9b"
 ],
 "mods/gorefield/characters/bf-apoc2.json": [
-989,
-1796603734557474900,
-"36f423c3811d20ef1f229f18421868022607a996"
+1564,
+1796673518750576200,
+"14869d6f563bdc12771bd108cd5be06aa2225898"
 ],
 "mods/gorefield/characters/bf-art.json": [
 1280,
@@ -154860,9 +154860,9 @@
 "3969c0c21224abf79f640fa1f00390d5d3926ef9"
 ],
 "mods/gorefield/characters/bf-bw.json": [
-1055,
-1796603734586003900,
-"9d2858a63d594646eb6bb1fb3daadc69fdede697"
+1691,
+1796673518752092800,
+"5623d28e227d82507dbac69e21c349b2aee88e1f"
 ],
 "mods/gorefield/characters/bf-dead-art.json": [
 518,
@@ -154875,9 +154875,9 @@
 "0d5e73b228f1b8bebe341242b78a118f8c2e54b8"
 ],
 "mods/gorefield/characters/bf-fall.json": [
-1520,
-1796603734602616800,
-"63fdbbed661c9268d4d39748d907e85e510f04cb"
+2548,
+1796673518753751300,
+"4577443ae6df211493dbd9d73dbd86ed7f0a1498"
 ],
 "mods/gorefield/characters/bf-pixel-dead-lasagna.json": [
 585,
@@ -154970,24 +154970,24 @@
 "ff83822386deb245342adcf1fdb8e526ec9d6c7a"
 ],
 "mods/gorefield/characters/garfield-sad-2.json": [
-1266,
-1796603734679544800,
-"2a6854cb9d58c586c02c9445596458874c14656a"
+1900,
+1796673518756321400,
+"6136fbfcc13df02b17b07cc72b499df5fe182697"
 ],
 "mods/gorefield/characters/garfield-sad-falling.json": [
-828,
-1796603734683809600,
-"00cb026f85a1a6e13e4393412d8fc90b05e0008f"
+1220,
+1796673518756321400,
+"8624d7f4beee854a49d03bd4a47fbbc79b507731"
 ],
 "mods/gorefield/characters/garfield-sad-fondo.json": [
-1182,
-1796603734687824300,
-"05a0c6c5b63e99ddc607a864c016a42299ada6d2"
+1818,
+1796673518757833400,
+"85fa2dc78305bc35dec9a930fdc05fe8f6d82fda"
 ],
 "mods/gorefield/characters/garfield-sad-trans.json": [
-525,
-1796603734691616300,
-"8890c0fb080e4777e9e93d52dee8f585ccecb62c"
+1008,
+1796673518759348800,
+"9b0b402c1f924a7f7877228b7456ae9d7adae209"
 ],
 "mods/gorefield/characters/garfield-sad.json": [
 1233,
@@ -154995,9 +154995,9 @@
 "c83881028ce33005ca5ef29add29e946f8ed9bdf"
 ],
 "mods/gorefield/characters/garfield-sadness.json": [
-1218,
-1796603734699772800,
-"d175656ed33a2d6601a047926c070b20a2c648cd"
+1852,
+1796673518759348800,
+"dca919365b4dd7cfab248e2f75d1d107f9af5176"
 ],
 "mods/gorefield/characters/garfield.json": [
 970,
@@ -155015,14 +155015,14 @@
 "2b9f5f55ff82b436db95058e9c0bfa41b67a101c"
 ],
 "mods/gorefield/characters/god-jon-player.json": [
-1383,
-1796603734716351400,
-"205805dbd2247cda5b2749038edd49c29ae0509e"
+2202,
+1796673518760862500,
+"29d6829ccf039b77b13b828e43b0c369979d4dca"
 ],
 "mods/gorefield/characters/god-lasagnaboy.json": [
-1122,
-1796603734720389800,
-"c41cd63ad632ceb598857639fe18ec380a908a5e"
+1756,
+1796673518762417700,
+"9a710684cb901cdd2355b01f1999bbf5dfb4cb6b"
 ],
 "mods/gorefield/characters/god-lasagnacat.json": [
 733,
@@ -155035,9 +155035,9 @@
 "22d8e82bbdbd2696696820106a51bcbc110b715f"
 ],
 "mods/gorefield/characters/god-nermal-fall.json": [
-1140,
-1796603734731604000,
-"a2334031846294cc0e9684cb6d2339ec88c6de85"
+1774,
+1796673518762417700,
+"9ca0b3420531182aa85c084ce07ce84c2db5290b"
 ],
 "mods/gorefield/characters/god-nermal.json": [
 1167,
@@ -155045,9 +155045,9 @@
 "3c3820663a90e799c4e9bacfb9a5c6ab0ca5fb13"
 ],
 "mods/gorefield/characters/god-novio-negro.json": [
-692,
-1796603734740247900,
-"f5d3688faf3ed23337bf1aa088d87dea014c4945"
+1084,
+1796673518764519800,
+"c100161991fc801739a08d4d002618e826301b0b"
 ],
 "mods/gorefield/characters/god-sansfield.json": [
 735,
@@ -155100,9 +155100,9 @@
 "248aa03decf95923e562fcfce801ad4f7ebaa129"
 ],
 "mods/gorefield/characters/jesse-end.json": [
-315,
-1796603734785015300,
-"30b328914120ec4a7ad549d86834313dbbdf1a17"
+463,
+1796673518764519800,
+"32fdc2eda8b7d10acc6c298348ccb84f5d7f5c05"
 ],
 "mods/gorefield/characters/jesse.json": [
 704,
@@ -155110,9 +155110,9 @@
 "03aaa589caf92a42d54a4677e8fb90df199286ba"
 ],
 "mods/gorefield/characters/jesserun.json": [
-1194,
-1796603734793516400,
-"9aa5b4db21fe082a8e505e6f2fe15e3490e09ccd"
+1891,
+1796673518766032300,
+"09f740a70fa3c35877173d3d45f1143e4755717a"
 ],
 "mods/gorefield/characters/jippi.json": [
 751,
@@ -155255,9 +155255,9 @@
 "12de5c687399851bcfc8c3dcb36d8683137f7fd7"
 ],
 "mods/gorefield/characters/nermal-messiah-trans.json": [
-362,
-1796603734915866600,
-"6339b1205abdbcf754e489741304fb92b161a3f7"
+510,
+1796673518767574800,
+"79fcc25bb968d319968a1e1eb161142e5a43275f"
 ],
 "mods/gorefield/characters/sadgotes.json": [
 731,

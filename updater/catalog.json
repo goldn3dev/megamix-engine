@@ -1,5 +1,5 @@
 {
- "game": "v1.3.1",
+ "game": "v1.3.2",
  "mods": [
   {
    "folder": "animania060",
@@ -18,8 +18,8 @@
    "folder": "bikini-horrors",
    "title": "Bikini Horrors",
    "by": "SPONGEPHANES and team",
-   "size": 2977156870,
-   "hash": "5aa17e6545b4949c5168b86e689e5ab089f0daeb",
+   "size": 2977180633,
+   "hash": "a3ac8a1629d3d33ca7f82510e5b3e9a6c6283661",
    "cover": "bikini-horrors.cover.jpg",
    "parts": [
     "bikini-horrors.1.zip",
@@ -31,7 +31,7 @@
     "bikini-horrors.7.zip",
     "bikini-horrors.8.zip"
    ],
-   "download": 2968631442
+   "download": 2968633887
   },
   {
    "folder": "CAR",
@@ -113,15 +113,15 @@
    "folder": "gorefield",
    "title": "Gorefield V2",
    "by": "Jloor, Zero Artist and BitfoxOriginal",
-   "size": 1078600917,
-   "hash": "3bef0669a543d096d404613771861a4170dd90d3",
+   "size": 1078609407,
+   "hash": "73e0729504c9d8720dcd16f9ea82dc287a295a82",
    "cover": "gorefield.cover.jpg",
    "parts": [
     "gorefield.1.zip",
     "gorefield.2.zip",
     "gorefield.3.zip"
    ],
-   "download": 1076057135
+   "download": 1076057887
   },
   {
    "folder": "Halloween Mod",
