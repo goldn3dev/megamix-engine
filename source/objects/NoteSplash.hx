@@ -58,6 +58,7 @@ class NoteSplash extends FlxSprite
 	}
 
 	public var maxAnims(default, set):Int = 0;
+	var requested:String; // texture can be a fallback; comparing against it would reload a missing skin on every hit
 	public function loadSplash(?splash:String)
 	{
 		config = null;
@@ -69,7 +70,7 @@ class NoteSplash extends FlxSprite
 			if (PlayState.SONG != null && PlayState.SONG.splashSkin != null && PlayState.SONG.splashSkin.length > 0) splash = PlayState.SONG.splashSkin;
 		}
 
-		texture = splash;
+		requested = texture = splash;
 		frames = Paths.getSparrowAtlas(texture);
 		if (frames == null)
 		{
@@ -201,7 +202,7 @@ class NoteSplash extends FlxSprite
 			if (note != null && note.noteSplashData.texture != null) loadedTexture = note.noteSplashData.texture;
 			else if (PlayState.SONG != null && PlayState.SONG.splashSkin != null && PlayState.SONG.splashSkin.length > 0) loadedTexture = PlayState.SONG.splashSkin;
 
-			if (texture != loadedTexture) loadSplash(loadedTexture);
+			if (requested != loadedTexture) loadSplash(loadedTexture);
 		}
 
 		setPosition(x, y);

@@ -309,6 +309,7 @@ class Note extends FlxSprite
 			hitsoundDisabled = true;
 			if(ClientPrefs.data.downScroll) flipY = true;
 
+			var before:Float = offsetX;
 			offsetX += width / 2;
 			copyAngle = false;
 
@@ -317,6 +318,7 @@ class Note extends FlxSprite
 			updateHitbox();
 
 			offsetX -= width / 2;
+			if(!PlayState.isPixelStage) { _lastNoteOffX = before - offsetX; _susCentered = true; }
 
 			if (PlayState.isPixelStage)
 				offsetX += 30;
@@ -377,6 +379,7 @@ class Note extends FlxSprite
 	}
 
 	var _lastNoteOffX:Float = 0;
+	var _susCentered:Bool = false;
 	static var _lastValidChecked:String; //optimization
 	public var originalHeight:Float = 6;
 	public var correctionOffset:Float = 0; //dont mess with this
@@ -438,6 +441,15 @@ class Note extends FlxSprite
 			{
 				centerOffsets();
 				centerOrigin();
+			}
+			else if(_susCentered) // a new skin after the note was made: centre the hold for its size, as the constructor did
+			{
+				offsetX += _lastNoteOffX;
+				var noteWidth:Float = width;
+				animation.play(colArray[noteData % colArray.length] + 'holdend');
+				updateHitbox();
+				_lastNoteOffX = (width - noteWidth) / 2;
+				offsetX -= _lastNoteOffX;
 			}
 		}
 

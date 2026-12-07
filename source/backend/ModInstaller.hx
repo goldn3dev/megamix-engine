@@ -94,6 +94,8 @@ class ModInstaller
 			addMissingWeek(BUILDING, mod.name);
 			FileSystem.rename(BUILDING, target);
 			log('${mod.name}: installed');
+			if(mod.kind != PSYCH)
+				log('${mod.name}: WARNING: this is not a Psych Engine port, so there is a high chance it will not work right.\n  If it breaks, look for a Psych Engine port of it instead.');
 			return true;
 		}
 		catch(e:haxe.Exception)

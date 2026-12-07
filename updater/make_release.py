@@ -8,6 +8,7 @@ for files that went away. manifest.json (next to this script) remembers the fold
 commit it after each release. The first release only records the folder and ships the exe.
 """
 import hashlib, json, os, subprocess, sys, zipfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # also under py -I
 
 REPO = 'goldn3dev/fnf-mega-mix-psych'
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -79,12 +80,15 @@ def main():
     if dry:
         return
 
-    subprocess.run(['gh', 'release', 'create', tag, ZIP, '--repo', REPO, '--title', tag, '--notes', notes or tag], check=True)
+    import make_full_zip, make_mods
+    game = make_full_zip.build(os.path.join(HERE, '..', 'export', 'release', 'FNF-Mega-Mix-Psych.zip'), tag, False)
+    subprocess.run(['gh', 'release', 'create', tag, ZIP, game, '--repo', REPO, '--title', tag, '--notes', notes or tag], check=True)
     with open(os.path.join(BIN, 'version.txt'), 'w') as f:
         f.write(tag)  # this install already has it
     with open(MANIFEST, 'w') as f:
         json.dump(new, f, indent=0, sort_keys=True)
-    print('Released. Commit updater/manifest.json.')
+    make_mods.sync(tag, files=new)  # mod downloads always carry the fixes in this release
+    print('Released. Commit updater/manifest.json and updater/catalog.json.')
 
 
 if __name__ == '__main__':

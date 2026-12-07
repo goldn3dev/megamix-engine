@@ -1,0 +1,24 @@
+# Mods offered in the in-game Mod Downloader, one folder name (from mods/) per line.
+# Others stay in the dev copy but are not uploaded. Add a line to offer a new mod.
+animania060
+bikini-horrors
+CAR
+DELTATUNE
+fnf doors
+catfight
+friday_night_dashing_102
+gorefield
+Halloween Mod
+Hypnos Lullaby
+Hypnos Lullaby V2
+Marios Madness
+mid-fight masses
+MCM
+TENNATUNES
+topload
+CHARA
+Vs Sonic
+Vs Tabi Revival V-Slice Port
+Voiid Chronicles
+VS Zardy
+Wii Funkin' - VS Matt

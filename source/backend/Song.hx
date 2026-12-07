@@ -72,6 +72,10 @@ class Song
 			if(Reflect.hasField(songJson, 'player3')) Reflect.deleteField(songJson, 'player3');
 		}
 
+		// Psych Engine 0.6 and older wrote their default skins' names into charts, which point nowhere now
+		if(songJson.arrowSkin == 'NOTE_assets') songJson.arrowSkin = '';
+		if(songJson.splashSkin == 'noteSplashes') songJson.splashSkin = '';
+
 		if(songJson.events == null) songJson.events = [];
 		if(songJson.notes != null) // some charts with an event list still have events among the notes
 		{
@@ -104,7 +108,8 @@ class Song
 			var beats:Null<Float> = cast section.sectionBeats;
 			if (beats == null || Math.isNaN(beats))
 			{
-				section.sectionBeats = 4;
+				var steps:Null<Float> = Reflect.field(section, 'lengthInSteps'); // Psych Engine 0.5 and older
+				section.sectionBeats = (steps != null && steps > 0) ? steps / 4 : 4;
 				if(Reflect.hasField(section, 'lengthInSteps')) Reflect.deleteField(section, 'lengthInSteps');
 			}
 

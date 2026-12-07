@@ -1,0 +1,25 @@
+# Cover art for the mod downloader: mod folder, then the art. Official art from the mod's GameBanana page where it has one
+# (an image URL, optionally #x,y,w,h to crop it), else an image inside the mod. Cropped to fit the card.
+# make_mods.py turns each into updater/covers/<id>.cover.jpg; delete that jpg to redo one.
+animania060	https://images.gamebanana.com/img/ss/mods/6a78e0722a60a.jpg
+bikini-horrors	https://images.gamebanana.com/img/ss/mods/6a2e222f87291.jpg
+CAR	images/stagecurtains.png
+catfight	https://images.gamebanana.com/img/ss/mods/6648fc6256805.jpg
+CHARA	https://images.gamebanana.com/img/ss/mods/661929336dc79.jpg
+DELTATUNE	images/stages/tv-time/parts/refrence.png
+fnf doors	https://images.gamebanana.com/img/ss/mods/68a713bdcd5fd.jpg
+friday_night_dashing_102	https://images.gamebanana.com/img/ss/mods/698fdfa991d55.jpg
+gorefield	https://images.gamebanana.com/img/ss/mods/65f4c8b710067.jpg
+Halloween Mod	https://images.gamebanana.com/img/ss/mods/67115378b213b.jpg
+Hypnos Lullaby	https://images.gamebanana.com/img/ss/mods/617ef08e31ba2.jpg
+Hypnos Lullaby V2	https://images.gamebanana.com/img/ss/mods/6469ef86ba3f3.jpg
+Marios Madness	https://images.gamebanana.com/img/ss/mods/694da928005fe.jpg
+MCM	https://images.gamebanana.com/img/ss/mods/67fadf7548c3b.jpg
+mid-fight masses	images/stages/temple.png
+TENNATUNES	https://images.gamebanana.com/img/ss/mods/689a93495b577.jpg
+topload	images/freeplay/art/time-attack.png
+Voiid Chronicles	https://images.gamebanana.com/img/ss/mods/66b65f694eb1d.jpg#25,215,575,385
+Vs Sonic	https://images.gamebanana.com/img/ss/mods/660ae2ec2933d.jpg
+Vs Tabi Revival V-Slice Port	https://images.gamebanana.com/img/ss/mods/698db08f6b88f.jpg
+VS Zardy	https://images.gamebanana.com/img/ss/mods/612bb513743c5.jpg
+Wii Funkin' - VS Matt	https://images.gamebanana.com/img/ss/mods/67f1a7a030359.jpg

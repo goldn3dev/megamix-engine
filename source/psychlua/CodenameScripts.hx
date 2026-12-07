@@ -315,7 +315,7 @@ class CodenameScripts
 	function bop()
 	{
 		for (char in extraChars.keys())
-			if(game.curBeat % Std.int(Math.max(1, char.danceEveryNumBeats)) == 0 && !char.getAnimationName().startsWith('sing') && !char.stunned) char.dance();
+			if(game.curBeat % Std.int(Math.max(1, char.danceEveryNumBeats)) == 0 && !char.getAnimationName().startsWith('sing') && !char.stunned && game.mayDance(char)) char.dance();
 
 		game.camZoomingMult = 0;
 		var interval:Int = Std.int(Math.max(1, values.get('camZoomingInterval')));
@@ -751,7 +751,8 @@ class CodenameScripts
 		if(own)
 		{
 			char.setPosition(num('x', 0) + char.positionArray[0], num('y', 0) + char.positionArray[1]);
-			if(node.get('flip') == 'true' || node.get('flipX') == 'true') char.flipX = !char.flipX;
+			// Codename makes such a character a player only when its node says flip, whatever its strum line
+			char.flipX = char.originalFlipX != (node.get('flip') == 'true' || node.get('flipX') == 'true');
 			if(node.get('alpha') != null) char.alpha = num('alpha', 1);
 		}
 		var scale:Float = num('scale', 1);
@@ -1111,7 +1112,7 @@ class CodenameInterp extends Interp
 		super();
 		this.owner = owner;
 		this.fileName = fileName;
-		variables.set('trace', CodenameScripts.func(_ -> null));
+		variables.set('trace', CodenameScripts.func(a -> { #if SMOKE_TEST Sys.println('script: ' + a.join(' ')); #end return null; }));
 		variables.set('__pairs', CodenameScripts.func(a -> pairs(a[0], a[1])));
 	}
 

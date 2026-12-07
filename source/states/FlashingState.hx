@@ -27,7 +27,7 @@ class FlashingState extends MusicBeatState
 		var warnText:FlxText = new FlxText(0, 0, FlxG.width,
 			"Hey, watch out!\n
 			This Mod contains some flashing lights!\n
-			Do you wish to disable them?");
+			Do you want to keep them on?");
 		warnText.setFormat(Paths.font("vcr.ttf"), 32, FlxColor.WHITE, CENTER);
 		warnText.screenCenter(Y);
 		texts.add(warnText);
@@ -46,8 +46,49 @@ class FlashingState extends MusicBeatState
 		});
 	}
 
+	// The pack's first-boot note; it can only be closed after INTRO_WAIT seconds
+	static inline var INTRO_WAIT:Float = 8;
+	var introText:FlxText;
+	var introHint:FlxText;
+	var introTime:Float = -1;
+
+	function showIntro()
+	{
+		introText = new FlxText(80, 0, FlxG.width - 160,
+			"Thank you for downloading this modpack! Do NOT expect everything to work perfectly, as most of these songs have gone untested "
+			+ "due to how many there are and how lazy I am, not wanting to play them all start to finish.
+
+"
+			+ "A majority of them should play start to finish, but certain events, effects and mechanics may not work.
+
+"
+			+ "You are more than welcome to push a commit to the GitHub for a community fix, or request a song fix, "
+			+ "but do not expect me to get to them ASAP. I will try my best to make sure every song works as intended <3");
+		introText.setFormat(Paths.font("vcr.ttf"), 24, FlxColor.WHITE, CENTER);
+		introText.screenCenter(Y);
+		introText.y -= 30;
+		add(introText);
+		introHint = new FlxText(0, FlxG.height - 70, FlxG.width, "");
+		introHint.setFormat(Paths.font("vcr.ttf"), 24, FlxColor.WHITE, CENTER);
+		add(introHint);
+		introTime = 0;
+	}
+
 	override function update(elapsed:Float)
 	{
+		if(introTime >= 0) {
+			introTime += elapsed;
+			if(introTime < INTRO_WAIT)
+				introHint.text = 'You can continue in ${Math.ceil(INTRO_WAIT - introTime)}...';
+			else {
+				introHint.text = "Press ENTER to continue";
+				if(controls.ACCEPT) {
+					introTime = -1;
+					FlxG.sound.play(Paths.sound('confirmMenu'));
+					MusicBeatState.switchState(new TitleState());
+				}
+			}
+		}
 		if(leftState) {
 			super.update(elapsed);
 			return;
@@ -63,21 +104,21 @@ class FlashingState extends MusicBeatState
 			FlxTransitionableState.skipNextTransIn = true;
 			FlxTransitionableState.skipNextTransOut = true;
 			if(!back) {
-				ClientPrefs.data.flashing = !isYes;
+				ClientPrefs.data.flashing = isYes;
 				ClientPrefs.saveSettings();
 				FlxG.sound.play(Paths.sound('confirmMenu'));
 				final button = texts.members[isYes ? 1 : 2];
 				FlxFlicker.flicker(button, 1, 0.1, false, true, function(flk:FlxFlicker) {
 					new FlxTimer().start(0.5, function (tmr:FlxTimer) {
 						FlxTween.tween(texts, {alpha: 0}, 0.2, {
-							onComplete: (_) -> MusicBeatState.switchState(new TitleState())
+							onComplete: (_) -> showIntro()
 						});
 					});
 				});
 			} else {
 				FlxG.sound.play(Paths.sound('cancelMenu'));
 				FlxTween.tween(texts, {alpha: 0}, 1, {
-					onComplete: (_) -> MusicBeatState.switchState(new TitleState())
+					onComplete: (_) -> showIntro()
 				});
 			}
 		}

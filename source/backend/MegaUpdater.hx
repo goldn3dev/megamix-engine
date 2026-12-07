@@ -15,7 +15,7 @@ class MegaUpdater
 	public static var latest:String = null; // the release tag, once one newer than this install is found
 	static var zipUrl:String = null;
 
-	static function dir():String return Path.directory(Sys.programPath());
+	public static function dir():String return Path.directory(Sys.programPath());
 
 	public static function installed():String
 		return FileSystem.exists('${dir()}/version.txt') ? File.getContent('${dir()}/version.txt').trim() : '';
@@ -41,52 +41,115 @@ class MegaUpdater
 	}
 
 	public static function download(progress:Float->Void, done:String->Void)
+		fetch(zipUrl, progress, function(bytes:Bytes, error:String)
+		{
+			if(error == null) try error = install(bytes, latest) catch(e:Dynamic) error = '$e';
+			done(error);
+		});
+
+	public static function fetch(url:String, progress:Float->Void, done:(Bytes, String)->Void)
 	{
-		var request:HTTPRequest<Bytes> = new HTTPRequest<Bytes>(zipUrl);
+		var request:HTTPRequest<Bytes> = new HTTPRequest<Bytes>(url);
 		request.userAgent = 'FNFMegaPack-Updater';
 		request.load()
 			.onProgress((got, total) -> progress(total > 0 ? got / total : 0))
-			.onComplete(function(bytes:Bytes)
-			{
-				var error:String = null;
-				try error = install(bytes) catch(e:Dynamic) error = '$e';
-				done(error);
-			})
-			.onError(e -> done('download failed: $e'));
+			.onComplete(bytes -> done(bytes, null))
+			.onError(e -> done(null, 'download failed: $e'));
 	}
 
-	// Returns an error, or null once everything is in place
-	public static function install(bytes:Bytes):String
+	// The mod downloader's list: the "mods" pre-release holds every mod in parts, built with the fixes of release `game`
+	public static inline var MODS_URL:String = 'https://github.com/$REPO/releases/download/mods';
+
+	public static function fetchCatalog(done:(Dynamic, String)->Void)
+	{
+		var request:HTTPRequest<String> = new HTTPRequest<String>('$MODS_URL/catalog.json');
+		request.userAgent = 'FNFMegaPack-Updater';
+		request.load()
+			.onComplete(function(body:String)
+			{
+				var catalog:Dynamic = null;
+				try catalog = haxe.Json.parse(body) catch(e:Dynamic) {}
+				done(catalog, catalog == null || catalog.mods == null ? 'the mod list could not be read' : null);
+			})
+			.onError(e -> done(null, 'The mod list could not be loaded from GitHub.\nCheck your internet connection, or try again in a few minutes.'));
+	}
+
+	// A mod whose download stopped partway still has this file, and gets downloaded again in full
+	static inline var UNFINISHED:String = 'download-unfinished.txt';
+
+	public static function modInstalled(folder:String):Bool
+		return FileSystem.isDirectory('${dir()}/mods/$folder') && !FileSystem.exists('${dir()}/mods/$folder/$UNFINISHED');
+
+	// Downloads and installs a mod's parts one after another; progress runs from 0 to 1 over all of them
+	public static function downloadMod(mod:Dynamic, progress:Float->Void, done:String->Void)
+	{
+		var parts:Array<String> = mod.parts;
+		var folder:String = mod.folder;
+		if(folder == null || folder.contains('/') || folder.contains('\\') || !safe('mods/$folder')) return done('the mod list has a bad folder name: $folder');
+		var marker:String = '${dir()}/mods/$folder/$UNFINISHED';
+		try
+		{
+			FileSystem.createDirectory(Path.directory(marker));
+			File.saveContent(marker, 'The mod downloader was still putting this mod in place.');
+		}
+		catch(e:Dynamic) return done('could not write to the mods folder: $e');
+		function next(i:Int)
+		{
+			if(i >= parts.length)
+			{
+				FileSystem.deleteFile(marker);
+				return done(null);
+			}
+			fetch('$MODS_URL/${parts[i]}', p -> progress((i + p) / parts.length), function(bytes:Bytes, error:String)
+			{
+				if(error == null) try error = install(bytes) catch(e:Dynamic) error = '$e';
+				if(error != null) return done(error);
+				next(i + 1);
+			});
+		}
+		next(0);
+	}
+
+	/**
+	 * Puts a zip's files into the game folder; returns an error, or null once everything is in place.
+	 * With a version it is an update: it records the version, and skips fixes for mods this install doesn't have
+	 * (the mod downloader's copies already carry them).
+	**/
+	public static function install(bytes:Bytes, ?version:String):String
 	{
 		var root:String = dir();
 		var entries = haxe.zip.Reader.readZip(new haxe.io.BytesInput(bytes));
-		var files:Array<{name:String, data:Bytes}> = [];
+		for (entry in entries)
+			if(!safe(entry.fileName.split('\\').join('/'))) return 'unsafe path in the download: ${entry.fileName}';
+
+		inline function wanted(name:String):Bool
+		{
+			var parts:Array<String> = name.split('/');
+			return version == null || parts.length < 3 || parts[0] != 'mods' || FileSystem.isDirectory('$root/mods/${parts[1]}');
+		}
+
+		var old:Array<String> = [];
 		for (entry in entries)
 		{
 			var name:String = entry.fileName.split('\\').join('/');
 			if(name.endsWith('/')) continue;
-			if(!safe(name)) return 'unsafe path in the update: $name';
-			files.push({name: name, data: haxe.zip.Reader.unzip(entry)});
-		}
-
-		var old:Array<String> = [];
-		for (file in files)
-		{
-			if(file.name == 'deleted.txt')
+			if(name == 'deleted.txt')
 			{
-				for (line in file.data.toString().split('\n'))
+				for (line in haxe.zip.Reader.unzip(entry).toString().split('\n'))
 				{
 					var name:String = line.trim();
 					if(name.length > 0 && safe(name) && FileSystem.exists('$root/$name') && !FileSystem.isDirectory('$root/$name')) put('$root/$name', null, old);
 				}
 				continue;
 			}
-			var path:String = '$root/${file.name}';
+			if(!wanted(name)) continue;
+			var path:String = '$root/$name';
 			FileSystem.createDirectory(Path.directory(path));
-			put(path, file.data, old);
+			put(path, haxe.zip.Reader.unzip(entry), old); // one file at a time: a mod part can be hundreds of MB
+			entry.data = null;
 		}
 		if(old.length > 0) File.saveContent('$root/update-cleanup.txt', old.join('\n'));
-		File.saveContent('$root/version.txt', latest);
+		if(version != null) File.saveContent('$root/version.txt', version);
 		return null;
 	}
 

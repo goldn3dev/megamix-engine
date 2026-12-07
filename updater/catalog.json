@@ -1,0 +1,303 @@
+{
+ "game": "v1.1.0",
+ "mods": [
+  {
+   "folder": "animania060",
+   "title": "Animania",
+   "by": "KerSive, d4rkwinged and G",
+   "size": 560343726,
+   "hash": "aae573c7ea0931bdc8d1279729e7738c7a904b97",
+   "cover": "animania060.cover.jpg",
+   "parts": [
+    "animania060.1.zip",
+    "animania060.2.zip"
+   ],
+   "download": 552570897
+  },
+  {
+   "folder": "bikini-horrors",
+   "title": "Bikini Horrors",
+   "by": "SPONGEPHANES and team",
+   "size": 2977156870,
+   "hash": "5aa17e6545b4949c5168b86e689e5ab089f0daeb",
+   "cover": "bikini-horrors.cover.jpg",
+   "parts": [
+    "bikini-horrors.1.zip",
+    "bikini-horrors.2.zip",
+    "bikini-horrors.3.zip",
+    "bikini-horrors.4.zip",
+    "bikini-horrors.5.zip",
+    "bikini-horrors.6.zip",
+    "bikini-horrors.7.zip",
+    "bikini-horrors.8.zip"
+   ],
+   "download": 2968631442
+  },
+  {
+   "folder": "CAR",
+   "title": "CAR",
+   "by": "",
+   "size": 187367856,
+   "hash": "66bf24376a934f04b63e63e760c71bcda9a4a6a1",
+   "cover": "CAR.cover.jpg",
+   "parts": [
+    "CAR.1.zip"
+   ],
+   "download": 180185766
+  },
+  {
+   "folder": "catfight",
+   "title": "FNF Rivals: Catfight",
+   "by": "The FNF Rivals team",
+   "size": 131967347,
+   "hash": "ceea849ee0019d7414e3c6553284c93744c27414",
+   "cover": "catfight.cover.jpg",
+   "parts": [
+    "catfight.1.zip"
+   ],
+   "download": 131046840
+  },
+  {
+   "folder": "CHARA",
+   "title": "Vs Chara",
+   "by": "SnowTheFox and team",
+   "size": 67688713,
+   "hash": "c255e59966c50e6e6f9c9480e23c72230560859b",
+   "cover": "CHARA.cover.jpg",
+   "parts": [
+    "CHARA.1.zip"
+   ],
+   "download": 66749942
+  },
+  {
+   "folder": "DELTATUNE",
+   "title": "DeltaTune",
+   "by": "The DeltaTune team",
+   "size": 191080622,
+   "hash": "79e454bab9657b510d05b5dc269a9755f4894498",
+   "cover": "DELTATUNE.cover.jpg",
+   "parts": [
+    "DELTATUNE.1.zip"
+   ],
+   "download": 190707634
+  },
+  {
+   "folder": "fnf doors",
+   "title": "FNF Doors",
+   "by": "Yosibu, Leetram and team",
+   "size": 1383281030,
+   "hash": "e9a824bd3d4d4a5df3b891c75b7672b273dbd6cd",
+   "cover": "fnf-doors.cover.jpg",
+   "parts": [
+    "fnf-doors.1.zip",
+    "fnf-doors.2.zip",
+    "fnf-doors.3.zip",
+    "fnf-doors.4.zip"
+   ],
+   "download": 1352466419
+  },
+  {
+   "folder": "friday_night_dashing_102",
+   "title": "Friday Night Dashing",
+   "by": "The Friday Night Dashing team",
+   "size": 478113432,
+   "hash": "598481338d389872597215a209ce464128fdeb1e",
+   "cover": "friday-night-dashing-102.cover.jpg",
+   "parts": [
+    "friday-night-dashing-102.1.zip",
+    "friday-night-dashing-102.2.zip"
+   ],
+   "download": 474905755
+  },
+  {
+   "folder": "gorefield",
+   "title": "Gorefield V2",
+   "by": "Jloor, Zero Artist and BitfoxOriginal",
+   "size": 1078600917,
+   "hash": "3bef0669a543d096d404613771861a4170dd90d3",
+   "cover": "gorefield.cover.jpg",
+   "parts": [
+    "gorefield.1.zip",
+    "gorefield.2.zip",
+    "gorefield.3.zip"
+   ],
+   "download": 1076057135
+  },
+  {
+   "folder": "Halloween Mod",
+   "title": "Halloween Mod",
+   "by": "Rozebud",
+   "size": 74402417,
+   "hash": "b37eb63a003fca6de57ee39f50fbd503135150f9",
+   "cover": "Halloween-Mod.cover.jpg",
+   "parts": [
+    "Halloween-Mod.1.zip"
+   ],
+   "download": 73953663
+  },
+  {
+   "folder": "Hypnos Lullaby",
+   "title": "Hypno's Lullaby",
+   "by": "The Hypno's Lullaby team",
+   "size": 690843773,
+   "hash": "33d382ab0aa5c35e49ac063b15808093d27db24b",
+   "cover": "Hypnos-Lullaby.cover.jpg",
+   "parts": [
+    "Hypnos-Lullaby.1.zip",
+    "Hypnos-Lullaby.2.zip"
+   ],
+   "download": 686809188
+  },
+  {
+   "folder": "Hypnos Lullaby V2",
+   "title": "Hypno's Lullaby V2",
+   "by": "Psych port by Drawoon_",
+   "size": 652914374,
+   "hash": "c737e9ec0e2a0afb1e122bb6eaf62f49a121692b",
+   "cover": "Hypnos-Lullaby-V2.cover.jpg",
+   "parts": [
+    "Hypnos-Lullaby-V2.1.zip",
+    "Hypnos-Lullaby-V2.2.zip"
+   ],
+   "download": 649156417
+  },
+  {
+   "folder": "Marios Madness",
+   "title": "Mario's Madness",
+   "by": "Marco Antonio and team",
+   "size": 2009039640,
+   "hash": "86bfdc4f3fe132929b3ef14105b3a618f5a34d3d",
+   "cover": "Marios-Madness.cover.jpg",
+   "parts": [
+    "Marios-Madness.1.zip",
+    "Marios-Madness.2.zip",
+    "Marios-Madness.3.zip",
+    "Marios-Madness.4.zip",
+    "Marios-Madness.5.zip",
+    "Marios-Madness.6.zip"
+   ],
+   "download": 1989195720
+  },
+  {
+   "folder": "MCM",
+   "title": "Mistful Crimson Morning",
+   "by": "Stonesteve and VanillaaVani",
+   "size": 816351419,
+   "hash": "8850b6e8ebfe4904b428f7a16cfd41acace0622c",
+   "cover": "MCM.cover.jpg",
+   "parts": [
+    "MCM.1.zip",
+    "MCM.2.zip",
+    "MCM.3.zip"
+   ],
+   "download": 813677336
+  },
+  {
+   "folder": "mid-fight masses",
+   "title": "Mid-Fight Masses",
+   "by": "kuroao-anomal and team",
+   "size": 45574387,
+   "hash": "88381b2573cf5f7334bf4a387e8e4e365d24739a",
+   "cover": "mid-fight-masses.cover.jpg",
+   "parts": [
+    "mid-fight-masses.1.zip"
+   ],
+   "download": 45163035
+  },
+  {
+   "folder": "TENNATUNES",
+   "title": "TENNATUNES",
+   "by": "MiracleWeaver and Vibreee",
+   "size": 125792438,
+   "hash": "66c562ff365b4c856aaa298192206b3b01ba5ee0",
+   "cover": "TENNATUNES.cover.jpg",
+   "parts": [
+    "TENNATUNES.1.zip"
+   ],
+   "download": 125511664
+  },
+  {
+   "folder": "topload",
+   "title": "Topload",
+   "by": "",
+   "size": 172258765,
+   "hash": "718349f98d3d3405adad50df4ec8b99dd348af1d",
+   "cover": "topload.cover.jpg",
+   "parts": [
+    "topload.1.zip"
+   ],
+   "download": 171093320
+  },
+  {
+   "folder": "Voiid Chronicles",
+   "title": "Voiid Chronicles",
+   "by": "LordVoiid and team",
+   "size": 571401213,
+   "hash": "2f07da080bcf4781739d30eaddc20cb6e5f51692",
+   "cover": "Voiid-Chronicles.cover.jpg",
+   "parts": [
+    "Voiid-Chronicles.1.zip",
+    "Voiid-Chronicles.2.zip"
+   ],
+   "download": 568535922
+  },
+  {
+   "folder": "Vs Sonic",
+   "title": "Vs Sonic.exe",
+   "by": "RightBurstUltra, Treno and team",
+   "size": 3751158979,
+   "hash": "4063251333c287cdf08d7bab3af5548d031788da",
+   "cover": "Vs-Sonic.cover.jpg",
+   "parts": [
+    "Vs-Sonic.1.zip",
+    "Vs-Sonic.2.zip",
+    "Vs-Sonic.3.zip",
+    "Vs-Sonic.4.zip",
+    "Vs-Sonic.5.zip",
+    "Vs-Sonic.6.zip",
+    "Vs-Sonic.7.zip",
+    "Vs-Sonic.8.zip",
+    "Vs-Sonic.9.zip",
+    "Vs-Sonic.10.zip"
+   ],
+   "download": 3465978171
+  },
+  {
+   "folder": "Vs Tabi Revival V-Slice Port",
+   "title": "Vs Tabi Revival",
+   "by": "Port by SangMareZG",
+   "size": 262790232,
+   "hash": "cc5946afa7c2c08f94d3eb33bbf6b6b86bca1837",
+   "cover": "Vs-Tabi-Revival-V-Slice-Port.cover.jpg",
+   "parts": [
+    "Vs-Tabi-Revival-V-Slice-Port.1.zip"
+   ],
+   "download": 262253347
+  },
+  {
+   "folder": "VS Zardy",
+   "title": "VS Zardy",
+   "by": "SwankyBox, Rozebud and KadeDev",
+   "size": 110091946,
+   "hash": "bc3e5e6ba42525feb552b295418b11dbbd0ec0b0",
+   "cover": "VS-Zardy.cover.jpg",
+   "parts": [
+    "VS-Zardy.1.zip"
+   ],
+   "download": 108920980
+  },
+  {
+   "folder": "Wii Funkin' - VS Matt",
+   "title": "Wii Funkin' (VS Matt V2)",
+   "by": "TheOnlyVolume and team",
+   "size": 777876215,
+   "hash": "1e0b26da92dd3a4e8c5915146fbeb3d4e6f72330",
+   "cover": "Wii-Funkin-VS-Matt.cover.jpg",
+   "parts": [
+    "Wii-Funkin-VS-Matt.1.zip",
+    "Wii-Funkin-VS-Matt.2.zip"
+   ],
+   "download": 764697795
+  }
+ ]
+}

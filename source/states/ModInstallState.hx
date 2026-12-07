@@ -59,6 +59,7 @@ class ModInstallState extends MusicBeatState
 			working = true;
 			var paths:Array<String> = pending;
 			pending = [];
+			log('Heads up: a mod you add yourself has a high chance of not working unless it is a Psych Engine port.\nThe mods from Mod Downloader on the main menu are the tested ones.\n');
 			log('Installing, this can take a minute...');
 			Thread.create(function()
 			{

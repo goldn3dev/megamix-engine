@@ -582,6 +582,27 @@ class CustomInterp extends crowplexus.hscript.Interp
 		return result;
 	}
 
+	// Classes moved into packages in Psych Engine 0.7 ("import PlayState;"), found the way Lua finds them
+	override public function getOrImportClass(name:String):Dynamic
+	{
+		var found:Dynamic = super.getOrImportClass(name);
+		return found != null ? found : LuaUtils.resolveClass(name);
+	}
+
+	// Settings were fields of ClientPrefs itself until Psych Engine 0.7 (ClientPrefs.downScroll, now ClientPrefs.data.downScroll)
+	override function get(o:Dynamic, f:String):Dynamic
+		return (o == ClientPrefs && LuaUtils.oldPrefName('ClientPrefs', f) != f) ? Reflect.getProperty(ClientPrefs.data, f) : super.get(o, f);
+
+	override function set(o:Dynamic, f:String, v:Dynamic):Dynamic
+	{
+		if(o == ClientPrefs && LuaUtils.oldPrefName('ClientPrefs', f) != f)
+		{
+			Reflect.setProperty(ClientPrefs.data, f, v);
+			return v;
+		}
+		return super.set(o, f, v);
+	}
+
 	override function fcall(o:Dynamic, funcToRun:String, args:Array<Dynamic>):Dynamic {
 		if(o == null) return null; // from x?.call()
 		for (_using in usings) {
@@ -620,6 +641,14 @@ class CustomInterp extends crowplexus.hscript.Interp
 			var v = Reflect.getProperty(parentInstance, id);
 			return v;
 		}
+
+		// Psych Engine 0.6 ran every Lua script's runHaxeCode in one shared interpreter, so scripts used each other's variables
+		#if LUA_ALLOWED
+		if(PlayState.instance != null)
+			@:privateAccess for (script in PlayState.instance.luaArray)
+				if(script.hscript != null && script.hscript.interp != this && script.hscript.interp.variables.exists(id))
+					return script.hscript.interp.variables.get(id);
+		#end
 
 		error(EUnknownVariable(id));
 

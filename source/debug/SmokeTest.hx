@@ -40,7 +40,7 @@ class SmokeTest
 		if(args[0] == '--update-test') // installs a local update.zip the way a downloaded one is
 		{
 			backend.MegaUpdater.latest = 'test';
-			write('update.log', '' + backend.MegaUpdater.install(sys.io.File.getBytes(args[1])));
+			write('update.log', '' + backend.MegaUpdater.install(sys.io.File.getBytes(args[1]), 'test'));
 			Sys.exit(0);
 		}
 		if(args[0] != '--install') return;
@@ -56,6 +56,11 @@ class SmokeTest
 		if(args[1] != null) index = Std.parseInt(args[1]);
 		only = args[2];
 		if(Sys.getEnv('SMOKE_HIDE') != null) FlxG.stage.window.x = -4000;
+		if(Sys.getEnv('SMOKE_SIZE') != null) // e.g. 1920x1080: a bigger window, as players have
+		{
+			var size:Array<Int> = Sys.getEnv('SMOKE_SIZE').split('x').map(Std.parseInt);
+			FlxG.stage.window.resize(size[0], size[1]);
+		}
 		
 		FlxG.signals.postUpdate.add(update);
 	}
@@ -65,6 +70,12 @@ class SmokeTest
 		FlxG.autoPause = false;
 		FlxG.sound.muted = true;
 		elapsed += FlxG.elapsed;
+		if(Sys.getEnv('SMOKE_DOWNLOADER') != null) // a screenshot of the mod downloader once its covers are in
+		{
+			if(elapsed > 1 && !running) { running = true; MusicBeatState.switchState(new states.ModDownloaderState()); }
+			if(elapsed > 15) { save('downloader'); Sys.exit(0); }
+			return;
+		}
 		if(queue == null)
 		{
 			if(elapsed < 1) return;
@@ -131,7 +142,7 @@ class SmokeTest
 			var window = FlxG.stage.window;
 			var state:String = 'WINDOW ${window.width}x${window.height} "${window.title}"' + (window.x != windowX || window.y != windowY ? ' moved' : '') + (window.opacity < 1 ? ' see-through' : '');
 			if(state != windowState) note(windowState = state);
-			if(inSong >= SHOTS[shot])
+			if(inSong > 0 && Conductor.songPosition / 1000 >= SHOTS[shot]) // song time, so shots land on the moment asked for
 			{
 				for (char in [game.boyfriend, game.dad, game.gf])
 					if(char != null && char.missingCharacter) note('MISSING CHARACTER ' + char.curCharacter);

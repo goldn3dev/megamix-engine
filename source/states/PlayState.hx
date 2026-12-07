@@ -1344,16 +1344,17 @@ class PlayState extends MusicBeatState
 		}
 	}
 
+	var scoreTxtBase:Float = 1;
 	public function doScoreBop():Void {
 		if(!ClientPrefs.data.scoreZoom)
 			return;
 
 		if(scoreTxtTween != null)
 			scoreTxtTween.cancel();
+		else scoreTxtBase = scoreTxt.scale.x; // scripts can shrink the text; bop around their size
 
-		scoreTxt.scale.x = 1.075;
-		scoreTxt.scale.y = 1.075;
-		scoreTxtTween = FlxTween.tween(scoreTxt.scale, {x: 1, y: 1}, 0.2, {
+		scoreTxt.scale.x = scoreTxt.scale.y = scoreTxtBase * 1.075;
+		scoreTxtTween = FlxTween.tween(scoreTxt.scale, {x: scoreTxtBase, y: scoreTxtBase}, 0.2, {
 			onComplete: function(twn:FlxTween) {
 				scoreTxtTween = null;
 			}
@@ -1769,6 +1770,7 @@ class PlayState extends MusicBeatState
 			}
 			FlxTimer.globalManager.forEach(function(tmr:FlxTimer) if(!tmr.finished) tmr.active = true);
 			FlxTween.globalManager.forEach(function(twn:FlxTween) if(!twn.finished) twn.active = true);
+			pauseVideos(false);
 
 			paused = false;
 			callOnScripts('onResume');
@@ -2086,6 +2088,36 @@ class PlayState extends MusicBeatState
 		return health;
 	}
 
+	// Videos that scripts play mid-song (any kind: they all run on hxvlc's Video) keep going under the pause menu by themselves
+	var pausedVideos:Array<Dynamic> = [];
+	function pauseVideos(pause:Bool)
+	{
+		#if VIDEOS_ALLOWED
+		if(!pause)
+		{
+			for (video in pausedVideos) video.resume();
+			pausedVideos = [];
+			return;
+		}
+		function walk(parent:openfl.display.DisplayObjectContainer)
+			for (i in 0...parent.numChildren)
+			{
+				var child = parent.getChildAt(i);
+				if(Std.isOfType(child, hxvlc.openfl.Video))
+				{
+					var video:hxvlc.openfl.Video = cast child;
+					if(video.isPlaying)
+					{
+						video.pause();
+						pausedVideos.push(video);
+					}
+				}
+				else if(Std.isOfType(child, openfl.display.DisplayObjectContainer)) walk(cast child);
+			}
+		walk(FlxG.stage);
+		#end
+	}
+
 	function openPauseMenu()
 	{
 		FlxG.camera.followLerp = 0;
@@ -2107,6 +2139,7 @@ class PlayState extends MusicBeatState
 					note.resetAnim = 0;
 				}
 		}
+		pauseVideos(true);
 		openSubState(new PauseSubState());
 
 		#if DISCORD_ALLOWED
@@ -3432,12 +3465,23 @@ class PlayState extends MusicBeatState
 
 	public function characterBopper(beat:Int):Void
 	{
-		if (gf != null && beat % Math.round(gfSpeed * gf.danceEveryNumBeats) == 0 && !gf.getAnimationName().startsWith('sing') && !gf.stunned)
+		if (gf != null && beat % Math.round(gfSpeed * gf.danceEveryNumBeats) == 0 && !gf.getAnimationName().startsWith('sing') && !gf.stunned && mayDance(gf))
 			gf.dance();
-		if (boyfriend != null && beat % boyfriend.danceEveryNumBeats == 0 && !boyfriend.getAnimationName().startsWith('sing') && !boyfriend.stunned)
+		if (boyfriend != null && beat % boyfriend.danceEveryNumBeats == 0 && !boyfriend.getAnimationName().startsWith('sing') && !boyfriend.stunned && mayDance(boyfriend))
 			boyfriend.dance();
-		if (dad != null && beat % dad.danceEveryNumBeats == 0 && !dad.getAnimationName().startsWith('sing') && !dad.stunned)
+		if (dad != null && beat % dad.danceEveryNumBeats == 0 && !dad.getAnimationName().startsWith('sing') && !dad.stunned && mayDance(dad))
 			dad.dance();
+	}
+
+	// Codename lets an animation a script played finish before the beat's dance (Isaac walking in steamunlocked)
+	public function mayDance(char:Character):Bool
+	{
+		#if HSCRIPT_ALLOWED
+		var anim:String = char.getAnimationName();
+		return codename == null || char.isAnimationFinished() || anim.startsWith('idle') || anim.startsWith('dance');
+		#else
+		return true;
+		#end
 	}
 
 	public function playerDance():Void

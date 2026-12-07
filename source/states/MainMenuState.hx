@@ -28,6 +28,7 @@ class MainMenuState extends MusicBeatState
 		'story_mode',
 		'freeplay',
 		#if MODS_ALLOWED 'mods', #end
+		#if sys 'downloads', #end
 		'credits'
 	];
 
@@ -128,6 +129,13 @@ class MainMenuState extends MusicBeatState
 
 	function createMenuItem(name:String, x:Float, y:Float):FlxSprite
 	{
+		if(name == 'downloads') // no menu art for it, so it is written out
+		{
+			var label:Alphabet = new Alphabet(x, y + 40, 'Download Mods', true);
+			label.scrollFactor.set();
+			menuItems.add(label);
+			return label;
+		}
 		var menuItem:FlxSprite = new FlxSprite(x, y);
 		menuItem.frames = Paths.getSparrowAtlas('mainmenu/menu_$name');
 		menuItem.animation.addByPrefix('idle', '$name idle', 24, true);
@@ -150,6 +158,17 @@ class MainMenuState extends MusicBeatState
 			FlxG.sound.music.volume = Math.min(FlxG.sound.music.volume + 0.5 * elapsed, 0.8);
 
 		#if sys
+		// a fresh install comes without mods: pick some first
+		if (!selectedSomethin && FlxG.save.data.megaModsPicked != true)
+		{
+			FlxG.save.data.megaModsPicked = true;
+			if (Mods.getModDirectories().length == 0)
+			{
+				selectedSomethin = true;
+				MusicBeatState.switchState(new ModDownloaderState(true));
+			}
+		}
+
 		if (showOutdatedWarning && !selectedSomethin && subState == null && backend.MegaUpdater.latest != null) {
 			persistentUpdate = false;
 			showOutdatedWarning = false;
@@ -311,6 +330,11 @@ class MainMenuState extends MusicBeatState
 							MusicBeatState.switchState(new ModsMenuState());
 						#end
 
+						#if sys
+						case 'downloads':
+							MusicBeatState.switchState(new ModDownloaderState());
+						#end
+
 						#if ACHIEVEMENTS_ALLOWED
 						case 'achievements':
 							MusicBeatState.switchState(new AchievementsMenuState());
@@ -367,6 +391,7 @@ class MainMenuState extends MusicBeatState
 
 		for (item in menuItems)
 		{
+			if (Std.isOfType(item, Alphabet)) { item.alpha = 0.6; continue; } // written-out item: no animations
 			item.animation.play('idle');
 			item.centerOffsets();
 		}
@@ -380,6 +405,12 @@ class MainMenuState extends MusicBeatState
 				selectedItem = leftItem;
 			case RIGHT:
 				selectedItem = rightItem;
+		}
+		if (Std.isOfType(selectedItem, Alphabet))
+		{
+			selectedItem.alpha = 1;
+			camFollow.y = selectedItem.getMidpoint().y;
+			return;
 		}
 		selectedItem.animation.play('selected');
 		selectedItem.centerOffsets();
