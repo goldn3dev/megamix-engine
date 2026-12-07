@@ -204,6 +204,15 @@ class FlxGame extends Sprite
 	 */
 	var _nextState:NextState;
 
+	/** What cne-flixel calls it, which mods' global scripts replace states with. **/
+	var _requestedState(get, set):NextState;
+
+	function get__requestedState():NextState
+		return _nextState;
+
+	function set__requestedState(value:NextState):NextState
+		return _nextState = value;
+
 	/**
 	 * A flag for keeping track of whether a game reset was requested or not.
 	 */
@@ -294,6 +303,26 @@ class FlxGame extends Sprite
 		_initialState = (initialState == null) ? FlxState.new : initialState.toNextState();
 
 		addEventListener(Event.ADDED_TO_STAGE, create);
+	}
+
+	/** cne-flixel **/
+	public function addShader(shader:flixel.system.FlxAssets.FlxShader):openfl.filters.ShaderFilter
+	{
+		var filter = new openfl.filters.ShaderFilter(shader);
+		if (_filters == null)
+			_filters = [];
+		_filters.push(filter);
+		return filter;
+	}
+
+	/** cne-flixel **/
+	public function removeShader(shader:flixel.system.FlxAssets.FlxShader):Bool
+	{
+		if (_filters != null)
+			for (f in _filters)
+				if ((f is openfl.filters.ShaderFilter) && (cast f:openfl.filters.ShaderFilter).shader == shader)
+					return _filters.remove(f);
+		return false;
 	}
 
 	/**
@@ -542,33 +571,53 @@ class FlxGame extends Sprite
 				}
 			}
 
-			if (FlxG.fixedTimestep)
-			{
-				_accumulator += _elapsedMS;
-				_accumulator = (_accumulator > _maxAccumulation) ? _maxAccumulation : _accumulator;
-
-				while (_accumulator >= _stepMS)
-				{
-					step();
-					_accumulator -= _stepMS;
-				}
-			}
+			if (onError == null)
+				stepAndDraw();
 			else
 			{
-				step();
+				try
+					stepAndDraw()
+				catch (e:haxe.Exception)
+				{
+					if (onError == null) // since then
+						throw e;
+					onError(e);
+				}
 			}
-
-			#if FLX_DEBUG
-			FlxBasic.visibleCount = 0;
-			#end
-
-			draw();
 
 			#if FLX_DEBUG
 			debugger.stats.visibleObjects(FlxBasic.visibleCount);
 			debugger.update();
 			#end
 		}
+	}
+
+	/** Gets the errors of the game loop, which end the game if it's null. **/
+	public var onError:haxe.Exception->Void;
+
+	function stepAndDraw():Void
+	{
+		if (FlxG.fixedTimestep)
+		{
+			_accumulator += _elapsedMS;
+			_accumulator = (_accumulator > _maxAccumulation) ? _maxAccumulation : _accumulator;
+
+			while (_accumulator >= _stepMS)
+			{
+				step();
+				_accumulator -= _stepMS;
+			}
+		}
+		else
+		{
+			step();
+		}
+
+		#if FLX_DEBUG
+		FlxBasic.visibleCount = 0;
+		#end
+
+		draw();
 	}
 
 	/**

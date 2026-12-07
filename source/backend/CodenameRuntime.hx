@@ -70,6 +70,8 @@ class CodenameRuntime
 		undo = [];
 		keep();
 		FlxG.codename = true;
+		FlxG.game.onError = failed;
+		undo.push(() -> FlxG.game.onError = null);
 
 		ModsFolder.modsPath = './mods/';
 		funkin.backend.system.Main.loadGameSettings(mod);
@@ -112,6 +114,26 @@ class CodenameRuntime
 		Mods.loadTopMod();
 		FlxG.sound.playMusic(Paths.music('freakyMenu'), 0.7);
 		return back();
+	}
+
+	/** An error that a mod's scripts and files caused goes back to Psych, rather than out of the game. **/
+	static function failed(e:haxe.Exception)
+	{
+		FlxG.game.onError = null;
+		trace(e.details());
+
+		// the state may be half made
+		try FlxG.state.destroy() catch(e:haxe.Exception) trace(e.message);
+		FlxG.game._state = new FlxState();
+		FlxG.game._nextState = new CodenameSwitchState(null);
+
+		#if SMOKE_TEST
+		debug.SmokeTest.codenameError(e.message);
+		#else
+		Application.current.window.alert('$mod had an error, so it was closed:
+
+${e.details()}', 'Codename Engine mod');
+		#end
 	}
 
 	/** Neither engine can use what the other has loaded: Codename resets the whole cache of graphics. **/

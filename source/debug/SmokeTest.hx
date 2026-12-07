@@ -48,6 +48,17 @@ class SmokeTest
 			write('update.log', '' + backend.MegaUpdater.install(sys.io.File.getBytes(args[1]), 'test'));
 			Sys.exit(0);
 		}
+		if(args[0] == '--convert') // a Codename mod to a Psych one, as the installer did before the Codename runtime
+		{
+			backend.ModConverter.codename(args[1], args[2], line -> write('install.log', line));
+			Sys.exit(0);
+		}
+		if(args[0] == '--detect') // which engine the mods in a folder are for
+		{
+			for (mod in FileSystem.readDirectory(args[1]))
+				if(FileSystem.isDirectory('${args[1]}/$mod')) write(args[2], '$mod	${backend.ModRuntime.detect('${args[1]}/$mod')}');
+			Sys.exit(0);
+		}
 		if(args[0] != '--install') return;
 		for (path in args.slice(1)) ModInstaller.install(path, line -> write('install.log', line));
 		Sys.exit(0);
@@ -76,6 +87,23 @@ class SmokeTest
 		FlxG.autoPause = false;
 		FlxG.sound.muted = true;
 		elapsed += FlxG.elapsed;
+		#if CODENAME_ALLOWED
+		if(Sys.getEnv('SMOKE_UI') != null) // mods/<mod> or freeplay/<search>: that menu, ENTER, then F10
+		{
+			while(codenameKeys.length > 0) @:privateAccess FlxG.keys.getKey(codenameKeys.pop()).release();
+			var ui:Array<String> = Sys.getEnv('SMOKE_UI').split('/');
+			if(elapsed > 1 && !running) { running = true; MusicBeatState.switchState(ui[0] == 'mods' ? new states.ModsMenuState(ui[1]) : new states.FreeplayState()); }
+			else if(elapsed > 4 && shot == 0)
+			{
+				shot = 1;
+				if(ui[0] == 'freeplay') @:privateAccess { var f = (cast FlxG.state:states.FreeplayState); f.search.text = ui[1]; f.refreshList(true); }
+			}
+			else if(elapsed > 6 && shot == 1) { shot = 2; save('ui_menu'); pressKey(ENTER); }
+			else if(elapsed > 18 && shot == 2) { shot = 3; save('ui_playing'); write('$out/smoke.log', 'PLAYING	${backend.CodenameRuntime.mod}	${Type.getClassName(Type.getClass(FlxG.state))}'); pressKey(F10); }
+			else if(elapsed > 22) { save('ui_back'); write('$out/smoke.log', 'BACK	${backend.CodenameRuntime.mod}	${Type.getClassName(Type.getClass(FlxG.state))}'); Sys.exit(0); }
+			return;
+		}
+		#end
 		if(Sys.getEnv('SMOKE_FREEPLAY') != null) // screenshots of freeplay: every song, one mod, a search
 		{
 			if(elapsed > 1 && !running) { running = true; MusicBeatState.switchState(new states.FreeplayState()); }
@@ -224,34 +252,95 @@ class SmokeTest
 			return;
 		}
 
-		@:privateAccess if(FlxG.keys.pressed.ENTER && !FlxG.keys.justPressed.ENTER) FlxG.keys.getKey(flixel.input.keyboard.FlxKey.ENTER).release();
+		while(codenameKeys.length > 0) @:privateAccess FlxG.keys.getKey(codenameKeys.pop()).release();
 		var result:String = null;
 		var game = funkin.game.PlayState.instance;
-		if(FlxG.state == game && game != null && game.startTimer != null)
+		if(backend.CodenameRuntime.mod == null)
 		{
-			for (line in game.strumLines) line.cpu = true;
-			if(funkin.backend.system.Conductor.songPosition / 1000 >= SHOTS[shot])
+			if(elapsed > 3) result = 'BACK'; // by itself, as when a song ends
+		}
+		else if(ending != null)
+		{
+			if(elapsed < 4) return;
+			save('codename_${codenameStep}_${item.join("_")}_$ending');
+			elapsed = 0;
+			if(ending == 'dead') result = 'OK';
+			else
+			{
+				ending = 'dead';
+				game.closeSubState();
+				game.gameOver();
+			}
+		}
+		else if(FlxG.state == game && game != null && game.startTimer != null)
+		{
+			for (line in game.strumLines) line.cpu = Sys.getEnv('SMOKE_KEYS') == null || line.data.type != PLAYER;
+			if(Sys.getEnv('SMOKE_KEYS') != null) pressNotes(game);
+			if(shot < SHOTS.length && funkin.backend.system.Conductor.songPosition / 1000 >= SHOTS[shot])
 			{
 				save('codename_${codenameStep}_${item.join("_")}_$shot');
-				if(++shot >= SHOTS.length) result = 'OK';
+				write('$out/smoke.log', 'CODENAME SCORE	${game.songScore} misses ${game.misses} accuracy ${game.accuracy} health ${game.health}');
+				if(++shot >= SHOTS.length)
+				{
+					if(Sys.getEnv('SMOKE_END') == null) result = 'OK';
+					else if(Sys.getEnv('SMOKE_END') != 'song') // which is to play to the end of it
+					{
+						elapsed = 0;
+						ending = 'paused';
+						game.pauseGame();
+					}
+				}
 			}
 		}
 		else if(item[1] == null && elapsed > SHOTS[shot])
 		{
 			save('codename_${codenameStep}_${item.join("_")}_$shot');
 			write('$out/smoke.log', 'CODENAME STATE	${Type.getClassName(Type.getClass(FlxG.state))}');
-			@:privateAccess FlxG.keys.getKey(flixel.input.keyboard.FlxKey.ENTER).press(); // on through the menus
+			var walk:String = Sys.getEnv('SMOKE_WALK'); // the key to press after each shot, such as DOWN,ENTER; ENTER to go on through the menus
+			pressKey(walk == null || walk.split(',')[shot] == null ? ENTER : flixel.input.keyboard.FlxKey.fromString(walk.split(',')[shot]));
 			if(++shot >= SHOTS.length) result = 'OK';
 		}
 		if(result == null && elapsed > SHOTS[SHOTS.length - 1] + 60) result = 'STUCK in ${Type.getClassName(Type.getClass(FlxG.state))}';
 		if(result == null) return;
 
-		write('$out/smoke.log', 'CODENAME $result	${codename[0]}	fps ${Main.fpsVar.currentFPS}' + (game == null ? '' : '	${game.curStage} ${[for (line in game.strumLines) [for (char in line.characters) char.curCharacter]]} score ${game.songScore} misses ${game.misses} scripts ${game.scripts.scripts.length}'));
+		write('$out/smoke.log', 'CODENAME $result	${codename[0]}	fps ${Main.fpsVar.currentFPS}' + (game == null || backend.CodenameRuntime.mod == null ? '' : '	${game.curStage} ${[for (line in game.strumLines) [for (char in line.characters) char.curCharacter]]} score ${game.songScore} misses ${game.misses} scripts ${game.scripts.scripts.length}'));
 		codename.shift();
 		codenameStep++;
 		running = false;
+		ending = null;
 		elapsed = 0;
-		backend.CodenameRuntime.stop();
+		if(backend.CodenameRuntime.mod != null) pressKey(backend.CodenameRuntime.EXIT_KEY);
+	}
+
+	public static function codenameError(error:String)
+		write('$out/smoke.log', 'CODENAME ERROR	$error');
+
+	static var codenameKeys:Array<flixel.input.keyboard.FlxKey> = [];
+
+	static function pressKey(key:flixel.input.keyboard.FlxKey)
+	{
+		@:privateAccess FlxG.keys.getKey(key).press();
+		codenameKeys.push(key);
+	}
+
+	// SMOKE_KEYS: plays the notes with the keys that are bound to them, as a player would
+	static function pressNotes(game:funkin.game.PlayState)
+	{
+		var position:Float = funkin.backend.system.Conductor.songPosition;
+		var binds = [funkin.options.Options.P1_NOTE_LEFT, funkin.options.Options.P1_NOTE_DOWN, funkin.options.Options.P1_NOTE_UP, funkin.options.Options.P1_NOTE_RIGHT];
+		for (line in game.strumLines)
+		{
+			if(line.cpu) continue;
+			var hold:Array<Bool> = [false, false, false, false];
+			for (note in line.notes.members)
+				if(note != null && note.alive && !note.avoid && note.strumTime <= position && position < note.strumTime + Math.max(note.sustainLength, 50)) hold[note.noteData] = true;
+			for (i => bind in binds) @:privateAccess
+			{
+				var key = FlxG.keys.getKey(bind[0]);
+				if(hold[i] && !key.pressed) key.press();
+				else if(!hold[i] && key.pressed) key.release();
+			}
+		}
 	}
 	#end
 
