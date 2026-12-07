@@ -110,6 +110,7 @@ class CodenameRuntime
 
 		clearCaches();
 		Mods.loadTopMod();
+		FlxG.sound.playMusic(Paths.music('freakyMenu'), 0.7);
 		return back();
 	}
 

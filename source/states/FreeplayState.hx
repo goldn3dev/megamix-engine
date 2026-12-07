@@ -3,6 +3,7 @@ package states;
 import backend.WeekData;
 import backend.Highscore;
 import backend.Song;
+import backend.ModRuntime;
 import backend.ui.PsychUIInputText;
 
 import objects.HealthIcon;
@@ -119,6 +120,19 @@ class FreeplayState extends MusicBeatState
 				addSong(song[0], i, song[1], FlxColor.fromRGB(colors[0], colors[1], colors[2]));
 			}
 		}
+		#if CODENAME_ALLOWED
+		for (mod in Mods.parseList().enabled)
+		{
+			if(ModRuntime.of(mod) != CODENAME) continue;
+			Mods.currentModDirectory = mod;
+			for (song in ModRuntime.codenameSongs(mod))
+			{
+				var meta:SongMetadata = new SongMetadata(song.name, 0, song.icon, song.color);
+				meta.codename = song;
+				allSongs.push(meta);
+			}
+		}
+		#end
 		Mods.loadTopMod();
 
 		for (song in allSongs)
@@ -404,7 +418,8 @@ class FreeplayState extends MusicBeatState
 
 		if (!player.playingMusic)
 		{
-			scoreText.text = Language.getPhrase('personal_best', 'PERSONAL BEST: {1} ({2}%)', [lerpScore, ratingSplit.join('.')]);
+			if(isCodename()) scoreText.text = 'CODENAME ENGINE SONG';
+			else scoreText.text = Language.getPhrase('personal_best', 'PERSONAL BEST: {1} ({2}%)', [lerpScore, ratingSplit.join('.')]);
 			positionHighscore();
 
 			if(songs.length > 1)
@@ -492,6 +507,7 @@ class FreeplayState extends MusicBeatState
 			persistentUpdate = false;
 			openSubState(new GameplayChangersSubstate());
 		}
+		else if(isCodename() && (FlxG.keys.justPressed.SPACE || controls.RESET) && !player.playingMusic) {} // those are for Psych's charts and scores
 		else if(FlxG.keys.justPressed.SPACE)
 		{
 			if(instPlaying != curSelected && !player.playingMusic)
@@ -595,6 +611,9 @@ class FreeplayState extends MusicBeatState
 		super.update(elapsed);
 	}
 
+	function isCodename():Bool
+		return songs.length > 0 && songs[curSelected].codename != null;
+
 	var clickedPicked:Bool = false; // the picked song was clicked again: play it
 	function mouseControls()
 	{
@@ -641,6 +660,15 @@ class FreeplayState extends MusicBeatState
 				loadDifficulties(song);
 				curDifficulty = Std.int(Math.max(0, Difficulty.list.indexOf(diff)));
 			}
+
+			#if CODENAME_ALLOWED
+			if(song.codename != null)
+			{
+				stopMusicPlay = true;
+				destroyFreeplayVocals();
+				return backend.CodenameRuntime.start(song.folder, {name: song.codename.id, difficulty: Difficulty.getString(curDifficulty, false)}, () -> new FreeplayState());
+			}
+			#end
 
 			var songLowercase:String = Paths.formatToSongPath(song.songName);
 			var poop:String = Highscore.formatSong(songLowercase, curDifficulty);
@@ -691,6 +719,7 @@ class FreeplayState extends MusicBeatState
 	{
 		Mods.currentModDirectory = song.folder;
 		PlayState.storyWeek = song.week;
+		if(song.codename != null) return Difficulty.copyFrom(song.codename.difficulties);
 		Difficulty.loadFromWeek();
 
 		var path:String = Paths.formatToSongPath(song.songName);
@@ -934,6 +963,7 @@ class SongMetadata
 	public var color:Int = -7179779;
 	public var folder:String = "";
 	public var lastDifficulty:String = null;
+	public var codename:CodenameSong = null; // set if it's a Codename Engine mod's
 
 	public function new(song:String, week:Int, songCharacter:String, color:Int)
 	{

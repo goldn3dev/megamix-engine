@@ -12,6 +12,8 @@ typedef Detected = {
 	why:String
 }
 
+typedef CodenameSong = {id:String, name:String, icon:String, color:FlxColor, difficulties:Array<String>}
+
 /** Which engine a mod is for. **/
 class ModRuntime
 {
@@ -19,7 +21,8 @@ class ModRuntime
 	public static function of(folder:String):Runtime
 	{
 		var picked:Null<String> = overrides().get(folder);
-		return picked == null ? detect(Paths.mods(folder)).runtime : cast picked;
+		if(picked != null) return cast picked;
+		return FileSystem.exists(Paths.mods('$folder/pack.json')) ? PSYCH : detect(Paths.mods(folder)).runtime;
 	}
 
 	/** Picks the engine for a mod by hand; null leaves it to detection. Kept in the game's save, never in the mod. **/
@@ -69,6 +72,57 @@ class ModRuntime
 		if(psych.length < 1)
 			return {runtime: CODENAME, sure: true, why: 'has ${codename.join(", ")}'};
 		return {runtime: PSYCH, sure: false, why: 'has Psych\'s ${psych.join(", ")} and Codename\'s ${codename.join(", ")}'};
+	}
+
+	/** A Codename mod's [Common] settings, such as NAME and DESCRIPTION. **/
+	public static function codenameInfo(folder:String):Map<String, String>
+	{
+		#if CODENAME_ALLOWED
+		var file:String = Paths.mods('$folder/data/config/modpack.ini');
+		if(FileSystem.exists(file))
+		{
+			var info = funkin.backend.utils.IniUtil.parseString(File.getContent(file)).get('Common');
+			if(info != null) return info;
+		}
+		#end
+		return [];
+	}
+
+	/** The songs of a Codename mod, that it lists for its own freeplay or else all. **/
+	public static function codenameSongs(folder:String):Array<CodenameSong>
+	{
+		var dir:String = Paths.mods('$folder/songs');
+		var ids:Array<String> = null;
+		for (list in ['data/config/freeplaySonglist.txt', 'data/freeplaySonglist.txt'])
+			if(ids == null && FileSystem.exists(Paths.mods('$folder/$list')))
+				ids = [for (line in CoolUtil.coolTextFile(Paths.mods('$folder/$list'))) if(line.length > 0 && !line.startsWith('#')) line];
+		if(ids == null) ids = folders(dir);
+
+		var songs:Array<CodenameSong> = [];
+		for (id in ids)
+		{
+			var meta:Dynamic = {};
+			try
+			{
+				if(FileSystem.exists('$dir/$id/meta.json')) meta = haxe.Json.parse(File.getContent('$dir/$id/meta.json'));
+			}
+			catch(e:haxe.Exception) trace('$folder: songs/$id/meta.json: ${e.message}');
+
+			var diffs:Array<String> = meta.difficulties;
+			if(diffs == null || diffs.length < 1)
+			{
+				if(!isDir('$dir/$id/charts')) continue;
+				diffs = [for (file in FileSystem.readDirectory('$dir/$id/charts')) if(file.toLowerCase().endsWith('.json')) file.substr(0, file.length - 5)];
+				var order:Array<String> = ['easy', 'normal', 'hard'];
+				diffs.sort((a, b) -> order.indexOf(a.toLowerCase()) - order.indexOf(b.toLowerCase()));
+			}
+			if(diffs.length < 1) continue;
+
+			var color:Null<FlxColor> = meta.color == null ? null : (meta.color is String ? FlxColor.fromString(meta.color) : meta.color);
+			songs.push({id: id, name: meta.displayName == null ? id : meta.displayName, icon: meta.icon == null ? 'face' : meta.icon,
+				color: color == null ? 0xFF9271FD : color, difficulties: diffs});
+		}
+		return songs;
 	}
 
 	static function folders(dir:String):Array<String>

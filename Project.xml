@@ -194,8 +194,8 @@
 
 	<!-- Codename Engine, for playing its mods as they are (docs/CODENAME_RUNTIME.md) -->
 	<define name="CODENAME_ALLOWED" if="MODS_ALLOWED windows" />
+	<classpath name="codename/flixel" />
 	<section if="CODENAME_ALLOWED">
-		<classpath name="codename/flixel" />
 		<classpath name="codename/flxanimate" />
 		<classpath name="codename/hscript" />
 		<classpath name="codename/source" />

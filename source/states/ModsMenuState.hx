@@ -2,6 +2,10 @@ package states;
 
 import backend.WeekData;
 import backend.Mods;
+import backend.ModRuntime;
+#if CODENAME_ALLOWED
+import backend.CodenameRuntime;
+#end
 
 import flixel.FlxBasic;
 import flixel.graphics.FlxGraphic;
@@ -31,6 +35,9 @@ class ModsMenuState extends MusicBeatState
 	var buttonDisableAll:MenuButton;
 	var buttons:Array<MenuButton> = [];
 	var settingsButton:MenuButton;
+	#if CODENAME_ALLOWED
+	var playButton:MenuButton;
+	#end
 
 	var bgTitle:FlxSprite;
 	var bgDescription:FlxSprite;
@@ -292,6 +299,13 @@ class ModsMenuState extends MusicBeatState
 			for (btn in buttons) btn.enabled = false;
 			button.focusChangeCallback = null;
 		}
+
+		#if CODENAME_ALLOWED
+		playButton = new MenuButton(bgButtons.x + 20, buttonsY, 280, 80, 'PLAY', playCodename);
+		playButton.bg.color = FlxColor.GREEN;
+		playButton.focusChangeCallback = function(focus:Bool) if(!focus) playButton.bg.color = FlxColor.GREEN;
+		add(playButton);
+		#end
 		
 		add(bgList);
 		add(modsGroup);
@@ -347,6 +361,14 @@ class ModsMenuState extends MusicBeatState
 			});
 			dialog.browse(OPEN_DIRECTORY, null, null, 'Pick a mod or FNF game folder');
 		}
+
+		#if CODENAME_ALLOWED
+		if(playButton != null && hoveringOnMods)
+		{
+			if(controls.ACCEPT && playButton.enabled) return playCodename();
+			if(FlxG.keys.justPressed.C) pickRuntime();
+		}
+		#end
 
 		if(Math.abs(FlxG.mouse.deltaX) > 10 || Math.abs(FlxG.mouse.deltaY) > 10)
 		{
@@ -709,10 +731,42 @@ class ModsMenuState extends MusicBeatState
 		modName.y = modNameInitialY - (modName.height / 2);
 		modRestartText.visible = curMod.mustRestart;
 		modDesc.text = curMod.desc;
+		#if CODENAME_ALLOWED
+		var codename:Bool = ModRuntime.of(curMod.folder) == CODENAME;
+		var detected = ModRuntime.detect(Paths.mods(curMod.folder));
+		playButton.visible = playButton.enabled = codename;
+		if(codename) modDesc.text += '\n\nThis is a Codename Engine mod: PLAY or ENTER starts it, F10 comes back here.';
+		if(ModRuntime.picked(curMod.folder)) modDesc.text += '\nYou picked ${codename ? 'Codename' : 'Psych'} Engine for it. C: undo';
+		else if(codename) modDesc.text += '\nC: treat it as a Psych Engine mod instead';
+		else if(!detected.sure) modDesc.text += '\n\nThis may not be a Psych Engine mod: it ${detected.why}.\nC: treat it as a Codename Engine mod instead';
+		#end
 
 		for (button in buttons) if(button.focusChangeCallback != null) button.focusChangeCallback(button.onFocus);
 		settingsButton.enabled = (curMod.settings != null && curMod.settings.length > 0);
 	}
+
+	#if CODENAME_ALLOWED
+	function playCodename()
+	{
+		if(!playButton.enabled) return;
+		saveTxt();
+		persistentUpdate = false;
+		FlxG.autoPause = ClientPrefs.data.autoPause;
+		FlxG.mouse.visible = false;
+		CodenameRuntime.start(modsGroup.members[curSelectedMod].folder);
+	}
+
+	function pickRuntime()
+	{
+		var mod:String = modsGroup.members[curSelectedMod].folder;
+		var runtime = ModRuntime.of(mod);
+		if(ModRuntime.picked(mod)) ModRuntime.pick(mod, null);
+		else if(runtime == CODENAME) ModRuntime.pick(mod, PSYCH);
+		else if(!ModRuntime.detect(Paths.mods(mod)).sure) ModRuntime.pick(mod, CODENAME);
+		updateModDisplayData();
+		FlxG.sound.play(Paths.sound('scrollMenu'), 0.6);
+	}
+	#end
 
 	var centerMod:Int = 2;
 	function updateItemPositions()
@@ -887,10 +941,14 @@ class ModItem extends FlxSpriteGroup
 		icon.scale.set(0.5, 0.5);
 		icon.updateHitbox();
 		
-		this.name = folder;
-		if(pack != null)
+		this.name = Mods.displayName(folder);
+		if(pack == null)
 		{
-			this.name = Mods.displayName(folder);
+			var codenameDesc:String = ModRuntime.codenameInfo(folder).get('DESCRIPTION');
+			if(codenameDesc != null && codenameDesc.length > 0) this.desc = codenameDesc;
+		}
+		else
+		{
 			if(pack.description != null) this.desc = pack.description;
 			if(pack.iconFramerate != null) this.iconFps = pack.iconFramerate;
 			if(pack.color != null)

@@ -1546,7 +1546,6 @@ class CodenameSprite extends FlxSprite
 {
 	public var zoomFactor:Float = 1;
 	public var animOffsets:Map<String, FlxPoint> = [];
-	var drawing:Bool = false;
 
 	public function loadSprite(path:String):CodenameSprite
 	{
@@ -1578,20 +1577,18 @@ class CodenameSprite extends FlxSprite
 
 	override function draw()
 	{
-		if(onDraw == null || drawing)
+		if(onDraw != null && !_drawOverridden) // calls onDraw, which calls this again
 		{
-			try
-			{
-				var before:Array<Float> = zoomFactor == 1 ? null : ModchartSprite.zoom(this, zoomFactor);
-				super.draw();
-				if(before != null) ModchartSprite.unzoom(this, before);
-			}
-			catch(e:Dynamic) visible = false; // destroyed, or on a camera that was
+			try super.draw() catch(e:Dynamic) _drawOverridden = false;
 			return;
 		}
-		drawing = true;
-		try Reflect.callMethod(null, onDraw, [this]) catch(e:Dynamic) {}
-		drawing = false;
+		try
+		{
+			var before:Array<Float> = zoomFactor == 1 ? null : ModchartSprite.zoom(this, zoomFactor);
+			super.draw();
+			if(before != null) ModchartSprite.unzoom(this, before);
+		}
+		catch(e:Dynamic) visible = false; // destroyed, or on a camera that was
 	}
 }
 
