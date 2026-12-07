@@ -86,7 +86,8 @@ class SmokeTest
 		}
 		if(Sys.getEnv('SMOKE_DOWNLOADER') != null) // a screenshot of the mod downloader once its covers are in
 		{
-			if(elapsed > 1 && !running) { running = true; MusicBeatState.switchState(new states.ModDownloaderState()); }
+			if(elapsed > 1 && !running) { running = true; MusicBeatState.switchState(new states.ModDownloaderState(Sys.getEnv('SMOKE_DOWNLOADER') == 'first')); }
+			if(elapsed > 5 && Sys.getEnv('SMOKE_DOWNLOADER') == 'end') @:privateAccess { var d = (cast FlxG.state:states.ModDownloaderState); d.scrollTarget = d.maxScroll(); if(shot == 0) { shot = 1; for (card in d.cards.slice(-2)) d.request(card); } if(elapsed > 15 && d.busy) { if(shot == 1) { shot = 2; save('downloading'); } return; } }
 			if(elapsed > 15) { save('downloader'); Sys.exit(0); }
 			return;
 		}

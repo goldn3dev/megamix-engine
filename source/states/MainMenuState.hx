@@ -40,6 +40,7 @@ class MainMenuState extends MusicBeatState
 
 	static var showOutdatedWarning:Bool = true;
 	static var updateChecked:Bool = false;
+	static var modsChecked:Bool = false;
 	override function create()
 	{
 		super.create();
@@ -158,10 +159,10 @@ class MainMenuState extends MusicBeatState
 			FlxG.sound.music.volume = Math.min(FlxG.sound.music.volume + 0.5 * elapsed, 0.8);
 
 		#if sys
-		// a fresh install comes without mods: pick some first
-		if (!selectedSomethin && FlxG.save.data.megaModsPicked != true)
+		// a fresh install comes without mods: pick some first. The save outlives the game folder, so it can't say whether this one is new
+		if (!selectedSomethin && !modsChecked)
 		{
-			FlxG.save.data.megaModsPicked = true;
+			modsChecked = true;
 			if (Mods.getModDirectories().length == 0)
 			{
 				selectedSomethin = true;

@@ -61,6 +61,9 @@ class MegaUpdater
 	// The mod downloader's list: the "mods" pre-release holds every mod in parts, built with the fixes of release `game`
 	public static inline var MODS_URL:String = 'https://github.com/$REPO/releases/download/mods';
 
+	public static function modUrl(file:String):String
+		return file.startsWith('https://') ? file : '$MODS_URL/$file';
+
 	public static function fetchCatalog(done:(Dynamic, String)->Void)
 	{
 		var request:HTTPRequest<String> = new HTTPRequest<String>('$MODS_URL/catalog.json');
@@ -101,9 +104,9 @@ class MegaUpdater
 				FileSystem.deleteFile(marker);
 				return done(null);
 			}
-			fetch('$MODS_URL/${parts[i]}', p -> progress((i + p) / parts.length), function(bytes:Bytes, error:String)
+			fetch(modUrl(parts[i]), p -> progress((i + p) / parts.length), function(bytes:Bytes, error:String)
 			{
-				if(error == null) try error = install(bytes) catch(e:Dynamic) error = '$e';
+				if(error == null) try error = install(bytes, null, mod.into) catch(e:Dynamic) error = '$e';
 				if(error != null) return done(error);
 				next(i + 1);
 			});
@@ -114,14 +117,17 @@ class MegaUpdater
 	/**
 	 * Puts a zip's files into the game folder; returns an error, or null once everything is in place.
 	 * With a version it is an update: it records the version, and skips fixes for mods this install doesn't have
-	 * (the mod downloader's copies already carry them).
+	 * (the mod downloader's copies already carry them). `into` is the folder the zip's files go in, when not the game's own.
 	**/
-	public static function install(bytes:Bytes, ?version:String):String
+	public static function install(bytes:Bytes, ?version:String, ?into:String):String
 	{
 		var root:String = dir();
 		var entries = haxe.zip.Reader.readZip(new haxe.io.BytesInput(bytes));
 		for (entry in entries)
+		{
+			if(into != null) entry.fileName = into + entry.fileName;
 			if(!safe(entry.fileName.split('\\').join('/'))) return 'unsafe path in the download: ${entry.fileName}';
+		}
 
 		inline function wanted(name:String):Bool
 		{

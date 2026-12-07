@@ -4,7 +4,9 @@ A Psych Engine fork that plays dozens of Friday Night Funkin' mods (Psych, Coden
 
 **Download:** [FNF-Mega-Mix-Psych.zip](https://github.com/goldn3dev/fnf-mega-mix-psych/releases/latest/download/FNF-Mega-Mix-Psych.zip) (the game, about 400 MB). Unzip it anywhere and run `FNFMegaPack.exe`.
 
-**Linux and Mac:** [Linux zip](https://github.com/goldn3dev/fnf-mega-mix-psych/releases/latest/download/FNF-Mega-Mix-Psych-Linux.zip) (needs VLC installed for videos, e.g. `sudo apt install vlc`) and [Mac zip](https://github.com/goldn3dev/fnf-mega-mix-psych/releases/latest/download/FNF-Mega-Mix-Psych-Mac.zip) (the app isn't signed: right-click it and choose Open the first time). These are built by GitHub a while after each release and don't update themselves: download the new zip to update. They are untested, and a mod that names its files with the wrong capitals can miss files on Linux.
+**Already have it?** Let the game update itself when it asks on the main menu, and your mods stay. A newly unzipped game has no mods: copy the `mods` folder over from your old one.
+
+**Linux and Mac:** [Linux zip](https://github.com/goldn3dev/fnf-mega-mix-psych/releases/latest/download/FNF-Mega-Mix-Psych-Linux.zip) (needs VLC installed for videos, e.g. `sudo apt install vlc`) and [Mac zip](https://github.com/goldn3dev/fnf-mega-mix-psych/releases/latest/download/FNF-Mega-Mix-Psych-Mac.zip) (the app isn't signed: right-click it and choose Open the first time). These are built by GitHub a while after each release and don't update themselves: download the new zip to update, and copy your old `mods` folder into it (on Mac it is inside the app, in `Contents/Resources`). They are untested, and a mod that names its files with the wrong capitals can miss files on Linux.
 
 On first launch it asks which mods you want and downloads only those. Get more any time from **Download Mods** on the main menu. Every mod comes with the pack's fixes, and the game checks this repo for updates and installs them from the main menu.
 
@@ -19,6 +21,7 @@ None of these mods are ours. All songs, art, charts and code belong to the peopl
 | [Animania](https://gamebanana.com/mods/563168) | KerSive, d4rkwinged and G (directors); naisonji, pursnake and simnstar (co-directors) and team |
 | [Bikini Horrors](https://gamebanana.com/mods/601739) | SPONGEPHANES (director) and team: Spongelord Xquarepants, Fatal Bob, Bubbletwister and others |
 | [DeltaTune](https://github.com/Toastworth/deltatune) | Toastworth, with RealMCoded |
+| [Erect Mode](https://gamebanana.com/mods/546457) and [Pico Mix](https://gamebanana.com/mods/602865) (downloaded from GameBanana) | The Funkin' Crew (songs and art); Psych ports by Ledonic |
 | [FNF Doors](https://gamebanana.com/mods/615165) | Yosibu and Leetram (owners), Catimbas and Callu (directors), PurpleDerple, Puppet Master and team |
 | catfight (from [FNF Rivals](https://gamebanana.com/mods/514364)) | The FNF Rivals team (not named in the mod's files) |
 | [Friday Night Dashing](https://gamebanana.com/mods/399300) | The Friday Night Dashing team |

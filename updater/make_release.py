@@ -4,9 +4,9 @@
     py -3 updater/make_release.py v1.0.1 "..." --dry          (only builds the zip and says what is in it)
     py -3 updater/make_release.py v1.0.1 "..." --no-mods      (only the game; changed mods wait for the next release)
 
-update.zip holds every file in the game folder that changed since the last release, plus deleted.txt
-for files that went away. manifest.json (next to this script) remembers the folder as of the last release;
-commit it after each release. The first release only records the folder and ships the exe.
+update.zip holds every file any release has changed, plus deleted.txt for files that went away, so players can
+skip versions. touched.txt (next to this script) lists those files, and manifest.json remembers the folder as of
+the last release; commit both after each release. The first release only records the folder and ships the exe.
 """
 import hashlib, json, os, subprocess, sys, zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # also under py -I
@@ -15,6 +15,7 @@ REPO = 'goldn3dev/fnf-mega-mix-psych'
 HERE = os.path.dirname(os.path.abspath(__file__))
 BIN = os.path.join(HERE, '..', 'export', 'release', 'windows', 'bin')
 MANIFEST = os.path.join(HERE, 'manifest.json')
+TOUCHED = os.path.join(HERE, 'touched.txt')
 ZIP = os.path.join(HERE, '..', 'export', 'release', 'update.zip')
 EXE = 'FNFMegaPack.exe'
 # test builds and outputs, and the player's own settings and state
@@ -72,7 +73,12 @@ def main():
     if not changed and not deleted:
         sys.exit('Nothing changed since the last release.')
 
-    with zipfile.ZipFile(ZIP, 'w', zipfile.ZIP_DEFLATED) as z:
+    touched = set(changed) | set(deleted)
+    if os.path.exists(TOUCHED):
+        touched.update(open(TOUCHED, encoding='utf-8').read().splitlines())
+    changed, deleted = sorted(touched & new.keys()), sorted(touched - new.keys())
+    # strict_timestamps=False: some mod files are dated before 1980, which zip can't store
+    with zipfile.ZipFile(ZIP, 'w', zipfile.ZIP_DEFLATED, strict_timestamps=False) as z:
         for rel in changed:
             z.write(os.path.join(BIN, rel), rel)
         if deleted:
@@ -93,8 +99,10 @@ def main():
         f.write(tag)  # this install already has it
     with open(MANIFEST, 'w') as f:
         json.dump(new, f, indent=0, sort_keys=True)
+    with open(TOUCHED, 'w', encoding='utf-8') as f:
+        print(*sorted(touched), sep='\n', file=f)
     make_mods.sync(tag, files=new)  # mod downloads always carry the fixes in this release
-    print('Released. Commit updater/manifest.json and updater/catalog.json.')
+    print('Released. Commit updater/manifest.json, updater/touched.txt and updater/catalog.json.')
 
 
 if __name__ == '__main__':

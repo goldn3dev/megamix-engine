@@ -20,6 +20,12 @@ class ModDownloaderState extends MusicBeatState
 	static inline var BOTTOM:Int = 676; // where the footer starts
 	static inline var BAR:FlxColor = 0xFF15102A; // header and footer: FNF menus put black bars over the art
 
+	// Not ours to host, so they come from GameBanana: these exact files are the tested ones, with the mod's folder at the top of the zip
+	static final GAMEBANANA:Array<Dynamic> = [
+		{folder: 'Erect Mode', title: 'Erect Remixes', by: "Funkin' Crew, Ledonic", download: 160348691, into: 'mods/', parts: ['https://gamebanana.com/dl/1786340'], cover: 'https://images.gamebanana.com/img/ss/mods/530-90_6a81d73760ef3.jpg'},
+		{folder: 'Pico Mix', title: 'Pico Mixes', by: "Funkin' Crew, Ledonic", download: 157314932, into: 'mods/', parts: ['https://gamebanana.com/dl/1786381'], cover: 'https://images.gamebanana.com/img/ss/mods/530-90_6a81d771701f2.jpg'}
+	];
+
 	var firstBoot:Bool;
 	var catalog:Dynamic;
 	var cards:Array<ModCard> = [];
@@ -90,7 +96,7 @@ class ModDownloaderState extends MusicBeatState
 		title.setScale(0.7);
 		add(title);
 		subtitle = label(LEFT, 76, FlxG.width - LEFT * 2, 16, FlxColor.WHITE);
-		subtitle.text = firstBoot ? 'Welcome! The game comes without mods: pick the ones you want. You can get more any time from Download Mods on the main menu.'
+		subtitle.text = firstBoot ? 'No mods yet: pick some below. Had some before? Close the game and copy the mods folder from your old game folder.'
 			: 'Download any mod with its button. Every download comes with all of the pack\'s fixes.';
 		add(subtitle);
 		warning = label(LEFT, 102, FlxG.width - LEFT * 2, 16, 0xFFFFD84A);
@@ -128,14 +134,14 @@ class ModDownloaderState extends MusicBeatState
 			var have:String = MegaUpdater.installed();
 			if(have != catalog.game)
 				warning.text = 'Your game is not up to date (${have == '' ? 'unknown version' : have}; these mods are made for ${catalog.game}). Mods will probably not work until you update.';
-			var mods:Array<Dynamic> = catalog.mods;
+			var mods:Array<Dynamic> = (catalog.mods : Array<Dynamic>).concat(GAMEBANANA);
 			for (i => mod in mods)
 			{
 				var card:ModCard = new ModCard(mod, LEFT + (i % COLS) * (CARD_W + GAP), TOP + Std.int(i / COLS) * (CARD_H + GAP));
 				cards.push(card);
 				grid.add(card);
 				if(mod.cover != null)
-					MegaUpdater.fetch('${MegaUpdater.MODS_URL}/${mod.cover}', _ -> {}, function(bytes, error)
+					MegaUpdater.fetch(MegaUpdater.modUrl(mod.cover), _ -> {}, function(bytes, error)
 					{
 						if(leaving || bytes == null) return;
 						try card.setCover(BitmapData.fromBytes(bytes)) catch(e:Dynamic) {}
@@ -333,7 +339,6 @@ class ModDownloaderState extends MusicBeatState
 	function leave()
 	{
 		leaving = true;
-		FlxG.save.data.megaModsPicked = true;
 		FlxG.save.flush();
 		FlxG.sound.play(Paths.sound('cancelMenu'));
 		FlxG.mouse.visible = false;
