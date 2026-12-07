@@ -1,5 +1,5 @@
 {
- "game": "v1.2.1",
+ "game": "v1.2.2",
  "mods": [
   {
    "folder": "animania060",
@@ -139,14 +139,14 @@
    "folder": "Hypnos Lullaby",
    "title": "Hypno's Lullaby",
    "by": "The Hypno's Lullaby team",
-   "size": 690843773,
-   "hash": "33d382ab0aa5c35e49ac063b15808093d27db24b",
+   "size": 690844113,
+   "hash": "eb806d31432ce966c7e51fb119b6595cb67da998",
    "cover": "Hypnos-Lullaby.cover.jpg",
    "parts": [
     "Hypnos-Lullaby.1.zip",
     "Hypnos-Lullaby.2.zip"
    ],
-   "download": 686809188
+   "download": 686809264
   },
   {
    "folder": "Hypnos Lullaby V2",
