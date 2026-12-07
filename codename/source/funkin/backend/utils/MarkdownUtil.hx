@@ -5,7 +5,8 @@ import flixel.util.FlxColor;
 
 final class MarkdownUtil {
 	public static function applyMarkdownText(text:FlxText, str:String) {
-		text.textField.htmlText = Markdown.markdownToHtml(prepareMarkdown(str));
+		text.textField.htmlText = prepareMarkdown(str).split("
+").join("<br>"); // Codename also runs it through the Markdown library
 		var changes:Array<FlxTextFormatMarkerPair> = [
 			createAdvancedMarkerPair("{title}", 0xFFFFFFFF, text.size * 2, false, true, true),
 			createAdvancedMarkerPair("{subtitle}", 0xFFFFFFFF, text.size * 1.5, false, true, true),

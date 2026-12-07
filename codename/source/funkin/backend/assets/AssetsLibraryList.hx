@@ -161,7 +161,7 @@ class AssetsLibraryList extends AssetLibrary {
 
 		__defaultLibraries.push(ModsFolder.loadLibraryFromFolder('assets', './${Main.pathBack}assets/', true, SOURCE));
 		#elseif USE_ADAPTED_ASSETS
-		__defaultLibraries.push(ModsFolder.loadLibraryFromFolder('assets', './assets/', true, SOURCE));
+		__defaultLibraries.push(ModsFolder.loadLibraryFromFolder('assets', './assets/codename/', true, SOURCE));
 		#end
 		for (d in __defaultLibraries) addLibrary(d);
 	}

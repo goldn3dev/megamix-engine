@@ -59,6 +59,7 @@ class ModsFolder {
 	 * @param libName
 	 */
 	public static function switchMod(mod:String) {
+		if (mod == null || backend.ModRuntime.of(mod) != CODENAME) return backend.CodenameRuntime.stop(); // back to Psych
 		Options.lastLoadedMod = currentModFolder = mod;
 		reloadMods();
 		if(mod == null) {
@@ -71,9 +72,7 @@ class ModsFolder {
 	}
 
 	public static function reloadMods() {
-		if (!__firstTime)
-			FlxG.switchState(new MainState());
-		__firstTime = false;
+		FlxG.switchState(new MainState());
 	}
 
 	/**

@@ -1,6 +1,7 @@
 package flixel.animation;
 
 import flixel.FlxG;
+import flixel.util.FlxSignal.FlxTypedSignal;
 
 /**
  * Just a helper structure for the `FlxSprite` animation system.
@@ -87,6 +88,60 @@ class FlxAnimation extends FlxBaseAnimation
 	 */
 	public var timeScale:Float = 1.0;
 
+	// ---- cne-flixel, for the Codename runtime. The signals are made when first asked for ----
+
+	/** If addByIndices was used. **/
+	public var usesIndices:Bool = false;
+
+	@:noCompletion public var usesIndicies(get, set):Bool;
+
+	function get_usesIndicies():Bool
+		return usesIndices;
+
+	function set_usesIndicies(value:Bool):Bool
+		return usesIndices = value;
+
+	public var isAtEnd(get, never):Bool;
+
+	function get_isAtEnd():Bool
+		return reversed ? curFrame == 0 : curFrame == numFrames - 1;
+
+	public var onFinish(get, null):FlxTypedSignal<Void->Void>;
+	public var onFinishEnd(get, null):FlxTypedSignal<Void->Void>;
+	public var onPlay(get, null):FlxTypedSignal<String->Bool->Bool->Int->Void>;
+	public var onLoop(get, null):FlxTypedSignal<Void->Void>;
+
+	function get_onFinish()
+		return onFinish == null ? onFinish = new FlxTypedSignal<Void->Void>() : onFinish;
+
+	function get_onFinishEnd()
+		return onFinishEnd == null ? onFinishEnd = new FlxTypedSignal<Void->Void>() : onFinishEnd;
+
+	function get_onPlay()
+		return onPlay == null ? onPlay = new FlxTypedSignal<String->Bool->Bool->Int->Void>() : onPlay;
+
+	function get_onLoop()
+		return onLoop == null ? onLoop = new FlxTypedSignal<Void->Void>() : onLoop;
+
+	/** Counts down the last frame's time, then fires onFinishEnd. **/
+	var _frameFinishedEndTimer:Float = 0;
+
+	function fireFinish():Void
+	{
+		_frameFinishedEndTimer = frameDuration;
+		if (@:bypassAccessor onFinish != null)
+			@:bypassAccessor onFinish.dispatch();
+		if (parent != null)
+			parent.fireFinishCallback(name);
+	}
+
+	function fireLoop():Void
+	{
+		parent.fireLoopCallback(name);
+		if (@:bypassAccessor onLoop != null)
+			@:bypassAccessor onLoop.dispatch();
+	}
+
 	/**
 	 * Internal, used to time each frame of animation.
 	 */
@@ -118,6 +173,8 @@ class FlxAnimation extends FlxBaseAnimation
 	{
 		frames = null;
 		name = null;
+		@:bypassAccessor onFinish = onFinishEnd = onLoop = null;
+		@:bypassAccessor onPlay = null;
 		super.destroy();
 	}
 
@@ -158,7 +215,16 @@ class FlxAnimation extends FlxBaseAnimation
 		}
 
 		if (finished)
-			parent.fireFinishCallback(name);
+			fireFinish();
+		else
+			_frameFinishedEndTimer = 0;
+
+		if (parent != null) // destroyed by a finish callback
+		{
+			parent.firePlayCallback(name, Force, Reversed, curFrame);
+			if (@:bypassAccessor onPlay != null)
+				@:bypassAccessor onPlay.dispatch(name, Force, Reversed, curFrame);
+		}
 	}
 
 	public function restart():Void
@@ -203,6 +269,20 @@ class FlxAnimation extends FlxBaseAnimation
 
 	override public function update(elapsed:Float):Void
 	{
+		if (_frameFinishedEndTimer > 0 && !paused)
+		{
+			_frameFinishedEndTimer -= elapsed * timeScale;
+			if (_frameFinishedEndTimer <= 0)
+			{
+				_frameFinishedEndTimer = 0;
+				parent.fireFinishEndCallback(name);
+				if (@:bypassAccessor onFinishEnd != null)
+					@:bypassAccessor onFinishEnd.dispatch();
+				if (frames == null) // destroyed by one of those
+					return;
+			}
+		}
+
 		var curFrameDuration = getCurrentFrameDuration();
 		if (curFrameDuration == 0 || finished || paused)
 			return;
@@ -214,20 +294,26 @@ class FlxAnimation extends FlxBaseAnimation
 			if (reversed)
 			{
 				if (looped && curFrame == loopPoint)
+				{
 					curFrame = numFrames - 1;
+					fireLoop();
+				}
 				else
 					curFrame--;
 			}
 			else
 			{
 				if (looped && curFrame == numFrames - 1)
+				{
 					curFrame = loopPoint;
+					fireLoop();
+				}
 				else
 					curFrame++;
 			}
 			
 			// prevents null ref when the sprite is destroyed on finishCallback (#2782)
-			if (finished)
+			if (finished || frames == null)
 				break;
 			
 			curFrameDuration = getCurrentFrameDuration();
@@ -275,7 +361,7 @@ class FlxAnimation extends FlxBaseAnimation
 		curIndex = frames[curFrame];
 
 		if (finished && parent != null)
-			parent.fireFinishCallback(name);
+			fireFinish();
 
 		return frame;
 	}

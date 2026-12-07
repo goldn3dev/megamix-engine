@@ -645,6 +645,8 @@ class FlxGame extends Sprite
 		debugger.console.registerObject("state", _state);
 		#end
 
+		_state.createPost(); // cne-flixel
+
 		FlxG.signals.postStateSwitch.dispatch();
 	}
 
@@ -732,9 +734,13 @@ class FlxGame extends Sprite
 
 		updateElapsed();
 
-		FlxG.signals.preUpdate.dispatch();
+		if (!FlxG.codename)
+			FlxG.signals.preUpdate.dispatch();
 
 		updateInput();
+
+		if (FlxG.codename)
+			FlxG.signals.preUpdate.dispatch();
 
 		#if FLX_POST_PROCESS
 		if (postProcesses[0] != null)

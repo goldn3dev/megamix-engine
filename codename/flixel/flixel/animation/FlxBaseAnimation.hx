@@ -17,6 +17,9 @@ class FlxBaseAnimation implements IFlxDestroyable
 	 */
 	public var name:String;
 
+	/** cne-flixel: the prefix it was added with. **/
+	public var prefix:Null<String>;
+
 	/**
 	 * Keeps track of the current index into the tile sheet based on animation or rotation.
 	 */

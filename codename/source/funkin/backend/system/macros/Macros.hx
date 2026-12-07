@@ -25,7 +25,7 @@ class Macros {
 			// BASE HAXE
 			"DateTools", "EReg", "Lambda", "StringBuf", "haxe.crypto", "haxe.display", "haxe.exceptions", "haxe.extern", "scripting"
 		])
-			Compiler.include(inc);
+			Compiler.include(inc, ["flixel.system.macros", "flixel.system.debug"]);
 
 		var isHl = Context.defined("hl");
 

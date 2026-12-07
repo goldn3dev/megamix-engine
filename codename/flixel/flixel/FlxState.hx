@@ -103,7 +103,20 @@ class FlxState extends FlxGroup
 	 * We do NOT recommend initializing any flixel objects or utilizing flixel features in
 	 * the constructor, unless you want some crazy unpredictable things to happen!
 	 */
-	public function create():Void {}
+	public function create():Void
+	{
+		created = true;
+	}
+
+	// cne-flixel
+	public var created:Bool = false;
+	public var postCreated:Bool = false;
+
+	/** Called once everything about the state has been created. **/
+	public function createPost():Void
+	{
+		postCreated = true;
+	}
 
 	override public function draw():Void
 	{
@@ -157,7 +170,8 @@ class FlxState extends FlxGroup
 
 			subState._parentState = this;
 
-			if (!subState._created)
+			var justCreated:Bool = !subState._created;
+			if (justCreated)
 			{
 				subState._created = true;
 				subState.create();
@@ -166,6 +180,9 @@ class FlxState extends FlxGroup
 				subState.openCallback();
 			if (_subStateOpened != null)
 				_subStateOpened.dispatch(subState);
+
+			if (justCreated && subState != null)
+				subState.createPost();
 		}
 	}
 
@@ -216,13 +233,21 @@ class FlxState extends FlxGroup
 	 * This method is called after the game loses focus.
 	 * Can be useful for third party libraries, such as tweening engines.
 	 */
-	public function onFocusLost():Void {}
+	public function onFocusLost():Void
+	{
+		if (FlxG.codename && subState != null)
+			subState.onFocusLost();
+	}
 
 	/**
 	 * This method is called after the game receives focus.
 	 * Can be useful for third party libraries, such as tweening engines.
 	 */
-	public function onFocus():Void {}
+	public function onFocus():Void
+	{
+		if (FlxG.codename && subState != null)
+			subState.onFocus();
+	}
 
 	/**
 	 * This function is called whenever the window size has been changed.
@@ -230,7 +255,11 @@ class FlxState extends FlxGroup
 	 * @param   Width    The new window width
 	 * @param   Height   The new window Height
 	 */
-	public function onResize(Width:Int, Height:Int):Void {}
+	public function onResize(Width:Int, Height:Int):Void
+	{
+		if (FlxG.codename && subState != null)
+			subState.onResize(Width, Height);
+	}
 
 	@:allow(flixel.FlxGame)
 	function tryUpdate(elapsed:Float):Void

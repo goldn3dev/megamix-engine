@@ -89,7 +89,6 @@ class CharacterCreationScreen extends UISubstateWindow {
 		var imageSaveData:ImageSaveData = imageExplorer.getSaveData();
 
 		var xml:Xml = Xml.createElement("character");
-		xml.attributeOrder = Character.characterProperties.copy();
 
 		xml.set("sprite", '${imageSaveData.directory.length > 0 ? '${imageSaveData.directory}/' : ""}' + imageSaveData.imageName);
 
@@ -126,7 +125,6 @@ class CharacterCreationScreen extends UISubstateWindow {
 		// Add said animations >:D
 		for (anim => found in animationsFound) {
 			var animXml:Xml = Xml.createElement('anim');
-			animXml.attributeOrder = Character.characterAnimProperties;
 
 			animXml.set("name", anim);
 			animXml.set("anim", found.getDefault(animationList[0]));
@@ -138,7 +136,6 @@ class CharacterCreationScreen extends UISubstateWindow {
 		if (!imageSaveData.isAtlas) {
 			for (imageAnim in animationList) {
 				var animXml:Xml = Xml.createElement('anim');
-				animXml.attributeOrder = Character.characterAnimProperties;
 	
 				animXml.set("name", imageAnim);
 				animXml.set("anim", imageAnim);

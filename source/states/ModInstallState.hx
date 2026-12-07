@@ -21,6 +21,7 @@ class ModInstallState extends MusicBeatState
 		{
 			// Never throw away a song in progress or unsaved editor work
 			var state:String = Type.getClassName(Type.getClass(FlxG.state));
+			#if CODENAME_ALLOWED if(backend.CodenameRuntime.mod != null) return; #end
 			if(state == 'states.PlayState' || state == 'states.LoadingState' || state.startsWith('states.editors.')) return;
 
 			start(path);

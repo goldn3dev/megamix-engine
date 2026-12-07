@@ -213,6 +213,38 @@ class FlxSound extends FlxBasic
 	/**
 	 * The FlxSound constructor gets all the variables initialized, but NOT ready to play a sound yet.
 	 */
+	// ---- cne-flixel, for the Codename runtime ----
+
+	public var muted(default, set):Bool = false;
+
+	function set_muted(value:Bool):Bool
+	{
+		muted = value;
+		updateTransform();
+		return value;
+	}
+
+	/** Where the song starts in the sound. Only what reads `time` through Codename's Conductor takes it into account. **/
+	public var offset:Float = 0;
+
+	public var loaded(get, never):Bool;
+	public var buffer(get, never):lime.media.AudioBuffer;
+
+	@:noCompletion var _source(get, never):lime.media.AudioSource;
+
+	function get_loaded():Bool
+		return buffer != null;
+
+	function get_buffer():lime.media.AudioBuffer
+		return _sound == null ? null : @:privateAccess _sound.__buffer;
+
+	function get__source():lime.media.AudioSource
+		return _channel == null ? null : @:privateAccess _channel.__audioSource;
+
+	/** The time the audio is at right now, `time` being the one it was at when last updated. **/
+	public function getActualTime():Float
+		return _channel == null ? _time : _channel.position;
+
 	public function new()
 	{
 		super();
@@ -234,6 +266,8 @@ class FlxSound extends FlxBasic
 		_volume = 1.0;
 		_volumeAdjust = 1.0;
 		looped = false;
+		offset = 0;
+		@:bypassAccessor muted = false;
 		loopTime = 0.0;
 		endTime = 0.0;
 		_target = null;
@@ -570,7 +604,7 @@ class FlxSound extends FlxBasic
 	 */
 	public inline function getActualVolume():Float
 	{
-		return _volume * _volumeAdjust;
+		return _volume * _volumeAdjust * (muted ? 0 : 1);
 	}
 	
 	/**
@@ -593,7 +627,7 @@ class FlxSound extends FlxBasic
 	function updateTransform():Void
 	{
 		_transform.volume = #if FLX_SOUND_SYSTEM (FlxG.sound.muted ? 0 : 1) * FlxG.sound.volume * #end
-			(group != null ? group.volume : 1) * _volume * _volumeAdjust;
+			(group != null ? group.volume : 1) * _volume * _volumeAdjust * (muted ? 0 : 1);
 			
 		if (_channel != null)
 			_channel.soundTransform = _transform;

@@ -4,6 +4,7 @@ import flixel.FlxG;
 import flixel.FlxSprite;
 import flixel.graphics.frames.FlxFrame;
 import flixel.util.FlxDestroyUtil.IFlxDestroyable;
+import flixel.util.FlxSignal.FlxTypedSignal;
 
 using StringTools;
 
@@ -64,6 +65,55 @@ class FlxAnimationController implements IFlxDestroyable
 	 * A function that has 1 parameter: a string name - animation name.
 	 */
 	public var finishCallback:(name:String) -> Void;
+
+	// ---- cne-flixel, for the Codename runtime. The signals are made when first asked for ----
+	public var playCallback:(name:String, forced:Bool, reversed:Bool, frame:Int) -> Void;
+	public var loopCallback:(animName:String) -> Void;
+	public var onFrameChange(get, null):FlxTypedSignal<(animName:String, frameNumber:Int, frameIndex:Int) -> Void>;
+	public var onFinish(get, null):FlxTypedSignal<(animName:String) -> Void>;
+	public var onFinishEnd(get, null):FlxTypedSignal<(animName:String) -> Void>;
+	public var onPlay(get, null):FlxTypedSignal<(animName:String, forced:Bool, reversed:Bool, frame:Int) -> Void>;
+	public var onLoop(get, null):FlxTypedSignal<(animName:String) -> Void>;
+
+	function get_onFrameChange()
+		return onFrameChange == null ? onFrameChange = new FlxTypedSignal<(animName:String, frameNumber:Int, frameIndex:Int) -> Void>() : onFrameChange;
+
+	function get_onFinish()
+		return onFinish == null ? onFinish = new FlxTypedSignal<(animName:String) -> Void>() : onFinish;
+
+	function get_onFinishEnd()
+		return onFinishEnd == null ? onFinishEnd = new FlxTypedSignal<(animName:String) -> Void>() : onFinishEnd;
+
+	function get_onPlay()
+		return onPlay == null ? onPlay = new FlxTypedSignal<(animName:String, forced:Bool, reversed:Bool, frame:Int) -> Void>() : onPlay;
+
+	function get_onLoop()
+		return onLoop == null ? onLoop = new FlxTypedSignal<(animName:String) -> Void>() : onLoop;
+
+	@:allow(flixel.animation)
+	function firePlayCallback(name:String, forced:Bool, reversed:Bool, frame:Int):Void
+	{
+		if (playCallback != null)
+			playCallback(name, forced, reversed, frame);
+		if (@:bypassAccessor onPlay != null)
+			@:bypassAccessor onPlay.dispatch(name, forced, reversed, frame);
+	}
+
+	@:allow(flixel.animation)
+	function fireLoopCallback(name:String):Void
+	{
+		if (loopCallback != null)
+			loopCallback(name);
+		if (@:bypassAccessor onLoop != null)
+			@:bypassAccessor onLoop.dispatch(name);
+	}
+
+	@:allow(flixel.animation)
+	function fireFinishEndCallback(name:String):Void
+	{
+		if (@:bypassAccessor onFinishEnd != null)
+			@:bypassAccessor onFinishEnd.dispatch(name);
+	}
 
 	/**
 	 * How fast or slow time should pass for this animation controller
@@ -675,6 +725,8 @@ class FlxAnimationController implements IFlxDestroyable
 			var number:Int = (_curAnim != null) ? (_curAnim.curFrame) : frameIndex;
 			callback(name, number, frameIndex);
 		}
+		if (@:bypassAccessor onFrameChange != null)
+			@:bypassAccessor onFrameChange.dispatch((_curAnim != null) ? _curAnim.name : null, (_curAnim != null) ? _curAnim.curFrame : frameIndex, frameIndex);
 	}
 
 	@:allow(flixel.animation)
@@ -684,6 +736,8 @@ class FlxAnimationController implements IFlxDestroyable
 		{
 			finishCallback(name);
 		}
+		if (@:bypassAccessor onFinish != null)
+			@:bypassAccessor onFinish.dispatch(name);
 	}
 
 	function byNamesHelper(addTo:Array<Int>, frameNames:Array<String>):Void

@@ -793,11 +793,9 @@ class Alphabet extends FlxSprite {
 		xml.set("useColorOffsets", ["tint", "offsets", "none"][colorMode]);
 		xml.set("antialiasing", antialiasing ? "true" : "false");
 
-		xml.attributeOrder = alphabetProperties;
 
 		/*for (component in components) {
 			var componentXml = Xml.createElement("component");
-			componentXml.attributeOrder = componentProperties;
 			componentXml.set("name", component.name);
 			componentXml.set("anim", component.anim);
 			componentXml.set("x", Std.string(component.x));

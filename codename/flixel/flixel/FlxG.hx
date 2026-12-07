@@ -82,6 +82,20 @@ class FlxG
 	 * How fast or slow time should pass in the game; default is `1.0`.
 	 */
 	public static var timeScale:Float = 1.0;
+
+	// ---- cne-flixel, for the Codename runtime ----
+
+	/** Whether the Codename runtime is the one running: gates every place where cne-flixel behaves differently from flixel. **/
+	public static var codename:Bool = false;
+
+	/** Like `elapsed`, without `timeScale`. **/
+	public static var rawElapsed(get, never):Float;
+
+	static function get_rawElapsed():Float
+		return timeScale == 0 ? 0 : elapsed / timeScale;
+
+	/** `false` draws every sprite without antialiasing. **/
+	public static var enableAntialiasing:Bool = true;
 	
 	/**
 	 * How fast or slow animations should pass in the game; default is `1.0`.

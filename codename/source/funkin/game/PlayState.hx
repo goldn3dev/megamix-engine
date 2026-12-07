@@ -1062,7 +1062,7 @@ class PlayState extends MusicBeatState
 	public override function destroy() {
 		scripts.call("destroy");
 		for(g in __cachedGraphics)
-			g.useCount--;
+			g.decrementUseCount();
 		@:privateAccess {
 			for (strumLine in strumLines.members) FlxG.sound.destroySound(strumLine.vocals);
 			if (FlxG.sound.music != inst) FlxG.sound.destroySound(inst);

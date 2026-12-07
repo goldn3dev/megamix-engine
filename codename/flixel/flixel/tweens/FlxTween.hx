@@ -816,11 +816,82 @@ class FlxTween implements IFlxDestroyable
 	 * 
 	 * @since 4.9.0
 	 */
-	function isTweenOf(Object:Dynamic, ?Field:String):Bool
+	function isTweenOf(Object:Dynamic, ?Field:flixel.util.typeLimit.OneOfTwo<String, Int>):Bool
 	{
 		return false;
 	}
 	
+	// from cne-flixel
+	/**
+	 * Parses a string into an array of flixel.util.typeLimit.OneOfTwo<String, Int>
+	 *
+	 * Example:
+	 * "health.shield.amount" -> ["health", "shield", "amount"]
+	 * "health[0].shield.amount" -> ["health", 0, "shield", "amount"]
+	 * "health.shield[0].amount" -> ["health", "shield", 0, "amount"]
+	 * "" -> [""]
+	 * "hello..world" -> ["hello", "", "world"]
+	 * "hello.[5]" -> ["hello", "", 5]
+	 * "hello[5]" -> ["hello", 5]
+	 * "hello." -> ["hello", ""]
+	 *
+	 * @param input The string to parse
+	 * @return An array of flixel.util.typeLimit.OneOfTwo<String, Int>
+	**/
+	public static function parseFieldString(input:String):Array<flixel.util.typeLimit.OneOfTwo<String, Int>>
+	{
+		var result:Array<flixel.util.typeLimit.OneOfTwo<String, Int>> = [];
+		var start = 0;
+		var inBracket = false;
+		var lastWasDot = false;
+		var len = input.length;
+
+		for (i in 0...len)
+		{
+			var c = StringTools.unsafeCodeAt(input, i);
+
+			switch (c)
+			{
+				case ".".code:
+					if (!inBracket && (i > start || lastWasDot))
+					{
+						result.push(input.substr(start, i - start));
+					}
+					start = i + 1;
+					lastWasDot = true;
+				case '['.code if (!inBracket):
+					if (i > start)
+					{
+						result.push(input.substr(start, i - start));
+					}
+					else if (lastWasDot)
+						result.push("");
+					start = i + 1;
+					inBracket = true;
+					lastWasDot = false;
+				case ']'.code if (inBracket):
+					if (i > start)
+					{
+						result.push(Std.parseInt(input.substr(start, i - start)));
+					}
+					start = i + 1;
+					inBracket = false;
+			}
+		}
+
+		if (start < len || lastWasDot)
+		{
+			var current = input.substr(start);
+			result.push(inBracket ? Std.parseInt(current) : current);
+		}
+
+		if (result.length == 0)
+			result.push("");
+
+		return result;
+	}
+
+
 	/**
 	 * Set both type of delays for this tween.
 	 *
@@ -1423,16 +1494,19 @@ class FlxTweenManager extends FlxBasic
 			for (fieldPath in FieldPaths)
 			{
 				var target = Object;
-				var path = fieldPath.split(".");
+				var path = FlxTween.parseFieldString(fieldPath);
 				var field = path.pop();
 				for (component in path)
 				{
-					target = Reflect.getProperty(target, component);
-					if (!Reflect.isObject(target))
+					if (Type.typeof(component) == TInt)
+						target = (target is Array) ? (cast target:Array<Dynamic>)[cast component] : null;
+					else
+						target = Reflect.getProperty(target, component);
+					if (!Reflect.isObject(target) && !(target is Array))
 						break;
 				}
 				
-				if (Reflect.isObject(target))
+				if (Type.typeof(field) == TInt ? (target is Array) : Reflect.isObject(target))
 					propertyInfos.push({ object:target, field:field });
 			}
 			

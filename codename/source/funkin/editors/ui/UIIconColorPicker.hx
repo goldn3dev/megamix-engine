@@ -63,7 +63,7 @@ class UIIconColorPicker extends UISliceSprite {
 	var __cachedColor:Null<FlxColor> = null;
 	public function colorPick() {
 		if (__cachedColor == null) {
-			var imageBitmap:BitmapData = Assets.getBitmapData(__path, true, false);
+			var imageBitmap:BitmapData = Assets.getBitmapData(__path);
 			__cachedColor = imageBitmap.getMostPresentColor();
 			imageBitmap.dispose();
 		}

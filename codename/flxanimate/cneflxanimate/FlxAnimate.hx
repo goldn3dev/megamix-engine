@@ -68,10 +68,6 @@ class FlxAnimate extends FlxSprite
 
 	// public var rectangle:FlxRect;
 
-	#if !FLX_CNE_FORK
-	public var shaderEnabled:Bool = false;
-	#end
-
 	public var showPivot(default, set):Bool = false;
 
 	var _pivot:FlxFrame;

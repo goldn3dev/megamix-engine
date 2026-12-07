@@ -15,6 +15,9 @@ class LogFrontEnd
 	 */
 	public var redirectTraces(default, set):Bool = false;
 
+	/** cne-flixel: called with everything logged. **/
+	public static var onLogs:Dynamic->LogStyle->Bool->Void;
+
 	var _standardTraceFunction:(Dynamic, ?PosInfos)->Void;
 
 	public inline function add(data:Dynamic):Void
@@ -52,6 +55,9 @@ class LogFrontEnd
 		if (!(data is Array))
 			data = [data];
 		
+		if (onLogs != null)
+			onLogs(data, style, fireOnce);
+
 		#if FLX_DEBUG
 		// Check null game since `FlxG.save.bind` may be called before `new FlxGame`
 		if (FlxG.game == null || FlxG.game.debugger == null)

@@ -380,9 +380,54 @@ class FlxSprite extends FlxObject
 	}
 
 	@:noCompletion
+	// ---- cne-flixel, for the Codename runtime ----
+
+	/** Like `offset`, but moved, scaled and rotated along with the sprite. **/
+	public var frameOffset(default, null):FlxPoint;
+
+	/** An angle for `frameOffset` that differs from the sprite's. **/
+	public var frameOffsetAngle:Null<Float> = null;
+
+	/** Draws the sprite in place of `draw()`. **/
+	public var onDraw:FlxSprite->Void;
+
+	var _drawOverridden:Bool = false;
+
+	/** Like `clipRect`, without rounding to whole pixels. **/
+	public var rawClipRect(get, set):FlxRect;
+
+	public var shaderEnabled:Bool = true;
+
+	public var layer:FlxLayer;
+
+	function get_rawClipRect():FlxRect
+		return clipRect;
+
+	function set_rawClipRect(rect:FlxRect):FlxRect
+	{
+		@:bypassAccessor clipRect = rect;
+		if (frames != null)
+			frame = frames.frames[animation.frameIndex];
+		return rect;
+	}
+
+	/** A 1x1 graphic scaled up to the size asked for. **/
+	public function makeSolid(Width:Int, Height:Int, Color:FlxColor = FlxColor.WHITE, Unique:Bool = false, ?Key:String):FlxSprite
+	{
+		frames = FlxG.bitmap.create(1, 1, Color, Unique, Key).imageFrame;
+		scale.set(Width, Height);
+		updateHitbox();
+		return this;
+	}
+
+	/** Override it to change the matrix right before drawing. **/
+	public function doAdditionalMatrixStuff(matrix:FlxMatrix, camera:FlxCamera) {}
+
 	override function initVars():Void
 	{
 		super.initVars();
+
+		frameOffset = FlxPoint.get();
 
 		animation = new FlxAnimationController(this);
 
@@ -418,6 +463,8 @@ class FlxSprite extends FlxObject
 		offset = FlxDestroyUtil.put(offset);
 		origin = FlxDestroyUtil.put(origin);
 		scale = FlxDestroyUtil.put(scale);
+		frameOffset = FlxDestroyUtil.put(frameOffset);
+		onDraw = null;
 		_halfSize = FlxDestroyUtil.put(_halfSize);
 		_scaledOrigin = FlxDestroyUtil.put(_scaledOrigin);
 
@@ -788,6 +835,14 @@ class FlxSprite extends FlxObject
 	 */
 	override public function draw():Void
 	{
+		if (onDraw != null && !_drawOverridden)
+		{
+			_drawOverridden = true;
+			onDraw(this);
+			_drawOverridden = false;
+			return;
+		}
+
 		checkEmptyFrame();
 
 		if (alpha == 0 || _frame.type == FlxFrameType.EMPTY)
@@ -795,6 +850,9 @@ class FlxSprite extends FlxObject
 
 		if (dirty) // rarely
 			calcFrame(useFramePixels);
+
+		if (FlxG.codename && shader != null && (shader is flixel.graphics.tile.FlxGraphicsShader))
+			(cast shader:flixel.graphics.tile.FlxGraphicsShader).setCamSize(_frame.frame.x, _frame.frame.y, _frame.frame.width, _frame.frame.height);
 
 		for (camera in cameras)
 		{
@@ -831,8 +889,19 @@ class FlxSprite extends FlxObject
 	@:noCompletion
 	function drawComplex(camera:FlxCamera):Void
 	{
-		_frame.prepareMatrix(_matrix, FlxFrameAngle.ANGLE_0, checkFlipX(), checkFlipY());
+		_frame.prepareMatrix(_matrix, FlxFrameAngle.ANGLE_0, checkFlipX() != camera.flipX, checkFlipY() != camera.flipY);
 		_matrix.translate(-origin.x, -origin.y);
+		if (frameOffsetAngle != null && frameOffsetAngle != angle)
+		{
+			var angleOff:Float = (frameOffsetAngle - angle) * FlxAngle.TO_RAD;
+			var cos:Float = Math.cos(angleOff);
+			var sin:Float = Math.sin(angleOff);
+			_matrix.rotateWithTrig(cos, -sin);
+			_matrix.translate(-frameOffset.x, -frameOffset.y);
+			_matrix.rotateWithTrig(cos, sin);
+		}
+		else if (frameOffset.x != 0 || frameOffset.y != 0)
+			_matrix.translate(-frameOffset.x, -frameOffset.y);
 		_matrix.scale(scale.x, scale.y);
 
 		if (bakedRotationAngle <= 0)
@@ -853,7 +922,12 @@ class FlxSprite extends FlxObject
 			_matrix.ty = Math.floor(_matrix.ty);
 		}
 
-		camera.drawPixels(_frame, framePixels, _matrix, colorTransform, blend, antialiasing, shader);
+		doAdditionalMatrixStuff(_matrix, camera);
+
+		if (layer != null)
+			layer.drawPixels(this, camera, _frame, framePixels, _matrix, colorTransform, blend, antialiasing, shaderEnabled ? shader : null);
+		else
+			camera.drawPixels(_frame, framePixels, _matrix, colorTransform, blend, antialiasing, shaderEnabled ? shader : null);
 	}
 
 	/**
@@ -1230,6 +1304,9 @@ class FlxSprite extends FlxObject
 	 */
 	override public function isOnScreen(?camera:FlxCamera):Bool
 	{
+		if (forceIsOnScreen)
+			return true;
+
 		if (camera == null)
 			camera = FlxG.camera;
 		
@@ -1306,6 +1383,13 @@ class FlxSprite extends FlxObject
 		if (isPixelPerfectRender(camera))
 			newRect.floor();
 		newRect.setSize(frameWidth * Math.abs(scale.x), frameHeight * Math.abs(scale.y));
+		if (frameOffset.x != 0 || frameOffset.y != 0)
+		{
+			// turns along with the sprite, so move the rect before turning it and the point it turns around back
+			newRect.x -= frameOffset.x * scale.x;
+			newRect.y -= frameOffset.y * scale.y;
+			_scaledOrigin.add(frameOffset.x * scale.x, frameOffset.y * scale.y);
+		}
 		return newRect.getRotatedBounds(angle, _scaledOrigin, newRect);
 	}
 	

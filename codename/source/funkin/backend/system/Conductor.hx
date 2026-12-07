@@ -358,7 +358,12 @@ final class Conductor
 	private static function __updateSongPos(elapsed:Float) {
 		if (FlxG.sound.music != null) { // CNE FlxSound is Interpolated.
 			lastSongPos = FlxG.sound.music.time - songOffset;
-			if (FlxG.sound.music.playing) songPosition = FlxG.sound.music.time;
+			if (FlxG.sound.music.playing) {
+				// here the sound only knows its time to some 20 ms, so go along with the clock for as long as it agrees
+				var time:Float = FlxG.sound.music.time - FlxG.sound.music.offset;
+				var clock:Float = (@:bypassAccessor songPosition) + FlxG.rawElapsed * 1000 * FlxG.sound.music.pitch;
+				songPosition = Math.abs(clock - time) > 50 ? time : clock + (time - clock) * Math.min(1, FlxG.rawElapsed * 5);
+			}
 		}
 	}
 

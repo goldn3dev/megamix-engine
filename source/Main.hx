@@ -241,6 +241,8 @@ class Main extends Sprite
 		}
 
 		errMsg += "\nUncaught Error: " + e.error;
+		#if CODENAME_ALLOWED if(backend.CodenameRuntime.mod != null) errMsg += "
+Playing the Codename Engine mod: " + backend.CodenameRuntime.mod; #end
 		// remove if you're modding and want the crash log message to contain the link
 		// please remember to actually modify the link for the github page to report the issues to.
 		#if officialBuild

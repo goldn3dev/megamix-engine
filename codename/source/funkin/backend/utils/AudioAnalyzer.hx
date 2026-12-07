@@ -442,9 +442,9 @@ final class AudioAnalyzer {
 
 	inline function __read(startPos:Float, endPos:Float, callback:AudioAnalyzerCallback) {
 		if (buffer.data != null) __readData(startPos, endPos, callback);
-		#if lime_cffi
+		#if CNE_LIME
 		else if (__canReadStream() && (startPos += __readStream(startPos, endPos, callback)) >= endPos) {}
-		#if lime_vorbis
+		#if (CNE_LIME && lime_vorbis)
 		else if (__prepareDecoder()) __readDecoder(startPos, endPos, callback);
 		#end
 		#end
@@ -462,7 +462,7 @@ final class AudioAnalyzer {
 		}
 	}
 
-	#if lime_cffi
+	#if CNE_LIME
 	inline function __canReadStream():Bool
 		@:privateAccess return sound._source != null && sound._source.__backend != null && sound._source.__backend.playing;
 
@@ -502,7 +502,7 @@ final class AudioAnalyzer {
 		return endPos - (n / __toBits);
 	}
 
-	#if lime_vorbis
+	#if (CNE_LIME && lime_vorbis)
 	inline function __prepareDecoder():Bool @:privateAccess {
 		if (buffer.__srcVorbisFile == null) return __vorbis != null;
 		if (__vorbis != null) return true;

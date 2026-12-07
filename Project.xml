@@ -190,6 +190,44 @@
 
 	<haxedef name="hscriptPos" if="HSCRIPT_ALLOWED" />
 
+	<!-- ____________________________ Codename runtime __________________________ -->
+
+	<!-- Codename Engine, for playing its mods as they are (docs/CODENAME_RUNTIME.md) -->
+	<define name="CODENAME_ALLOWED" if="MODS_ALLOWED windows" />
+	<section if="CODENAME_ALLOWED">
+		<classpath name="codename/flixel" />
+		<classpath name="codename/flxanimate" />
+		<classpath name="codename/hscript" />
+		<classpath name="codename/source" />
+		<assets path="assets/codename" />
+
+		<define name="hscript" />
+		<define name="hscript_improved" />
+		<define name="CUSTOM_CLASSES" />
+		<define name="MOD_SUPPORT" />
+		<define name="GLOBAL_SCRIPT" />
+		<define name="SOFTCODED_STATES" />
+		<define name="USE_ADAPTED_ASSETS" />
+		<define name="TRANSLATIONS_SUPPORT" />
+		<define name="VIDEO_CUTSCENES" />
+		<define name="NAPE_ENABLED" />
+		<define name="REGION" />
+		<define name="ALLOW_MULTITHREADING" />
+		<define name="SHOW_BUILD_ON_FPS" />
+		<!-- not the saves of a Codename Engine that is installed on its own -->
+		<haxedef name="SAVE_PATH" value="ShadowMario/FNFMegaPack-Codename" />
+		<haxedef name="SAVE_NAME" value="save-default" />
+		<haxedef name="SAVE_OPTIONS_PATH" value="ShadowMario/FNFMegaPack-Codename" />
+		<haxedef name="SAVE_OPTIONS_NAME" value="options" />
+
+		<haxeflag name="-dce" value="no" />
+		<haxeflag name="--macro" value="keep('IntIterator')" />
+		<haxeflag name="--macro" value="hscript.macros.AbstractHandler.init()" />
+		<haxeflag name="--macro" value="hscript.macros.ClassExtendMacro.init()" />
+		<haxeflag name="--macro" value="funkin.backend.system.macros.Macros.initMacros()" />
+		<haxeflag name="--macro" value="funkin.backend.system.macros.Macros.addAdditionalClasses()" />
+	</section>
+
 	<!-- _________________________________ Custom _______________________________ -->
 
 	<assets path='art/icons/iconOG.png' rename='icon.png' if="linux || mac" />

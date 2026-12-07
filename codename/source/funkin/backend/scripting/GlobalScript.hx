@@ -13,17 +13,24 @@ import funkin.options.PlayerSettings;
 class GlobalScript {
 	public static var scripts:ScriptPack;
 
-	private static var initialized:Bool = false;
 	private static var reloading:Bool = false;
 	private static var _lastAllow_Reload:Bool = false;
 
+	private static function redirect(state:FlxState):FlxState {
+		var name = Type.getClassName(Type.getClass(state)).split(".").pop();
+		var to = Flags.MOD_REDIRECT_STATES.get(name);
+		if (to == null) return backend.CodenameRuntime.redirect(state);
+		var cls = Type.resolveClass(to);
+		return cls != null ? Type.createInstance(cls, []) : new funkin.backend.scripting.ModState(to);
+	}
+
 	public static function init() {
-		if(initialized) return;
-		initialized = true;
 		#if MOD_SUPPORT
 		ModsFolder.onModSwitch.add(onModSwitch);
 		#end
 
+		for (signal in [Conductor.onBeatHit, Conductor.onStepHit, Conductor.onMeasureHit])
+			signal.removeAll();
 		Conductor.onBeatHit.add(beatHit);
 		Conductor.onStepHit.add(stepHit);
 
@@ -74,15 +81,8 @@ class GlobalScript {
 		FlxG.signals.preStateSwitch.add(function() {
 			call("preStateSwitch", []);
 
-			var stateName = Type.getClassName(Type.getClass(@:privateAccess FlxG.game._requestedState));
-			stateName = stateName.substring(stateName.lastIndexOf(".") + 1);
-			if (Flags.MOD_REDIRECT_STATES.exists(stateName)) {
-				@:privateAccess {
-					var classFromString = Type.resolveClass(Flags.MOD_REDIRECT_STATES.get(stateName));
-					if (classFromString != null) FlxG.game._requestedState = Type.createInstance(classFromString, []);
-					else FlxG.game._requestedState = new funkin.backend.scripting.ModState(Flags.MOD_REDIRECT_STATES.get(stateName));
-				}
-			}
+			var next:Dynamic = @:privateAccess FlxG.game._nextState;
+			if (next is FlxState) @:privateAccess FlxG.game._nextState = redirect(next);
 		});
 
 		FlxG.signals.preUpdate.add(function() {
@@ -130,6 +130,11 @@ class GlobalScript {
 			scripts.add(script);
 			script.load();
 		}
+	}
+
+	public static function destroy() {
+		call("destroy");
+		scripts = FlxDestroyUtil.destroy(scripts);
 	}
 
 	public static function beatHit(curBeat:Int) {

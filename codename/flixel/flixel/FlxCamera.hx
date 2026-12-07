@@ -27,7 +27,7 @@ import openfl.filters.BitmapFilter;
 
 using flixel.util.FlxColorTransformUtil;
 
-private typedef FlxDrawItem = flixel.graphics.tile.FlxDrawQuadsItem;
+typedef FlxDrawItem = flixel.graphics.tile.FlxDrawQuadsItem;
 
 /**
  * The camera class is used to display the game's visuals.
@@ -797,6 +797,13 @@ class FlxCamera extends FlxBasic
 			var isColored = (transform != null && transform.hasRGBMultipliers());
 			var hasColorOffsets:Bool = (transform != null && transform.hasRGBAOffsets());
 
+			if (!rotateSprite && angle != 0)
+			{
+				matrix.translate(-width / 2, -height / 2);
+				matrix.rotateWithTrig(_cosAngle, _sinAngle);
+				matrix.translate(width / 2, height / 2);
+			}
+
 			#if FLX_RENDER_TRIANGLE
 			var drawItem:FlxDrawTrianglesItem = startTrianglesBatch(frame.parent, smoothing, isColored, blend);
 			#else
@@ -1141,8 +1148,140 @@ class FlxCamera extends FlxBasic
 	/**
 	 * Updates the camera scroll as well as special effects like screen-shake or fades.
 	 */
+	// ---- cne-flixel, for the Codename runtime ----
+
+	/** Draws every sprite flipped, in place. **/
+	public var flipX:Bool = false;
+	public var flipY:Bool = false;
+
+	/** Whether the camera follows its target. **/
+	public var followEnabled:Bool = true;
+
+	/** Stops following and effects. **/
+	public var paused:Bool = false;
+
+	/** Multiplies `zoom`, without changing it. **/
+	public var zoomMultiplier(default, set):Float = 1.0;
+
+	/** Whether `angle` turns the whole camera (flixel) or what it draws, around the camera's middle (cne-flixel). **/
+	public var rotateSprite(default, set):Bool = !FlxG.codename;
+
+	var _sinAngle:Float = 0;
+	var _cosAngle:Float = 1;
+	var _lastShakeX:Float = 0;
+	var _lastShakeY:Float = 0;
+
+	public function addShader(shader:FlxShader):openfl.filters.ShaderFilter
+	{
+		var filter = new openfl.filters.ShaderFilter(shader);
+		if (filters == null)
+			filters = [];
+		filters.push(filter);
+		return filter;
+	}
+
+	public function removeShader(shader:FlxShader):Bool
+	{
+		if (filters != null)
+			for (f in filters)
+				if ((f is openfl.filters.ShaderFilter) && (cast f:openfl.filters.ShaderFilter).shader == shader)
+					return filters.remove(f);
+		return false;
+	}
+
+	/** Override it to change where objects are drawn. **/
+	public function alterScreenPosition(spr:FlxObject, pos:FlxPoint):FlxPoint
+		return pos;
+
+	public inline function getActualZoom():Float
+		return zoom * zoomMultiplier;
+
+	function set_zoomMultiplier(value:Float):Float
+	{
+		zoomMultiplier = value;
+		setScale(getActualZoom(), getActualZoom());
+		return value;
+	}
+
+	function set_rotateSprite(value:Bool):Bool
+	{
+		rotateSprite = value;
+		set_angle(angle);
+		return value;
+	}
+
+	public function stopFade():Void
+	{
+		_fxFadeAlpha = 0.0;
+		_fxFadeDuration = 0.0;
+	}
+
+	public function stopFlash():Void
+	{
+		_fxFlashAlpha = 0.0;
+		updateFlashSpritePosition();
+	}
+
+	public function stopShake():Void
+	{
+		_fxShakeDuration = 0.0;
+	}
+
+	/** How cne-flixel follows: `followLerp` is the part of the way moved per 1/60 s, whatever the framerate. **/
+	function updateCodename(elapsed:Float):Void
+	{
+		if (target != null && followEnabled && !paused)
+		{
+			var x:Float = scroll.x;
+			var y:Float = scroll.y;
+			updateFollow(); // works out _scrollTarget
+			var lerp:Float = followLerp >= 1 ? 1 : (followLerp <= 0 ? 0 : 1 - Math.pow(1 - followLerp, elapsed * 60));
+			scroll.set(x + (_scrollTarget.x - x) * lerp, y + (_scrollTarget.y - y) * lerp);
+		}
+
+		updateScroll();
+		if (!paused)
+		{
+			updateFlash(elapsed);
+			updateFade(elapsed);
+		}
+
+		flashSprite.filters = filtersEnabled ? filters : null;
+
+		updateFlashSpritePosition();
+		if (!paused)
+		{
+			var x:Float = flashSprite.x;
+			var y:Float = flashSprite.y;
+			updateShake(elapsed);
+			_lastShakeX = flashSprite.x - x;
+			_lastShakeY = flashSprite.y - y;
+		}
+		else
+		{
+			flashSprite.x += _lastShakeX;
+			flashSprite.y += _lastShakeY;
+		}
+
+		if (filtersEnabled && filters != null)
+		{
+			var w:Float = width * initialZoom * FlxG.scaleMode.scale.x * FlxG.stage.window.scale;
+			var h:Float = height * initialZoom * FlxG.scaleMode.scale.y * FlxG.stage.window.scale;
+			for (f in filters)
+				if ((f is openfl.filters.ShaderFilter))
+				{
+					var shader = (cast f:openfl.filters.ShaderFilter).shader;
+					if ((shader is flixel.graphics.tile.FlxGraphicsShader))
+						(cast shader:flixel.graphics.tile.FlxGraphicsShader).setCamSize(0, 0, w, h);
+				}
+		}
+	}
+
 	override public function update(elapsed:Float):Void
 	{
+		if (FlxG.codename)
+			return updateCodename(elapsed);
+
 		// follow the target, if there is one
 		if (target != null)
 		{
@@ -1468,7 +1607,7 @@ class FlxCamera extends FlxBasic
 			Style = LOCKON;
 
 		if (Lerp == null)
-			Lerp = 60 / FlxG.updateFramerate;
+			Lerp = FlxG.codename ? 1.0 : 60 / FlxG.updateFramerate;
 
 		style = Style;
 		target = Target;
@@ -1927,7 +2066,7 @@ class FlxCamera extends FlxBasic
 
 	function set_followLerp(Value:Float):Float
 	{
-		return followLerp = FlxMath.bound(Value, 0, 60 / FlxG.updateFramerate);
+		return followLerp = FlxG.codename ? Value : FlxMath.bound(Value, 0, 60 / FlxG.updateFramerate);
 	}
 
 	function set_width(Value:Int):Int
@@ -1963,7 +2102,7 @@ class FlxCamera extends FlxBasic
 	function set_zoom(Zoom:Float):Float
 	{
 		zoom = (Zoom == 0) ? defaultZoom : Zoom;
-		setScale(zoom, zoom);
+		setScale(getActualZoom(), getActualZoom());
 		return zoom;
 	}
 
@@ -1984,7 +2123,9 @@ class FlxCamera extends FlxBasic
 	function set_angle(Angle:Float):Float
 	{
 		angle = Angle;
-		flashSprite.rotation = Angle;
+		flashSprite.rotation = rotateSprite ? Angle : 0;
+		_sinAngle = Math.sin(angle * flixel.math.FlxAngle.TO_RAD);
+		_cosAngle = Math.cos(angle * flixel.math.FlxAngle.TO_RAD);
 		return Angle;
 	}
 

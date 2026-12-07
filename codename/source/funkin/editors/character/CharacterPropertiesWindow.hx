@@ -207,7 +207,7 @@ class CharacterPropertiesWindow extends UISliceSprite {
 
 			animsWindow.displayWindowSprite.loadGraphicFromSprite(character);
 			if (Assets.exists(Paths.image('characters/${character.sprite}')))
-				animsWindow.displayWindowGraphic = FlxG.bitmap.add(Assets.getBitmapData(Paths.image('characters/${character.sprite}'), true, false));
+				animsWindow.displayWindowGraphic = FlxG.bitmap.add(Assets.getBitmapData(Paths.image('characters/${character.sprite}')));
 		}
 
 		character.animDatas.clear();

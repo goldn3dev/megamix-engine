@@ -8,7 +8,7 @@ class RotatingSpriteGroup extends FlxSpriteGroup {
 			if (maxSize <= 0)
 				return super.recycle(ObjectClass, ObjectFactory, Force, Revive);
 			if (group.members.length < maxSize)
-				return group.recycleCreateObject(ObjectClass, ObjectFactory);
+				return add(ObjectFactory != null ? ObjectFactory() : Type.createInstance(ObjectClass, []));
 			var spr = group.members.shift();
 			group.members.push(spr);
 			if (Revive)

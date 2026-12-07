@@ -90,6 +90,9 @@ class SmokeTest
 			if(elapsed > 15) { save('downloader'); Sys.exit(0); }
 			return;
 		}
+		#if CODENAME_ALLOWED
+		if(codename != null && codename.length > 0) return updateCodename();
+		#end
 		if(queue == null)
 		{
 			if(elapsed < 1) return;
@@ -202,6 +205,56 @@ class SmokeTest
 		if(elapsed > 50 * SPEED + length + 10) finish(inSong > 0 ? 'OK' : 'STUCK');
 	}
 
+	#if CODENAME_ALLOWED
+	// SMOKE_CODENAME=mod,mod/song/difficulty,... : plays those with the Codename runtime, going back to Psych after each, and Psych's own songs after all
+	static var codename:Array<String> = Sys.getEnv('SMOKE_CODENAME') == null ? null : Sys.getEnv('SMOKE_CODENAME').split(',');
+	static var codenameStep:Int = 0;
+
+	static function updateCodename()
+	{
+		var item:Array<String> = codename[0].split('/');
+		if(!running)
+		{
+			// at rest in one of Psych's states
+			if(elapsed < 2 || backend.CodenameRuntime.mod != null) return;
+			running = true;
+			elapsed = shot = 0;
+			write('$out/smoke.log', 'CODENAME START	${codename[0]}	${backend.ModRuntime.detect(Paths.mods(item[0]))}');
+			backend.CodenameRuntime.start(item[0], item[1] == null ? null : {name: item[1], difficulty: item[2]});
+			return;
+		}
+
+		@:privateAccess if(FlxG.keys.pressed.ENTER && !FlxG.keys.justPressed.ENTER) FlxG.keys.getKey(flixel.input.keyboard.FlxKey.ENTER).release();
+		var result:String = null;
+		var game = funkin.game.PlayState.instance;
+		if(FlxG.state == game && game != null && game.startTimer != null)
+		{
+			for (line in game.strumLines) line.cpu = true;
+			if(funkin.backend.system.Conductor.songPosition / 1000 >= SHOTS[shot])
+			{
+				save('codename_${codenameStep}_${item.join("_")}_$shot');
+				if(++shot >= SHOTS.length) result = 'OK';
+			}
+		}
+		else if(item[1] == null && elapsed > SHOTS[shot])
+		{
+			save('codename_${codenameStep}_${item.join("_")}_$shot');
+			write('$out/smoke.log', 'CODENAME STATE	${Type.getClassName(Type.getClass(FlxG.state))}');
+			@:privateAccess FlxG.keys.getKey(flixel.input.keyboard.FlxKey.ENTER).press(); // on through the menus
+			if(++shot >= SHOTS.length) result = 'OK';
+		}
+		if(result == null && elapsed > SHOTS[SHOTS.length - 1] + 60) result = 'STUCK in ${Type.getClassName(Type.getClass(FlxG.state))}';
+		if(result == null) return;
+
+		write('$out/smoke.log', 'CODENAME $result	${codename[0]}	fps ${Main.fpsVar.currentFPS}' + (game == null ? '' : '	${game.curStage} ${[for (line in game.strumLines) [for (char in line.characters) char.curCharacter]]} score ${game.songScore} misses ${game.misses} scripts ${game.scripts.scripts.length}'));
+		codename.shift();
+		codenameStep++;
+		running = false;
+		elapsed = 0;
+		backend.CodenameRuntime.stop();
+	}
+	#end
+
 	static function clock(ms:Float):String
 	{
 		var s:Int = Math.floor(ms / 1000);
@@ -279,7 +332,13 @@ class SmokeTest
 
 	public static function crashed(error:String)
 	{
-		if(queue == null) return;
+		if(queue == null)
+		{
+			write('$out/smoke.log', 'CRASH	' + error.replace('
+', ' ~ '));
+			if(Sys.args()[0] == '--smoke') Sys.exit(1);
+			return;
+		}
 		note(error);
 		write('$out/smoke.log', '$index\tCRASH\t${queue[index].folder}\t${queue[index].songName}\t${notes.join(" ~ ")}');
 		Sys.exit(1);

@@ -139,7 +139,7 @@ class CharterStrumline extends UISprite {
 
 		if (vocals == null) FlxG.sound.list.add(vocals = new FlxSound());
 		if (asset != null) {
-			vocals.reset();
+			@:privateAccess vocals.reset();
 			vocals.loadEmbedded(asset);
 		}
 		else {

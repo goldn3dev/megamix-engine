@@ -31,7 +31,7 @@ class CharacterAnimsWindow extends UIButtonList<CharacterAnimButton> {
 		buttonCameras.pixelPerfectRender = true;
 
 		if (Assets.exists(Paths.image('characters/${character.sprite}')) && character.animateAtlas == null)
-			displayWindowGraphic = FlxG.bitmap.add(Assets.getBitmapData(Paths.image('characters/${character.sprite}'), true, false));
+			displayWindowGraphic = FlxG.bitmap.add(Assets.getBitmapData(Paths.image('characters/${character.sprite}')));
 
 		displayWindowSprite = new FlxSprite();
 		displayWindowSprite.loadGraphicFromSprite(character);

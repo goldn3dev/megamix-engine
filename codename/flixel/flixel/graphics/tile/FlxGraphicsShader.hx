@@ -74,4 +74,12 @@ class FlxGraphicsShader extends GraphicsShader
 	{
 		super();
 	}
+
+	/** cne-flixel: the part of the texture being drawn, for shaders that ask for it (Codename's FunkinShader does). **/
+	public function setCamSize(x:Float, y:Float, width:Float, height:Float)
+	{
+		var camSize:Dynamic = Reflect.field(data, "_camSize");
+		if (camSize != null)
+			camSize.value = [x, y, width, height];
+	}
 }

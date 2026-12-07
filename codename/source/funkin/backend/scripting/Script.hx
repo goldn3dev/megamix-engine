@@ -146,6 +146,10 @@ class Script extends FlxBasic implements IFlxDestroyable {
 		redirects[events + "StageNodeEvent"]				= events + "stage.StageNodeEvent";
 		redirects[events + "StageXMLEvent"]					= events + "stage.StageXMLEvent";
 
+		// Psych has the name flxanimate for its own fork of it
+		for (name in ["Filters", "FlxAnimate", "animate.ButtonEvent", "animate.FlxAnim", "animate.FlxElement", "animate.FlxKeyFrame", "animate.FlxLabel", "animate.FlxLayer", "animate.FlxSymbol", "animate.FlxTimeline", "animate.SymbolParameters", "data.AnimationData", "data.SpriteMapData", "frames.FlxAnimateFrames", "zip.Zip"])
+			redirects["flxanimate." + name] = "cneflxanimate." + name;
+
 		// Old State Names
 		redirects["funkin.menus.BetaWarningState"] 			= "funkin.menus.WarningState";
 

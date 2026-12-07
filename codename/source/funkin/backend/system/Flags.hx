@@ -48,7 +48,7 @@ class Flags {
 
 	@:bypass public static var WINDOW_TITLE_USE_MOD_NAME:Bool = false;
 	@:lazy public static var TITLE:String = Application.current.meta.get('name');
-	@:lazy public static var VERSION:String = Application.current.meta.get('version');
+	@:lazy public static var VERSION:String = '1.0.1'; // not the app's
 
 	@:lazy public static var VERSION_MESSAGE:String = 'Codename Engine v$VERSION';
 
@@ -311,7 +311,9 @@ class Flags {
 			if(!parse(name, value))
 				customFlags.set(name, value);
 
+		#if MODCHARTING_FEATURES
 		Options.modchartingHoldSubdivisions = DEFAULT_MODCHART_HOLD_SUBDIVISIONS;
+		#end
 	}
 
 	/**

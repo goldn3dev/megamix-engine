@@ -866,6 +866,9 @@ class FlxObject extends FlxBasic
 	 * Override this function to update your class's position and appearance.
 	 * This is where most of your game rules and behavioral code will go.
 	 */
+	/** cne-flixel: draws this even while it is off screen. **/
+	public var forceIsOnScreen:Bool = false;
+
 	override public function update(elapsed:Float):Void
 	{
 		#if FLX_DEBUG
@@ -1094,7 +1097,8 @@ class FlxObject extends FlxBasic
 		if (pixelPerfectPosition)
 			result.floor();
 
-		return result.subtract(camera.scroll.x * scrollFactor.x, camera.scroll.y * scrollFactor.y);
+		result.subtract(camera.scroll.x * scrollFactor.x, camera.scroll.y * scrollFactor.y);
+		return camera.alterScreenPosition(this, result); // cne-flixel
 	}
 
 	/**
@@ -1158,6 +1162,9 @@ class FlxObject extends FlxBasic
 	 */
 	public function isOnScreen(?camera:FlxCamera):Bool
 	{
+		if (forceIsOnScreen)
+			return true;
+
 		if (camera == null)
 			camera = FlxG.camera;
 

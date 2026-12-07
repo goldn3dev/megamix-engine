@@ -1544,18 +1544,9 @@ class CodenameNotes
 
 class CodenameSprite extends FlxSprite
 {
-	public var onDraw:Dynamic;
 	public var zoomFactor:Float = 1;
 	public var animOffsets:Map<String, FlxPoint> = [];
 	var drawing:Bool = false;
-
-	public function makeSolid(width:Float, height:Float, color:FlxColor = FlxColor.WHITE):CodenameSprite
-	{
-		makeGraphic(1, 1, color);
-		scale.set(width, height);
-		updateHitbox();
-		return this;
-	}
 
 	public function loadSprite(path:String):CodenameSprite
 	{
