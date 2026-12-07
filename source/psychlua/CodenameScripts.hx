@@ -92,6 +92,8 @@ class CodenameScripts
 
 	// ---- From the game ----
 
+	var lastStep:Int = 0;
+	var lastBeat:Int = 0;
 	public function callback(name:String, args:Array<Dynamic>)
 	{
 		if(name == 'onCountdownStarted') start();
@@ -110,10 +112,13 @@ class CodenameScripts
 			case 'onUpdatePost':
 				moveCamera();
 				call('postUpdate', args);
-			case 'onStepHit': call('stepHit', [game.curStep]);
+			case 'onStepHit':
+				for (step in (game.curStep > lastStep ? lastStep + 1 : game.curStep)...game.curStep + 1) call('stepHit', [step]); // Codename also runs the ones a slow frame skipped
+				lastStep = game.curStep;
 			case 'onBeatHit':
 				bop();
-				call('beatHit', [game.curBeat]);
+				for (beat in (game.curBeat > lastBeat ? lastBeat + 1 : game.curBeat)...game.curBeat + 1) call('beatHit', [beat]);
+				lastBeat = game.curBeat;
 			case 'onSectionHit': call('measureHit', [game.curSection]);
 			case 'onMoveCamera':
 				cameraBase.set(game.camFollow.x, game.camFollow.y);
@@ -164,7 +169,9 @@ class CodenameScripts
 
 		var used:Array<String> = [];
 		for (event in events) if(!used.contains(event.name) && !NATIVE_EVENTS.contains(event.name) && event.name != 'ChangeStage') used.push(event.name);
-		for (event in used) loadScript('$folder/data/events/$event.hx');
+		// Codename loads events after the song's scripts, but some mods ship a script that puts them first
+		var eventsFirst:Bool = FileSystem.exists('$folder/songs/z_script_orderer.hx') || FileSystem.exists('$folder/songs/script_orderer.hx');
+		if(eventsFirst) for (event in used) loadScript('$folder/data/events/$event.hx');
 		for (prefix in ['util_', 'ui_', ''])
 			for (file in hxFiles('$folder/songs'))
 				if(prefix == '' ? !file.startsWith('util_') && !file.startsWith('ui_') : file.startsWith(prefix)) loadScript('$folder/songs/$file');
@@ -173,6 +180,7 @@ class CodenameScripts
 		for (note in game.unspawnNotes) if(note.noteType != null && note.noteType != '' && !types.contains(note.noteType)) types.push(note.noteType);
 		for (type in types) loadScript('$folder/data/notes/$type.hx');
 		for (file in hxFiles(songFolder)) loadScript('$songFolder/$file');
+		if(!eventsFirst) for (event in used) loadScript('$folder/data/events/$event.hx');
 
 		// Loading a stage mid-song would freeze the game long enough to put its effects out of order
 		for (event in events) if(event.name == 'ChangeStage')
@@ -590,7 +598,7 @@ class CodenameScripts
 			var sprite:Dynamic = sprites.get(node.get('name'));
 			if(factor != null && Std.isOfType(sprite, ModchartSprite)) cast(sprite, ModchartSprite).zoomFactor = Std.parseFloat(factor);
 		}
-		poseSwapIns(root);
+		poseSwapIns(root, sprites);
 		makeExtraChars(root, sprites);
 		values = [
 			'stage' => {getSprite: func(a -> sprites.get(a[0])), stageSprites: sprites, stageXML: xml, characterPoses: poses, stageName: PlayState.curStage, isCharFlipped: func(a -> a[1]), applyCharStuff: func(_ -> null)},
@@ -762,7 +770,7 @@ class CodenameScripts
 		return own ? [num('camxoffset', 0), num('camyoffset', 0)] : null;
 	}
 
-	function poseSwapIns(root:Xml)
+	function poseSwapIns(root:Xml, sprites:Map<String, Dynamic>)
 	{
 		if(root == null) return;
 		for (node in root.elements())
@@ -773,6 +781,31 @@ class CodenameScripts
 				case 'girlfriend' | 'gf': slotNodes.set('gf', node);
 				case 'char' | 'character': if(node.get('name') != null && !charNodes.exists(node.get('name'))) charNodes.set(node.get('name'), node);
 			}
+
+		// One with its own node is drawn at that node's place in the stage, not with its slot
+		var after:FlxBasic = game.dadGroup;
+		for (node in root.elements())
+		{
+			var at:FlxBasic = switch(node.nodeName)
+			{
+				case 'dad' | 'opponent': game.dadGroup;
+				case 'boyfriend' | 'bf' | 'player': game.boyfriendGroup;
+				case 'girlfriend' | 'gf': game.gfGroup;
+				case 'char' | 'character': null;
+				default: sprites.get(node.get('name'));
+			}
+			if(at != null && game.members.contains(at)) after = at;
+			if(charNodes.get(node.get('name')) != node) continue;
+
+			for (slot in [{map: game.boyfriendMap, group: game.boyfriendGroup}, {map: game.dadMap, group: game.dadGroup}, {map: game.gfMap, group: game.gfGroup}])
+			{
+				var char:Character = slot.map.get(node.get('name'));
+				if(char == null || char == game.boyfriend || char == game.dad || char == game.gf) continue;
+				slot.group.remove(char, true);
+				game.insert(game.members.indexOf(after) + 1, char);
+				after = char;
+			}
+		}
 		for (slot => map in ['bf' => game.boyfriendMap, 'dad' => game.dadMap, 'gf' => game.gfMap])
 			for (name => char in map)
 			{
@@ -781,6 +814,18 @@ class CodenameScripts
 				var cam:Array<Float> = pose(char, own ? charNodes.get(name) : slotNodes.get(slot), own);
 				if(cam != null) nodeCams.set(char, cam);
 			}
+	}
+
+	// Codename's Change Character: the new one keeps its own alpha, and stands where the old one stood unless it has its own <char> node
+	var swapAlphas:ObjectMap<Character, Float> = new ObjectMap();
+	public function swapIn(slot:String, old:Character, oldAlpha:Float, now:Character)
+	{
+		swapAlphas.set(old, oldAlpha);
+		var own:Bool = charNodes.exists(now.curCharacter);
+		var node:Xml = own ? charNodes.get(now.curCharacter) : slotNodes.get(slot);
+		var alpha:String = node == null ? null : node.get('alpha');
+		now.alpha = swapAlphas.exists(now) ? swapAlphas.get(now) : alpha == null ? 1 : Std.parseFloat(alpha);
+		if(!own) now.setPosition(old.x - old.positionArray[0] + now.positionArray[0], old.y - old.positionArray[1] + now.positionArray[1]);
 	}
 
 	// Characters a strum line has beyond its main one, placed where the stage puts them, in its layer order
@@ -886,6 +931,9 @@ class CodenameScripts
 			var char:Character = object;
 			switch(field)
 			{
+				// Codename keeps a character's own offset out of its position, ours is part of it
+				case 'x': return char.x - char.positionArray[0];
+				case 'y': return char.y - char.positionArray[1];
 				case 'cameraOffset': return new CodenameOffset(char);
 				case 'iconColor': return FlxColor.fromRGB(char.healthColorArray[0], char.healthColorArray[1], char.healthColorArray[2]);
 			}
@@ -907,6 +955,8 @@ class CodenameScripts
 		if(object == null) missing('.$field of nothing');
 		else if(object == game && gameSet(field, value)) {}
 		else if(Std.isOfType(object, CodenameShader)) cast(object, CodenameShader).set(field, value);
+		else if(field == 'x' && Std.isOfType(object, Character)) cast(object, Character).x = value + cast(object, Character).positionArray[0];
+		else if(field == 'y' && Std.isOfType(object, Character)) cast(object, Character).y = value + cast(object, Character).positionArray[1];
 		else if(field == 'followLerp' && object == game.camGame) game.cameraSpeed = value / 0.04;
 		else if((field == 'camera' || field == 'cameras') && (value == null || (Std.isOfType(value, Array) && (value : Array<Dynamic>).contains(null)))) missing('a camera');
 		else if(object == classes.get('WindowUtils')) FlxG.stage.window.title = '' + value;
@@ -943,7 +993,19 @@ class CodenameScripts
 				Reflect.setField(args[1], 'songSpeed', Reflect.field(args[1], 'scrollSpeed'));
 				Reflect.deleteField(args[1], 'scrollSpeed');
 			}
+			if(Std.isOfType(args[0], Character))
+			{
+				args[1] = Reflect.copy(args[1]);
+				for (i => field in ['x', 'y'])
+					if(Reflect.hasField(args[1], field)) Reflect.setField(args[1], field, Reflect.field(args[1], field) + cast(args[0], Character).positionArray[i]);
+			}
 			return CodenameTween.run(args[0], args[1], args[2], args[3]);
+		}
+		else if(Std.isOfType(object, Character) && name == 'setPosition')
+		{
+			setField(object, 'x', args[0] == null ? 0 : args[0]);
+			setField(object, 'y', args[1] == null ? 0 : args[1]);
+			return object;
 		}
 		else if(object == FlxG.stage.window && (name == 'resize' || name == 'move')) PlayState.windowResized = true;
 		else if(object == flixel.math.FlxPoint.FlxBasePoint && name == 'get') return FlxPoint.get(args[0] == null ? 0 : args[0], args[1] == null ? 0 : args[1]);
@@ -1223,7 +1285,12 @@ class CodenameInterp extends Interp
 		if(c == CodenameSprite && Std.isOfType(args[2], String) && FileSystem.exists(haxe.io.Path.withoutExtension(args[2]) + '.xml'))
 			try return cast(Type.createInstance(c, [args[0], args[1]]), CodenameSprite).loadSprite(args[2])
 			catch(e:Dynamic) fail('new $cl(): $e');
-		try return Type.createInstance(c, [for (arg in args) owner.asset(arg)])
+		try
+		{
+			var made:Dynamic = Type.createInstance(c, [for (arg in args) owner.asset(arg)]);
+			if(Std.isOfType(made, Character)) owner.callMethod(made, 'setPosition', [args[0], args[1]]);
+			return made;
+		}
 		catch(e:Dynamic) fail('new $cl(): $e');
 		return null;
 	}

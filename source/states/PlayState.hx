@@ -2454,10 +2454,12 @@ class PlayState extends MusicBeatState
 								addCharacterToList(value2, charType);
 							}
 
+							var lastChar:Character = boyfriend;
 							var lastAlpha:Float = boyfriend.alpha;
 							boyfriend.alpha = 0.00001;
 							boyfriend = boyfriendMap.get(value2);
 							boyfriend.alpha = lastAlpha;
+							#if HSCRIPT_ALLOWED if(codename != null) codename.swapIn('bf', lastChar, lastAlpha, boyfriend); #end
 							iconP1.changeIcon(boyfriend.healthIcon);
 						}
 						setOnScripts('boyfriendName', boyfriend.curCharacter);
@@ -2469,6 +2471,7 @@ class PlayState extends MusicBeatState
 							}
 
 							var wasGf:Bool = dad.curCharacter.startsWith('gf-') || dad.curCharacter == 'gf';
+							var lastChar:Character = dad;
 							var lastAlpha:Float = dad.alpha;
 							dad.alpha = 0.00001;
 							dad = dadMap.get(value2);
@@ -2480,6 +2483,7 @@ class PlayState extends MusicBeatState
 								gf.visible = false;
 							}
 							dad.alpha = lastAlpha;
+							#if HSCRIPT_ALLOWED if(codename != null) codename.swapIn('dad', lastChar, lastAlpha, dad); #end
 							iconP2.changeIcon(dad.healthIcon);
 						}
 						setOnScripts('dadName', dad.curCharacter);
@@ -2493,10 +2497,12 @@ class PlayState extends MusicBeatState
 									addCharacterToList(value2, charType);
 								}
 
+								var lastChar:Character = gf;
 								var lastAlpha:Float = gf.alpha;
 								gf.alpha = 0.00001;
 								gf = gfMap.get(value2);
 								gf.alpha = lastAlpha;
+								#if HSCRIPT_ALLOWED if(codename != null) codename.swapIn('gf', lastChar, lastAlpha, gf); #end
 							}
 							setOnScripts('gfName', gf.curCharacter);
 						}

@@ -147,6 +147,8 @@ def sync(game, dry=False, files=None):
     stale += [p for m in old['mods'] if m['folder'] not in {e['folder'] for e in catalog} for p in m['parts']]
 
     data = {'game': game, 'mods': catalog}
+    # mods that are not ours to host: the game gets those exact files from their own site, into the folder `into` names
+    data['extra'] = json.load(open(os.path.join(HERE, 'extra.json'), encoding='utf-8'))
     print(f'{len(catalog)} mods offered, {len(upload)} part(s) to upload, {len(stale)} to remove')
     if dry:
         return

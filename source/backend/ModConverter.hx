@@ -108,7 +108,9 @@ class ModConverter
 					{
 						case 'Camera Movement': if(slot != null) chart.focus.push({time: time, char: slot});
 						case 'BPM Change': chart.bpms.push({time: time, bpm: p[0]});
-						case 'Change Character': if(slot != null && Std.isOfType(p[1], String)) addEvent(chart, time, 'Change Character', slot, p[1]);
+						case 'Change Character':
+							if(slot != null && Std.isOfType(p[1], String)) addEvent(chart, time, 'Change Character', slot, p[1]);
+							if(slot == 'bf' && !players.contains(p[1])) players.push(p[1]); // swapped-in players need the flipped camx too
 						case 'Play Animation': if(slot != null) addEvent(chart, time, 'Play Animation', p[1], slot);
 						case 'Add Camera Zoom':
 							var hud:Bool = (p[1] == 'camHUD');

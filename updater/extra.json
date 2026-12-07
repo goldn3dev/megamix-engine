@@ -1,0 +1,24 @@
+[
+ {
+  "folder": "Erect Mode",
+  "title": "Erect Remixes",
+  "by": "Funkin' Crew, Ledonic",
+  "download": 160348691,
+  "into": "mods/",
+  "parts": [
+   "https://gamebanana.com/dl/1786340"
+  ],
+  "cover": "https://images.gamebanana.com/img/ss/mods/530-90_6a81d73760ef3.jpg"
+ },
+ {
+  "folder": "Pico Mix",
+  "title": "Pico Mixes",
+  "by": "Funkin' Crew, Ledonic",
+  "download": 157314932,
+  "into": "mods/",
+  "parts": [
+   "https://gamebanana.com/dl/1786381"
+  ],
+  "cover": "https://images.gamebanana.com/img/ss/mods/530-90_6a81d771701f2.jpg"
+ }
+]

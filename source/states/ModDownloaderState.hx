@@ -20,12 +20,6 @@ class ModDownloaderState extends MusicBeatState
 	static inline var BOTTOM:Int = 676; // where the footer starts
 	static inline var BAR:FlxColor = 0xFF15102A; // header and footer: FNF menus put black bars over the art
 
-	// Not ours to host, so they come from GameBanana: these exact files are the tested ones, with the mod's folder at the top of the zip
-	static final GAMEBANANA:Array<Dynamic> = [
-		{folder: 'Erect Mode', title: 'Erect Remixes', by: "Funkin' Crew, Ledonic", download: 160348691, into: 'mods/', parts: ['https://gamebanana.com/dl/1786340'], cover: 'https://images.gamebanana.com/img/ss/mods/530-90_6a81d73760ef3.jpg'},
-		{folder: 'Pico Mix', title: 'Pico Mixes', by: "Funkin' Crew, Ledonic", download: 157314932, into: 'mods/', parts: ['https://gamebanana.com/dl/1786381'], cover: 'https://images.gamebanana.com/img/ss/mods/530-90_6a81d771701f2.jpg'}
-	];
-
 	var firstBoot:Bool;
 	var catalog:Dynamic;
 	var cards:Array<ModCard> = [];
@@ -37,7 +31,6 @@ class ModDownloaderState extends MusicBeatState
 	var queue:Array<ModCard> = [];
 	var busy:Bool = false;
 	var installedCount:Int = 0;
-	var warned:Bool = false; // the out-of-date warning shows once
 	var leaving:Bool = false;
 	var loadFailed:Bool = false;
 
@@ -46,10 +39,6 @@ class ModDownloaderState extends MusicBeatState
 	var status:FlxText;
 	var hint:FlxText;
 	var message:FlxText; // loading and error text in the middle of the screen
-	var dialog:FlxSpriteGroup;
-	var dialogYes:FlxSprite;
-	var dialogNo:FlxSprite;
-	var pending:ModCard; // the card waiting on the warning
 
 	public function new(firstBoot:Bool = false)
 	{
@@ -133,8 +122,9 @@ class ModDownloaderState extends MusicBeatState
 			catalog = data;
 			var have:String = MegaUpdater.installed();
 			if(have != catalog.game)
-				warning.text = 'Your game is not up to date (${have == '' ? 'unknown version' : have}; these mods are made for ${catalog.game}). Mods will probably not work until you update.';
-			var mods:Array<Dynamic> = (catalog.mods : Array<Dynamic>).concat(GAMEBANANA);
+				warning.text = 'Updating is recommended: ${catalog.game} is out (you have ${have == '' ? 'an unknown version' : have}). Mods still download without it.';
+			var mods:Array<Dynamic> = catalog.mods;
+			if(catalog.extra != null) mods = mods.concat(catalog.extra); // ones not on our GitHub, which older versions can't download
 			for (i => mod in mods)
 			{
 				var card:ModCard = new ModCard(mod, LEFT + (i % COLS) * (CARD_W + GAP), TOP + Std.int(i / COLS) * (CARD_H + GAP));
@@ -185,14 +175,6 @@ class ModDownloaderState extends MusicBeatState
 		super.update(elapsed);
 		if(leaving) return;
 
-		if(dialog != null)
-		{
-			var yes:Bool = controls.ACCEPT || (FlxG.mouse.justPressed && FlxG.mouse.overlaps(dialogYes));
-			var no:Bool = controls.BACK || (FlxG.mouse.justPressed && FlxG.mouse.overlaps(dialogNo));
-			if(yes || no) closeDialog(yes);
-			return;
-		}
-
 		if(catalog == null)
 		{
 			if(loadFailed && (controls.ACCEPT || FlxG.mouse.justPressed)) MusicBeatState.resetState();
@@ -233,17 +215,6 @@ class ModDownloaderState extends MusicBeatState
 	function request(card:ModCard)
 	{
 		if(!card.canDownload()) return;
-		if(!warned && MegaUpdater.installed() != catalog.game)
-		{
-			pending = card;
-			openDialog();
-			return;
-		}
-		enqueue(card);
-	}
-
-	function enqueue(card:ModCard)
-	{
 		FlxG.sound.play(Paths.sound('confirmMenu'));
 		card.setState(QUEUED);
 		queue.push(card);
@@ -255,7 +226,7 @@ class ModDownloaderState extends MusicBeatState
 		if(queue.length == 0)
 		{
 			busy = false;
-			status.text = installedCount > 0 ? 'Done! ${installedCount == 1 ? '1 mod' : '$installedCount mods'} installed. They are on the mods list now.' : '';
+			status.text = installedCount > 0 ? 'Done! ${installedCount == 1 ? '1 mod' : '$installedCount mods'} installed.' : '';
 			refreshHint();
 			return;
 		}
@@ -288,52 +259,6 @@ class ModDownloaderState extends MusicBeatState
 				}
 				next();
 			});
-	}
-
-	function openDialog()
-	{
-		dialog = new FlxSpriteGroup();
-		dialog.add(new FlxSprite().makeGraphic(FlxG.width, FlxG.height, 0xB0000000));
-		var panel:FlxSprite = box(640, 250, 12, 0xFF000000, FlxColor.WHITE);
-		panel.screenCenter();
-		dialog.add(panel);
-		var head:FlxText = label(panel.x + 30, panel.y + 24, 580, 24, 0xFFFFD84A);
-		head.text = 'Your game is not up to date';
-		dialog.add(head);
-		var body:FlxText = label(panel.x + 30, panel.y + 62, 580, 16, FlxColor.WHITE);
-		body.wordWrap = true;
-		body.text = 'You have ${MegaUpdater.installed() == '' ? 'an unknown version' : MegaUpdater.installed()}, and these mods are made for ${catalog.game}. '
-			+ 'They will probably not work until you update, because the fixes they need are in the update.\n\nRestart the game and accept the update when it asks, then come back here.';
-		dialog.add(body);
-		dialogNo = button(panel.x + 310, panel.y + 186, 'Go back', 0xFF000000);
-		dialogYes = button(panel.x + 470, panel.y + 186, 'Download anyway', 0xFF2B8A2B);
-		add(dialog);
-	}
-
-	function button(x:Float, y:Float, text:String, color:FlxColor):FlxSprite
-	{
-		var b:FlxSprite = box(150, 40, 8, color, FlxColor.WHITE);
-		b.setPosition(x, y);
-		dialog.add(b);
-		var t:FlxText = label(x, y + 11, 150, 15, FlxColor.WHITE);
-		t.alignment = CENTER;
-		t.text = text;
-		dialog.add(t);
-		return b;
-	}
-
-	function closeDialog(yes:Bool)
-	{
-		remove(dialog, true);
-		dialog.destroy();
-		dialog = null;
-		if(yes)
-		{
-			warned = true;
-			enqueue(pending);
-		}
-		else FlxG.sound.play(Paths.sound('cancelMenu'));
-		pending = null;
 	}
 
 	function leave()
