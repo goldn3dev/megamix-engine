@@ -139,7 +139,11 @@ class MusicBeatState extends FlxState
 			return;
 		}
 
-		if(FlxTransitionableState.skipNextTransIn) FlxG.switchState(nextState);
+		if(FlxTransitionableState.skipNextTransIn)
+		{
+			CustomFadeTransition.finishCallback = null; // a fade this switch cut short must not switch again when the next fade closes
+			FlxG.switchState(nextState);
+		}
 		else startTransition(nextState);
 		FlxTransitionableState.skipNextTransIn = false;
 	}

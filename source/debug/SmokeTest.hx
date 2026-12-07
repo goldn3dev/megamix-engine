@@ -35,6 +35,7 @@ class SmokeTest
 	static var windowState:String;
 	static var resting:Bool = false;
 	static var restingIn:flixel.FlxState = null;
+	static var stuckNoted:Bool = false;
 	static var windowX:Int;
 	static var windowY:Int;
 
@@ -109,6 +110,14 @@ class SmokeTest
 		if(!running) return;
 
 		var game:PlayState = PlayState.instance;
+		if(inSong == 0 && elapsed > 30 && !stuckNoted) // what a song that never starts is waiting on
+		{
+			stuckNoted = true;
+			save('stuck');
+			note('STUCK AT ${Type.getClassName(Type.getClass(FlxG.state))} sub=${FlxG.state.subState == null ? null : Type.getClassName(Type.getClass(FlxG.state.subState))} game=${FlxG.state == game}'
+				+ (game == null ? '' : ' countdown=${game.startedCountdown} starting=${game.startingSong} paused=${game.paused} bf=${game.boyfriend != null} pos=${Conductor.songPosition}')
+				+ ' timeScale=${FlxG.timeScale}');
+		}
 		if(ending != null && FlxG.state == game)
 		{
 			if(elapsed < (Sys.getEnv("SMOKE_WAIT") == null ? 4 : Std.parseFloat(Sys.getEnv("SMOKE_WAIT")))) return;
@@ -219,6 +228,7 @@ class SmokeTest
 	{
 		running = resting = false;
 		shot = preShot = 0;
+		stuckNoted = false;
 		ending = null;
 		windowX = FlxG.stage.window.x;
 		windowY = FlxG.stage.window.y;
