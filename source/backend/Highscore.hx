@@ -8,7 +8,7 @@ class Highscore
 
 	public static function resetSong(song:String, diff:Int = 0):Void
 	{
-		var daSong:String = formatSong(song, diff);
+		var daSong:String = scoreKey(song, diff);
 		setScore(daSong, 0);
 		setRating(daSong, 0);
 	}
@@ -22,7 +22,7 @@ class Highscore
 	public static function saveScore(song:String, score:Int = 0, ?diff:Int = 0, ?rating:Float = -1):Void
 	{
 		if(song == null) return;
-		var daSong:String = formatSong(song, diff);
+		var daSong:String = scoreKey(song, diff);
 
 		if (songScores.exists(daSong))
 		{
@@ -82,9 +82,13 @@ class Highscore
 		return Paths.formatToSongPath(song) + Difficulty.getFilePath(diff);
 	}
 
+	// formatSong() doubles as the chart file name, so the mod prefix only belongs on the score key
+	static function scoreKey(song:String, diff:Int):String
+		return WeekData.weekKey(Mods.currentModDirectory, formatSong(song, diff));
+
 	public static function getScore(song:String, diff:Int):Int
 	{
-		var daSong:String = formatSong(song, diff);
+		var daSong:String = scoreKey(song, diff);
 		if (!songScores.exists(daSong))
 			setScore(daSong, 0);
 
@@ -93,7 +97,7 @@ class Highscore
 
 	public static function getRating(song:String, diff:Int):Float
 	{
-		var daSong:String = formatSong(song, diff);
+		var daSong:String = scoreKey(song, diff);
 		if (!songRating.exists(daSong))
 			setRating(daSong, 0);
 

@@ -35,7 +35,7 @@ class StrumNote extends FlxSprite
 		var arr:Array<FlxColor> = ClientPrefs.data.arrowRGB[leData];
 		if(PlayState.isPixelStage) arr = ClientPrefs.data.arrowRGBPixel[leData];
 		
-		if(leData <= arr.length)
+		if(arr != null && leData <= arr.length)
 		{
 			@:bypassAccessor
 			{
@@ -56,7 +56,8 @@ class StrumNote extends FlxSprite
 		else skin = Note.defaultNoteSkin;
 
 		var customSkin:String = skin + Note.getNoteSkinPostfix();
-		if(Paths.fileExists('images/$customSkin.png', IMAGE)) skin = customSkin;
+		// The opponent's don't follow the settings. Menus make theirs as the opponent's too, but do
+		if((player != 0 || !(FlxG.state is PlayState)) && Paths.fileExists('images/$customSkin.png', IMAGE)) skin = customSkin;
 
 		texture = skin; //Load texture and anims
 		scrollFactor.set();
@@ -70,10 +71,12 @@ class StrumNote extends FlxSprite
 
 		if(PlayState.isPixelStage)
 		{
-			loadGraphic(Paths.image('pixelUI/' + texture));
+			var graphic = Paths.image('pixelUI/' + texture);
+			if(graphic == null) graphic = Paths.image('pixelUI/' + Note.defaultNoteSkin); // the mod doesn't have that skin
+			loadGraphic(graphic);
 			width = width / 4;
 			height = height / 5;
-			loadGraphic(Paths.image('pixelUI/' + texture), true, Math.floor(width), Math.floor(height));
+			loadGraphic(graphic, true, Math.floor(width), Math.floor(height));
 
 			antialiasing = false;
 			setGraphicSize(Std.int(width * PlayState.daPixelZoom));
@@ -148,7 +151,32 @@ class StrumNote extends FlxSprite
 		x += ((FlxG.width / 2) * player);
 	}
 
+	public var animOffsets:Map<String, Array<Float>> = [];
+	var shake:Float = 0;
+	var shakeTime:Float = 0;
+	/** -1 times is forever. **/
+	public function shakeStrum(amount:Float, times:Int = 1)
+	{
+		shake = amount;
+		shakeTime = times < 0 ? Math.POSITIVE_INFINITY : times * 0.25;
+	}
+
+	override function draw()
+	{
+		if(shakeTime <= 0)
+		{
+			super.draw();
+			return;
+		}
+		var place:Array<Float> = [x, y];
+		x += FlxG.random.float(-shake, shake);
+		y += FlxG.random.float(-shake, shake);
+		super.draw();
+		setPosition(place[0], place[1]);
+	}
+
 	override function update(elapsed:Float) {
+		shakeTime -= elapsed;
 		if(resetAnim > 0) {
 			resetAnim -= elapsed;
 			if(resetAnim <= 0) {

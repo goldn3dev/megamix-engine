@@ -1,7 +1,6 @@
 package states;
 
 import lime.app.Future;
-import sys.thread.FixedThreadPool;
 import haxe.Json;
 import lime.utils.Assets;
 import openfl.display.BitmapData;
@@ -17,8 +16,6 @@ import backend.Song;
 import backend.StageData;
 import objects.Character;
 
-import sys.thread.Thread;
-import sys.thread.Mutex;
 
 import objects.Note;
 import objects.NoteSplash;
@@ -43,8 +40,7 @@ class LoadingState extends MusicBeatState
 
 	static var originalBitmapKeys:Map<String, String> = [];
 	static var requestedBitmaps:Map<String, BitmapData> = [];
-	static var mutex:Mutex;
-	static var threadPool:FixedThreadPool = null;
+	static var jobs:Array<Void->Void> = [];
 
 	function new(target:FlxState, stopMusic:Bool)
 	{
@@ -336,13 +332,14 @@ class LoadingState extends MusicBeatState
 		isIntrusive = false;
 
 		FlxTransitionableState.skipNextTransIn = true;
-		if (threadPool != null) threadPool.shutdown(); // kill all workers safely
-		threadPool = null;
-		mutex = null;
 	}
 
 	public static function checkLoaded():Bool
 	{
+		// Not in threads: Lime can freeze the game when several of them load files
+		var start:Float = Sys.time();
+		while (jobs.length > 0 && Sys.time() - start < 0.03) jobs.shift()();
+
 		for (key => bitmap in requestedBitmaps)
 		{
 			if (bitmap != null && Paths.cacheBitmap(originalBitmapKeys.get(key), bitmap) != null) {} //trace('finished preloading image $key');
@@ -351,7 +348,7 @@ class LoadingState extends MusicBeatState
 		requestedBitmaps.clear();
 		originalBitmapKeys.clear();
 		// trace('we checked if loaded');
-		return (loaded >= loadMax && initialThreadCompleted);
+		return (initialThreadCompleted && loaded >= loadMax);
 	}
 
 	public static function loadNextDirectory()
@@ -374,7 +371,6 @@ class LoadingState extends MusicBeatState
 		#end
 
 		LoadingState.isIntrusive = intrusive;
-		_startPool();
 		loadNextDirectory();
 
 		if(intrusive)
@@ -390,7 +386,6 @@ class LoadingState extends MusicBeatState
 				_loaded();
 				break;
 			}
-			else Sys.sleep(0.001);
 		}
 		return target;
 	}
@@ -408,17 +403,6 @@ class LoadingState extends MusicBeatState
 
 	static var initialThreadCompleted:Bool = true;
 	static var dontPreloadDefaultVoices:Bool = false;
-	static function _startPool()
-	{
-		#if MULTITHREADED_LOADING
-		// Due to the Main thread and Discord thread, we decrease it by 2.
-		var threadCount:Int = Std.int(Math.max(1, getCPUThreadsCount() - #if DISCORD_ALLOWED 2 #else 1 #end));
-		#else
-		var threadCount:Int = 1;
-		#end
-		threadPool = new FixedThreadPool(threadCount);
-	}
-
 	public static function prepareToSong()
 	{
 		if(PlayState.SONG == null)
@@ -434,26 +418,13 @@ class LoadingState extends MusicBeatState
 			return;
 		}
 
-		_startPool();
 		imagesToPrepare = [];
 		soundsToPrepare = [];
 		musicToPrepare = [];
 		songsToPrepare = [];
+		jobs = [];
 
 		initialThreadCompleted = false;
-		var threadsCompleted:Int = 0;
-		var threadsMax:Int = 0;
-		function completedThread()
-		{
-			threadsCompleted++;
-			if(threadsCompleted == threadsMax)
-			{
-				clearInvalids();
-				startThreads();
-				initialThreadCompleted = true;
-			}
-		}
-
 		var song:SwagSong = PlayState.SONG;
 		var folder:String = Paths.formatToSongPath(Song.loadedSongName);
 		new Future<Bool>(() -> {
@@ -461,9 +432,9 @@ class LoadingState extends MusicBeatState
 			var noteSkin:String = Note.defaultNoteSkin;
 			if(PlayState.SONG.arrowSkin != null && PlayState.SONG.arrowSkin.length > 1) noteSkin = PlayState.SONG.arrowSkin;
 	
+			imagesToPrepare.push(noteSkin); // the opponent's
 			var customSkin:String = noteSkin + Note.getNoteSkinPostfix();
-			if(Paths.fileExists('images/$customSkin.png', IMAGE)) noteSkin = customSkin;
-			imagesToPrepare.push(noteSkin);
+			if(Paths.fileExists('images/$customSkin.png', IMAGE)) imagesToPrepare.push(customSkin);
 			//
 
 			// LOAD NOTE SPLASH IMAGE
@@ -510,7 +481,7 @@ class LoadingState extends MusicBeatState
 			}
 			catch(e:Dynamic) {}
 			return true;
-		}, isIntrusive)
+		}, false)
 		.then((_) -> new Future<Bool>(() -> {
 			if (song.stage == null || song.stage.length < 1)
 				song.stage = StageData.vanillaSongStage(folder);
@@ -573,33 +544,17 @@ class LoadingState extends MusicBeatState
 					songsToPrepare.push(prefixVocals);
 			}
 
-			if (player2 != player1)
-			{
-				threadsMax++;
-				threadPool.run(() -> {
-					try { preloadCharacter(player2, prefixVocals); } catch (e:Dynamic) {}
-					completedThread();
-				});
-			}
-			if (!stageData.hide_girlfriend && gfVersion != player2 && gfVersion != player1)
-			{
-				threadsMax++;
-				threadPool.run(() -> {
-					try { preloadCharacter(gfVersion); } catch (e:Dynamic) {}
-					completedThread();
-				});
-			}
+			if (player2 != player1) preloadCharacter(player2, prefixVocals);
+			if ((stageData == null || !stageData.hide_girlfriend) && gfVersion != player2 && gfVersion != player1) preloadCharacter(gfVersion);
 
-			if(threadsCompleted == threadsMax)
-			{
-				clearInvalids();
-				startThreads();
-				initialThreadCompleted = true;
-			}
+			clearInvalids();
+			startThreads();
+			initialThreadCompleted = true;
 			return true;
-		}, isIntrusive))
+		}, false))
 		.onError((err:Dynamic) -> {
 			trace('ERROR! while preparing song: $err');
+			initialThreadCompleted = true; // the song loads what it needs by itself
 		});
 	}
 
@@ -659,7 +614,6 @@ class LoadingState extends MusicBeatState
 
 	public static function startThreads()
 	{
-		mutex = new Mutex();
 		loadMax = imagesToPrepare.length + soundsToPrepare.length + musicToPrepare.length + songsToPrepare.length;
 		loaded = 0;
 
@@ -669,7 +623,6 @@ class LoadingState extends MusicBeatState
 
 	static function _threadFunc()
 	{
-		_startPool();
 		for (sound in soundsToPrepare) initThread(() -> preloadSound('sounds/$sound'), 'sound $sound');
 		for (music in musicToPrepare) initThread(() -> preloadSound('music/$music'), 'music $music');
 		for (song in songsToPrepare) initThread(() -> preloadSound(song, 'songs', true, false), 'song $song');
@@ -684,7 +637,7 @@ class LoadingState extends MusicBeatState
 		#if debug
 		var threadSchedule = Sys.time();
 		#end
-		threadPool.run(() -> {
+		jobs.push(() -> {
 			#if debug
 			var threadStart = Sys.time();
 			trace('$traceData took ${threadStart - threadSchedule}s to start preloading');
@@ -701,9 +654,7 @@ class LoadingState extends MusicBeatState
 			catch(e:Dynamic) {
 				trace('ERROR! fail on preloading $traceData: $e');
 			}
-			// mutex.acquire();
 			loaded++;
-			// mutex.release();
 		});
 	}
 
@@ -776,9 +727,7 @@ class LoadingState extends MusicBeatState
 			if (#if sys FileSystem.exists(file) || #end OpenFlAssets.exists(file, SOUND))
 			{
 				var sound:Sound = #if sys Sound.fromFile(file) #else OpenFlAssets.getSound(file, false) #end;
-				mutex.acquire();
 				Paths.currentTrackedSounds.set(file, sound);
-				mutex.release();
 			}
 			else if (beepOnNull)
 			{
@@ -787,9 +736,7 @@ class LoadingState extends MusicBeatState
 				return FlxAssets.getSound('flixel/sounds/beep');
 			}
 		}
-		mutex.acquire();
 		Paths.localTrackedAssets.push(file);
-		mutex.release();
 
 		return Paths.currentTrackedSounds.get(file);
 	}
@@ -802,9 +749,9 @@ class LoadingState extends MusicBeatState
 			#if TRANSLATIONS_ALLOWED requestKey = Language.getFileTranslation(requestKey); #end
 			if(requestKey.lastIndexOf('.') < 0) requestKey += '.png';
 
-			if (!Paths.currentTrackedAssets.exists(requestKey))
+			var file:String = Paths.getPath(requestKey, IMAGE);
+			if (!Paths.currentTrackedAssets.exists(file))
 			{
-				var file:String = Paths.getPath(requestKey, IMAGE);
 				if (#if sys FileSystem.exists(file) || #end OpenFlAssets.exists(file, IMAGE))
 				{
 					#if sys
@@ -813,16 +760,14 @@ class LoadingState extends MusicBeatState
 					var bitmap:BitmapData = OpenFlAssets.getBitmapData(file, false);
 					#end
 
-					mutex.acquire();
 					requestedBitmaps.set(file, bitmap);
 					originalBitmapKeys.set(file, requestKey);
-					mutex.release();
 					return bitmap;
 				}
 				else trace('no such image $key exists');
 			}
 
-			return Paths.currentTrackedAssets.get(requestKey).bitmap;
+			return Paths.currentTrackedAssets.get(file).bitmap;
 		}
 		catch(e:haxe.Exception)
 		{

@@ -147,6 +147,9 @@ class Paths
 	static public function setCurrentLevel(name:String)
 		currentLevel = name.toLowerCase();
 
+	public static function getContent(path:String):String
+		return FileSystem.exists(path) ? File.getContent(path) : null;
+
 	public static function getPath(file:String, ?type:AssetType = TEXT, ?parentfolder:String, ?modsAllowed:Bool = true):String
 	{
 		#if MODS_ALLOWED
@@ -157,6 +160,12 @@ class Paths
 
 			var modded:String = modFolders(customFile);
 			if(FileSystem.exists(modded)) return modded;
+
+			if(parentfolder != null)
+			{
+				modded = modFolders(file);
+				if(FileSystem.exists(modded)) return modded;
+			}
 		}
 		#end
 
@@ -230,19 +239,20 @@ class Paths
 	{
 		key = Language.getFileTranslation('images/$key') + '.png';
 		var bitmap:BitmapData = null;
-		if (currentTrackedAssets.exists(key))
+		var file:String = getPath(key, IMAGE, parentFolder, true);
+		if (currentTrackedAssets.exists(file))
 		{
-			localTrackedAssets.push(key);
-			return currentTrackedAssets.get(key);
+			localTrackedAssets.push(file);
+			return currentTrackedAssets.get(file);
 		}
 		return cacheBitmap(key, parentFolder, bitmap, allowGPU);
 	}
 
 	public static function cacheBitmap(key:String, ?parentFolder:String = null, ?bitmap:BitmapData, ?allowGPU:Bool = true):FlxGraphic
 	{
+		var file:String = getPath(key, IMAGE, parentFolder, true);
 		if (bitmap == null)
 		{
-			var file:String = getPath(key, IMAGE, parentFolder, true);
 			#if MODS_ALLOWED
 			if (FileSystem.exists(file))
 				bitmap = BitmapData.fromFile(file);
@@ -252,6 +262,7 @@ class Paths
 			if (bitmap == null)
 			{
 				trace('Bitmap not found: $file | key: $key');
+				#if SMOKE_TEST debug.SmokeTest.note('NO IMAGE ' + file); #end
 				return null;
 			}
 		}
@@ -271,12 +282,12 @@ class Paths
 			bitmap.readable = true;
 		}
 
-		var graph:FlxGraphic = FlxGraphic.fromBitmapData(bitmap, false, key);
+		var graph:FlxGraphic = FlxGraphic.fromBitmapData(bitmap, false, file);
 		graph.persist = true;
 		graph.destroyOnNoUse = false;
 
-		currentTrackedAssets.set(key, graph);
-		localTrackedAssets.push(key);
+		currentTrackedAssets.set(file, graph);
+		localTrackedAssets.push(file);
 		return graph;
 	}
 
@@ -438,6 +449,7 @@ class Paths
 			else if(beepOnNull)
 			{
 				trace('SOUND NOT FOUND: $key, PATH: $path');
+				#if SMOKE_TEST debug.SmokeTest.note('NO SOUND ' + key); #end
 				FlxG.log.error('SOUND NOT FOUND: $key, PATH: $path');
 				return FlxAssets.getSound('flixel/sounds/beep');
 			}
@@ -447,6 +459,8 @@ class Paths
 	}
 
 	#if MODS_ALLOWED
+	public static function hscript(key:String):String return key; // for VS Sonic's scripts
+
 	inline static public function mods(key:String = '')
 		return 'mods/' + key;
 
@@ -491,11 +505,15 @@ class Paths
 	#end
 
 	#if flxanimate
+	public static function getAnimateAtlas(path:String)
+		return psychlua.SonicCompat.getAnimateAtlas(path);
+
 	public static function loadAnimateAtlas(spr:FlxAnimate, folderOrImg:Dynamic, spriteJson:Dynamic = null, animationJson:Dynamic = null)
 	{
 		var changedAnimJson = false;
 		var changedAtlasJson = false;
 		var changedImage = false;
+		var boundsJson:String = null;
 		
 		if(spriteJson != null)
 		{
@@ -513,6 +531,7 @@ class Paths
 		if(Std.isOfType(folderOrImg, String))
 		{
 			var originalPath:String = folderOrImg;
+			boundsJson = getTextFromFile('images/$originalPath/bounds.json');
 			for (i in 0...10)
 			{
 				var st:String = '$i';
@@ -558,6 +577,7 @@ class Paths
 		//trace(spriteJson);
 		//trace(animationJson);
 		spr.loadAtlasEx(folderOrImg, spriteJson, animationJson);
+		if(boundsJson != null) spr.bounds = haxe.Json.parse(boundsJson);
 	}
 	#end
 }

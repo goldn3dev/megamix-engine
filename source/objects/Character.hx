@@ -69,6 +69,19 @@ class Character extends FlxSprite
 	public var cameraPosition:Array<Float> = [0, 0];
 	public var healthColorArray:Array<Int> = [255, 0, 0];
 
+	// For mods/Vs Sonic
+	public var animSuffix:String = '';
+	public var useRenderTexture:Bool = false;
+	public var library(get, never):Dynamic;
+	function get_library():Dynamic
+		return atlas == null ? null : atlas.library;
+	public function getGraphicBounds()
+		return flixel.math.FlxRect.get(x - offset.x + origin.x * (1 - scale.x), y - offset.y + origin.y * (1 - scale.y), frameWidth * scale.x, frameHeight * scale.y);
+
+	/** The animation to sing with. **/
+	public function singAnim(anim:String):String
+		return animSuffix.length > 0 && hasAnimation(anim + animSuffix) ? anim + animSuffix : anim;
+
 	public var missingCharacter:Bool = false;
 	public var missingText:FlxText;
 	public var hasMissAnimations:Bool = false;
@@ -146,9 +159,19 @@ class Character extends FlxSprite
 		isAnimateAtlas = false;
 
 		#if flxanimate
-		var animToFind:String = Paths.getPath('images/' + json.image + '/Animation.json', TEXT);
-		if (#if MODS_ALLOWED FileSystem.exists(animToFind) || #end Assets.exists(animToFind))
-			isAnimateAtlas = true;
+		// The image can be a list of normal sheets and Animate folders
+		var sheets:Array<String> = [];
+		var folders:Array<String> = [];
+		for (image in (json.image:String).split(','))
+		{
+			var animToFind:String = Paths.getPath('images/' + image.trim() + '/Animation.json', TEXT);
+			if (#if MODS_ALLOWED FileSystem.exists(animToFind) || #end Assets.exists(animToFind))
+				folders.push(image.trim());
+			else sheets.push(image);
+		}
+		isAnimateAtlas = folders.length > 0;
+		atlases = FlxDestroyUtil.destroyArray(atlases);
+		animAtlas = [];
 		#end
 
 		scale.set(1, 1);
@@ -161,16 +184,29 @@ class Character extends FlxSprite
 		#if flxanimate
 		else
 		{
-			atlas = new FlxAnimate();
-			atlas.showPivot = false;
-			try
+			if(sheets.length > 0) frames = Paths.getMultiAtlas(sheets);
+			atlases = [];
+			for (folder in folders)
 			{
-				Paths.loadAnimateAtlas(atlas, json.image);
+				atlas = new FlxAnimate();
+				atlas.showPivot = false;
+				atlases.push(atlas);
+				try
+				{
+					Paths.loadAnimateAtlas(atlas, folder);
+				}
+				catch(e:haxe.Exception)
+				{
+					FlxG.log.warn('Could not load atlas $folder: $e');
+					trace(e.stack);
+				}
 			}
-			catch(e:haxe.Exception)
+			atlas = atlases[0];
+			if(atlas.bounds != null)
 			{
-				FlxG.log.warn('Could not load atlas ${json.image}: $e');
-				trace(e.stack);
+				frameWidth = atlas.frameWidth;
+				frameHeight = atlas.frameHeight;
+				updateHitbox();
 			}
 		}
 		#end
@@ -219,10 +255,19 @@ class Character extends FlxSprite
 				#if flxanimate
 				else
 				{
-					if(animIndices != null && animIndices.length > 0)
-						atlas.anim.addBySymbolIndices(animAnim, animName, animIndices, animFps, animLoop);
-					else
-						atlas.anim.addBySymbol(animAnim, animName, animFps, animLoop);
+					for (folder in atlases)
+					{
+						if(!folder.addAnimation(animAnim, animName, animIndices, animFps, animLoop)) continue;
+						animAtlas.set(animAnim, folder);
+						break;
+					}
+					if(!animAtlas.exists(animAnim) && sheets.length > 0)
+					{
+						if(animIndices != null && animIndices.length > 0)
+							animation.addByIndices(animAnim, animName, animIndices, "", animFps, animLoop);
+						else
+							animation.addByPrefix(animAnim, animName, animFps, animLoop);
+					}
 				}
 				#end
 
@@ -378,6 +423,14 @@ class Character extends FlxSprite
 	public function playAnim(AnimName:String, Force:Bool = false, Reversed:Bool = false, Frame:Int = 0):Void
 	{
 		specialAnim = false;
+		#if flxanimate
+		if(animAtlas.exists(AnimName))
+		{
+			isAnimateAtlas = true;
+			atlas = animAtlas.get(AnimName);
+		}
+		else if(isAnimateAtlas && animation.exists(AnimName)) isAnimateAtlas = false;
+		#end
 		if(!isAnimateAtlas)
 		{
 			animation.play(AnimName, Force, Reversed, Frame);
@@ -386,6 +439,7 @@ class Character extends FlxSprite
 		{
 			atlas.anim.play(AnimName, Force, Reversed, Frame);
 			atlas.update(0);
+			if(atlas.bounds != null && atlas.anim.curInstance != null) @:privateAccess animation._curAnim = new psychlua.SonicCompat.AtlasAnimation(this, AnimName);
 		}
 		_lastPlayedAnimation = AnimName;
 
@@ -468,9 +522,13 @@ class Character extends FlxSprite
 	@:allow(states.editors.CharacterEditorState)
 	public var isAnimateAtlas(default, null):Bool = false;
 	#if flxanimate
-	public var atlas:FlxAnimate;
+	public var atlas:FlxAnimate; // the one in use
+	var atlases:Array<FlxAnimate> = [];
+	var animAtlas:Map<String, FlxAnimate> = [];
 	public override function draw()
 	{
+		if(missingCharacter && PlayState.instance != null && PlayState.instance.gf == this) return; // only decoration, so no ERROR silhouette
+
 		var lastAlpha:Float = alpha;
 		var lastColor:FlxColor = color;
 		if(missingCharacter)
@@ -520,6 +578,7 @@ class Character extends FlxSprite
 			atlas.y = y;
 			atlas.angle = angle;
 			atlas.alpha = alpha;
+			atlas.blend = blend;
 			atlas.visible = visible;
 			atlas.flipX = flipX;
 			atlas.flipY = flipY;
@@ -532,7 +591,8 @@ class Character extends FlxSprite
 
 	public override function destroy()
 	{
-		atlas = FlxDestroyUtil.destroy(atlas);
+		atlases = FlxDestroyUtil.destroyArray(atlases);
+		atlas = null;
 		super.destroy();
 	}
 	#end

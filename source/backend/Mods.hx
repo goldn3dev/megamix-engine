@@ -33,8 +33,15 @@ class Mods
 
 	private static var globalMods:Array<String> = [];
 
-	inline public static function getGlobalMods()
-		return globalMods;
+	/** The mod a folder belongs to: one with "packs" in it has weeks in each of those, and their shared files in itself. **/
+	public static function root(folder:String):String
+		return folder == null ? null : folder.split('/packs/')[0];
+
+	public static function getGlobalMods():Array<String>
+	{
+		var root:String = root(currentModDirectory);
+		return root == currentModDirectory ? globalMods : globalMods.concat([root]);
+	}
 
 	inline public static function pushGlobalMods() // prob a better way to do this but idc
 	{
@@ -42,7 +49,7 @@ class Mods
 		for(mod in parseList().enabled)
 		{
 			var pack:Dynamic = getPack(mod);
-			if(pack != null && pack.runsGlobally) globalMods.push(mod);
+			if(pack != null && pack.runsGlobally && !FileSystem.exists(Paths.mods('$mod/weeks'))) globalMods.push(mod);
 		}
 		return globalMods;
 	}
@@ -153,6 +160,14 @@ class Mods
 		return null;
 	}
 
+	public static function displayName(folder:String):String
+	{
+		if(folder == null || folder.length < 1) return "Friday Night Funkin'";
+		folder = root(folder);
+		var pack:Dynamic = getPack(folder);
+		return (pack != null && pack.name != null && pack.name != 'Name') ? pack.name : folder;
+	}
+
 	public static var updatedOnState:Bool = false;
 	inline public static function parseList():ModsList {
 		if(!updatedOnState) updateModList();
@@ -228,12 +243,7 @@ class Mods
 
 	public static function loadTopMod()
 	{
+		// Mega Pack: menus use the base game's look instead of whichever mod is first in the list
 		Mods.currentModDirectory = '';
-		
-		#if MODS_ALLOWED
-		var list:Array<String> = Mods.parseList().enabled;
-		if(list != null && list[0] != null)
-			Mods.currentModDirectory = list[0];
-		#end
 	}
 }

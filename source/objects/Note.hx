@@ -84,6 +84,17 @@ class Note extends FlxSprite
 	public var eventVal2:String = '';
 
 	public var rgbShader:RGBShaderReference;
+	public function desat()
+	{
+		function grey(color:FlxColor):FlxColor
+		{
+			color.saturation = 0;
+			return color;
+		}
+		rgbShader.r = grey(rgbShader.r);
+		rgbShader.g = grey(rgbShader.g);
+		rgbShader.b = grey(rgbShader.b);
+	}
 	public static var globalRgbShaders:Array<RGBPalette> = [];
 	public var inEditor:Bool = false;
 
@@ -128,6 +139,17 @@ class Note extends FlxSprite
 	public var ratingDisabled:Bool = false;
 
 	public var texture(default, set):String = null;
+
+	// What scripts for older Psych Engines set; a missing field ends the script
+	public var noteSplashDisabled(get, set):Bool;
+	function get_noteSplashDisabled():Bool return noteSplashData.disabled;
+	function set_noteSplashDisabled(value:Bool):Bool return noteSplashData.disabled = value;
+	public var noteSplashTexture(get, set):String;
+	function get_noteSplashTexture():String return noteSplashData.texture;
+	function set_noteSplashTexture(value:String):String return noteSplashData.texture = value;
+	public var noteSplashHue:Float = 0;
+	public var noteSplashSat:Float = 0;
+	public var noteSplashBrt:Float = 0;
 
 	public var noAnimation:Bool = false;
 	public var noMissAnimation:Bool = false;
@@ -233,9 +255,12 @@ class Note extends FlxSprite
 		return value;
 	}
 
-	public function new(strumTime:Float, noteData:Int, ?prevNote:Note, ?sustainNote:Bool = false, ?inEditor:Bool = false, ?createdFrom:Dynamic = null)
+	var ownSkin:Bool; // whether it follows the note skin from the settings, which the opponent's don't
+
+	public function new(strumTime:Float, noteData:Int, ?prevNote:Note, ?sustainNote:Bool = false, ?inEditor:Bool = false, ?createdFrom:Dynamic = null, ?ownSkin:Bool = true)
 	{
 		super();
+		this.ownSkin = ownSkin;
 
 		animation = new PsychAnimationController(this);
 
@@ -375,7 +400,7 @@ class Note extends FlxSprite
 
 		var skinPixel:String = skin;
 		var lastScaleY:Float = scale.y;
-		var skinPostfix:String = getNoteSkinPostfix();
+		var skinPostfix:String = ownSkin ? getNoteSkinPostfix() : '';
 		var customSkin:String = skin + skinPostfix;
 		var path:String = PlayState.isPixelStage ? 'pixelUI/' : '';
 		if(customSkin == _lastValidChecked || Paths.fileExists('images/' + path + customSkin + '.png', IMAGE))
@@ -388,10 +413,12 @@ class Note extends FlxSprite
 		if(PlayState.isPixelStage) {
 			if(isSustainNote) {
 				var graphic = Paths.image('pixelUI/' + skinPixel + 'ENDS' + skinPostfix);
+				if(graphic == null) graphic = Paths.image('pixelUI/' + defaultNoteSkin + 'ENDS');
 				loadGraphic(graphic, true, Math.floor(graphic.width / 4), Math.floor(graphic.height / 2));
 				originalHeight = graphic.height / 2;
 			} else {
 				var graphic = Paths.image('pixelUI/' + skinPixel + skinPostfix);
+				if(graphic == null) graphic = Paths.image('pixelUI/' + defaultNoteSkin);
 				loadGraphic(graphic, true, Math.floor(graphic.width / 4), Math.floor(graphic.height / 5));
 			}
 			setGraphicSize(Std.int(width * PlayState.daPixelZoom));
@@ -405,6 +432,7 @@ class Note extends FlxSprite
 			}
 		} else {
 			frames = Paths.getSparrowAtlas(skin);
+			if(frames == null) frames = Paths.getSparrowAtlas(defaultNoteSkin); // the mod doesn't have that skin
 			loadNoteAnims();
 			if(!isSustainNote)
 			{

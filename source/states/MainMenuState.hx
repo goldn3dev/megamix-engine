@@ -38,6 +38,7 @@ class MainMenuState extends MusicBeatState
 	var camFollow:FlxObject;
 
 	static var showOutdatedWarning:Bool = true;
+	static var updateChecked:Bool = false;
 	override function create()
 	{
 		super.create();
@@ -115,11 +116,10 @@ class MainMenuState extends MusicBeatState
 		#end
 		#end
 
-		#if CHECK_FOR_UPDATES
-		if (showOutdatedWarning && ClientPrefs.data.checkForUpdates && substates.OutdatedSubState.updateVersion != psychEngineVersion) {
-			persistentUpdate = false;
-			showOutdatedWarning = false;
-			openSubState(new substates.OutdatedSubState());
+		#if sys
+		if (!updateChecked) {
+			updateChecked = true;
+			backend.MegaUpdater.check();
 		}
 		#end
 
@@ -148,6 +148,14 @@ class MainMenuState extends MusicBeatState
 	{
 		if (FlxG.sound.music.volume < 0.8)
 			FlxG.sound.music.volume = Math.min(FlxG.sound.music.volume + 0.5 * elapsed, 0.8);
+
+		#if sys
+		if (showOutdatedWarning && !selectedSomethin && subState == null && backend.MegaUpdater.latest != null) {
+			persistentUpdate = false;
+			showOutdatedWarning = false;
+			openSubState(new substates.OutdatedSubState());
+		}
+		#end
 
 		if (!selectedSomethin)
 		{
@@ -296,7 +304,7 @@ class MainMenuState extends MusicBeatState
 						case 'story_mode':
 							MusicBeatState.switchState(new StoryMenuState());
 						case 'freeplay':
-							MusicBeatState.switchState(new FreeplayState());
+							MusicBeatState.switchState(new FreeplayModsState());
 
 						#if MODS_ALLOWED
 						case 'mods':

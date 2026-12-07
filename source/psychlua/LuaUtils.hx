@@ -1,5 +1,6 @@
 package psychlua;
 
+import backend.ClientPrefs.SaveVariables;
 import backend.WeekData;
 import objects.Character;
 import backend.StageData;
@@ -39,6 +40,26 @@ class LuaUtils
 			ease: getTweenEaseByString(options.ease)
 		} : null;
 	}
+
+	static final PACKAGES:Array<String> = ['', 'backend.', 'states.', 'objects.', 'substates.', 'psychlua.', 'options.', 'cutscenes.', 'shaders.', 'states.stages.', 'states.stages.objects.'];
+	public static function resolveClass(name:String):Dynamic
+	{
+		switch(name) // moved or removed since Psych Engine 0.6
+		{
+			case null: return null;
+			case 'Boyfriend': return ModCompat.Boyfriend;
+			case 'FlxSound' | 'flixel.system.FlxSound': return flixel.sound.FlxSound;
+		}
+		for (pack in PACKAGES)
+		{
+			var found:Dynamic = Type.resolveClass(pack + name);
+			if(found != null) return found;
+		}
+		return null;
+	}
+
+	public static function oldPrefName(className:String, variable:String):String
+		return (className == 'ClientPrefs' && Type.getInstanceFields(SaveVariables).contains(variable.split('.')[0])) ? 'data.$variable' : variable;
 
 	public static function setVarInArray(instance:Dynamic, variable:String, value:Dynamic, allowMaps:Bool = false):Any
 	{

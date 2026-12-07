@@ -27,10 +27,18 @@ class HealthIcon extends FlxSprite
 		if(this.char != char) {
 			var name:String = 'icons/' + char;
 			if(!Paths.fileExists('images/' + name + '.png', IMAGE)) name = 'icons/icon-' + char; //Older versions of psych engine's support
+			if(!Paths.fileExists('images/' + name + '.png', IMAGE)) name = 'icons/$char-icons'; // Leather Engine
 			if(!Paths.fileExists('images/' + name + '.png', IMAGE)) name = 'icons/icon-face'; //Prevents crash from missing icon
 			
+			if(Paths.fileExists('images/$name.xml', TEXT))
+			{
+				changeAnimatedIcon(char, name, allowGPU);
+				return;
+			}
+
+			animated = false;
 			var graphic = Paths.image(name, allowGPU);
-			var iSize:Float = Math.round(graphic.width / graphic.height);
+			var iSize:Float = Math.max(1, Math.round(graphic.width / graphic.height));
 			loadGraphic(graphic, true, Math.floor(graphic.width / iSize), Math.floor(graphic.height));
 			iconOffsets[0] = (width - 150) / iSize;
 			iconOffsets[1] = (height - 150) / iSize;
@@ -45,6 +53,49 @@ class HealthIcon extends FlxSprite
 			else
 				antialiasing = ClientPrefs.data.antialiasing;
 		}
+	}
+
+	var animated:Bool = false;
+	function changeAnimatedIcon(char:String, name:String, allowGPU:Bool)
+	{
+		frames = Paths.getSparrowAtlas(name, null, allowGPU);
+
+		var groups:Map<String, Array<Int>> = [];
+		var first:String = null;
+		for (i => frame in frames.frames)
+		{
+			var group:String = ~/[0-9]+$/.replace(frame.name, '').trim().toLowerCase();
+			if(first == null) first = group;
+			if(!groups.exists(group)) groups.set(group, []);
+			groups.get(group).push(i);
+		}
+		function find(words:Array<String>):Array<Int>
+		{
+			for (word in words) if(groups.exists(word)) return groups.get(word);
+			for (word in words) for (group => indices in groups) if(group.contains(word)) return indices;
+			return null;
+		}
+		var normal:Array<Int> = find(['idle', 'basic', 'neutral', 'normal', 'default', 'healthy']);
+		if(normal == null) normal = groups.get(first);
+		var losing:Array<Int> = find(['losing', 'lose', 'hurt']);
+
+		animation.add(char, normal, 24, true, isPlayer);
+		animation.add('losing', losing == null ? normal : losing, 24, true, isPlayer);
+		animation.play(char);
+		updateHitbox();
+		iconOffsets[0] = (width - 150) / 2;
+		iconOffsets[1] = (height - 150) / 2;
+		updateHitbox();
+		this.char = char;
+		animated = true;
+		antialiasing = ClientPrefs.data.antialiasing;
+	}
+
+	public function showLosing(losing:Bool)
+	{
+		if(animation.curAnim == null) return;
+		if(!animated || !animation.exists(char)) animation.curAnim.curFrame = losing ? 1 : 0;
+		else animation.play(losing ? 'losing' : char);
 	}
 
 	public var autoAdjustOffset:Bool = true;

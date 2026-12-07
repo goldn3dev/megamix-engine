@@ -3,6 +3,7 @@ package backend;
 import lime.utils.Assets;
 import openfl.utils.Assets as OpenFlAssets;
 import haxe.Json;
+import states.StoryMenuState;
 
 typedef WeekFile =
 {
@@ -80,7 +81,11 @@ class WeekData {
 		var originalLength:Int = directories.length;
 
 		for (mod in Mods.parseList().enabled)
+		{
 			directories.push(Paths.mods(mod + '/'));
+			if(FileSystem.exists(Paths.mods('$mod/packs')))
+				for (pack in FileSystem.readDirectory(Paths.mods('$mod/packs'))) directories.push(Paths.mods('$mod/packs/$pack/'));
+		}
 		#else
 		var directories:Array<String> = [Paths.getSharedPath()];
 		var originalLength:Int = directories.length;
@@ -88,18 +93,12 @@ class WeekData {
 
 		var sexList:Array<String> = CoolUtil.coolTextFile(Paths.getSharedPath('weeks/weekList.txt'));
 		for (i in 0...sexList.length) {
-			for (j in 0...directories.length) {
+			for (j in 0...originalLength) {
 				var fileToCheck:String = directories[j] + 'weeks/' + sexList[i] + '.json';
 				if(!weeksLoaded.exists(sexList[i])) {
 					var week:WeekFile = getWeekFile(fileToCheck);
 					if(week != null) {
 						var weekFile:WeekData = new WeekData(week, sexList[i]);
-
-						#if MODS_ALLOWED
-						if(j >= originalLength) {
-							weekFile.folder = directories[j].substring(Paths.mods().length, directories[j].length-1);
-						}
-						#end
 
 						if(weekFile != null && (isStoryMode == null || (isStoryMode && !weekFile.hideStoryMode) || (!isStoryMode && !weekFile.hideFreeplay))) {
 							weeksLoaded.set(sexList[i], weekFile);
@@ -139,25 +138,36 @@ class WeekData {
 
 	private static function addWeek(weekToCheck:String, path:String, directory:String, i:Int, originalLength:Int)
 	{
-		if(!weeksLoaded.exists(weekToCheck))
+		var folder:String = (i >= originalLength) ? directory.substring(Paths.mods().length, directory.length-1) : '';
+		var key:String = weekKey(folder, weekToCheck);
+		if(!weeksLoaded.exists(key))
 		{
-			var week:WeekFile = getWeekFile(path);
+			var week:WeekFile = null;
+			try { week = getWeekFile(path); }
+			catch(e:Dynamic) trace('Skipping broken week file $path: $e');
 			if(week != null)
 			{
 				var weekFile:WeekData = new WeekData(week, weekToCheck);
-				if(i >= originalLength)
-				{
-					#if MODS_ALLOWED
-					weekFile.folder = directory.substring(Paths.mods().length, directory.length-1);
-					#end
-				}
+				weekFile.folder = folder;
 				if((PlayState.isStoryMode && !weekFile.hideStoryMode) || (!PlayState.isStoryMode && !weekFile.hideFreeplay))
 				{
-					weeksLoaded.set(weekToCheck, weekFile);
-					weeksList.push(weekToCheck);
+					weeksLoaded.set(key, weekFile);
+					weeksList.push(key);
 				}
 			}
 		}
+	}
+
+	public static function weekKey(folder:String, name:String):String
+		return (folder != null && folder.length > 0) ? '$folder/$name' : name;
+
+	public static function isLocked(key:String):Bool
+	{
+		var week:WeekData = weeksLoaded.get(key);
+		if(week.startUnlocked || week.weekBefore == null || week.weekBefore.length < 1) return false;
+
+		var own:String = weekKey(week.folder, week.weekBefore);
+		return StoryMenuState.weekCompleted.get(weeksLoaded.exists(own) ? own : week.weekBefore) != true;
 	}
 
 	private static function getWeekFile(path:String):WeekFile {
@@ -182,7 +192,8 @@ class WeekData {
 
 	//To use on PlayState.hx or Highscore stuff
 	public static function getWeekFileName():String {
-		return weeksList[PlayState.storyWeek];
+		var week:WeekData = getCurrentWeek();
+		return week != null ? week.fileName : null;
 	}
 
 	//Used on LoadingState, nothing really too relevant

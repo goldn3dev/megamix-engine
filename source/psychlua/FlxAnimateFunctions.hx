@@ -34,7 +34,8 @@ class FlxAnimateFunctions
 			var obj:FlxAnimate = cast MusicBeatState.getVariables().get(tag);
 			if(obj == null) return false;
 
-			obj.anim.addBySymbol(name, symbol, framerate, loop, matX, matY);
+			if(obj.bounds != null) obj.addAnimation(name, symbol, null, framerate, loop);
+			else obj.anim.addBySymbol(name, symbol, framerate, loop, matX, matY);
 			if(obj.anim.curSymbol == null)
 			{
 				var obj2:ModchartAnimateSprite = cast (obj, ModchartAnimateSprite);
@@ -61,7 +62,8 @@ class FlxAnimateFunctions
 				indices = myIndices;
 			}
 
-			obj.anim.addBySymbolIndices(name, symbol, indices, framerate, loop, matX, matY);
+			if(obj.bounds != null) obj.addAnimation(name, symbol, indices, framerate, loop);
+			else obj.anim.addBySymbolIndices(name, symbol, indices, framerate, loop, matX, matY);
 			if(obj.anim.curSymbol == null)
 			{
 				var obj2:ModchartAnimateSprite = cast (obj, ModchartAnimateSprite);

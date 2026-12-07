@@ -20,6 +20,15 @@ import haxe.Json;
 class FreeplayState extends MusicBeatState
 {
 	var songs:Array<SongMetadata> = [];
+	var allSongs:Array<SongMetadata> = [];
+
+	// Mod folder being browsed ('' is the base game, null is every song)
+	public static var category(default, set):String = null;
+	static function set_category(value:String):String
+	{
+		if(value != category) curSelected = 0;
+		return category = value;
+	}
 
 	var selector:FlxText;
 	private static var curSelected:Int = 0;
@@ -78,18 +87,8 @@ class FreeplayState extends MusicBeatState
 
 		for (i in 0...WeekData.weeksList.length)
 		{
-			if(weekIsLocked(WeekData.weeksList[i])) continue;
-
 			var leWeek:WeekData = WeekData.weeksLoaded.get(WeekData.weeksList[i]);
-			var leSongs:Array<String> = [];
-			var leChars:Array<String> = [];
-
-			for (j in 0...leWeek.songs.length)
-			{
-				leSongs.push(leWeek.songs[j][0]);
-				leChars.push(leWeek.songs[j][1]);
-			}
-
+			if(leWeek.songs == null) continue;
 			WeekData.setDirectoryFromWeek(leWeek);
 			for (song in leWeek.songs)
 			{
@@ -103,6 +102,21 @@ class FreeplayState extends MusicBeatState
 		}
 		Mods.loadTopMod();
 
+		songs = allSongs.filter(song -> Mods.root(song.folder) == category);
+		if(songs.length < 1)
+		{
+			category = null;
+			var seen:Array<String> = [];
+			for (song in allSongs)
+			{
+				var path:String = Paths.formatToSongPath(song.songName);
+				if(seen.contains(path)) continue;
+				seen.push(path);
+				songs.push(song);
+			}
+			songs.sort((a, b) -> Reflect.compare(a.songName.toLowerCase(), b.songName.toLowerCase()));
+		}
+
 		bg = new FlxSprite().loadGraphic(Paths.image('menuDesat'));
 		bg.antialiasing = ClientPrefs.data.antialiasing;
 		add(bg);
@@ -113,6 +127,7 @@ class FreeplayState extends MusicBeatState
 
 		for (i in 0...songs.length)
 		{
+			Mods.currentModDirectory = ''; // a mod's own font may lack letters
 			var songText:Alphabet = new Alphabet(90, 320, songs[i].songName, true);
 			songText.targetY = i;
 			grpSongs.add(songText);
@@ -152,6 +167,9 @@ class FreeplayState extends MusicBeatState
 
 		add(scoreText);
 
+		var categoryText:FlxText = new FlxText(10, 40, 800, category == null ? 'All Songs' : Mods.displayName(category), 24);
+		categoryText.setFormat(Paths.font("vcr.ttf"), 24, FlxColor.WHITE, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		add(categoryText);
 
 		missingTextBG = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, FlxColor.BLACK);
 		missingTextBG.alpha = 0.6;
@@ -200,13 +218,11 @@ class FreeplayState extends MusicBeatState
 
 	public function addSong(songName:String, weekNum:Int, songCharacter:String, color:Int)
 	{
-		songs.push(new SongMetadata(songName, weekNum, songCharacter, color));
-	}
+		// Some mods list a song in more than one week
+		for (song in allSongs)
+			if(song.folder == Mods.currentModDirectory && Paths.formatToSongPath(song.songName) == Paths.formatToSongPath(songName)) return;
 
-	function weekIsLocked(name:String):Bool
-	{
-		var leWeek:WeekData = WeekData.weeksLoaded.get(name);
-		return (!leWeek.startUnlocked && leWeek.weekBefore.length > 0 && (!StoryMenuState.weekCompleted.exists(leWeek.weekBefore) || !StoryMenuState.weekCompleted.get(leWeek.weekBefore)));
+		allSongs.push(new SongMetadata(songName, weekNum, songCharacter, color));
 	}
 
 	var instPlaying:Int = -1;
@@ -319,7 +335,7 @@ class FreeplayState extends MusicBeatState
 			{
 				persistentUpdate = false;
 				FlxG.sound.play(Paths.sound('cancelMenu'));
-				MusicBeatState.switchState(new MainMenuState());
+				MusicBeatState.switchState(new FreeplayModsState());
 			}
 		}
 
@@ -405,8 +421,42 @@ class FreeplayState extends MusicBeatState
 		}
 		else if (controls.ACCEPT && !player.playingMusic)
 		{
+			var selected:SongMetadata = songs[curSelected];
+			var path:String = Paths.formatToSongPath(selected.songName);
+			var versions:Array<SongMetadata> = [selected];
+			for (song in allSongs)
+				if(Paths.formatToSongPath(song.songName) == path && !Lambda.exists(versions, v -> v.folder == song.folder))
+					versions.push(song);
+
+			if(versions.length > 1)
+			{
+				persistentUpdate = false;
+				openSubState(new substates.SongVersionSubState(selected.songName, [for (v in versions) v.folder], num -> playSong(versions[num])));
+			}
+			else playSong(selected);
+		}
+		else if(controls.RESET && !player.playingMusic)
+		{
 			persistentUpdate = false;
-			var songLowercase:String = Paths.formatToSongPath(songs[curSelected].songName);
+			openSubState(new ResetScoreSubState(songs[curSelected].songName, curDifficulty, songs[curSelected].songCharacter));
+			FlxG.sound.play(Paths.sound('scrollMenu'));
+		}
+
+		updateTexts(elapsed);
+		super.update(elapsed);
+	}
+
+	function playSong(song:SongMetadata)
+	{
+			persistentUpdate = false;
+			if(song != songs[curSelected])
+			{
+				var diff:String = Difficulty.getString(curDifficulty, false);
+				loadDifficulties(song);
+				curDifficulty = Std.int(Math.max(0, Difficulty.list.indexOf(diff)));
+			}
+
+			var songLowercase:String = Paths.formatToSongPath(song.songName);
 			var poop:String = Highscore.formatSong(songLowercase, curDifficulty);
 
 			try
@@ -430,9 +480,6 @@ class FreeplayState extends MusicBeatState
 				missingText.visible = true;
 				missingTextBG.visible = true;
 				FlxG.sound.play(Paths.sound('cancelMenu'));
-
-				updateTexts(elapsed);
-				super.update(elapsed);
 				return;
 			}
 
@@ -451,16 +498,32 @@ class FreeplayState extends MusicBeatState
 			#if (MODS_ALLOWED && DISCORD_ALLOWED)
 			DiscordClient.loadModRPC();
 			#end
-		}
-		else if(controls.RESET && !player.playingMusic)
-		{
-			persistentUpdate = false;
-			openSubState(new ResetScoreSubState(songs[curSelected].songName, curDifficulty, songs[curSelected].songCharacter));
-			FlxG.sound.play(Paths.sound('scrollMenu'));
-		}
+	}
 
-		updateTexts(elapsed);
-		super.update(elapsed);
+	// Points the engine at the song's mod and lists only the difficulties it has a chart for
+	public static function loadDifficulties(song:SongMetadata)
+	{
+		Mods.currentModDirectory = song.folder;
+		PlayState.storyWeek = song.week;
+		Difficulty.loadFromWeek();
+
+		var path:String = Paths.formatToSongPath(song.songName);
+		var playable:Array<String> = [];
+		for (i => diff in Difficulty.list)
+			if(FileSystem.exists(Paths.json('$path/$path' + Difficulty.getFilePath(i))))
+				playable.push(diff);
+		if(playable.length < 1) // the week lists difficulties the song doesn't have, so go by its charts
+		{
+			var folder:String = Paths.modFolders('data/$path');
+			if(FileSystem.exists(folder))
+				for (file in FileSystem.readDirectory(folder))
+				{
+					var name:String = file.toLowerCase();
+					if(name == '$path.json') playable.push('Normal');
+					else if(name.startsWith('$path-') && name.endsWith('.json')) playable.push(name.substring(path.length + 1, name.length - 5));
+				}
+		}
+		if(playable.length > 0) Difficulty.copyFrom(playable);
 	}
 	
 	function getVocalFromCharacter(char:String)
@@ -539,10 +602,8 @@ class FreeplayState extends MusicBeatState
 			}
 		}
 		
-		Mods.currentModDirectory = songs[curSelected].folder;
-		PlayState.storyWeek = songs[curSelected].week;
-		Difficulty.loadFromWeek();
-		
+		loadDifficulties(songs[curSelected]);
+
 		var savedDiff:String = songs[curSelected].lastDifficulty;
 		var lastDiff:Int = Difficulty.list.indexOf(lastDifficultyName);
 		if(savedDiff != null && !Difficulty.list.contains(savedDiff) && Difficulty.list.contains(savedDiff))
@@ -550,7 +611,7 @@ class FreeplayState extends MusicBeatState
 		else if(lastDiff > -1)
 			curDifficulty = lastDiff;
 		else if(Difficulty.list.contains(Difficulty.getDefault()))
-			curDifficulty = Math.round(Math.max(0, Difficulty.defaultList.indexOf(Difficulty.getDefault())));
+			curDifficulty = Difficulty.list.indexOf(Difficulty.getDefault());
 		else
 			curDifficulty = 0;
 

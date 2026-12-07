@@ -155,6 +155,10 @@ class ModsMenuState extends MusicBeatState
 		add(buttonDisableAll);
 		checkToggleButtons();
 
+		var installTip:FlxText = new FlxText(0, FlxG.height - 26, FlxG.width, 'Drag a mod or a whole FNF game folder onto this window to install it, or press I to pick one', 16);
+		installTip.setFormat(Paths.font("vcr.ttf"), 16, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		add(installTip);
+
 		if(modsList.all.length < 1)
 		{
 			buttonDisableAll.visible = buttonDisableAll.enabled = false;
@@ -331,6 +335,17 @@ class ModsMenuState extends MusicBeatState
 			FlxG.autoPause = ClientPrefs.data.autoPause;
 			FlxG.mouse.visible = false;
 			return;
+		}
+
+		if(FlxG.keys.justPressed.I)
+		{
+			var dialog:lime.ui.FileDialog = new lime.ui.FileDialog();
+			dialog.onSelect.add(function(path:String)
+			{
+				saveTxt();
+				ModInstallState.start(path);
+			});
+			dialog.browse(OPEN_DIRECTORY, null, null, 'Pick a mod or FNF game folder');
 		}
 
 		if(Math.abs(FlxG.mouse.deltaX) > 10 || Math.abs(FlxG.mouse.deltaY) > 10)
@@ -875,7 +890,7 @@ class ModItem extends FlxSpriteGroup
 		this.name = folder;
 		if(pack != null)
 		{
-			if(pack.name != null) this.name = pack.name;
+			this.name = Mods.displayName(folder);
 			if(pack.description != null) this.desc = pack.description;
 			if(pack.iconFramerate != null) this.iconFps = pack.iconFramerate;
 			if(pack.color != null)

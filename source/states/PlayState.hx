@@ -176,6 +176,152 @@ class PlayState extends MusicBeatState
 	public var health(default, set):Float = 1;
 	public var combo:Int = 0;
 
+	// Names that scripts made for older or other engines use
+	public var healthBarBG:FlxSprite;
+	public var timeBarBG:FlxSprite;
+	public var camFollowPos:FlxObject;
+	public var camOverlay:FlxCamera;
+	public var camVideo:FlxCamera;
+	public var camFX:FlxCamera;
+	public var whosTurn:String = 'dad';
+	public var displayName:String;
+	public var countdownDelay:Float = 0;
+	public var allowedToUpdateScoreTXT:Bool = true;
+	public var defaultHudZoom:Float = 1;
+	public var defaultCamZoomAdd:Float = 0;
+	public var foreground:FlxTypedGroup<FlxBasic> = new FlxTypedGroup<FlxBasic>();
+	public var modManager:psychlua.ModCompat.ModManager = new psychlua.ModCompat.ModManager();
+	public var nightmareVision:Bool = false; // the song's scripts were made for that engine
+	public var beatsPerZoom:Int = 4;
+	public var stage:Dynamic;
+	public var modchartSprites:Map<String, Dynamic>;
+	public var modchartTexts:Map<String, Dynamic>;
+	public var modchartTweens:Map<String, Dynamic> = [];
+	public var modchartTimers:Map<String, Dynamic> = [];
+	public var modchartSounds:Map<String, Dynamic> = [];
+	public var modchartSaves:Map<String, Dynamic> = [];
+	public static var checkpointTime:Float = 0;
+
+	// Vs Sonic.exe
+	public var disableMobileComboOffset:Bool; // Vs Sonic sets it
+	public var gameplayCam:psychlua.SonicCompat.GameplayCam;
+	public var tweenCamZoom:Bool = false;
+	public var canPress:Bool = true;
+	public var opponentStrumOffsetY:Float = 0;
+	public var closeOpponentStrumGap:Bool = false;
+	public var defaultCamHUD(get, set):Float;
+	function get_defaultCamHUD() return defaultHudZoom;
+	function set_defaultCamHUD(value:Float) return defaultHudZoom = value;
+	public static var firstPlay:Bool = true;
+	public static var hasRestarted:Bool = false;
+	public static var prevWindowTitle:String = "Friday Night Funkin': Mega Pack";
+	public static var hitboxesHeld:Array<Bool> = [false, false, false, false];
+	public static function resetSunkyHelp() {}
+	public function updateStrumDefaults() {}
+	public function checkSavedSongs(song:String) {}
+	/** Behind everything; for "Flash" of Vs Sonic. **/
+	public var camBack(get, null):FlxCamera;
+	function get_camBack():FlxCamera
+	{
+		if(camBack == null)
+		{
+			camGame.bgColor.alpha = 0;
+			psychlua.ModCompat.insertCamera(0, camBack = new FlxCamera(), false);
+		}
+		return camBack;
+	}
+
+	public function slideBlocked(char:Character, note:Note):Bool return false;
+	// A part of the song that plays itself
+	public var cpuAssist(default, set):Bool = false;
+	var cpuBefore:Bool = false;
+	function set_cpuAssist(value:Bool):Bool
+	{
+		if(value != cpuAssist)
+		{
+			if(value) cpuBefore = cpuControlled;
+			cpuControlled = value || cpuBefore;
+		}
+		return cpuAssist = value;
+	}
+	// 4:3, in a window of that shape or with bars at its sides
+	public static var isFixedAspectRatio(default, set):Bool = false;
+	public static var isLetterboxedAspectRatio(default, set):Bool = false;
+	static function set_isFixedAspectRatio(value:Bool):Bool
+	{
+		if(value != isFixedAspectRatio) makeNarrow(value, true);
+		return isFixedAspectRatio = value;
+	}
+	static function set_isLetterboxedAspectRatio(value:Bool):Bool
+	{
+		if(value != isLetterboxedAspectRatio) makeNarrow(value, false);
+		return isLetterboxedAspectRatio = value;
+	}
+	static function makeNarrow(narrow:Bool, resize:Bool)
+	{
+		if(instance == null) return;
+		if(narrow)
+		{
+			@:privateAccess FlxG.width = 960;
+			if(resize)
+			{
+				FlxG.scaleMode = getCroppedScaleMode();
+				FlxG.resizeWindow(960, 720);
+				var window = FlxG.stage.window;
+				window.move(Std.int(window.display.bounds.x + (window.display.bounds.width - 960) / 2), Std.int(window.display.bounds.y + (window.display.bounds.height - 720) / 2));
+			}
+			else FlxG.scaleMode = new flixel.system.scaleModes.RatioScaleMode();
+		}
+		else instance.restoreWindow();
+
+		for (camera in FlxG.cameras.list) camera.width = FlxG.width;
+		if(instance.camFollow != null) FlxG.camera.follow(instance.camFollow, LOCKON, FlxG.camera.followLerp);
+	}
+
+	#if HSCRIPT_ALLOWED public var codename:psychlua.CodenameScripts; #end
+
+	public function triggerEventNote(eventName:String, value1:String, value2:String)
+		triggerEvent(eventName, value1, value2, Conductor.songPosition);
+
+	// Filling the window is what makes a narrower one cut off the sides instead of shrinking the game
+	public static function getCroppedScaleMode():flixel.system.scaleModes.RatioScaleMode
+	{
+		windowResized = true;
+		FlxG.fullscreen = false;
+		FlxG.stage.window.maximized = false;
+		return new flixel.system.scaleModes.RatioScaleMode(true);
+	}
+	// The next two are for VS Sonic's scripts, which make the game as wide as the window and back
+	public static function getRatioScaleMode():NarrowScaleMode
+	{
+		getCroppedScaleMode();
+		return new NarrowScaleMode();
+	}
+	public static function getStageSizeScaleMode():flixel.system.scaleModes.RatioScaleMode
+	{
+		@:privateAccess FlxG.width = FlxG.initialWidth;
+		return new flixel.system.scaleModes.RatioScaleMode();
+	}
+
+	static var windowResized:Bool = false;
+	// Songs may move, resize or rename the window, but not for the rest of the game
+	var windowBefore:{x:Int, y:Int, width:Int, height:Int, title:String, borderless:Bool, opacity:Float, scaleMode:flixel.system.scaleModes.BaseScaleMode};
+	function restoreWindow()
+	{
+		if(windowBefore == null) return;
+		var window = FlxG.stage.window;
+		@:privateAccess FlxG.width = FlxG.initialWidth;
+		if(FlxG.scaleMode != windowBefore.scaleMode) FlxG.scaleMode = windowBefore.scaleMode;
+		if(window.title != windowBefore.title) window.title = windowBefore.title;
+		if(window.borderless != windowBefore.borderless) window.borderless = windowBefore.borderless;
+		if(window.opacity != windowBefore.opacity) window.opacity = windowBefore.opacity;
+		if(windowResized)
+		{
+			windowResized = false;
+			window.resize(windowBefore.width, windowBefore.height);
+			window.move(windowBefore.x, windowBefore.y);
+		}
+	}
 	public var healthBar:Bar;
 	public var timeBar:Bar;
 	var songPercent:Float = 0;
@@ -360,6 +506,9 @@ class PlayState extends MusicBeatState
 		if(stageData.camera_speed != null)
 			cameraSpeed = stageData.camera_speed;
 
+		psychlua.SonicCompat.startSong();
+		gameplayCam = new psychlua.SonicCompat.GameplayCam(this);
+
 		boyfriendCameraOffset = stageData.camera_boyfriend;
 		if(boyfriendCameraOffset == null) //Fucks sake should have done it since the start :rolling_eyes:
 			boyfriendCameraOffset = [0, 0];
@@ -376,9 +525,10 @@ class PlayState extends MusicBeatState
 		dadGroup = new FlxSpriteGroup(DAD_X, DAD_Y);
 		gfGroup = new FlxSpriteGroup(GF_X, GF_Y);
 
-		switch (curStage)
+		if(stageData.objects == null || stageData.objects.length < 1) switch (curStage) // a mod may have its own stage by that name
 		{
-			case 'stage': new StageWeek1(); 			//Week 1
+			case 'ghill' if(psychlua.SonicCompat.made(Paths.mods(Mods.currentModDirectory + '/'))): new states.stages.Hijacked();
+			case 'stage' if(Mods.currentModDirectory != psychlua.HypnoCompat.FOLDER): new StageWeek1(); 			//Week 1
 			case 'spooky': new Spooky();				//Week 2
 			case 'philly': new Philly();				//Week 3
 			case 'limo': new Limo();					//Week 4
@@ -391,6 +541,13 @@ class PlayState extends MusicBeatState
 			case 'phillyBlazin': new PhillyBlazin();	//Weekend 1 - Blazin
 		}
 		if(isPixelStage) introSoundsSuffix = '-pixel';
+
+		modchartSprites = modchartTexts = variables;
+		camOverlay = camFX = camOther;
+		camVideo = camHUD;
+		stage = this;
+		var window = FlxG.stage.window;
+		windowBefore = {x: window.x, y: window.y, width: window.width, height: window.height, title: window.title, borderless: window.borderless, opacity: window.opacity, scaleMode: FlxG.scaleMode};
 
 		#if (LUA_ALLOWED || HSCRIPT_ALLOWED)
 		luaDebugGroup = new FlxTypedGroup<psychlua.DebugLuaText>();
@@ -407,11 +564,12 @@ class PlayState extends MusicBeatState
 			gfGroup.add(gf);
 		}
 
-		dad = new Character(0, 0, SONG.player2);
+		psychlua.HypnoCompat.start(this);
+		dad = psychlua.HypnoCompat.dad();
 		startCharacterPos(dad, true);
 		dadGroup.add(dad);
 
-		boyfriend = new Character(0, 0, SONG.player1, true);
+		boyfriend = psychlua.HypnoCompat.boyfriend();
 		startCharacterPos(boyfriend);
 		boyfriendGroup.add(boyfriend);
 		
@@ -428,7 +586,9 @@ class PlayState extends MusicBeatState
 			add(dadGroup);
 			add(boyfriendGroup);
 		}
-		
+		add(foreground);
+		if(psychlua.HypnoCompat.current != null) psychlua.HypnoCompat.current.addGroups();
+
 		#if (LUA_ALLOWED || HSCRIPT_ALLOWED)
 		// "SCRIPTS FOLDER" SCRIPTS
 		for (folder in Mods.directoriesWithFile(Paths.getSharedPath(), 'scripts/'))
@@ -440,7 +600,7 @@ class PlayState extends MusicBeatState
 				#end
 
 				#if HSCRIPT_ALLOWED
-				if(file.toLowerCase().endsWith('.hx'))
+				if(psychlua.ModCompat.isHScript(file))
 					initHScript(folder + file);
 				#end
 			}
@@ -490,6 +650,7 @@ class PlayState extends MusicBeatState
 
 		timeBar = new Bar(0, timeTxt.y + (timeTxt.height / 4), 'timeBar', function() return songPercent, 0, 1);
 		timeBar.scrollFactor.set();
+		timeBarBG = timeBar.bg;
 		timeBar.screenCenter(X);
 		timeBar.alpha = 0;
 		timeBar.visible = showTime;
@@ -518,6 +679,7 @@ class PlayState extends MusicBeatState
 			prevCamFollow = null;
 		}
 		add(camFollow);
+		camFollowPos = camFollow;
 
 		FlxG.camera.follow(camFollow, LOCKON, 0);
 		FlxG.camera.zoom = defaultCamZoom;
@@ -528,6 +690,7 @@ class PlayState extends MusicBeatState
 
 		healthBar = new Bar(0, FlxG.height * (!ClientPrefs.data.downScroll ? 0.89 : 0.11), 'healthBar', function() return health, 0, 2);
 		healthBar.screenCenter(X);
+		healthBarBG = healthBar.bg;
 		healthBar.leftToRight = false;
 		healthBar.scrollFactor.set();
 		healthBar.visible = !ClientPrefs.data.hideHud;
@@ -596,7 +759,7 @@ class PlayState extends MusicBeatState
 				#end
 
 				#if HSCRIPT_ALLOWED
-				if(file.toLowerCase().endsWith('.hx'))
+				if(psychlua.ModCompat.isHScript(file))
 					initHScript(folder + file);
 				#end
 			}
@@ -608,6 +771,7 @@ class PlayState extends MusicBeatState
 			eventNotes.sort(sortByTime);
 		}
 
+		#if HSCRIPT_ALLOWED codename = psychlua.CodenameScripts.load(this); #end
 		startCallback();
 		RecalculateRating(false, false);
 
@@ -627,6 +791,7 @@ class PlayState extends MusicBeatState
 		resetRPC();
 
 		stagesFunc(function(stage:BaseStage) stage.createPost());
+		if(psychlua.HypnoCompat.current != null) psychlua.HypnoCompat.current.ready();
 		callOnScripts('onCreatePost');
 		
 		var splash:NoteSplash = new NoteSplash();
@@ -703,6 +868,7 @@ class PlayState extends MusicBeatState
 		luaDebugGroup.add(newText);
 
 		Sys.println(text);
+		#if SMOKE_TEST debug.SmokeTest.note(text); #end
 	}
 	#end
 
@@ -1265,6 +1431,7 @@ class PlayState extends MusicBeatState
 		#end
 		setOnScripts('songLength', songLength);
 		callOnScripts('onSongStart');
+		gameplayCam.songStart();
 	}
 
 	private var noteTypes:Array<String> = [];
@@ -1345,6 +1512,7 @@ class PlayState extends MusicBeatState
 			for (i in 0...section.sectionNotes.length)
 			{
 				final songNotes: Array<Dynamic> = section.sectionNotes[i];
+				if(songNotes[1] < 0) continue;
 				var spawnTime: Float = songNotes[0];
 				var noteColumn: Int = Std.int(songNotes[1] % totalColumns);
 				var holdLength: Float = songNotes[2];
@@ -1373,7 +1541,7 @@ class PlayState extends MusicBeatState
 					}
 				}
 
-				var swagNote:Note = new Note(spawnTime, noteColumn, oldNote);
+				var swagNote:Note = new Note(spawnTime, noteColumn, oldNote, false, false, null, gottaHitNote);
 				var isAlt: Bool = section.altAnim && !gottaHitNote;
 				swagNote.gfNote = (section.gfSection && gottaHitNote == section.mustHitSection);
 				swagNote.animSuffix = isAlt ? "-alt" : "";
@@ -1392,7 +1560,7 @@ class PlayState extends MusicBeatState
 					{
 						oldNote = unspawnNotes[Std.int(unspawnNotes.length - 1)];
 
-						var sustainNote:Note = new Note(spawnTime + (curStepCrochet * susNote), noteColumn, oldNote, true);
+						var sustainNote:Note = new Note(spawnTime + (curStepCrochet * susNote), noteColumn, oldNote, true, false, null, gottaHitNote);
 						sustainNote.animSuffix = swagNote.animSuffix;
 						sustainNote.mustPress = swagNote.mustPress;
 						sustainNote.gfNote = swagNote.gfNote;
@@ -1471,6 +1639,7 @@ class PlayState extends MusicBeatState
 
 	// called by every event with the same name
 	function eventPushedUnique(event:EventNote) {
+		if(psychlua.HypnoCompat.current != null) return;
 		switch(event.event) {
 			case "Change Character":
 				var charType:Int = 0;
@@ -1528,6 +1697,7 @@ class PlayState extends MusicBeatState
 	{
 		var strumLineX:Float = ClientPrefs.data.middleScroll ? STRUM_X_MIDDLESCROLL : STRUM_X;
 		var strumLineY:Float = ClientPrefs.data.downScroll ? (FlxG.height - 150) : 50;
+		if(closeOpponentStrumGap && !ClientPrefs.data.middleScroll) strumLineX = -34; // both fit on a 4:3 screen
 		for (i in 0...4)
 		{
 			// FlxG.log.add(i);
@@ -1755,9 +1925,11 @@ class PlayState extends MusicBeatState
 
 		if (camZooming)
 		{
-			FlxG.camera.zoom = FlxMath.lerp(defaultCamZoom, FlxG.camera.zoom, Math.exp(-elapsed * 3.125 * camZoomingDecay * playbackRate));
-			camHUD.zoom = FlxMath.lerp(1, camHUD.zoom, Math.exp(-elapsed * 3.125 * camZoomingDecay * playbackRate));
+			var decay:Float = (gameplayCam.sonicEngine ? 6.25 : 3.125) * camZoomingDecay * playbackRate;
+			FlxG.camera.zoom = FlxMath.lerp(defaultCamZoom + defaultCamZoomAdd, FlxG.camera.zoom, Math.exp(-elapsed * decay));
+			camHUD.zoom = FlxMath.lerp(defaultHudZoom, camHUD.zoom, Math.exp(-elapsed * decay));
 		}
+		gameplayCam.update(elapsed); // after the above, which would otherwise undo a script's zoom tween
 
 		FlxG.watch.addQuick("secShit", curSection);
 		FlxG.watch.addQuick("beatShit", curBeat);
@@ -1809,7 +1981,12 @@ class PlayState extends MusicBeatState
 						while(i < notes.length)
 						{
 							var daNote:Note = notes.members[i];
-							if(daNote == null) continue;
+							if(daNote == null || !daNote.exists) // killed by a script; staying on it would freeze the game
+							{
+								if(daNote == null) i++;
+								else notes.remove(daNote, true);
+								continue;
+							}
 
 							var strumGroup:FlxTypedGroup<StrumNote> = playerStrums;
 							if(!daNote.mustPress) strumGroup = opponentStrums;
@@ -1866,6 +2043,7 @@ class PlayState extends MusicBeatState
 		#end
 
 		setOnScripts('botPlay', cpuControlled);
+		modManager.update(this);
 		callOnScripts('onUpdatePost', [elapsed]);
 	}
 
@@ -1903,8 +2081,8 @@ class PlayState extends MusicBeatState
 		var newPercent:Null<Float> = FlxMath.remapToRange(FlxMath.bound(healthBar.valueFunction(), healthBar.bounds.min, healthBar.bounds.max), healthBar.bounds.min, healthBar.bounds.max, 0, 100);
 		healthBar.percent = (newPercent != null ? newPercent : 0);
 
-		iconP1.animation.curAnim.curFrame = (healthBar.percent < 20) ? 1 : 0; //If health is under 20%, change player icon to frame 1 (losing icon), otherwise, frame 0 (normal)
-		iconP2.animation.curAnim.curFrame = (healthBar.percent > 80) ? 1 : 0; //If health is over 80%, change opponent icon to frame 1 (losing icon), otherwise, frame 0 (normal)
+		iconP1.showLosing(healthBar.percent < 20);
+		iconP2.showLosing(healthBar.percent > 80);
 		return health;
 	}
 
@@ -2064,7 +2242,9 @@ class PlayState extends MusicBeatState
 		if(Math.isNaN(flValue1)) flValue1 = null;
 		if(Math.isNaN(flValue2)) flValue2 = null;
 
-		switch(eventName) {
+		if(nightmareVision) psychlua.ModCompat.nightmareEvent(this, eventName, value1, value2);
+
+		if(psychlua.HypnoCompat.current == null || eventName == 'Add Camera Zoom') switch(eventName) { // that mod's scripts have their own
 			case 'Hey!':
 				var value:Int = 2;
 				switch(value1.toLowerCase().trim()) {
@@ -2284,7 +2464,7 @@ class PlayState extends MusicBeatState
 						LuaUtils.setVarInArray(this, value1, trueValue);
 					}
 				}
-				catch(e:Dynamic)
+				catch(e:haxe.Exception)
 				{
 					var len:Int = e.message.indexOf('\n') + 1;
 					if(len <= 0) len = e.message.length;
@@ -2300,11 +2480,13 @@ class PlayState extends MusicBeatState
 				FlxG.sound.play(Paths.sound(value1), flValue2);
 		}
 
+		gameplayCam.event(eventName, value1, value2);
 		stagesFunc(function(stage:BaseStage) stage.eventCalled(eventName, value1, value2, flValue1, flValue2, strumTime));
 		callOnScripts('onEvent', [eventName, value1, value2, strumTime]);
 	}
 
 	public function moveCameraSection(?sec:Null<Int>):Void {
+		#if HSCRIPT_ALLOWED if(codename != null) codename.lastFollow.set(camFollow.x, camFollow.y); #end
 		if(sec == null) sec = curSection;
 		if(sec < 0) sec = 0;
 
@@ -2318,6 +2500,7 @@ class PlayState extends MusicBeatState
 		}
 
 		var isDad:Bool = (SONG.notes[sec].mustHitSection != true);
+		whosTurn = isDad ? 'dad' : 'bf';
 		moveCamera(isDad);
 		if (isDad)
 			callOnScripts('onMoveCamera', ['dad']);
@@ -2375,6 +2558,7 @@ class PlayState extends MusicBeatState
 
 	public function finishSong(?ignoreNoteOffset:Bool = false):Void
 	{
+		if(instance != this) return; // the music can end after the song was left
 		updateTime = false;
 		FlxG.sound.music.volume = 0;
 
@@ -2466,7 +2650,7 @@ class PlayState extends MusicBeatState
 					// if ()
 					if(!ClientPrefs.getGameplaySetting('practice') && !ClientPrefs.getGameplaySetting('botplay')) {
 						StoryMenuState.weekCompleted.set(WeekData.weeksList[storyWeek], true);
-						Highscore.saveWeekScore(WeekData.getWeekFileName(), campaignScore, storyDifficulty);
+						Highscore.saveWeekScore(WeekData.weeksList[storyWeek], campaignScore, storyDifficulty);
 
 						FlxG.save.data.weekCompleted = StoryMenuState.weekCompleted;
 						FlxG.save.flush();
@@ -2707,7 +2891,7 @@ class PlayState extends MusicBeatState
 
 	private function keyPressed(key:Int)
 	{
-		if(cpuControlled || paused || inCutscene || key < 0 || key >= playerStrums.length || !generatedMusic || endingSong || boyfriend.stunned) return;
+		if(cpuControlled || !canPress || paused || inCutscene || key < 0 || key >= playerStrums.length || !generatedMusic || endingSong || boyfriend.stunned) return;
 
 		var ret:Dynamic = callOnScripts('onKeyPressPre', [key]);
 		if(ret == LuaUtils.Function_Stop) return;
@@ -2961,6 +3145,7 @@ class PlayState extends MusicBeatState
 			if(note != null) postfix = note.animSuffix;
 
 			var animToPlay:String = singAnimations[Std.int(Math.abs(Math.min(singAnimations.length-1, direction)))] + 'miss' + postfix;
+			animToPlay = char.singAnim(animToPlay);
 			char.playAnim(animToPlay, true);
 
 			if(char != gf && lastCombo > 5 && gf != null && gf.hasAnimation('sad'))
@@ -2997,6 +3182,7 @@ class PlayState extends MusicBeatState
 			if(char != null)
 			{
 				var canPlay:Bool = true;
+				animToPlay = char.singAnim(animToPlay);
 				if(note.isSustainNote)
 				{
 					var holdAnim:String = animToPlay + '-hold';
@@ -3056,6 +3242,7 @@ class PlayState extends MusicBeatState
 				if(char != null)
 				{
 					var canPlay:Bool = true;
+					animToPlay = char.singAnim(animToPlay);
 					if(note.isSustainNote)
 					{
 						var holdAnim:String = animToPlay + '-hold';
@@ -3169,8 +3356,11 @@ class PlayState extends MusicBeatState
 			}
 
 		hscriptArray = null;
+		if(codename != null) codename.destroy();
+		codename = null;
 		#end
 		stagesFunc(function(stage:BaseStage) stage.destroy());
+		restoreWindow();
 
 		#if VIDEOS_ALLOWED
 		if(videoCutscene != null)
@@ -3207,6 +3397,7 @@ class PlayState extends MusicBeatState
 
 		lastStepHit = curStep;
 		setOnScripts('curStep', curStep);
+		gameplayCam.step(curStep);
 		callOnScripts('onStepHit');
 	}
 
@@ -3221,6 +3412,8 @@ class PlayState extends MusicBeatState
 
 		if (generatedMusic)
 			notes.sort(FlxSort.byY, ClientPrefs.data.downScroll ? FlxSort.ASCENDING : FlxSort.DESCENDING);
+
+		if (beatsPerZoom != 4 && beatsPerZoom > 0 && curBeat % beatsPerZoom == 0) bumpCamera();
 
 		iconP1.scale.set(1.2, 1.2);
 		iconP2.scale.set(1.2, 1.2);
@@ -3254,6 +3447,15 @@ class PlayState extends MusicBeatState
 			boyfriend.dance();
 	}
 
+	function bumpCamera()
+	{
+		if (camZooming && FlxG.camera.zoom < 1.35 && ClientPrefs.data.camZooms)
+		{
+			FlxG.camera.zoom += 0.015 * camZoomingMult;
+			camHUD.zoom += 0.03 * camZoomingMult;
+		}
+	}
+
 	override function sectionHit()
 	{
 		if (SONG.notes[curSection] != null)
@@ -3261,11 +3463,8 @@ class PlayState extends MusicBeatState
 			if (generatedMusic && !endingSong && !isCameraOnForcedPos)
 				moveCameraSection();
 
-			if (camZooming && FlxG.camera.zoom < 1.35 && ClientPrefs.data.camZooms)
-			{
-				FlxG.camera.zoom += 0.015 * camZoomingMult;
-				camHUD.zoom += 0.03 * camZoomingMult;
-			}
+			gameplayCam.section();
+			if (beatsPerZoom == 4 && gameplayCam.settings.AutoZoomBump != false) bumpCamera();
 
 			if (SONG.notes[curSection].changeBPM)
 			{
@@ -3311,6 +3510,10 @@ class PlayState extends MusicBeatState
 	#if HSCRIPT_ALLOWED
 	public function startHScriptsNamed(scriptFile:String)
 	{
+		if(scriptFile.endsWith('.hx'))
+			for (ext in ['.hxs', '.hscript'])
+				startHScriptsNamed(scriptFile.substr(0, scriptFile.length - 3) + ext);
+
 		#if MODS_ALLOWED
 		var scriptToLoad:String = Paths.modFolders(scriptFile);
 		if(!FileSystem.exists(scriptToLoad))
@@ -3404,6 +3607,7 @@ class PlayState extends MusicBeatState
 		var returnVal:Dynamic = LuaUtils.Function_Continue;
 
 		#if HSCRIPT_ALLOWED
+		if(codename != null) codename.callback(funcToCall, args);
 		if(exclusions == null) exclusions = new Array();
 		if(excludeValues == null) excludeValues = new Array();
 		excludeValues.push(LuaUtils.Function_Continue);
@@ -3588,7 +3792,9 @@ class PlayState extends MusicBeatState
 		}
 
 		var arr:Array<String> = runtimeShaders.get(shaderName);
-		return new ErrorHandledRuntimeShader(shaderName, arr[0], arr[1]);
+		var shader:ErrorHandledRuntimeShader = new ErrorHandledRuntimeShader(shaderName, arr[0], arr[1]);
+		if(arr[0] != null && arr[0].contains('uniform float uSpriteAlpha;')) shader.setFloat('uSpriteAlpha', 1); // of Vs Sonic's engine
+		return shader;
 		#else
 		FlxG.log.warn("Platform unsupported for Runtime Shaders!");
 		return null;
@@ -3606,7 +3812,9 @@ class PlayState extends MusicBeatState
 			return true;
 		}
 
-		for (folder in Mods.directoriesWithFile(Paths.getSharedPath(), 'shaders/'))
+		var folders:Array<String> = Mods.directoriesWithFile(Paths.getSharedPath(), 'shaders/');
+		folders.reverse(); // the mod's own shader before a global one by that name
+		for (folder in folders)
 		{
 			var frag:String = folder + name + '.frag';
 			var vert:String = folder + name + '.vert';
@@ -3641,5 +3849,14 @@ class PlayState extends MusicBeatState
 		FlxG.log.warn('This platform doesn\'t support Runtime Shaders!');
 		#end
 		return false;
+	}
+}
+
+class NarrowScaleMode extends flixel.system.scaleModes.BaseScaleMode
+{
+	override function updateGameSize(Width:Int, Height:Int)
+	{
+		@:privateAccess FlxG.width = Std.int(Math.min(FlxG.initialWidth, Math.round(Width * FlxG.initialHeight / Height)));
+		super.updateGameSize(Width, Height);
 	}
 }

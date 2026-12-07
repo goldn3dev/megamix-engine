@@ -93,7 +93,7 @@ class HScript extends Iris
 			this.origin = filePath;
 			#if MODS_ALLOWED
 			var myFolder:Array<String> = filePath.split('/');
-			if(myFolder[0] + '/' == Paths.mods() && (Mods.currentModDirectory == myFolder[1] || Mods.getGlobalMods().contains(myFolder[1]))) //is inside mods folder
+			if(myFolder[0] + '/' == Paths.mods() && (Mods.root(Mods.currentModDirectory) == myFolder[1] || Mods.getGlobalMods().contains(myFolder[1]))) //is inside mods folder
 				this.modFolder = myFolder[1];
 			#end
 		}
@@ -111,6 +111,8 @@ class HScript extends Iris
 		if (scriptName == null && parent != null)
 			scriptName = parent.scriptName;
 		#end
+		var sonic:Bool = SonicCompat.made(scriptName);
+		if(sonic) scriptThing = SonicCompat.rewrite(scriptThing);
 		super(scriptThing, new IrisConfig(scriptName, false, false));
 		var customInterp:CustomInterp = new CustomInterp();
 		customInterp.parentInstance = FlxG.state;
@@ -125,11 +127,16 @@ class HScript extends Iris
 		}
 		#end
 		preset();
+		if(sonic) SonicCompat.preset(this);
+		if(HypnoCompat.made(scriptName)) HypnoCompat.preset(this);
+		var nightmareVision:Bool = (scriptName != null && parent == null && ModCompat.isNightmareVision(scriptName, scriptThing));
+		if (nightmareVision) ModCompat.presetNightmareVision(this);
 		this.varsToBring = varsToBring;
 		if (!manualRun) {
 			try {
 				var ret:Dynamic = execute();
 				returnValue = ret;
+				if (nightmareVision) ModCompat.startNightmareVision(this);
 			} catch(e:IrisError) {
 				returnValue = null;
 				this.destroy();
@@ -167,6 +174,8 @@ class HScript extends Iris
 		set('Achievements', Achievements);
 		#end
 		set('Character', Character);
+		set('Boyfriend', psychlua.ModCompat.Boyfriend);
+		set('FlxSound', flixel.sound.FlxSound);
 		set('Alphabet', Alphabet);
 		set('Note', objects.Note);
 		set('CustomSubstate', CustomSubstate);
@@ -323,7 +332,9 @@ class HScript extends Iris
 				if(libPackage.length > 0)
 					str = libPackage + '.';
 
-				set(libName, Type.resolveClass(str + libName));
+				var found:Dynamic = LuaUtils.resolveClass(str + libName);
+				if(found == null) found = LuaUtils.resolveClass(libName);
+				if(found != null) set(libName, found);
 			}
 			catch (e:IrisError) {
 				Iris.error(Printer.errorToString(e, false), this.interp.posInfos());
@@ -393,7 +404,7 @@ class HScript extends Iris
 			else if (libName == null)
 				libName = '';
 
-			var c:Dynamic = Type.resolveClass(str + libName);
+			var c:Dynamic = LuaUtils.resolveClass(str + libName);
 			if (c == null)
 				c = Type.resolveEnum(str + libName);
 
@@ -546,7 +557,33 @@ class CustomInterp extends crowplexus.hscript.Interp
 		super();
 	}
 
+	// A function that's called by something other than scripts, like a timer, shouldn't take the game down with it
+	override function expr(e:crowplexus.hscript.Expr):Dynamic
+	{
+		var result:Dynamic = super.expr(e);
+		switch(crowplexus.hscript.Tools.expr(e))
+		{
+			case EFunction(params, _, null, _):
+				return Reflect.makeVarArgs(function(args:Array<Dynamic>):Dynamic {
+					var oldLocals = locals, oldDepth = depth, oldDeclared = declared.length;
+					try return Reflect.callMethod(null, result, args)
+					catch(error:Dynamic)
+					{
+						locals = oldLocals;
+						depth = oldDepth;
+						declared.resize(Std.int(Math.min(oldDeclared, declared.length)));
+						if(oldDepth > 0 && inTry) throw error;
+						Iris.error(Std.isOfType(error, IrisError) ? Printer.errorToString(error, false) : Std.string(error), posInfos());
+						return null;
+					}
+				});
+			default:
+		}
+		return result;
+	}
+
 	override function fcall(o:Dynamic, funcToRun:String, args:Array<Dynamic>):Dynamic {
+		if(o == null) return null; // from x?.call()
 		for (_using in usings) {
 			var v = _using.call(o, funcToRun, args);
 			if (v != null)

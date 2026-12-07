@@ -21,6 +21,8 @@ class FPSCounter extends TextField
 	**/
 	public var memoryMegas(get, never):Float;
 
+	public var defaultColor:Int = 0xFFFFFFFF; // only so that VS Sonic's scripts can set it
+
 	@:noCompletion private var times:Array<Float>;
 
 	public function new(x:Float = 10, y:Float = 10, color:Int = 0x000000)

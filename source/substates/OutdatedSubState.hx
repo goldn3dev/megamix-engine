@@ -3,12 +3,12 @@ package substates;
 import flixel.tweens.FlxTween;
 import flixel.tweens.FlxEase;
 
-import states.MainMenuState;
-import states.TitleState;
+#if sys
+import backend.MegaUpdater;
 
 class OutdatedSubState extends MusicBeatSubstate
 {
-	public static var updateVersion:String = CoolUtil.checkForUpdates();
+	var busy:Bool = false;
 	var leftState:Bool = false;
 
 	var bg:FlxSprite;
@@ -23,15 +23,13 @@ class OutdatedSubState extends MusicBeatSubstate
 		bg.alpha = 0.0;
 		add(bg);
 
+		var current:String = MegaUpdater.installed();
 		warnText = new FlxText(0, 0, FlxG.width,
-			'Sup bro, looks like you\'re running an outdated version of\nPsych Engine (${MainMenuState.psychEngineVersion})\n
-			-----------------------------------------------\n
-			Press ENTER to update to the latest version ${updateVersion}\n
-			Press ESCAPE to proceed anyway.\n
-			You can disable this warning by unchecking the
-			"Check for Updates" setting in the Options Menu\n
-			-----------------------------------------------\n
-			Thank you for using the Engine!',
+			'A new FNF Mega Pack update is out!\n\n'
+			+ 'Installed: ${current == '' ? 'unknown' : current}\nNew: ${MegaUpdater.latest}\n\n'
+			+ 'Press ENTER to download it, install it\nand restart the game.\n\n'
+			+ 'Press ESCAPE to keep playing for now.\n\n'
+			+ 'You can turn this off with "Check for Updates"\nin the Options menu.',
 			32);
 		warnText.setFormat(Paths.font("vcr.ttf"), 32, FlxColor.WHITE, CENTER);
 		warnText.scrollFactor.set();
@@ -43,16 +41,37 @@ class OutdatedSubState extends MusicBeatSubstate
 		FlxTween.tween(warnText, { alpha: 1.0 }, 0.6, { ease: FlxEase.sineIn });
 	}
 
+	function say(text:String)
+	{
+		warnText.text = text;
+		warnText.screenCenter(Y);
+	}
+
 	override function update(elapsed:Float)
 	{
-		if(!leftState) {
-			if (controls.ACCEPT) {
-				leftState = true;
-				CoolUtil.browserLoad("https://github.com/ShadowMario/FNF-PsychEngine/releases");
+		if(!leftState && !busy)
+		{
+			if (controls.ACCEPT)
+			{
+				busy = true;
+				FlxG.sound.play(Paths.sound('confirmMenu'));
+				say('Downloading update ${MegaUpdater.latest}...');
+				MegaUpdater.download(
+					progress -> if(busy) say('Downloading update ${MegaUpdater.latest}... ${Math.floor(progress * 100)}%'),
+					function(error:String)
+					{
+						if(error == null)
+						{
+							say('Update ${MegaUpdater.latest} installed!\n\nRestarting...');
+							new FlxTimer().start(1.5, _ -> MegaUpdater.restart());
+							return;
+						}
+						busy = false;
+						say('The update could not be installed:\n\n$error\n\nPress ENTER to try again or ESCAPE to go back.');
+					});
 			}
-			else if(controls.BACK) {
-				leftState = true;
-			}
+			else if(controls.BACK) leftState = true;
+
 			if(leftState)
 			{
 				FlxG.sound.play(Paths.sound('cancelMenu'));
@@ -69,3 +88,4 @@ class OutdatedSubState extends MusicBeatSubstate
 		super.update(elapsed);
 	}
 }
+#end
