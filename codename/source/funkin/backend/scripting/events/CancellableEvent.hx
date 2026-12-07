@@ -4,7 +4,6 @@ import flixel.util.FlxDestroyUtil.IFlxDestroyable;
 
 @:allow(funkin.backend.scripting.ScriptPack)
 @:autoBuild(funkin.backend.system.macros.EventMacro.build())
-@:noCustomClass
 class CancellableEvent implements IFlxDestroyable {
 	@:dox(hide) public var cancelled:Bool = false;
 	@:dox(hide) private var __continueCalls:Bool = true;
@@ -12,7 +11,15 @@ class CancellableEvent implements IFlxDestroyable {
 	/**
 	 * Additional data if used in scripts
 	 */
-	public var data:Dynamic = {};
+	@:isVar public var data(get, set):Dynamic;
+
+	@:dox(hide)
+	function get_data():Dynamic
+		return data != null ? data : (data = {});
+
+	@:dox(hide)
+	function set_data(value:Dynamic):Dynamic
+		return data = value;
 
 	/**
 	 * Prevents default action from occurring.
@@ -33,7 +40,7 @@ class CancellableEvent implements IFlxDestroyable {
 	public function new() {}
 
 	public function recycleBase() {
-		data = {};
+		data = null;
 		cancelled = false;
 		__continueCalls = true;
 	}

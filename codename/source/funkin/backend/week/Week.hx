@@ -15,12 +15,11 @@ class Week {
 		if (week == null) return null;
 		if (!week.has.name) {
 			Logs.trace('Week "${weekName}" has no name attribute', WARNING);
-			return null;
 		}
 
 		var weekObj:WeekData = {
 			xml: week,
-			name: week.att.name,
+			name: week.getAtt('name').getDefault(''),
 			id: weekName,
 			sprite: week.getAtt('sprite').getDefault(weekName),
 			chars: [null, null, null],
@@ -29,7 +28,7 @@ class Week {
 			bgColor: week.has.bgColor ? FlxColor.fromString(week.getAtt("bgColor")) : Flags.DEFAULT_WEEK_COLOR
 		};
 
-		var weekName = weekObj.name;
+		var weekName = weekObj.id;
 		for (k => song in week.nodes.song) {
 			if (song == null) continue;
 			try {
@@ -41,7 +40,8 @@ class Week {
 				weekObj.songs.push({
 					name: name,
 					hide: song.getAtt('hide').getDefault('false') == "true",
-					displayName: song.getAtt('displayName')
+					displayName: song.getAtt('displayName'),
+                    variation: song.getAtt('variation')
 				});
 			} catch(e) {
 				Logs.trace('Song at index ${k} in week $weekName cannot contain any other XML nodes in its name.', WARNING);

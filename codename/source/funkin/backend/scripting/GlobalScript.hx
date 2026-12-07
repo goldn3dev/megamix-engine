@@ -13,24 +13,17 @@ import funkin.options.PlayerSettings;
 class GlobalScript {
 	public static var scripts:ScriptPack;
 
+	private static var initialized:Bool = false;
 	private static var reloading:Bool = false;
 	private static var _lastAllow_Reload:Bool = false;
 
-	private static function redirect(state:FlxState):FlxState {
-		var name = Type.getClassName(Type.getClass(state)).split(".").pop();
-		var to = Flags.MOD_REDIRECT_STATES.get(name);
-		if (to == null) return backend.CodenameRuntime.redirect(state);
-		var cls = Type.resolveClass(to);
-		return cls != null ? Type.createInstance(cls, []) : new funkin.backend.scripting.ModState(to);
-	}
-
 	public static function init() {
+		if(initialized) return;
+		initialized = true;
 		#if MOD_SUPPORT
 		ModsFolder.onModSwitch.add(onModSwitch);
 		#end
 
-		for (signal in [Conductor.onBeatHit, Conductor.onStepHit, Conductor.onMeasureHit])
-			signal.removeAll();
 		Conductor.onBeatHit.add(beatHit);
 		Conductor.onStepHit.add(stepHit);
 
@@ -62,9 +55,6 @@ class GlobalScript {
 				reloading = false;
 				MusicBeatState.ALLOW_DEV_RELOAD = _lastAllow_Reload;
 			}
-
-			if (PlayerSettings.solo.controls.DEV_CONSOLE)
-				NativeAPI.allocConsole();
 		});
 		FlxG.signals.preDraw.add(function() {
 			call("preDraw");
@@ -79,10 +69,19 @@ class GlobalScript {
 			call("preStateCreate", [state]);
 		});
 		FlxG.signals.preStateSwitch.add(function() {
-			call("preStateSwitch", []);
+			call("preStateSwitch");
 
-			var next:Dynamic = @:privateAccess FlxG.game._nextState;
-			if (next is FlxState) @:privateAccess FlxG.game._nextState = redirect(next);
+			if (Flags.PATHS_CACHE_RESET_ON_SWITCH_STATE) Paths.assetsTree.resetAssetPathCache();
+
+			var stateName = Type.getClassName(Type.getClass(@:privateAccess FlxG.game._requestedState));
+			stateName = stateName.substring(stateName.lastIndexOf(".") + 1);
+			if (Flags.MOD_REDIRECT_STATES.exists(stateName)) {
+				@:privateAccess {
+					var classFromString = Type.resolveClass(Flags.MOD_REDIRECT_STATES.get(stateName));
+					if (classFromString != null) FlxG.game._requestedState = Type.createInstance(classFromString, []);
+					else FlxG.game._requestedState = new funkin.backend.scripting.ModState(Flags.MOD_REDIRECT_STATES.get(stateName));
+				}
+			}
 		});
 
 		FlxG.signals.preUpdate.add(function() {
@@ -106,43 +105,57 @@ class GlobalScript {
 		});
 	}
 
-	public static function event<T:CancellableEvent>(name:String, event:T):T {
-		if (scripts != null)
-			scripts.event(name, event);
-		return event;
-	}
-
-	public static function call(name:String, ?args:Array<Dynamic>) {
-		if (scripts != null)
-			scripts.call(name, args);
-	}
-
 	public static function onModSwitch(newMod:String) {
-		call("destroy");
-		scripts = FlxDestroyUtil.destroy(scripts);
+		destroy();
 		scripts = new ScriptPack("GlobalScript");
-		for (i in funkin.backend.assets.ModsFolder.getLoadedMods()) {
-			var path = Paths.script('data/global/LIB_$i');
+
+		// global folder shit -HeroEyad
+		var folders = ["data/globals"];
+		while (folders.length > 0) {
+			var folder = folders.shift();
+			for (file in Paths.getFolderContent(folder, true)) {
+				if (!Script.scriptExtensions.contains(haxe.io.Path.extension(file)) || haxe.io.Path.withoutDirectory(file).startsWith("LIB_")) continue;
+				var script = Script.create(Paths.script(file));
+				if (script is DummyScript) continue;
+				scripts.add(script);
+				script.load();
+			}
+			for (dir in Paths.getFolderDirectories(folder, true))
+				folders.push(dir);
+		}
+
+		for (lib in funkin.backend.assets.ModsFolder.getLoadedModsLibs()) {
+			var modName = lib.modName;
+			var path = Paths.script('data/global/LIB_$modName');
 			var script = Script.create(path);
-			if (script is DummyScript)
-				continue;
-			script.remappedNames.set(script.fileName, '$i:${script.fileName}');
+			if (script is DummyScript) continue;
+			script.remappedNames.set(script.fileName, '$modName:${script.fileName}');
+			// so you can get the current mod's library in GloablScript :)
+			// you should not make this a static variable then all scripts will try to reference the 1 static variable, which will be overwritten :yoikes:
+			script.set("MOD_LIBRARY", lib);
 			scripts.add(script);
 			script.load();
 		}
 	}
 
-	public static function destroy() {
+	public static inline function event<T:CancellableEvent>(name:String, event:T):T {
+		if (scripts != null)
+			scripts.event(name, event);
+		return event;
+	}
+
+	public static inline function call(name:String, ?args:Array<Dynamic>)
+		if (scripts != null) scripts.call(name, args);
+
+	public static inline function beatHit(curBeat:Int)
+		call("beatHit", [curBeat]);
+
+	public static inline function stepHit(curStep:Int)
+		call("stepHit", [curStep]);
+
+	public static inline function destroy() if (scripts != null) {
 		call("destroy");
 		scripts = FlxDestroyUtil.destroy(scripts);
-	}
-
-	public static function beatHit(curBeat:Int) {
-		call("beatHit", [curBeat]);
-	}
-
-	public static function stepHit(curStep:Int) {
-		call("stepHit", [curStep]);
 	}
 }
 #end

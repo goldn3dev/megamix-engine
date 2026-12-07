@@ -1,27 +1,36 @@
 package funkin.editors.charter;
 
+import funkin.editors.ui.UIContextMenu.UIContextMenuOption;
+import flixel.util.FlxColor;
 import flixel.group.FlxSpriteGroup;
 import flixel.sound.FlxSound;
+import flixel.sound.FlxSoundData;
 import funkin.backend.chart.ChartData.ChartStrumLine;
 import funkin.backend.shaders.CustomShader;
 import funkin.editors.ui.UITopMenu.UITopMenuButton;
 import funkin.game.Character;
 import funkin.game.HealthIcon;
+import funkin.editors.charter.Charter.CharacterChange;
 
 class CharterStrumline extends UISprite {
 	public var strumLine:ChartStrumLine;
-	public var hitsounds:Bool = true;
 
 	public var draggingSprite:UISprite;
 	public var healthIcons:FlxSpriteGroup;
 	public var button:CharterStrumlineOptions;
+	public var highlightColor:FlxColor;
 
 	public var draggable:Bool = false;
 	public var dragging:Bool = false;
 
 	public var curMenu:UIContextMenu = null;
 
+	public var characterChanges:Array<CharacterChange> = [];
+
 	public var vocals:FlxSound;
+	public var hasVocals:Bool = false;
+	public var vocalsVolume:Float = 1;
+	public var hitsoundVolume:Float = 1;
 
 	public var keyCount:Int = 4;
 	public var startingID(get, null):Int;
@@ -57,23 +66,13 @@ class CharterStrumline extends UISprite {
 
 		if(strumLine.visible == null) strumLine.visible = true;
 
-		var icons = strumLine.characters != null ? strumLine.characters : [];
-
 		keyCount = strumLine.keyCount != null ? strumLine.keyCount : 4;
+
+		changedCharacters = strumLine.characters != null ? strumLine.characters : [];
 
 		healthIcons = new FlxSpriteGroup(x, y);
 
-		var maxCol = icons.length < 4 ? icons.length : 4;
-		var maxRow = Math.floor((icons.length-1) / 4) + 1;
-		for (i=>icon in icons) {
-			var healthIcon = new HealthIcon(Character.getIconFromCharName(icon));
-			healthIcon.scale.x = healthIcon.scale.y = Math.max((0.6 - (icons.length / 20)), 0.35);
-			healthIcon.updateHitbox();
-			healthIcon.x = FlxMath.lerp(0, Math.min(icons.length * 20, 120), (maxCol-1 != 0 ? (i % 4) / (maxCol-1) : 0));
-			healthIcon.y = (draggable ? 29 : 7) + FlxMath.lerp(0, Math.min(maxRow * 15, 60), (maxRow-1 != 0 ? Math.floor(i / 4) / (maxRow-1) : 0));
-			healthIcon.alpha = strumLine.visible ? 1 : 0.4;
-			healthIcons.add(healthIcon);
-		}
+		regenerateIcons(changedCharacters);
 
 		members.push(healthIcons);
 
@@ -93,39 +92,12 @@ class CharterStrumline extends UISprite {
 		selectedWaveform = -1;
 	}
 
-	private var __healthYOffset:Float = 0;
-	private var __draggingYOffset:Float = 0;
-
-	public override function update(elapsed:Float) {
-		if (FlxG.keys.justPressed.K) draggable = !draggable;
-
-		healthIcons.follow(this, ((40 * keyCount) - healthIcons.width) / 2, 7 + (__healthYOffset = FlxMath.lerp(__healthYOffset, draggable ? 8 : 0, 1/20)));
-
-		draggingSprite.selectable = draggable;
-		draggingSprite.updateSpriteRect();
-
-		var dragScale:Float = FlxMath.lerp(draggingSprite.scale.x, draggable ? 1 : 0.8, 1/16);
-		draggingSprite.scale.set(dragScale, dragScale);
-		draggingSprite.updateHitbox();
-
-		draggingSprite.follow(this, ((keyCount*40)/2) - (draggingSprite.width/2), 6 + (__draggingYOffset = FlxMath.lerp(__draggingYOffset, draggable ? 3 : 0, 1/12)));
-		var fullAlpha:Float = UIState.state.isOverlapping(draggingSprite, @:privateAccess draggingSprite.__rect) || dragging ? 0.9 : 0.35;
-		draggingSprite.alpha = FlxMath.lerp(draggingSprite.alpha, draggable ? fullAlpha : 0, 1/12);
-		button.follow(this, 0, 95);
-
-		super.update(elapsed);
-	}
-
-	public function updateInfo() {
-		var icons = strumLine.characters != null ? strumLine.characters : [];
-
-		keyCount = strumLine.keyCount != null ? strumLine.keyCount : 4;
-
-		healthIcons.clear();
+	public function regenerateIcons(icons:Array<String>) {
+		if (healthIcons.length > 0) healthIcons.clear();
 
 		var maxCol = icons.length < 4 ? icons.length : 4;
-		var maxRow = Math.floor((icons.length-1) / 4) + 1;
-		for (i=>icon in icons) {
+		var maxRow = Math.floor((icons.length - 1) / 4) + 1;
+		for (i => icon in icons) {
 			var healthIcon = new HealthIcon(Character.getIconFromCharName(icon));
 			healthIcon.scale.x = healthIcon.scale.y = Math.max((0.6 - (icons.length / 20)), 0.35) * (150 / Math.max(healthIcon.frameWidth, healthIcon.frameHeight));
 			healthIcon.updateHitbox();
@@ -135,17 +107,93 @@ class CharterStrumline extends UISprite {
 			healthIcons.add(healthIcon);
 		}
 
-		var asset = strumLine.vocalsSuffix.length > 0 ? Assets.getSound(Paths.voices(PlayState.SONG.meta.name, PlayState.difficulty, strumLine.vocalsSuffix)) : null;
+		updateHighlightColor(icons);
+	}
 
-		if (vocals == null) FlxG.sound.list.add(vocals = new FlxSound());
+	private var __healthYOffset:Float = 0;
+	private var __draggingYOffset:Float = 0;
+	var changedCharacters:Array<String> = [];
+
+	public override function update(elapsed:Float) {
+		if (FlxG.keys.justPressed.K) draggable = !draggable;
+
+		healthIcons.follow(this, ((40 * keyCount) - healthIcons.width) / 2, 7 + (__healthYOffset = FlxMath.lerp(__healthYOffset, draggable ? 8 : 0, 1/20)));
+
+		draggingSprite.selectable = draggable;
+		if (draggable) {
+			draggingSprite.updateSpriteRect();
+
+			var fullAlpha:Float = UIState.state.isOverlapping(draggingSprite, @:privateAccess draggingSprite.__rect) || dragging ? 0.9 : 0.35;
+			draggingSprite.alpha = FlxMath.lerp(draggingSprite.alpha, fullAlpha, 1 / 12);
+		} else {
+			draggingSprite.alpha = FlxMath.lerp(draggingSprite.alpha, 0, 1 / 12);
+		}
+		var dragScale:Float = FlxMath.lerp(draggingSprite.scale.x, draggable ? 1 : 0.8, 1 / 16);
+		draggingSprite.scale.set(dragScale, dragScale);
+		draggingSprite.updateHitbox();
+		draggingSprite.follow(this, ((keyCount*40)/2) - (draggingSprite.width/2), 6 + (__draggingYOffset = FlxMath.lerp(__draggingYOffset, draggable ? 3 : 0, 1/12)));
+		button.follow(this, 0, 95);
+
+		var characters = getIconsFromStep(Charter.instance.curStepFloat);
+		if(characters.join(",") != changedCharacters.join(",")) //comparing arrays wasnt working
+			regenerateIcons(characters);
+
+		changedCharacters = characters;
+
+		super.update(elapsed);
+	}
+
+	public function getIconsFromStep(s:Float):Array<String> {
+		var characters:Array<String> = strumLine.characters != null ? strumLine.characters.copy() : [];
+		for(change in characterChanges)
+			if(change.step <= s)
+				characters[change.index] = change.character;
+
+		return characters;
+	}
+
+	static var __stupidScriptParamArray:Array<Dynamic> = [];
+	public function updateInfo() {
+		keyCount = strumLine.keyCount != null ? strumLine.keyCount : 4;
+
+		var asset = strumLine.vocalsSuffix.length > 0 ? FlxSoundData.fromAssetKey(Paths.voices(PlayState.SONG.meta.name, PlayState.difficulty, strumLine.vocalsSuffix), false) : null;
+		if (asset != null && asset.isStreamable) asset.buffer.load();
+
+		if (vocals == null) {
+			vocals = FlxG.sound.list.recycle(FlxSound);
+			vocals.alive = vocals.exists = true;
+		}
 		if (asset != null) {
-			@:privateAccess vocals.reset();
+			vocals.reset();
 			vocals.loadEmbedded(asset);
+			hasVocals = true;
 		}
 		else {
 			vocals.destroy();
+			hasVocals = false;
 		}
 		vocals.group = FlxG.sound.defaultMusicGroup;
+
+		updateHighlightColor();
+
+		if (Charter.instance != null) {
+			__stupidScriptParamArray[0] = this;
+			__stupidScriptParamArray[1] = strumLine;
+			Charter.instance.stateScripts.call('onStrumlineUpdateInfo', __stupidScriptParamArray);
+		}
+	}
+
+	function updateHighlightColor(?icons:Array<String>){
+		if(icons == null) icons = changedCharacters;
+
+		highlightColor = 0xFFFFFFFF;
+		if (icons[0] != null) {
+			var characterXML = Character.getXMLFromCharName(icons[0]);
+			if (characterXML != null && characterXML.x.exists("color")) highlightColor = FlxColor.fromString(characterXML.x.get("color"));
+
+			//make darker colors more visible for the highlight
+			highlightColor.brightness = Math.max(highlightColor.brightness, 0.65);
+		}
 	}
 }
 
@@ -168,17 +216,17 @@ class CharterStrumlineOptions extends UITopMenuButton {
 		contextMenu = [
 			{
 				label: TU.translate("charter.strumLine.hitsounds"),
-				onSelect: function(_) {
-					strLine.hitsounds = !strLine.hitsounds;
+				slider: {
+					min: 0,
+					max: 1,
+					value: strLine.hitsoundVolume,
+					onChange: function(t) {
+						strLine.hitsoundVolume = t.slider.value;
+						t.icon = t.slider.value > 0.5 ? 7 : (t.slider.value > 0 ? 8 : 9);
+					}
 				},
-				icon: strLine.hitsounds ? 1 : 0
-			},
-			{
-				label: TU.translate("charter.strumLine.muteVocals"),
-				onSelect: function(_) {
-					strLine.vocals.volume = strLine.vocals.volume > 0 ? 0 : 1;
-				},
-				icon: strLine.vocals.volume > 0 ? 0 : 1
+				onIconClick: Charter.instance._slider_mutetoggle,
+				icon: 7
 			},
 			null,
 			{
@@ -199,20 +247,44 @@ class CharterStrumlineOptions extends UITopMenuButton {
 			}
 		];
 
-		contextMenu.insert(0, {
-			label: TU.translate("charter.strumLine.noWaveform"),
-			onSelect: function(_) {strLine.selectedWaveform = -1;},
-			icon: strLine.selectedWaveform == -1 ? 1 : 0
-		});
+		if (strLine.hasVocals) {
+			contextMenu.insert(1, {
+				label: TU.translate("charter.strumLine.vocals"),
+				slider: {
+					min: 0,
+					max: 1,
+					value: strLine.vocalsVolume,
+					onChange: function(t) {
+						strLine.vocalsVolume = t.slider.value;
+						strLine.vocals.volume = Charter.instance.vocals.volume * strLine.vocalsVolume;
+						t.icon = t.slider.value > 0.5 ? 7 : (t.slider.value > 0 ? 8 : 9);
+					}
+				},
+				onIconClick: Charter.instance._slider_mutetoggle,
+				icon: 7
+			});
+		}
+
+		var waveformOptions:Array<UIContextMenuOption> = [
+			{
+				label: TU.translate("charter.strumLine.noWaveform"),
+				onSelect: function(_) {strLine.selectedWaveform = -1;},
+				icon: strLine.selectedWaveform == -1 ? 1 : 0
+			}
+		];
 
 		for (i => name in Charter.waveformHandler.waveformList)
-			contextMenu.insert(1+i, {
+			waveformOptions.push({
 				label: name,
 				onSelect: function(_) {strLine.selectedWaveform = i;},
 				icon: strLine.selectedWaveform == i ? 6 : 5
 			});
 
-		contextMenu.insert(1+Charter.waveformHandler.waveformList.length, null);
+		contextMenu.insert(0, {
+			label: TU.translate("charter.strumLine.waveforms"),
+			childs: waveformOptions
+		});
+		contextMenu.insert(1, null);
 
 		var cam = Charter.instance.charterCamera;
 		var point = CoolUtil.worldToScreenPosition(this, cam);

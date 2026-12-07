@@ -108,18 +108,16 @@ class MusicBeatTransition extends MusicBeatSubstate {
 	}
 
 	public function resizeDefaultSprites() {
+		if (transitionCamera == null) return;
+
 		if (blackSpr != null) {
 			blackSpr.scale.set(transitionCamera.width, transitionCamera.height);
 			blackSpr.updateHitbox();
 		}
 
 		if (transitionSprite != null) {
-			if (transitionSprite.animateAtlas == null) {
-				transitionSprite.setGraphicSize(transitionCamera.width, transitionCamera.height);
-				transitionSprite.updateHitbox();
-			} else {
-				transitionSprite.screenCenter();
-			}
+			transitionSprite.setGraphicSize(transitionCamera.width, transitionCamera.height);
+			transitionSprite.updateHitbox();
 		}
 	}
 

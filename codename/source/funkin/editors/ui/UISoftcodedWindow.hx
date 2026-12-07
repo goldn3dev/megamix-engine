@@ -187,7 +187,10 @@ class UISoftcodedWindow extends UISubstateWindow {
 					case "label":
 						cast add(new UIText(x, y - 24, execAtt(el, "width", 0), execString(el.getAtt("text")), execAtt(el, "size", 15)));
 					case "text":
-						cast add(new UIText(x, y, execAtt(el, "width", 0), execString(el.getAtt("text")), execAtt(el, "size", 15)));
+						var text = new UIText(x, y, execAtt(el, "width", 0), execString(el.getAtt("text")), execAtt(el, "size", 15));
+						text.alignment = execString(el.getAtt("alignment")).getDefault("left");
+						add(text);
+						text;
 					case "stepper":
 						// x:Float, y:Float, value:Float = 0, step:Float = 1, precision:Int = 0, ?min:Float, ?max:Float, w:Int = 180, h:Int = 32
 						var stepper = new UINumericStepper(
@@ -232,6 +235,13 @@ class UISoftcodedWindow extends UISubstateWindow {
 						add(dropdown);
 						addLabelOn(dropdown, label);
 						dropdown;
+					case "colorwheel":
+						var color = CoolUtil.getColorFromDynamic(execAtt(el, "color", 0xFFFFFFFF));
+
+						var wheel = new UIColorwheel(x, y, color);
+						add(wheel);
+						addLabelOn(wheel, label);
+						wheel;
 					case "buttonlist":
 						//x:Float, y:Float, width:Int, height:Int, windowName:String, buttonSize:FlxPoint, ?buttonOffset:FlxPoint, ?buttonSpacing:Float
 						var buttonlist = new UIButtonList<UIButton>(
@@ -262,9 +272,7 @@ class UISoftcodedWindow extends UISubstateWindow {
 						addLabelOn(buttonlist, label);
 						set("buttonlist", old);
 						buttonlist;
-					// UIColorwheel
 					// UIAudioPlayer
-					// UIButtonList
 					// UIFileExplorer
 					// UIAutoCompleteTextbox
 					default: {

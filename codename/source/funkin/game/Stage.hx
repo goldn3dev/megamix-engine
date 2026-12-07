@@ -119,6 +119,14 @@ class Stage extends FlxBasic implements IBeatReceiver {
 				elems = onXMLLoaded(xml, elems);
 			}
 
+			var curRemoved:Map<String, String> = [];
+			inline function tempRemove(xml:Xml, att:String) {
+				if (xml.exists(att)) {
+					curRemoved.set(att, xml.get(att));
+					xml.remove(att);
+				}
+			}
+
 			for(node in elems) {
 				var sprite:Dynamic = switch(node.name) {
 					case "sprite" | "spr" | "sparrow":
@@ -140,9 +148,14 @@ class Stage extends FlxBasic implements IBeatReceiver {
 							(node.has.color) ? CoolUtil.getColorFromDynamic(node.att.color) : -1
 						);
 
-						if (isSolid) node.x.remove("updateHitbox");
-						for (a in ["width", "height", "color"]) node.x.remove(a);
+						if (isSolid) tempRemove(node.x, "updateHitbox");
+						for (a in ["width", "height", "color"]) tempRemove(node.x, a);
 						XMLUtil.loadSpriteFromXML(spr, node, "", NONE, false);
+
+						// mainly for the stage editor
+						for (k => v in curRemoved)
+							node.x.set(k, v);
+						curRemoved.clear();
 
 						stageSprites.set(spr.name, spr);
 						addSprite(spr);
@@ -206,7 +219,7 @@ class Stage extends FlxBasic implements IBeatReceiver {
 			}
 
 			// idk lemme check anyways just in case scripts did smth  - Nex
-			if (event != null) PlayState.instance.scripts.event("onPostStageCreation", event);
+			if (event != null) PlayState.instance.gameAndCharsEvent("onPostStageCreation", event);
 
 			// shortlived scripts destroy when the stage finishes setting up  - Nex
 			for (info in xmlImportedScripts) if (info.shortLived) {
@@ -338,9 +351,10 @@ class Stage extends FlxBasic implements IBeatReceiver {
 	 * @param char The character
 	 * @param posName The name of the character position
 	 * @param id The ID of the character
+	 * @param posNameFirst When true the position named `posName` takes priority over the character's own stage position (used when the position is picked explicitly, e.g. the character editor), otherwise the character's own one takes priority
 	**/
-	public function applyCharStuff(char:Character, posName:String, id:Float = 0) {
-		var charPos = characterPoses[char.curCharacter] != null ? characterPoses[char.curCharacter] : characterPoses[posName];
+	public function applyCharStuff(char:Character, posName:String, id:Float = 0, posNameFirst:Bool = false) {
+		var charPos = getCharPos(char, posName, posNameFirst);
 		if (charPos != null) {
 			charPos.prepareCharacter(char, id);
 			state.insert(state.members.indexOf(charPos), char);
@@ -349,30 +363,82 @@ class Stage extends FlxBasic implements IBeatReceiver {
 		}
 	}
 
+	/**
+	 * Reverts the changes done by the stage position
+	 * @param char The character
+	 * @param posName The name of the character position
+	 * @param posNameFirst When true the position named `posName` takes priority over the character's own stage position (used when the position is picked explicitly, e.g. the character editor), otherwise the character's own one takes priority
+	**/
+	public function revertCharStuff(char:Character, posName:String, posNameFirst:Bool = false) {
+		var charPos = getCharPos(char, posName, posNameFirst);
+		if (charPos != null) {
+			charPos.revertCharacter(char);
+		}
+	}
+
+	/**
+	 * Gets the stage position object from a character/ID.
+	 * @param char The character
+	 * @param posName The name of the character position
+	 * @param posNameFirst When true the position named `posName` takes priority over the character's own stage position (used when the position is picked explicitly, e.g. the character editor), otherwise the character's own one takes priority
+	 * @return The character position object (may be null!!!)
+	**/
+	public function getCharPos(char:Character, posName:String, posNameFirst:Bool = false) {
+		var charPos = posNameFirst ? (characterPoses[posName] != null ? characterPoses[posName] : characterPoses[char.curCharacter]) : (characterPoses[char.curCharacter] != null ? characterPoses[char.curCharacter] : characterPoses[posName]);
+		return charPos;
+	}
+
+	/**
+	 * Same of destroy, but doesn't call the various script events.
+	 * @param destroySprites Whether the stage sprites should be destroyed
+	 * @param destroyScript Whether the stage script should be destroyed
+	**/
+	public function destroySilently(destroySprites:Bool = true, destroyScript:Bool = true) {
+		if (destroyScript && stageScript != null) {
+			if (PlayState.instance == state && PlayState.instance.scripts != null) PlayState.instance.scripts.remove(stageScript);
+			stageScript.destroy();
+		}
+
+		if (destroySprites)
+			for (e in stageSprites)
+				e?.destroy();
+
+		startCam.put();
+		super.destroy();
+	}
+
+	public override function destroy() {
+		if (PlayState.instance == state && PlayState.instance.scripts != null) PlayState.instance.gameAndCharsCall("onStageDestroy", [this]);
+		stageScript?.call("destroy");
+		destroySilently();
+	}
+
 	public function beatHit(curBeat:Int) {}
 
 	public function stepHit(curStep:Int) {}
 
 	public function measureHit(curMeasure:Int) {}
 
-	public override function destroy() {
-		startCam.put();
-		super.destroy();
-	}
-
 	/**
 	 * Gets a list of stages that are available to be used.
 	 * @param mods Whenever only the mods folder should be checked
 	**/
-	public static function getList(?mods:Bool = false, ?xmlOnly:Bool = false):Array<String> {
+	public static function getList(?mods:Bool = false, ?xmlOnly:Bool = false, includeFolders:Bool = false, folder:String = 'data/stages/'):Array<String> {
 		var list:Array<String> = [];
 		var extensions:Array<String> = ["xml"];
 		if (!xmlOnly) extensions.push("hx");
 
-		for (path in Paths.getFolderContent("data/stages/", false, mods ? MODS : BOTH)) {
+		if(includeFolders) {
+			for (path in Paths.getFolderDirectories(folder, true, mods ? MODS : BOTH)) {
+				if(!path.endsWith("/")) path += "/";
+				list.push(path);
+			}
+		}
+		
+		for (path in Paths.getFolderContent(folder, false, mods ? MODS : BOTH)) {
 			var extension = Path.extension(path);
 			if (extensions.contains(extension)) {
-				list.pushOnce("test");
+				// list.pushOnce("test");
 				list.pushOnce(Path.withoutExtension(path));
 			}
 		}
@@ -430,7 +496,7 @@ class StageCharPos extends FlxObject {
 		return {
 			x: char.x, y: char.y,
 			scrollX: char.scrollFactor.x, scrollY: char.scrollFactor.y,
-			scaleX: char.scale.x, scaleY: char.scale.y,
+			scaleX: char.scale.x / char.defaultScale, scaleY: char.scale.y / char.defaultScale,
 			camxoffset: char.cameraOffset.x, camyoffset: char.cameraOffset.y,
 			skewX: char.skew.x, skewY: char.skew.y,
 			alpha: char.alpha, zoomFactor: char.zoomFactor,
@@ -444,8 +510,8 @@ class StageCharPos extends FlxObject {
 			switch(field) {
 				case "scrollX": char.scrollFactor.x = oldInfo.scrollX;
 				case "scrollY": char.scrollFactor.y = oldInfo.scrollY;
-				case "scaleX": char.scale.x = oldInfo.scaleX;
-				case "scaleY": char.scale.y = oldInfo.scaleY;
+				case "scaleX": char.scale.x = oldInfo.scaleX * char.defaultScale;
+				case "scaleY": char.scale.y = oldInfo.scaleY * char.defaultScale;
 				case "camxoffset": char.cameraOffset.x = oldInfo.camxoffset;
 				case "camyoffset": char.cameraOffset.y = oldInfo.camyoffset;
 				case "skewX": char.skew.x = oldInfo.skewX;

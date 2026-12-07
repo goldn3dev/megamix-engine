@@ -43,6 +43,11 @@ class AlphabetEditor extends UIState {
 	public var queueReorder:Bool = false;
 	public var componentList:UIButtonList<ComponentButton>;
 
+	public var glyphCreateWindow:UISliceSprite;
+	public var glyphChar:UITextBox;
+	public var confirmGlyph:UIButton;
+	public var deleteGlyph:UIButton;
+
 	public var infoWindow:GlyphInfoWindow;
 	public var curSelectedComponent:AlphabetComponent = null;
 	public var curSelectedData:AlphabetLetterData = null;
@@ -83,34 +88,22 @@ class AlphabetEditor extends UIState {
 			{
 				label: translate("topBar.edit"),
 				childs: [
-					{
+					// TODO: add redo and undo
+					/*{
 						label: translate("edit.undo"),
-						// TODO: add undo
+						onSelect: null
 					},
 					{
 						label: translate("edit.redo"),
-						// TODO: add redo
+						onSelect: null
+					},*/
+					{
+						label: translate("glyph.deleteCurGlyph"),
+						
 					},
 					{
 						label: "Edit Main Data", // TODO: add translations
 						onSelect: _edit_main
-					}
-				]
-			},
-			{
-				label: translate("topBar.glyph"),
-				childs: [
-					{
-						label: translate("glyph.newGlyph"),
-						//onSelect: _glyph_new
-					},
-					{
-						label: translate("glyph.editGlyph"),
-						//onSelect: _glyph_edit
-					},
-					{
-						label: translate("glyph.deleteGlyph"),
-						//onSelect: _glyph_delete
 					}
 				]
 			},
@@ -188,10 +181,76 @@ class AlphabetEditor extends UIState {
 		brokenWarning.color = 0xFFFF6969;
 		add(brokenWarning);
 
+		glyphCreateWindow = new UISliceSprite(FlxG.width - 15, topMenuSpr.bHeight + 15, 200, 150, "editors/ui/context-bg");
+		glyphCreateWindow.x -= glyphCreateWindow.bWidth;
+		uiGroup.add(glyphCreateWindow);
+
+		glyphChar = new UITextBox(glyphCreateWindow.x + 15, glyphCreateWindow.y + 15, "", glyphCreateWindow.bWidth - 30);
+		glyphCreateWindow.members.push(glyphChar);
+
+		confirmGlyph = new UIButton(glyphChar.x, glyphChar.y + glyphChar.bHeight + 15, translate("glyph.newGlyph"), function() {
+			if (deleteGlyph.selectable) {
+				curLetter = tape.manualLetters.indexOf(lastChar) + charsForDefault.length;
+				changeLetter(0);
+			} else {
+				for (i in 0...tape.loaded.length)
+					tape.loaded[i].remove(lastChar);
+				tape.manualLetters.push(lastChar);
+				tape.text = "";
+				for (def in charsForDefault)
+					tape.text += def[Std.int(Math.floor(defaultTmr) % def.length)] + " ";
+				tape.text += tape.manualLetters.join(" ");
+
+				for (i in 0...tape.fastGetData(lastChar).components.length) {
+					var anim = bigLetter.text + i;
+					bigLetter.animation.remove(anim);
+					tape.animation.remove(anim);
+				}
+
+				tape.letterData.set(lastChar, {
+					isDefault: false,
+					advance: Math.NaN,
+					advanceStyle: AUTO,
+					components: [],
+					startIndex: 0
+				});
+
+				curLetter = tape.manualLetters.length - 1 + charsForDefault.length;
+				changeLetter(0);
+
+				deleteGlyph.selectable = tape.manualLetters.contains(lastChar);
+				confirmGlyph.field.text = translate("glyph.editGlyph");
+			}
+		}, glyphChar.bWidth);
+		confirmGlyph.selectable = false;
+		glyphCreateWindow.members.push(confirmGlyph);
+
+		deleteGlyph = new UIButton(glyphChar.x, confirmGlyph.y + confirmGlyph.bHeight + 5, translate("glyph.deleteGlyph"), function() {
+			final charIdx = tape.manualLetters.indexOf(lastChar);
+
+			tape.manualLetters.splice(charIdx, 1);
+			tape.text = "";
+			for (def in charsForDefault)
+				tape.text += def[Std.int(Math.floor(defaultTmr) % def.length)] + " ";
+			tape.text += tape.manualLetters.join(" ");
+
+			for (i in 0...tape.fastGetData(lastChar).components.length) {
+				var anim = bigLetter.text + i;
+				bigLetter.animation.remove(anim);
+				tape.animation.remove(anim);
+			}
+			tape.letterData.remove(lastChar);
+
+			changeLetter((curLetter >= charIdx + charsForDefault.length) ? -1 : 0);
+		}, glyphChar.bWidth);
+		deleteGlyph.color = FlxColor.RED;
+		deleteGlyph.selectable = false;
+		glyphCreateWindow.members.push(deleteGlyph);
+
 		infoWindow = new GlyphInfoWindow();
 		uiGroup.add(infoWindow);
 
-		componentList = new UIButtonList<ComponentButton>(0, 720 - 170 - 30, 230, 170, "Components:", FlxPoint.get(230, 50), FlxPoint.get(0, 0), 0);
+		componentList = new UIButtonList<ComponentButton>(15, 720 - 170 - 15, 230, 170, "Components:", FlxPoint.get(230, 50), FlxPoint.get(0, 0), 0);
 		componentList.dragCallback = (button, oldID, newID) -> {
 			queueReorder = true; // not do it for every button reordered
 		}
@@ -208,7 +267,7 @@ class AlphabetEditor extends UIState {
 
 				scaleX: 1,
 				scaleY: 1,
-
+				
 				flipX: false,
 				flipY: false,
 
@@ -232,7 +291,9 @@ class AlphabetEditor extends UIState {
 		if(Framerate.isLoaded) {
 			Framerate.fpsCounter.alpha = 0.4;
 			Framerate.memoryCounter.alpha = 0.4;
+			#if SHOW_BUILD_ON_FPS
 			Framerate.codenameBuildField.alpha = 0.4;
+			#end
 		}
 
 		DiscordUtil.call("onEditorLoaded", ["Alphabet Editor", __typeface]);
@@ -243,12 +304,35 @@ class AlphabetEditor extends UIState {
 		if(Framerate.isLoaded) {
 			Framerate.fpsCounter.alpha = 1;
 			Framerate.memoryCounter.alpha = 1;
+			#if SHOW_BUILD_ON_FPS
 			Framerate.codenameBuildField.alpha = 1;
+			#end
 		}
 	}
 
+	var lastChar:String = "";
 	public override function update(elapsed:Float) {
 		super.update(elapsed);
+
+		if (glyphChar.label.text != lastChar) {
+			if (glyphChar.label.text == "") {
+				lastChar = "";
+				confirmGlyph.selectable = false;
+				deleteGlyph.selectable = false;
+				confirmGlyph.field.text = translate("glyph.newGlyph");
+			} else {
+				glyphChar.label.text = lastChar = switch (tape.forceCase) {
+					case UPPER: glyphChar.label.text.charAt(glyphChar.label.text.length - 1).toUpperCase();
+					case LOWER: glyphChar.label.text.charAt(glyphChar.label.text.length - 1).toLowerCase();
+					case NONE: glyphChar.label.text.charAt(glyphChar.label.text.length - 1);
+				};
+				
+				confirmGlyph.selectable = true;
+				deleteGlyph.selectable = tape.manualLetters.contains(lastChar);
+				confirmGlyph.field.text = translate(deleteGlyph.selectable ? "glyph.editGlyph" : "glyph.newGlyph");
+			}
+		}
+
 		if (queueReorder) {
 			queueReorder = false;
 			var outlines = [];
@@ -344,6 +428,7 @@ class AlphabetEditor extends UIState {
 		curLetter = CoolUtil.positiveModuloInt(curLetter + inc, tape.manualLetters.length + charsForDefault.length);
 		targetX = FlxG.width * 0.5 - tape.defaultAdvance * (0.5 + curLetter * 2);
 		bigLetter.text = (curLetter < charsForDefault.length) ? charsForDefault[curLetter][0] : tape.manualLetters[curLetter - charsForDefault.length];
+		glyphChar.label.text = bigLetter.text;
 		bigLetter.updateHitbox();
 		bigLetter.screenCenter();
 
@@ -396,11 +481,17 @@ class AlphabetEditor extends UIState {
 		changeLetter(1);
 	}
 
+	function buildAlphabet() {
+		var tempPrettyPrint = true;
+		var xmlThingYea:String = "<!DOCTYPE codename-engine-alphabet-font>\n" + Printer.print(tape.buildXML(), tempPrettyPrint);
+		return tempPrettyPrint ? xmlThingYea : xmlThingYea.replace("\n", "");
+	}
+
 	function _file_save(_) {
 		#if sys
 		CoolUtil.safeSaveFile(
 			'${Paths.getAssetsRoot()}/data/alphabet/${__typeface}.xml',
-			""//alphabet.buildXML()
+			buildAlphabet()
 		);
 		#else
 		_file_saveas(_);
@@ -408,7 +499,7 @@ class AlphabetEditor extends UIState {
 	}
 
 	function _file_saveas(_) {
-		openSubState(new SaveSubstate(""/*alphabet.buildXML()*/, {
+		openSubState(new SaveSubstate(buildAlphabet(), {
 			defaultSaveFile: '${__typeface}.xml'
 		}));
 	}
@@ -450,6 +541,7 @@ class ComponentButton extends UIButton {
 		super(0, 0, component.anim, function() {
 			AlphabetEditor.instance.curSelectedComponent = component;
 			AlphabetEditor.instance.findOutline();
+			AlphabetEditor.instance.infoWindow.button = this;
 			AlphabetEditor.instance.infoWindow.updateInfo();
 		}, 230, 50);
 		this.component = component;
@@ -478,6 +570,7 @@ class ComponentButton extends UIButton {
 
 			data.components.remove(component);
 			AlphabetEditor.instance.curSelectedComponent = (AlphabetEditor.instance.curSelectedComponent == component) ? null : AlphabetEditor.instance.curSelectedComponent;
+			AlphabetEditor.instance.infoWindow.button = (AlphabetEditor.instance.infoWindow.button == this) ? null : AlphabetEditor.instance.infoWindow.button;
 			AlphabetEditor.instance.findOutline();
 			AlphabetEditor.instance.infoWindow.updateInfo();
 

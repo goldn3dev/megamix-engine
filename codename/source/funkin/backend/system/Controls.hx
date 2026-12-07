@@ -25,11 +25,13 @@ enum Control
 	CHANGE_MODE;
 	//CHEAT;
 	SWITCHMOD;
+	FPS_COUNTER;
 
 	// Debugs
 	DEV_ACCESS;
 	DEV_CONSOLE;
 	DEV_RELOAD;
+	DEV_INSPECTOR;
 }
 
 enum KeyboardScheme
@@ -161,6 +163,11 @@ class Controls extends FlxActionSet
 	@:pressed("switchmod") public var SWITCHMOD_HOLD(get, set): Bool;
 	@:justReleased("switchmod") public var SWITCHMOD_R(get, set): Bool;
 
+	@:gamepad([])
+	@:justPressed("fps-counter") public var FPS_COUNTER(get, set): Bool;
+	@:pressed("fps-counter") public var FPS_COUNTER_HOLD(get, set): Bool;
+	@:justReleased("fps-counter") public var FPS_COUNTER_R(get, set): Bool;
+
 	@:devModeOnly
 	@:gamepad([])
 	@:justPressed("dev-access") public var DEV_ACCESS(get, set): Bool;
@@ -178,6 +185,12 @@ class Controls extends FlxActionSet
 	@:justPressed("dev-reload") public var DEV_RELOAD(get, set): Bool;
 	@:pressed("dev-reload") public var DEV_RELOAD_HOLD(get, set): Bool;
 	@:justReleased("dev-reload") public var DEV_RELOAD_R(get, set): Bool;
+
+	@:devModeOnly
+	@:gamepad([])
+	@:justPressed("dev-inspector") public var DEV_INSPECTOR(get, set): Bool;
+	@:pressed("dev-inspector") public var DEV_INSPECTOR_HOLD(get, set): Bool;
+	@:justReleased("dev-inspector") public var DEV_INSPECTOR_R(get, set): Bool;
 
 	@:allow(funkin.backend.utils.ControlsUtil)
 	var byName:Map<String, FlxActionDigital> = [];

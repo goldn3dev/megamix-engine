@@ -1,5 +1,6 @@
 package funkin.editors.alphabet;
 
+import funkin.editors.alphabet.AlphabetEditor.ComponentButton;
 import flixel.math.FlxAngle;
 
 class GlyphInfoWindow extends UIWindow {
@@ -10,7 +11,7 @@ class GlyphInfoWindow extends UIWindow {
 	public var scaleYBox:UINumericStepper;
 	public var angleBox:UINumericStepper;
 	public var colorModeDrop:UIDropDown;
-
+	
 	public var flipXBox:UICheckbox;
 	public var flipYBox:UICheckbox;
 
@@ -29,13 +30,15 @@ class GlyphInfoWindow extends UIWindow {
 	public var outlineItems:Array<FlxSprite>;
 	public var initialY:Array<Float> = [];
 
+	public var button:ComponentButton;
 	var compon(get, never):AlphabetComponent;
 	var data(get, never):AlphabetLetterData;
+	var advanceStyle(get, never):AdvanceMode;
 
 	public function new() {
 		var width = 360;
 		var height = 255;
-		var margin = 30;
+		var margin = 15;
 		var itemMargin = 15; // there was already a buncha variables so i thought why not follow
 		var labelOffset = 24;
 		super(FlxG.width - width - margin, FlxG.height - height - margin, width, height, "Glyph Info");
@@ -48,8 +51,12 @@ class GlyphInfoWindow extends UIWindow {
 
 		prefixBox = new UITextBox(x + itemMargin, y + itemMargin + labelOffset * 2, "", 330);
 		prefixBox.onChange = function(val) {
+			if (button != null)
+				button.field.text = val;
+
 			var index = data.components.indexOf(compon);
 			compon.anim = val;
+			data.advanceStyle = advanceStyle;
 			var anim = AlphabetEditor.instance.bigLetter.text + Std.string(index);
 			AlphabetEditor.instance.bigLetter.animation.remove(anim);
 			AlphabetEditor.instance.tape.animation.remove(anim);
@@ -60,7 +67,8 @@ class GlyphInfoWindow extends UIWindow {
 
 		xBox = new UINumericStepper(prefixBox.x, prefixBox.y + prefixBox.bHeight + itemMargin + labelOffset, 0, 1, 2, null, null, 80);
 		xBox.onChange = valueSet.bind(xBox, function(val) { // kinda dumb but blame cne ui
-			compon.x = val;
+			compon.x = -val;
+			data.advanceStyle = advanceStyle;
 		});
 		members.push(xBox);
 
@@ -78,6 +86,7 @@ class GlyphInfoWindow extends UIWindow {
 			compon.scaleX = val;
 			if (outlineCheck.checked)
 				data.components[compon.outIndex].scaleX = val;
+			data.advanceStyle = advanceStyle;
 		});
 		members.push(scaleXBox);
 
@@ -121,7 +130,7 @@ class GlyphInfoWindow extends UIWindow {
 		members.push(colorModeDrop);
 		addLabelOn(colorModeDrop, "Color Mode");
 
-		outlineCheck = new UICheckbox(colorModeDrop.x + colorModeDrop.bWidth + itemMargin * 2, colorModeDrop.y + 4, "Use Outline?");
+		outlineCheck = new UICheckbox(colorModeDrop.x + colorModeDrop.bWidth + itemMargin * 2, colorModeDrop.y + 10, "Use Outline?");
 		outlineCheck.onChecked = function(val) {
 			targetPercent = val ? 1 : 0;
 
@@ -135,7 +144,7 @@ class GlyphInfoWindow extends UIWindow {
 				compon.outIndex = AlphabetEditor.instance.outlineIdx;
 				
 				var newOutline:AlphabetComponent = {
-					refIndex: data.components.indexOf(compon),
+					refIndex: data.components.indexOf(compon) - data.startIndex,
 					anim: outlineBox.label.text,
 
 					x: outlineXBox.value,
@@ -147,7 +156,7 @@ class GlyphInfoWindow extends UIWindow {
 					angle: compon.angle,
 					cos: compon.cos,
 					sin: compon.sin,
-
+					
 					flipX: compon.flipX,
 					flipY: compon.flipY,
 
@@ -156,15 +165,24 @@ class GlyphInfoWindow extends UIWindow {
 				};
 
 				data.components.insert(AlphabetEditor.instance.outlineIdx, newOutline);
+				++AlphabetEditor.instance.outlineIdx;
 				++data.startIndex;
 			} else {
+				var toRemove = compon.outIndex;
 				compon.outIndex = null;
-				data.components.splice(AlphabetEditor.instance.outlineIdx - 1, 1);
+				for (i in data.startIndex...data.components.length) {
+					final component = data.components[i];
+					if (component.outIndex != null && component.outIndex >= toRemove)
+						--component.outIndex;
+				}
+				data.components.splice(toRemove, 1);
+				--AlphabetEditor.instance.outlineIdx;
 				--data.startIndex;
 			}
+			data.advanceStyle = advanceStyle;
 		}
 		members.push(outlineCheck);
-
+		
 		flipXBox = new UICheckbox(outlineCheck.x, outlineCheck.y - outlineCheck.height - 8, "Flip X?");
 		flipXBox.onChecked = function(check:Bool) {
 			compon.flipX = check;
@@ -190,6 +208,7 @@ class GlyphInfoWindow extends UIWindow {
 		outlineBox = new UITextBox(colorModeDrop.x, colorModeDrop.y + colorModeDrop.bHeight + itemMargin + labelOffset * 2 + 3, "", 190);
 		outlineBox.onChange = function(val) {
 			data.components[compon.outIndex].anim = val;
+			data.advanceStyle = advanceStyle;
 			var anim = AlphabetEditor.instance.bigLetter.text + Std.string(compon.outIndex);
 			AlphabetEditor.instance.bigLetter.animation.remove(anim);
 			AlphabetEditor.instance.tape.animation.remove(anim);
@@ -202,6 +221,7 @@ class GlyphInfoWindow extends UIWindow {
 		outlineXBox.onChange = valueSet.bind(outlineXBox, function(val) { // kinda dumb but blame cne ui
 			if (outlineCheck.checked)
 				data.components[compon.outIndex].x = val;
+			data.advanceStyle = advanceStyle;
 		});
 		members.push(outlineXBox);
 
@@ -254,7 +274,7 @@ class GlyphInfoWindow extends UIWindow {
 		}
 
 		prefixBox.label.text = com.anim;
-		xBox.value = com.x;
+		xBox.value = -com.x;
 		yBox.value = com.y;
 		scaleXBox.value = com.scaleX;
 		scaleYBox.value = com.scaleY;
@@ -276,12 +296,12 @@ class GlyphInfoWindow extends UIWindow {
 			outlineYBox.value = out.y;
 			targetPercent = 1;
 		}
-
-		for (item in members) {
-			if (item is UISprite)
-				cast(item, UISprite).selectable = true;
-		}
-		colorModeDrop.dropButton.selectable = true;
+		
+		for (item in [prefixBox, scaleXBox, scaleYBox, angleBox, flipXBox, flipYBox])
+			item.selectable = true;
+		for (item in [xBox, yBox, colorModeDrop, outlineCheck, outlineBox, outlineXBox, outlineYBox])
+			item.selectable = !data.isDefault;
+		colorModeDrop.dropButton.selectable = colorModeDrop.selectable;
 	}
 
 	function valueSet(item:UINumericStepper, func:Dynamic, text:String) {
@@ -289,10 +309,13 @@ class GlyphInfoWindow extends UIWindow {
 		func(item.value);
 	}
 
-	function get_compon() {
+	inline function get_compon() {
 		return AlphabetEditor.instance.curSelectedComponent;
 	}
-	function get_data() {
+	inline function get_data() {
 		return AlphabetEditor.instance.curSelectedData;
+	}
+	function get_advanceStyle() {
+		return data.advanceStyle == CALCULATED ? AUTO : data.advanceStyle;
 	}
 }
