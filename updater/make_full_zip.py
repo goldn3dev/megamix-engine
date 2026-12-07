@@ -29,7 +29,7 @@ def build(out, version, with_mods):
             rel_root = os.path.relpath(root, BIN).replace(os.sep, '/')
             if rel_root == '.':
                 dirs[:] = [d for d in dirs if d not in SKIP_TOP]
-                names = [n for n in names if n not in SKIP_TOP and (with_mods or n != 'modsList.txt')]
+                names = [n for n in names if n not in SKIP_TOP and not n.startswith('FNFSmoke') and (with_mods or n != 'modsList.txt')]
             elif rel_root == 'mods' and with_mods:
                 dirs[:] = [d for d in dirs if not d.endswith('(Psych port)') and d not in LOCAL_PORTS]  # ports under test
             elif rel_root == 'mods' and not with_mods:

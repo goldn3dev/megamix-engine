@@ -2,6 +2,7 @@
 
     py -3 updater/make_release.py v1.0.1 "what changed"      (run from the engine folder, after a normal build)
     py -3 updater/make_release.py v1.0.1 "..." --dry          (only builds the zip and says what is in it)
+    py -3 updater/make_release.py v1.0.1 "..." --no-mods      (only the game; changed mods wait for the next release)
 
 update.zip holds every file in the game folder that changed since the last release, plus deleted.txt
 for files that went away. manifest.json (next to this script) remembers the folder as of the last release;
@@ -28,7 +29,7 @@ def scan(old):
         rel_root = os.path.relpath(root, BIN).replace(os.sep, '/')
         if rel_root == '.':
             dirs[:] = [d for d in dirs if d not in SKIP_TOP]
-            names = [n for n in names if n not in SKIP_TOP]
+            names = [n for n in names if n not in SKIP_TOP and not n.startswith('FNFSmoke')]
         elif rel_root == 'mods':
             dirs[:] = [d for d in dirs if not d.endswith('(Psych port)') and d not in LOCAL_PORTS]  # ports under test, not offered in the downloader
         for name in names:
@@ -49,7 +50,7 @@ def scan(old):
 
 
 def main():
-    args = [a for a in sys.argv[1:] if a != '--dry']
+    args = [a for a in sys.argv[1:] if a not in ('--dry', '--no-mods')]
     dry = '--dry' in sys.argv
     if len(args) < 1:
         sys.exit(__doc__)
@@ -61,6 +62,8 @@ def main():
 
     old = json.load(open(MANIFEST)) if os.path.exists(MANIFEST) else None
     new = scan(old or {})
+    if '--no-mods' in sys.argv and old:  # mods stay as last released; the next release ships their changes
+        new = {p: v for files, mods in ((new, False), (old, True)) for p, v in files.items() if p.startswith('mods/') == mods}
     if old is None:
         changed, deleted = [EXE], []
     else:
