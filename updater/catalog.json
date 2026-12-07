@@ -1,5 +1,5 @@
 {
- "game": "v1.1.0",
+ "game": "v1.2.0",
  "mods": [
   {
    "folder": "animania060",
@@ -35,8 +35,8 @@
   },
   {
    "folder": "CAR",
-   "title": "CAR",
-   "by": "",
+   "title": "Car's Little Song (Hit Single)",
+   "by": "Churgney Gurgney and the Hit Single team",
    "size": 187367856,
    "hash": "66bf24376a934f04b63e63e760c71bcda9a4a6a1",
    "cover": "CAR.cover.jpg",
@@ -72,7 +72,7 @@
   {
    "folder": "DELTATUNE",
    "title": "DeltaTune",
-   "by": "The DeltaTune team",
+   "by": "Toastworth",
    "size": 191080622,
    "hash": "79e454bab9657b510d05b5dc269a9755f4894498",
    "cover": "DELTATUNE.cover.jpg",
@@ -219,7 +219,7 @@
   {
    "folder": "topload",
    "title": "Topload",
-   "by": "",
+   "by": "btoad, sire_kirbz and the RERUN team",
    "size": 172258765,
    "hash": "718349f98d3d3405adad50df4ec8b99dd348af1d",
    "cover": "topload.cover.jpg",
@@ -298,6 +298,18 @@
     "Wii-Funkin-VS-Matt.2.zip"
    ],
    "download": 764697795
+  },
+  {
+   "folder": "YOURSELF",
+   "title": "Silly Billy (Hit Single)",
+   "by": "Churgney Gurgney and the Hit Single team",
+   "size": 258128874,
+   "hash": "bac0be2fbdbb01055140783381a2904b32aada60",
+   "cover": "YOURSELF.cover.jpg",
+   "parts": [
+    "YOURSELF.1.zip"
+   ],
+   "download": 250334235
   }
  ]
 }
