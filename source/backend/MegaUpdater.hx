@@ -15,7 +15,8 @@ class MegaUpdater
 	public static var latest:String = null; // the release tag, once one newer than this install is found
 	static var zipUrl:String = null;
 
-	public static function dir():String return Path.directory(Sys.programPath());
+	// mods load from the working folder; on Mac that is the app's Contents/Resources (lime moves there), not the binary's folder
+	public static function dir():String return #if windows Path.directory(Sys.programPath()) #else Path.removeTrailingSlashes(Sys.getCwd()) #end;
 
 	public static function installed():String
 		return FileSystem.exists('${dir()}/version.txt') ? File.getContent('${dir()}/version.txt').trim() : '';

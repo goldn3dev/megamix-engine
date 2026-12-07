@@ -341,6 +341,11 @@ class PlayState extends MusicBeatState
 
 	public var guitarHeroSustains:Bool = false;
 	public var instakillOnMiss:Bool = false;
+	public var opponentPlay:Bool = false; // gameplay modifier: the opponent's notes are yours, on your strums
+	public var noModcharts:Bool = false; // gameplay modifier: strums stay where the song put them when it started
+	var strumHome:Array<Array<Float>> = null;
+	public inline function playerChar():Character return opponentPlay ? dad : boyfriend;
+	public inline function opponentChar():Character return opponentPlay ? boyfriend : dad;
 	public var cpuControlled:Bool = false;
 	public var practiceMode:Bool = false;
 	public var pressMissDamage:Float = 0.05;
@@ -449,6 +454,8 @@ class PlayState extends MusicBeatState
 		instakillOnMiss = ClientPrefs.getGameplaySetting('instakill');
 		practiceMode = ClientPrefs.getGameplaySetting('practice');
 		cpuControlled = ClientPrefs.getGameplaySetting('botplay');
+		opponentPlay = ClientPrefs.getGameplaySetting('opponentplay');
+		noModcharts = ClientPrefs.getGameplaySetting('nomodcharts');
 		guitarHeroSustains = ClientPrefs.data.guitarHeroSustains;
 
 		// var gameCam:FlxCamera = FlxG.camera;
@@ -688,7 +695,7 @@ class PlayState extends MusicBeatState
 		FlxG.worldBounds.set(0, 0, FlxG.width, FlxG.height);
 		moveCameraSection();
 
-		healthBar = new Bar(0, FlxG.height * (!ClientPrefs.data.downScroll ? 0.89 : 0.11), 'healthBar', function() return health, 0, 2);
+		healthBar = new Bar(0, FlxG.height * (!ClientPrefs.data.downScroll ? 0.89 : 0.11), 'healthBar', function() return opponentPlay ? 2 - health : health, 0, 2); // the bar fills toward whoever is winning
 		healthBar.screenCenter(X);
 		healthBarBG = healthBar.bg;
 		healthBar.leftToRight = false;
@@ -1472,6 +1479,12 @@ class PlayState extends MusicBeatState
 		}
 		catch (e:Dynamic) {}
 
+		if(opponentPlay && opponentVocals.length > 0) // your voice is the one that goes quiet on a miss
+		{
+			var mine:FlxSound = opponentVocals;
+			opponentVocals = vocals;
+			vocals = mine;
+		}
 		#if FLX_PITCH
 		vocals.pitch = playbackRate;
 		opponentVocals.pitch = playbackRate;
@@ -1521,7 +1534,8 @@ class PlayState extends MusicBeatState
 				if (Math.isNaN(holdLength))
 					holdLength = 0.0;
 
-				var gottaHitNote:Bool = (songNotes[1] < totalColumns);
+				var chartPlayer:Bool = (songNotes[1] < totalColumns);
+				var gottaHitNote:Bool = chartPlayer != opponentPlay;
 
 				if (i != 0) {
 					// CLEAR ANY POSSIBLE GHOST NOTES
@@ -1543,8 +1557,8 @@ class PlayState extends MusicBeatState
 				}
 
 				var swagNote:Note = new Note(spawnTime, noteColumn, oldNote, false, false, null, gottaHitNote);
-				var isAlt: Bool = section.altAnim && !gottaHitNote;
-				swagNote.gfNote = (section.gfSection && gottaHitNote == section.mustHitSection);
+				var isAlt: Bool = section.altAnim && !chartPlayer;
+				swagNote.gfNote = (section.gfSection && chartPlayer == section.mustHitSection);
 				swagNote.animSuffix = isAlt ? "-alt" : "";
 				swagNote.mustPress = gottaHitNote;
 				swagNote.sustainLength = holdLength;
@@ -2045,8 +2059,26 @@ class PlayState extends MusicBeatState
 		#end
 
 		setOnScripts('botPlay', cpuControlled);
-		modManager.update(this);
+		if(!noModcharts) modManager.update(this);
 		callOnScripts('onUpdatePost', [elapsed]);
+		if(noModcharts) holdStrums();
+	}
+
+	// "Disable modcharts": the strums stay where they were when the song started, upright and unscaled by scripts
+	function holdStrums()
+	{
+		if(startingSong) return;
+		if(strumHome == null) strumHome = [for (strum in strumLineNotes) [strum.x, strum.y, strum.scale.x, strum.scale.y]];
+		for (i => strum in strumLineNotes.members)
+		{
+			if(strum == null || i >= strumHome.length) continue;
+			strum.x = strumHome[i][0];
+			strum.y = strumHome[i][1];
+			strum.scale.set(strumHome[i][2], strumHome[i][3]);
+			strum.angle = 0;
+			strum.direction = 90;
+		}
+		camHUD.angle = 0;
 	}
 
 	// Health icon updaters
@@ -2194,6 +2226,13 @@ class PlayState extends MusicBeatState
 		if (((skipHealthCheck && instakillOnMiss) || health <= 0) && !practiceMode && !isDead && gameOverTimer == null)
 		{
 			var ret:Dynamic = callOnScripts('onGameOver', null, true);
+			if(ret != LuaUtils.Function_Stop && ClientPrefs.getGameplaySetting('instantrestart')) // gameplay modifier: straight back to the start
+			{
+				deathCounter++;
+				isDead = true;
+				PauseSubState.restartSong(true);
+				return true;
+			}
 			if(ret != LuaUtils.Function_Stop)
 			{
 				FlxG.animationTimeScale = 1;
@@ -3169,7 +3208,7 @@ class PlayState extends MusicBeatState
 		RecalculateRating(true);
 
 		// play character anims
-		var char:Character = boyfriend;
+		var char:Character = playerChar();
 		if((note != null && note.gfNote) || (SONG.notes[curSection] != null && SONG.notes[curSection].gfSection)) char = gf;
 
 		if(char != null && (note == null || !note.noMissAnimation) && char.hasMissAnimations)
@@ -3200,15 +3239,15 @@ class PlayState extends MusicBeatState
 		if (songName != 'tutorial')
 			camZooming = true;
 
-		if(note.noteType == 'Hey!' && dad.hasAnimation('hey'))
+		if(note.noteType == 'Hey!' && opponentChar().hasAnimation('hey'))
 		{
-			dad.playAnim('hey', true);
-			dad.specialAnim = true;
-			dad.heyTimer = 0.6;
+			opponentChar().playAnim('hey', true);
+			opponentChar().specialAnim = true;
+			opponentChar().heyTimer = 0.6;
 		}
 		else if(!note.noAnimation)
 		{
-			var char:Character = dad;
+			var char:Character = opponentChar();
 			var animToPlay:String = singAnimations[Std.int(Math.abs(Math.min(singAnimations.length-1, note.noteData)))] + note.animSuffix;
 			if(note.gfNote) char = gf;
 
@@ -3264,7 +3303,7 @@ class PlayState extends MusicBeatState
 			{
 				var animToPlay:String = singAnimations[Std.int(Math.abs(Math.min(singAnimations.length-1, note.noteData)))] + note.animSuffix;
 
-				var char:Character = boyfriend;
+				var char:Character = playerChar();
 				var animCheck:String = 'hey';
 				if(note.gfNote)
 				{

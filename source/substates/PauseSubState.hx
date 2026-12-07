@@ -9,13 +9,14 @@ import flixel.util.FlxStringUtil;
 import states.StoryMenuState;
 import states.FreeplayState;
 import options.OptionsState;
+import options.GameplayChangersSubstate;
 
 class PauseSubState extends MusicBeatSubstate
 {
 	var grpMenuShit:FlxTypedGroup<Alphabet>;
 
 	var menuItems:Array<String> = [];
-	var menuItemsOG:Array<String> = ['Resume', 'Restart Song', 'Change Difficulty', 'Options', 'Exit to menu'];
+	var menuItemsOG:Array<String> = ['Resume', 'Restart Song', 'Change Difficulty', 'Gameplay Modifiers', 'Options', 'Exit to menu'];
 	var difficultyChoices = [];
 	var curSelected:Int = 0;
 
@@ -303,6 +304,11 @@ class PauseSubState extends MusicBeatSubstate
 					PlayState.instance.botplayTxt.visible = PlayState.instance.cpuControlled;
 					PlayState.instance.botplayTxt.alpha = 1;
 					PlayState.instance.botplaySine = 0;
+				case 'Gameplay Modifiers':
+					modifiersBefore = [for (key in RESTART_MODIFIERS) ClientPrefs.getGameplaySetting(key)];
+					var modifiers:GameplayChangersSubstate = new GameplayChangersSubstate();
+					modifiers.cameras = cameras;
+					openSubState(modifiers);
 				case 'Options':
 					PlayState.instance.paused = true; // For lua
 					PlayState.instance.vocals.volume = 0;
@@ -345,6 +351,38 @@ class PauseSubState extends MusicBeatSubstate
 		}
 		skipTimeText = null;
 		skipTimeTracker = null;
+	}
+
+	// Modifiers the song is built with: changing one restarts it; the others apply right away
+	static final RESTART_MODIFIERS:Array<String> = ['opponentplay', 'nomodcharts', 'songspeed', 'scrollspeed', 'scrolltype'];
+	var modifiersBefore:Array<Dynamic> = null;
+	override function closeSubState()
+	{
+		super.closeSubState();
+		if(modifiersBefore == null) return;
+		var before:Array<Dynamic> = modifiersBefore;
+		modifiersBefore = null;
+		for (i => key in RESTART_MODIFIERS)
+			if(ClientPrefs.getGameplaySetting(key) != before[i])
+			{
+				restartSong();
+				return;
+			}
+
+		var game:PlayState = PlayState.instance;
+		game.instakillOnMiss = ClientPrefs.getGameplaySetting('instakill');
+		game.practiceMode = ClientPrefs.getGameplaySetting('practice');
+		game.healthGain = ClientPrefs.getGameplaySetting('healthgain');
+		game.healthLoss = ClientPrefs.getGameplaySetting('healthloss');
+		practiceText.visible = game.practiceMode;
+		if(game.cpuControlled != ClientPrefs.getGameplaySetting('botplay'))
+		{
+			game.cpuControlled = ClientPrefs.getGameplaySetting('botplay');
+			game.botplayTxt.visible = game.cpuControlled;
+			game.botplayTxt.alpha = 1;
+			game.botplaySine = 0;
+		}
+		PlayState.changedDifficulty = true; // no score saved with changed modifiers
 	}
 
 	public static function restartSong(noTrans:Bool = false)

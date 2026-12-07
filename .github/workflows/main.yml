@@ -13,6 +13,12 @@ on:
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
+  # a published release also gets Linux and Mac zips (Windows ones come from updater/make_release.py)
+  release:
+    types: [ published ]
+
+permissions:
+  contents: write
 
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
@@ -49,6 +55,14 @@ jobs:
         with:
           name: linuxBuild
           path: 'export/release/linux/bin'
+      - name: Attach to release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "${{ github.event.release.tag_name }}" > export/release/linux/bin/version.txt
+          cd export/release/linux/bin && zip -qr "$GITHUB_WORKSPACE/FNF-Mega-Mix-Psych-Linux.zip" . && cd "$GITHUB_WORKSPACE"
+          gh release upload "${{ github.event.release.tag_name }}" FNF-Mega-Mix-Psych-Linux.zip --clobber
   buildWindows:
     runs-on: windows-latest
 
@@ -79,7 +93,7 @@ jobs:
           name: windowsBuild
           path: export/release/windows/bin
   buildMac:
-    runs-on: macos-15
+    runs-on: macos-14 # the macOS 15 SDK breaks hxcpp 4.3.2's bundled zlib (fdopen macro)
 
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
@@ -106,3 +120,12 @@ jobs:
         with:
           name: macBuild
           path: export/release/macos/bin
+      - name: Attach to release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          APP=$(ls -d export/release/macos/bin/*.app | head -1)
+          echo "${{ github.event.release.tag_name }}" > "$APP/Contents/Resources/version.txt"
+          ditto -c -k --keepParent "$APP" FNF-Mega-Mix-Psych-Mac.zip
+          gh release upload "${{ github.event.release.tag_name }}" FNF-Mega-Mix-Psych-Mac.zip --clobber

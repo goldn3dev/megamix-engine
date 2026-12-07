@@ -40,7 +40,7 @@ class GameplayChangersSubstate extends MusicBeatSubstate
 		optionsArray.push(option);
 
 		#if FLX_PITCH
-		var option:GameplayOption = new GameplayOption('Playback Rate', 'songspeed', FLOAT, 1);
+		var option:GameplayOption = new GameplayOption('Song Speed', 'songspeed', FLOAT, 1);
 		option.scrollSpeed = 1;
 		option.minValue = 0.5;
 		option.maxValue = 3.0;
@@ -66,9 +66,12 @@ class GameplayChangersSubstate extends MusicBeatSubstate
 		option.displayFormat = '%vX';
 		optionsArray.push(option);
 
-		optionsArray.push(new GameplayOption('Instakill on Miss', 'instakill', BOOL, false));
-		optionsArray.push(new GameplayOption('Practice Mode', 'practice', BOOL, false));
+		optionsArray.push(new GameplayOption('Play as Opponent', 'opponentplay', BOOL, false));
+		optionsArray.push(new GameplayOption('No Miss (die on miss)', 'instakill', BOOL, false));
+		optionsArray.push(new GameplayOption('Instant Restart', 'instantrestart', BOOL, false));
+		optionsArray.push(new GameplayOption('Immortal (cannot lose)', 'practice', BOOL, false));
 		optionsArray.push(new GameplayOption('Botplay', 'botplay', BOOL, false));
+		optionsArray.push(new GameplayOption('Disable Modcharts', 'nomodcharts', BOOL, false));
 	}
 
 	public function getOptionByName(name:String)

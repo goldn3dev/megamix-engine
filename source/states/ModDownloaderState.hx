@@ -18,7 +18,7 @@ class ModDownloaderState extends MusicBeatState
 	static inline var LEFT:Int = 60;
 	static inline var TOP:Int = 150; // where the grid starts
 	static inline var BOTTOM:Int = 676; // where the footer starts
-	static inline var FONT:String = '_sans'; // the system's sans-serif font (Arial on Windows)
+	static inline var BAR:FlxColor = 0xFF15102A; // header and footer: FNF menus put black bars over the art
 
 	var firstBoot:Bool;
 	var catalog:Dynamic;
@@ -51,11 +51,11 @@ class ModDownloaderState extends MusicBeatState
 		this.firstBoot = firstBoot;
 	}
 
-	public static function label(x:Float, y:Float, width:Float, size:Int, color:FlxColor = 0xFFFFFFFF, bold:Bool = false):FlxText
+	public static function label(x:Float, y:Float, width:Float, size:Int, color:FlxColor = 0xFFFFFFFF):FlxText
 	{
 		var t:FlxText = new FlxText(x, y, width, '', size);
-		t.setFormat(FONT, size, color, LEFT);
-		t.bold = bold;
+		t.setFormat(Paths.font('vcr.ttf'), size, color, FlxTextAlign.LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		t.borderSize = size >= 20 ? 2 : 1.25;
 		t.wordWrap = false;
 		t.antialiasing = true;
 		return t;
@@ -64,7 +64,7 @@ class ModDownloaderState extends MusicBeatState
 	public static function box(w:Int, h:Int, radius:Int, color:FlxColor, ?line:FlxColor):FlxSprite
 	{
 		var s:FlxSprite = new FlxSprite().makeGraphic(w, h, FlxColor.TRANSPARENT, true);
-		FlxSpriteUtil.drawRoundRect(s, 1, 1, w - 2, h - 2, radius, radius, color, line == null ? null : {thickness: 2, color: line});
+		FlxSpriteUtil.drawRoundRect(s, 1, 1, w - 2, h - 2, radius, radius, color, line == null ? null : {thickness: 3, color: line});
 		s.antialiasing = true;
 		return s;
 	}
@@ -72,33 +72,36 @@ class ModDownloaderState extends MusicBeatState
 	override function create()
 	{
 		FlxG.mouse.visible = true;
-		add(new FlxSprite().makeGraphic(FlxG.width, FlxG.height, 0xFF0E131D));
+		var bg:FlxSprite = new FlxSprite().loadGraphic(Paths.image('menuDesat'));
+		bg.setGraphicSize(FlxG.width, FlxG.height);
+		bg.updateHitbox();
+		bg.color = 0xFF9271FD;
+		bg.antialiasing = ClientPrefs.data.antialiasing;
+		add(bg);
 
 		grid = new FlxSpriteGroup();
 		add(grid);
 
 		// header and footer sit over the grid, so cards scroll under them
-		add(new FlxSprite().makeGraphic(FlxG.width, TOP - 10, 0xFF0E131D));
-		add(new FlxSprite(0, BOTTOM).makeGraphic(FlxG.width, FlxG.height - BOTTOM, 0xFF0E131D));
-		add(new FlxSprite(0, TOP - 11).makeGraphic(FlxG.width, 1, 0xFF232C3D));
-		add(new FlxSprite(0, BOTTOM).makeGraphic(FlxG.width, 1, 0xFF232C3D));
+		add(new FlxSprite().makeGraphic(FlxG.width, TOP - 10, BAR));
+		add(new FlxSprite(0, BOTTOM).makeGraphic(FlxG.width, FlxG.height - BOTTOM, BAR));
 
-		var title:FlxText = label(LEFT, 26, 800, 34, FlxColor.WHITE, true);
-		title.text = 'Mod Downloader';
+		var title:Alphabet = new Alphabet(LEFT - 6, 14, 'Download Mods', true);
+		title.setScale(0.7);
 		add(title);
-		subtitle = label(LEFT, 72, FlxG.width - LEFT * 2, 16, 0xFFA9B3C6);
+		subtitle = label(LEFT, 76, FlxG.width - LEFT * 2, 16, FlxColor.WHITE);
 		subtitle.text = firstBoot ? 'Welcome! The game comes without mods: pick the ones you want. You can get more any time from Download Mods on the main menu.'
 			: 'Download any mod with its button. Every download comes with all of the pack\'s fixes.';
 		add(subtitle);
-		warning = label(LEFT, 100, FlxG.width - LEFT * 2, 15, 0xFFFFC857, true);
+		warning = label(LEFT, 102, FlxG.width - LEFT * 2, 16, 0xFFFFD84A);
 		add(warning);
 
 		status = label(LEFT, BOTTOM + 12, 700, 15, FlxColor.WHITE);
 		add(status);
-		hint = label(FlxG.width - LEFT - 800, BOTTOM + 12, 800, 15, 0xFF8691A6);
+		hint = label(FlxG.width - LEFT - 800, BOTTOM + 12, 800, 15, 0xFFBBBBBB);
 		hint.alignment = RIGHT;
 		add(hint);
-		message = label(0, 330, FlxG.width, 20, FlxColor.WHITE);
+		message = label(0, 330, FlxG.width, 28, FlxColor.WHITE);
 		message.alignment = CENTER;
 		message.wordWrap = true;
 		add(message);
@@ -285,28 +288,28 @@ class ModDownloaderState extends MusicBeatState
 	{
 		dialog = new FlxSpriteGroup();
 		dialog.add(new FlxSprite().makeGraphic(FlxG.width, FlxG.height, 0xB0000000));
-		var panel:FlxSprite = box(640, 250, 18, 0xFF182030, 0xFF3A4660);
+		var panel:FlxSprite = box(640, 250, 12, 0xFF000000, FlxColor.WHITE);
 		panel.screenCenter();
 		dialog.add(panel);
-		var head:FlxText = label(panel.x + 30, panel.y + 24, 580, 22, 0xFFFFC857, true);
+		var head:FlxText = label(panel.x + 30, panel.y + 24, 580, 24, 0xFFFFD84A);
 		head.text = 'Your game is not up to date';
 		dialog.add(head);
-		var body:FlxText = label(panel.x + 30, panel.y + 62, 580, 16, 0xFFD6DCE8);
+		var body:FlxText = label(panel.x + 30, panel.y + 62, 580, 16, FlxColor.WHITE);
 		body.wordWrap = true;
 		body.text = 'You have ${MegaUpdater.installed() == '' ? 'an unknown version' : MegaUpdater.installed()}, and these mods are made for ${catalog.game}. '
 			+ 'They will probably not work until you update, because the fixes they need are in the update.\n\nRestart the game and accept the update when it asks, then come back here.';
 		dialog.add(body);
-		dialogNo = button(panel.x + 330, panel.y + 186, 'Go back', 0xFF2A3447);
-		dialogYes = button(panel.x + 480, panel.y + 186, 'Download anyway', 0xFF6D5DE8);
+		dialogNo = button(panel.x + 310, panel.y + 186, 'Go back', 0xFF000000);
+		dialogYes = button(panel.x + 470, panel.y + 186, 'Download anyway', 0xFF2B8A2B);
 		add(dialog);
 	}
 
 	function button(x:Float, y:Float, text:String, color:FlxColor):FlxSprite
 	{
-		var b:FlxSprite = box(140, 40, 10, color);
+		var b:FlxSprite = box(150, 40, 8, color, FlxColor.WHITE);
 		b.setPosition(x, y);
 		dialog.add(b);
-		var t:FlxText = label(x, y + 10, 140, 15, FlxColor.WHITE, true);
+		var t:FlxText = label(x, y + 11, 150, 15, FlxColor.WHITE);
 		t.alignment = CENTER;
 		t.text = text;
 		dialog.add(t);
@@ -371,22 +374,22 @@ class ModCard extends FlxSpriteGroup
 		super(x, y);
 		this.mod = mod;
 
-		bg = ModDownloaderState.box(W, H, 16, FlxColor.WHITE);
+		bg = ModDownloaderState.box(W, H, 10, 0xD0000000, FlxColor.WHITE); // highlight() tints only the white outline
 		add(bg);
-		cover = new FlxSprite(PAD, PAD).makeGraphic(COVER_W, COVER_H, 0xFF1C2433);
+		cover = new FlxSprite(PAD, PAD).makeGraphic(COVER_W, COVER_H, 0xFF222222);
 		add(cover);
 
-		var title:FlxText = ModDownloaderState.label(PAD + 4, COVER_H + PAD + 10, W - PAD * 2 - 8, 18, FlxColor.WHITE, true);
+		var title:FlxText = ModDownloaderState.label(PAD + 4, COVER_H + PAD + 10, W - PAD * 2 - 8, 20, FlxColor.WHITE);
 		title.text = mod.title;
 		add(title);
-		var by:FlxText = ModDownloaderState.label(PAD + 4, COVER_H + PAD + 36, W - PAD * 2 - 8, 14, 0xFF8F9AB0);
+		var by:FlxText = ModDownloaderState.label(PAD + 4, COVER_H + PAD + 38, W - PAD * 2 - 8, 14, 0xFFBBBBBB);
 		by.text = mod.by == null || mod.by == '' ? '' : 'By ${mod.by}';
 		add(by);
-		info = ModDownloaderState.label(PAD + 4, H - 38, W - 90, 14, 0xFFB8C1D3);
+		info = ModDownloaderState.label(PAD + 4, H - 38, W - 90, 16, FlxColor.WHITE);
 		add(info);
 
 		button = new FlxSprite(W - PAD - 46, H - PAD - 46).makeGraphic(46, 46, FlxColor.TRANSPARENT, true);
-		FlxSpriteUtil.drawRoundRect(button, 1, 1, 44, 44, 12, 12, 0xFF222B3C, {thickness: 2, color: 0xFF56627A});
+		FlxSpriteUtil.drawRoundRect(button, 1, 1, 44, 44, 12, 12, 0xFF2B8A2B, {thickness: 3, color: FlxColor.WHITE});
 		var line = {thickness: 2.5, color: FlxColor.WHITE};
 		FlxSpriteUtil.drawLine(button, 23, 13, 23, 27, line);
 		FlxSpriteUtil.drawPolygon(button, [FlxPoint.get(16, 23), FlxPoint.get(30, 23), FlxPoint.get(23, 31)], FlxColor.WHITE);
@@ -394,17 +397,17 @@ class ModCard extends FlxSpriteGroup
 		button.antialiasing = true;
 		add(button);
 
-		badge = ModDownloaderState.box(92, 28, 14, 0xFF6D5DE8);
+		badge = ModDownloaderState.box(92, 28, 8, 0xFF2B8A2B, FlxColor.WHITE);
 		badge.setPosition(PAD + COVER_W - 100, PAD + COVER_H - 36);
 		add(badge);
-		badgeText = ModDownloaderState.label(badge.x - x, badge.y - y + 6, 92, 13, FlxColor.WHITE, true);
+		badgeText = ModDownloaderState.label(badge.x - x, badge.y - y + 7, 92, 13, FlxColor.WHITE);
 		badgeText.alignment = CENTER;
 		badgeText.text = 'Installed';
 		add(badgeText);
 
-		barBack = new FlxSprite(PAD + 4, H - 16).makeGraphic(W - 90, 6, 0xFF2A3346);
+		barBack = new FlxSprite(PAD + 4, H - 16).makeGraphic(W - 90, 6, 0xFF000000);
 		add(barBack);
-		bar = new FlxSprite(PAD + 4, H - 16).makeGraphic(W - 90, 6, 0xFF7C6CF0);
+		bar = new FlxSprite(PAD + 4, H - 16).makeGraphic(W - 90, 6, 0xFF66FF33);
 		bar.origin.set(0, 0);
 		add(bar);
 
@@ -425,10 +428,10 @@ class ModCard extends FlxSpriteGroup
 		return state == AVAILABLE || state == FAILED;
 
 	public function highlight(on:Bool)
-		bg.color = on ? 0xFF243049 : 0xFF161D2A;
+		bg.color = on ? FlxColor.WHITE : 0xFF555555;
 
 	public function hoverButton(on:Bool)
-		button.color = on && canDownload() ? 0xFFB9AEFF : FlxColor.WHITE;
+		button.color = on && canDownload() ? 0xFFB6FFB6 : FlxColor.WHITE;
 
 	public function progress(p:Float)
 		bar.scale.x = FlxMath.bound(p, 0, 1);

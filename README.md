@@ -4,6 +4,8 @@ A Psych Engine fork that plays dozens of Friday Night Funkin' mods (Psych, Coden
 
 **Download:** [FNF-Mega-Mix-Psych.zip](https://github.com/goldn3dev/fnf-mega-mix-psych/releases/latest/download/FNF-Mega-Mix-Psych.zip) (the game, about 400 MB). Unzip it anywhere and run `FNFMegaPack.exe`.
 
+**Linux and Mac:** [Linux zip](https://github.com/goldn3dev/fnf-mega-mix-psych/releases/latest/download/FNF-Mega-Mix-Psych-Linux.zip) (needs VLC installed for videos, e.g. `sudo apt install vlc`) and [Mac zip](https://github.com/goldn3dev/fnf-mega-mix-psych/releases/latest/download/FNF-Mega-Mix-Psych-Mac.zip) (the app isn't signed: right-click it and choose Open the first time). These are built by GitHub a while after each release and don't update themselves: download the new zip to update. They are untested, and a mod that names its files with the wrong capitals can miss files on Linux.
+
 On first launch it asks which mods you want and downloads only those. Get more any time from **Download Mods** on the main menu. Every mod comes with the pack's fixes, and the game checks this repo for updates and installs them from the main menu.
 
 Mods you add yourself (drag a mod folder onto the game window) have a high chance of not working unless they are Psych Engine ports. Ports made for old Psych versions (0.4 to 0.7) get a compatibility layer for the things those versions did differently.
@@ -16,7 +18,7 @@ None of these mods are ours. All songs, art, charts and code belong to the peopl
 |---|---|
 | [Animania](https://gamebanana.com/mods/563168) | KerSive, d4rkwinged and G (directors); naisonji, pursnake and simnstar (co-directors) and team |
 | [Bikini Horrors](https://gamebanana.com/mods/601739) | SPONGEPHANES (director) and team: Spongelord Xquarepants, Fatal Bob, Bubbletwister and others |
-| DeltaTune | The DeltaTune team (not named in the mod's files) |
+| [DeltaTune](https://github.com/Toastworth/deltatune) | Toastworth, with RealMCoded |
 | [FNF Doors](https://gamebanana.com/mods/615165) | Yosibu and Leetram (owners), Catimbas and Callu (directors), PurpleDerple, Puppet Master and team |
 | catfight (from [FNF Rivals](https://gamebanana.com/mods/514364)) | The FNF Rivals team (not named in the mod's files) |
 | [Friday Night Dashing](https://gamebanana.com/mods/399300) | The Friday Night Dashing team |
@@ -26,9 +28,9 @@ None of these mods are ours. All songs, art, charts and code belong to the peopl
 | [Mario's Madness](https://gamebanana.com/mods/359554) | Marco Antonio (director), DewottDev (main coder), Kenny L and team |
 | Mid-Fight Masses | kuroao-anomal (programming, animation), dokki.doodlez (art), Mike Geno (music); Psych port by toastergoldie |
 | Mistful Crimson Morning | Stonesteve (owner, director), VanillaaVani (co-owner, director) and team |
-| CAR | Not named in the mod's files |
+| CAR (Car's Little Song, from [Silly Billy V-Slice Port](https://gamebanana.com/mods/516010)) | Silly Billy from Hit Single Real by Churgney Gurgney; port by radpas1213 |
 | [TENNATUNES](https://gamebanana.com/mods/611554) (Deltarune: Shattered Harmony demo) | MiracleWeaver and Vibreee (directors) and team; DELTARUNE by Toby Fox |
-| Topload | Not named in the mod's files |
+| Topload ([Top-Loader Fanmade](https://gamebanana.com/mods/485944)) | btoad (code), sire_kirbz (charts); music by NayuKhrome, Joey Animations and Checkty; mid-song animation by Floombo; assets from the Vs Sonic.EXE RERUN team |
 | [Vs Chara](https://gamebanana.com/mods/506807) | SnowTheFox (director) and team; original VS CHARA by s0kudo |
 | [Vs Sonic.exe (unofficial)](https://gamebanana.com/mods/504520) | RightBurstUltra (creator), Treno (lead director), MeDicenKay, Kiv.FLP, ComGamingNZ, Saster and team |
 | [Vs Tabi Revival (V-Slice port)](https://gamebanana.com/mods/587524) | The Vs Tabi team; port by SangMareZG |
@@ -41,27 +43,6 @@ Friday Night Funkin' is by ninjamuffin99, PhantomArcade, evilsk8r and Kawai Spri
 ***
 
 ![PsychionalEngineLogo](docs/img/PsychEngineLogoTweak.png)
-
-Engine originally used on [Mind Games Mod](https://gamebanana.com/mods/301107), intended to be a fix for the vanilla version's many issues while keeping the casual play aspect of it. Also aiming to be an easier alternative to newbie coders.
-
-## Installation:
-
-Refer to [the Build Instructions](/docs/BUILDING.md)
-
-## Customization:
-
-If you wish to disable things like *Lua Scripts* or *Video Cutscenes*, you can refer to the `Project.xml` file.
-
-Inside `Project.xml`, you will find several variables to customize Psych Engine to your liking.
-
-To start you off, disabling *Video Cutscenes* should be simple, simply delete the line `"VIDEOS_ALLOWED"` or comment it out by wrapping the line in XML-like comments, like this: `<!-- YOUR_LINE_HERE -->`
-
-Same goes for *Lua Scripts*, comment out or delete the line with `LUA_ALLOWED`, this and other customization options are all available within the `Project.xml` file.
-
-## Softcoding (.lua/.hx)
-For this you can head over to [the wiki](https://shadowmario.github.io/psychengine.lua)
-
-There you can learn how to use the 212 PlayState funcions in your mod!
 
 ## Credits:
 * Shadow Mario - Main Programmer and Head of Psych Engine.
@@ -82,88 +63,5 @@ There you can learn how to use the 212 PlayState funcions in your mod!
 * CheemsAndFriends - Creator of FlxAnimate.
 * Ezhalt - Pessy's Easter Egg Jingle.
 * MaliciousBunny - Video for the Final Update.
-
-***
-
-# Features
-
-## Attractive animated dialogue boxes:
-
-![Animated Dialogue Boxes](docs/img/dialogue.gif)
-
-## New Main Menu
-* A brand new menu that makes your experience even better!
-![Main Menu](docs/img/MainMenu.png)
-
-## Mod Support
-* Probably one of the main points of this engine, you can code in .lua files outside of the source code, making your own weeks without even messing with the source!
-* Comes with a Mod Organizing/Disabling Menu.
-![Mod Support](docs/img/ModsMenu.png)
-
-
-## Atleast one change to every week:
-### Week 1:
-  * New Dad Left sing sprite
-  * Unused stage lights are now used
-  * Dad Battle has a spotlight effect for the breakdown
-### Week 2:
-  * Both BF and Skid & Pump does "Hey!" animations
-  * Thunders does a quick light flash and zooms the camera in slightly
-  * Added a quick transition/cutscene to Monster
-### Week 3:
-  * BF does "Hey!" during Philly Nice
-  * Blammed has a cool new colors flash during that sick part of the song
-### Week 4:
-  * Better hair physics for Mom/Boyfriend (Maybe even slightly better than Week 7's :eyes:)
-  * Henchmen die during all songs. Yeah :(
-### Week 5:
-  * Bottom Boppers and GF does "Hey!" animations during Cocoa and Eggnog
-  * On Winter Horrorland, GF bops her head slower in some parts of the song.
-### Week 6:
-  * On Thorns, the HUD is hidden during the cutscene
-  * Also there's the Background girls being spooky during the "Hey!" parts of the Instrumental
-
-## Cool new Chart Editor changes and countless bug fixes
-![Chart Editor](docs/img/chart.png)
-* You can now chart "Event" notes, which are bookmarks that trigger specific actions that usually were hardcoded on the vanilla version of the game.
-* Your song's BPM can now have decimal values
-* You can manually adjust a Note's strum time if you're really going for milisecond precision
-* You can change a note's type on the Editor, it comes with five example types:
-  * Alt Animation: Forces an alt animation to play, useful for songs like Ugh/Stress
-  * Hey: Forces a "Hey" animation instead of the base Sing animation, if Boyfriend hits this note, Girlfriend will do a "Hey!" too.
-  * Hurt Notes: If Boyfriend hits this note, he plays a miss animation and loses some health.
-  * GF Sing: Rather than the character hitting the note and singing, Girlfriend sings instead.
-  * No Animation: Character just hits the note, no animation plays.
-
-## Multiple editors to assist you in making your own Mod
-![Master Editor Menu](docs/img/editors.png)
-* Working both for Source code modding and Downloaded builds!
-
-## Story mode menu rework:
-![Story Mode Menu](docs/img/storymode.png)
-* Added a different BG to every song (less Tutorial)
-* All menu characters are now in individual spritesheets, makes modding it easier.
-
-## Credits menu
-![Credits Menu](docs/img/credits.png)
-* You can add a head icon, name, description and a Redirect link for when the player presses Enter while the item is currently selected.
-
-## Awards/Achievements
-* The engine comes with 16 example achievements that you can mess with and learn how it works (Check Achievements.hx and search for "checkForAchievement" on PlayState.hx)
-![Achievements](docs/img/Achievements.png)
-
-## Options menu:
-* You can change Note colors, Delay and Combo Offset, Controls and Preferences there.
- * On Preferences you can toggle Downscroll, Middlescroll, Anti-Aliasing, Framerate, Low Quality, Note Splashes, Flashing Lights, etc.
-![Options](docs/img/Options.png)
-
-## Other gameplay features:
-* When the enemy hits a note, their strum note also glows.
-* Lag doesn't impact the camera movement and player icon scaling anymore.
-* Some stuff based on Week 7's changes has been put in (Background colors on Freeplay, Note splashes)
-* You can reset your Score on Freeplay/Story Mode by pressing Reset button.
-* You can listen to a song or adjust Scroll Speed/Damage taken/etc. on Freeplay by pressing Space.
-* You can enable "Combo Stacking" in Gameplay Options. This causes the combo sprites to just be one sprite with an animation rather than sprites spawning each note hit.
-
 
 #### Psych Engine by ShadowMario, Friday Night Funkin' by ninjamuffin99

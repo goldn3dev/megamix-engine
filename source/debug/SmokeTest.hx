@@ -16,6 +16,8 @@ import states.FreeplayState;
 class SmokeTest
 {
 	static final SHOTS:Array<Float> = Sys.getEnv("SMOKE_SHOTS") == null ? [12, 40, 72, 112, 152] : Sys.getEnv("SMOKE_SHOTS").split(",").map(Std.parseFloat); // seconds into the song
+	static final EVERY:Float = Sys.getEnv('SMOKE_EVERY') == null ? 0 : Std.parseFloat(Sys.getEnv('SMOKE_EVERY')); // a shot every N seconds of the whole song
+	static final LAST:Null<Int> = Sys.getEnv('SMOKE_LAST') == null ? null : Std.parseInt(Sys.getEnv('SMOKE_LAST')); // the last song to play
 	static final SPEED:Float = Sys.getEnv('SMOKE_SPEED') == null ? 4 : Std.parseFloat(Sys.getEnv('SMOKE_SPEED'));
 
 	static var out:String = Sys.getEnv('SMOKE_OUT');
@@ -56,6 +58,7 @@ class SmokeTest
 		if(args[1] != null) index = Std.parseInt(args[1]);
 		only = args[2];
 		if(Sys.getEnv('SMOKE_HIDE') != null) FlxG.stage.window.x = -4000;
+		if(Sys.getEnv('SMOKE_MODIFIERS') != null) for (key in Sys.getEnv('SMOKE_MODIFIERS').split(',')) ClientPrefs.data.gameplaySettings.set(key, true); // e.g. opponentplay; not saved
 		if(Sys.getEnv('SMOKE_SIZE') != null) // e.g. 1920x1080: a bigger window, as players have
 		{
 			var size:Array<Int> = Sys.getEnv('SMOKE_SIZE').split('x').map(Std.parseInt);
@@ -142,7 +145,16 @@ class SmokeTest
 			var window = FlxG.stage.window;
 			var state:String = 'WINDOW ${window.width}x${window.height} "${window.title}"' + (window.x != windowX || window.y != windowY ? ' moved' : '') + (window.opacity < 1 ? ' see-through' : '');
 			if(state != windowState) note(windowState = state);
-			if(inSong > 0 && Conductor.songPosition / 1000 >= SHOTS[shot]) // song time, so shots land on the moment asked for
+			if(EVERY > 0)
+			{
+				if(inSong > 0 && Conductor.songPosition / 1000 >= (shot + 1) * EVERY)
+				{
+					if(shot == 0) for (char in [game.boyfriend, game.dad, game.gf]) if(char != null && char.missingCharacter) note('MISSING CHARACTER ' + char.curCharacter);
+					shot++;
+					save(~/[^a-z0-9-]/g.replace(Paths.formatToSongPath(queue[index].songName), '') + ' ' + clock(Conductor.songPosition) + ' of ' + clock(FlxG.sound.music.length));
+				}
+			}
+			else if(inSong > 0 && Conductor.songPosition / 1000 >= SHOTS[shot]) // song time, so shots land on the moment asked for
 			{
 				for (char in [game.boyfriend, game.dad, game.gf])
 					if(char != null && char.missingCharacter) note('MISSING CHARACTER ' + char.curCharacter);
@@ -157,7 +169,14 @@ class SmokeTest
 			}
 		}
 		else if(inSong > 0 && FlxG.state != game) return finish('OK'); // the song ended
-		if(elapsed > 50 * SPEED + SHOTS[SHOTS.length - 1] + 10) finish(inSong > 0 ? 'OK' : 'STUCK');
+		var length:Float = EVERY > 0 ? (inSong > 0 && FlxG.sound.music != null ? FlxG.sound.music.length / 1000 : 600) : SHOTS[SHOTS.length - 1];
+		if(elapsed > 50 * SPEED + length + 10) finish(inSong > 0 ? 'OK' : 'STUCK');
+	}
+
+	static function clock(ms:Float):String
+	{
+		var s:Int = Math.floor(ms / 1000);
+		return '${Std.int(s / 60)}m' + StringTools.lpad('${s % 60}', '0', 2) + 's';
 	}
 
 	static function save(name:String)
@@ -166,10 +185,15 @@ class SmokeTest
 		if(image != null) File.saveBytes('$out/' + StringTools.lpad('$index', '0', 4) + '_$name.jpg', image.encode(JPEG, 80));
 	}
 
+	static var retried:Bool = false;
+
 	static function finish(result:String)
 	{
-		write('$out/smoke.log', '$index\t$result\t${queue[index].folder}\t${queue[index].songName}\t${notes.join(" ~ ")}');
-		index++;
+		// a song that "ends" before its first shot was usually switched away by the previous song's leftover menu switch: play it once more
+		var retry:Bool = result == 'OK' && EVERY > 0 && shot == 0 && !retried;
+		write('$out/smoke.log', '$index\t${retry ? 'RETRY' : result}\t${queue[index].folder}\t${queue[index].songName}\t${notes.join(" ~ ")}');
+		retried = retry;
+		if(!retry) index++;
 		FlxG.timeScale = 1;
 		// Songs are started from a menu, never from another song
 		running = false;
@@ -187,7 +211,7 @@ class SmokeTest
 		windowX = FlxG.stage.window.x;
 		windowY = FlxG.stage.window.y;
 		windowState = 'WINDOW 1280x720 "FNF Mega Pack"';
-		if(index >= queue.length)
+		if(index >= queue.length || (LAST != null && index > LAST))
 		{
 			write('$out/smoke.log', 'END');
 			Sys.exit(0);
