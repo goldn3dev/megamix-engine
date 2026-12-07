@@ -124,6 +124,7 @@
 	<haxelib name="hxvlc" if="VIDEOS_ALLOWED" version="2.0.1"/>
 	<haxelib name="hxdiscord_rpc" version="1.2.4" if="DISCORD_ALLOWED"/>
 	<haxelib name="flxanimate"/>
+	<haxelib name="nape-haxe4" version="2.0.22" if="HSCRIPT_ALLOWED"/> <!-- physics for mod scripts (Vs Sonic Personel ending) -->
 
 	<!-- Disable Discord IO Thread -->
 	<haxedef name="DISCORD_DISABLE_IO_THREAD" if="hxdiscord_rpc" />
@@ -185,6 +186,7 @@
 	<!--Macro fixes-->
 	<haxeflag name="--macro" value="allowPackage('flash')" />
 	<haxeflag name="--macro" value="include('my.pack')" />
+	<haxeflag name="--macro" value="include('nape')" if="HSCRIPT_ALLOWED" /> <!-- keep every nape class so scripts can import it -->
 
 	<haxedef name="hscriptPos" if="HSCRIPT_ALLOWED" />
 
