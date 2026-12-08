@@ -159,7 +159,7 @@ class MegaUpdater
 			if(name.endsWith('/')) continue;
 			if(name == 'deleted.txt')
 			{
-				for (line in haxe.zip.Reader.unzip(entry).toString().split('\n'))
+				for (line in unzip(entry).toString().split('\n'))
 				{
 					var name:String = line.trim();
 					if(name.length > 0 && safe(name) && FileSystem.exists('$root/$name') && !FileSystem.isDirectory('$root/$name')) put('$root/$name', null, old);
@@ -169,12 +169,31 @@ class MegaUpdater
 			if(!wanted(name)) continue;
 			var path:String = '$root/$name';
 			FileSystem.createDirectory(Path.directory(path));
-			put(path, haxe.zip.Reader.unzip(entry), old); // one file at a time: a mod part can be hundreds of MB
+			put(path, unzip(entry), old); // one file at a time: a mod part can be hundreds of MB
 			entry.data = null;
 		}
 		if(old.length > 0) File.saveContent('$root/update-cleanup.txt', old.join('\n'));
 		if(version != null) File.saveContent('$root/version.txt', version);
 		return null;
+	}
+
+	// Not Reader.unzip: this hxcpp can't unzip empty files, and when unzipping fails, what isn't closed crashes the game later
+	static function unzip(entry:haxe.zip.Entry):Bytes
+	{
+		if(entry.fileSize == 0) return Bytes.alloc(0);
+		if(!entry.compressed) return entry.data;
+		var data:Bytes = Bytes.alloc(entry.fileSize);
+		var zip = new haxe.zip.Uncompress(-15);
+		var whole:Bool = false;
+		try
+		{
+			var result = zip.execute(entry.data, 0, data, 0);
+			whole = result.done && result.write == data.length;
+		}
+		catch(e:Dynamic) {}
+		zip.close();
+		if(!whole) throw 'the download is damaged (${entry.fileName})';
+		return data;
 	}
 
 	static function safe(name:String):Bool
