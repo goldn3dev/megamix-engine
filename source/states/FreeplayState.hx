@@ -193,9 +193,11 @@ class FreeplayState extends MusicBeatState
 		search.textObj.color = FlxColor.WHITE;
 		search.behindText.color = 0xFF000000;
 		search.bg.color = FlxColor.WHITE;
+		search.textObj.text = 'A'; // an empty text has no height
 		search.setGraphicSize(422, Std.int(search.textObj.height) + 6);
 		search.updateHitbox();
 		search.textObj.y = search.y + 3;
+		search.textObj.text = '';
 		search.onChange = (old, now) -> refreshList(true);
 		add(search);
 		searchHint = ModDownloaderState.label(SONG_X + 6, 78, 420, 18, 0xFF888888);

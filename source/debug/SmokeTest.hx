@@ -138,8 +138,15 @@ class SmokeTest
 			if(elapsed > 1 && !running) { running = true; MusicBeatState.switchState(ui[0] == 'mods' ? new states.ModsMenuState(ui[1]) : new states.FreeplayState()); }
 			else if(elapsed > 4 && shot == 0)
 			{
+				shot = ui[0] == 'freeplay' ? -1 : 1;
+				if(shot < 0) pressKey(TAB);
+			}
+			else if(elapsed > 4.5 && shot == -1) // typed, as a player would
+			{
 				shot = 1;
-				if(ui[0] == 'freeplay') @:privateAccess { var f = (cast FlxG.state:states.FreeplayState); f.search.text = ui[1]; f.refreshList(true); }
+				for (i in 0...ui[1].length) FlxG.stage.dispatchEvent(new openfl.events.KeyboardEvent('keyDown', true, false, ui[1].charCodeAt(i), ui[1].toUpperCase().charCodeAt(i)));
+				save('ui_typed');
+				backend.ui.PsychUIInputText.focusOn = null;
 			}
 			else if(elapsed > 6 && shot == 1) { shot = 2; save('ui_menu'); pressKey(ENTER); }
 			else if(elapsed > 18 && shot == 2) { shot = 3; save('ui_playing'); write('$out/smoke.log', 'PLAYING	${runtime()}'); pressKey(F10); }

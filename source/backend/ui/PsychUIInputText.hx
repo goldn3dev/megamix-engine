@@ -386,6 +386,7 @@ class PsychUIInputText extends FlxSpriteGroup
 			if(focusOn.unfocus != null) focusOn.unfocus();
 			focusOn.resetCaret();
 		}
+		if(v != null && v != focusOn) v.caretIndex = v.text.length; // a click moves it after this
 		return (focusOn = v);
 	}
 
