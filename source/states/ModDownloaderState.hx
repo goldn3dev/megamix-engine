@@ -37,7 +37,6 @@ class ModDownloaderState extends MusicBeatState
 	var confirmingFor:Float = 0;
 
 	var subtitle:FlxText;
-	var warning:FlxText;
 	var status:FlxText;
 	var hint:FlxText;
 	var message:FlxText; // loading and error text in the middle of the screen
@@ -90,8 +89,6 @@ class ModDownloaderState extends MusicBeatState
 		subtitle.text = firstBoot ? 'No mods yet: pick some below. Had some before? Close the game and copy the mods folder from your old game folder.'
 			: 'Download any mod with its button. Every download comes with all of the pack\'s fixes.';
 		add(subtitle);
-		warning = label(LEFT, 102, FlxG.width - LEFT * 2, 16, 0xFFFFD84A);
-		add(warning);
 
 		status = label(LEFT, BOTTOM + 12, FlxG.width - LEFT * 2, 15, FlxColor.WHITE);
 		add(status);
@@ -122,9 +119,6 @@ class ModDownloaderState extends MusicBeatState
 			}
 			message.text = '';
 			catalog = data;
-			var have:String = MegaUpdater.installed();
-			if(have != catalog.game)
-				warning.text = 'Updating is recommended: ${catalog.game} is out (you have ${have == '' ? 'an unknown version' : have}). Mods still download without it.';
 			var mods:Array<Dynamic> = catalog.mods;
 			if(catalog.extra != null) mods = mods.concat(catalog.extra); // ones not on our GitHub, which older versions can't download
 			for (i => mod in mods)
