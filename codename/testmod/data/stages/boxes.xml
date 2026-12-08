@@ -1,0 +1,11 @@
+<!DOCTYPE codename-engine-stage>
+<stage zoom="0.8" name="boxes" folder="stages/boxes/" startCamPosX="640" startCamPosY="400">
+	<solid name="sky" x="-800" y="-600" width="3000" height="2000" color="#304878" />
+	<sprite name="far" x="100" y="-50" sprite="tile" scroll="0.5" scale="2" updateHitbox="true" />
+	<girlfriend />
+	<dad x="100" y="100" />
+	<boyfriend x="800" y="100" />
+	<high-memory>
+		<sprite name="near" x="900" y="620" sprite="tile" scroll="1.3" alpha="0.6" zoomfactor="0.5" />
+	</high-memory>
+</stage>

@@ -472,7 +472,8 @@ class PsychUIInputText extends FlxSpriteGroup
 		if(textObj == null || !textObj.exists) return;
 
 		var textField = textObj.textField;
-		textField.setSelection(caretIndex, caretIndex);
+		final end:Int = Std.int(Math.min(caretIndex, textField.length)); // OpenFL 9.5 throws past the end
+		textField.setSelection(end, end);
 		_caretTime = 0;
 		if(caret != null && caret.exists)
 		{

@@ -85,6 +85,8 @@ Head into the `setup` folder located in the root directory of this repository, a
 
 It depends on your operating system. For Windows, run `windows.bat`, for anything else, run `unix.sh`.
 
+Both run `libraries.sh`, which installs the libraries of Codename Engine 1.1 that the game is made with, applies `setup/patches` to them, and compiles lime (so on Windows, run `windows-msvc.bat` first). They can't be used for other Psych Engine forks: for those, `haxelib setup` another folder.
+
 Sit back, relax, and wait for haxelib to do its magic. You will be done when you see the word "**Finished!**"
 
 To build the game, run `lime test cpp`.

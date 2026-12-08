@@ -15,7 +15,6 @@ class FlxVideo extends openfl.display.Sprite
 	{
 		super();
 		video.visible = false;
-		video.forceRendering = true;
 		video.onFormatSetup.add(function() bitmapData = video.bitmapData);
 		onTextureSetup = cast video.onFormatSetup;
 		onEndReached = cast video.onEndReached;

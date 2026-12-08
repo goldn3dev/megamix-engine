@@ -1,0 +1,21 @@
+diff --git a/src/animate/FlxAnimateController.hx b/src/animate/FlxAnimateController.hx
+index 515db88..21f4372 100644
+--- a/src/animate/FlxAnimateController.hx
++++ b/src/animate/FlxAnimateController.hx
+@@ -23,6 +23,16 @@ class FlxAnimateController extends FlxAnimationController
+ 	 */
+ 	public final onFrameLabel = new FlxTypedSignal<(frameLabel:String) -> Void>();
+ 
++	// flxanimate's names for these, which mods for Codename 1.0.1 use
++	public var curFrame(get, set):Int;
++	public var length(get, never):Int;
++	function get_curFrame():Int
++		return curAnim == null ? 0 : curAnim.curFrame;
++	function set_curFrame(value:Int):Int
++		return curAnim == null ? value : curAnim.curFrame = value;
++	function get_length():Int
++		return numFrames;
++
+ 	public function new(sprite:FlxAnimate)
+ 	{
+ 		super(sprite);

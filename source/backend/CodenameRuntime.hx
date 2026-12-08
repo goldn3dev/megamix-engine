@@ -1,0 +1,352 @@
+package backend;
+
+#if CODENAME_ALLOWED
+import flixel.FlxState;
+import flixel.addons.transition.FlxTransitionableState;
+import flixel.input.keyboard.FlxKey;
+import flixel.util.FlxSave;
+import funkin.backend.assets.ModsFolder;
+import funkin.backend.system.MainState;
+import funkin.options.Options;
+import lime.app.Application;
+
+/**
+ * Switches the game between Psych and Codename. Both are in the one program and take turns: entering keeps what Codename
+ * is about to change about the game, leaving puts it back. See docs/CODENAME_RUNTIME.md
+ */
+@:access(flixel.FlxG)
+@:access(flixel.FlxGame)
+@:access(lime.utils.Assets)
+class CodenameRuntime
+{
+	/** The Codename mod that is running, null while Psych is. **/
+	public static var mod(default, null):String = null;
+
+	/** The only song to play, before going back to Psych: {name, difficulty} **/
+	public static var song(default, null):{name:String, difficulty:String, ?variation:String} = null;
+
+	/** Leaves Codename from anywhere, for mods whose menus have no way out. **/
+	public static inline final EXIT_KEY:FlxKey = F10;
+
+	static var undo:Array<Void->Void> = [];
+	static var back:Void->FlxState;
+
+	/** Plays a mod, from its title screen unless there's a song. `back` makes the state to go back to after. **/
+	public static function start(mod:String, ?song:{name:String, difficulty:String, ?variation:String}, ?back:Void->FlxState)
+	{
+		if(CodenameRuntime.mod != null) return;
+		if(!FileSystem.exists('assets/codename/data'))
+		{
+			showError('The folder assets/codename is missing from the game, and Codename Engine mods need it.', 'Cannot start $mod');
+			return;
+		}
+
+		CodenameRuntime.back = back == null ? () -> new states.ModsMenuState(mod) : back;
+		CodenameRuntime.song = song;
+		if(FlxG.sound.music != null) FlxG.sound.music.stop();
+		MusicBeatState.switchState(new CodenameSwitchState(mod));
+	}
+
+	public static function stop()
+		if(mod != null) FlxG.game._nextState = new CodenameSwitchState(null); // not FlxG.switchState(), which a mod's script could refuse
+
+	/** What Codename should switch to when it wants to switch to `state`. **/
+	public static function redirect(state:FlxState):FlxState
+	{
+		if(song == null) return state;
+		switch(Type.getClass(state))
+		{
+			case funkin.menus.FreeplayState | funkin.menus.StoryMenuState | funkin.menus.MainMenuState | funkin.menus.TitleState:
+				return new CodenameSwitchState(null);
+			default:
+				return state;
+		}
+	}
+
+	@:allow(backend.CodenameSwitchState)
+	static function enter(mod:String)
+	{
+		CodenameRuntime.mod = mod;
+		undo = [];
+		keep();
+		FlxG.codename = true;
+		FlxG.game.onError = failed;
+		undo.push(() -> FlxG.game.onError = null);
+
+		ModsFolder.modsPath = './mods/';
+		funkin.backend.system.Main.loadGameSettings(mod);
+		syncSettings();
+
+		Main.fpsVar.visible = false;
+		Main.fpsVar.parent.addChild(funkin.backend.system.Main.framerateSprite);
+		#if DISCORD_ALLOWED DiscordClient.changePresence('Playing a Codename Engine mod', mod); #end
+		FlxG.signals.preStateSwitch.add(foxlite.FoxCache.cleanup); // Foxlite adds it only once
+		FlxG.signals.postUpdate.add(() -> if(FlxG.keys.checkStatus(EXIT_KEY, JUST_PRESSED)) stop());
+	}
+
+	@:allow(backend.CodenameSwitchState)
+	static function leave():FlxState
+	{
+		try
+		{
+			Options.save();
+			funkin.savedata.FunkinSave.flush();
+		}
+		catch(e:haxe.Exception) trace('Codename\'s saves: ${e.message}');
+
+		// what its scripts and caches still hold on to
+		try
+		{
+			funkin.backend.scripting.GlobalScript.destroy();
+			funkin.backend.assets.ModsFolder.onModSwitch.removeAll();
+			funkin.backend.assets.Paths.assetsTree.unloadLibraries();
+			funkin.backend.system.modules.FunkinCache.instance.clear();
+		}
+		catch(e:haxe.Exception) trace('Codename\'s cleanup: ${e.details()}');
+		funkin.backend.utils.MemoryUtil.disableCount = 0;
+		funkin.backend.utils.MemoryUtil.enable();
+
+		while(undo.length > 0) undo.pop()();
+		FlxG.codename = false;
+		mod = null;
+		song = null;
+
+		clearCaches();
+		Mods.loadTopMod();
+		FlxG.sound.playMusic(Paths.music('freakyMenu'), 0.7);
+		return back();
+	}
+
+	/** An error that a mod's scripts and files caused goes back to Psych, rather than out of the game. **/
+	static function failed(e:haxe.Exception)
+	{
+		FlxG.game.onError = null;
+		trace(e.details());
+
+		// the state may be half made
+		try FlxG.state.destroy() catch(e:haxe.Exception) trace(e.message);
+		FlxG.game._state = new FlxState();
+		FlxG.game._nextState = new CodenameSwitchState(null);
+
+		showError('$mod had an error, so it was closed:
+
+${e.details()}', 'Codename Engine mod');
+	}
+
+	@:allow(backend.CodenameSwitchState)
+	static function showError(error:String, title:String)
+	{
+		#if SMOKE_TEST
+		debug.SmokeTest.codenameError('$title: $error');
+		#else
+		Application.current.window.alert(error, title);
+		#end
+	}
+
+	/** Neither engine can use what the other has loaded: Codename resets the whole cache of graphics. **/
+	static function clearCaches()
+	{
+		FlxG.sound.destroy(true);
+		FlxG.sound.music = null;
+		FlxG.sound.resetCache();
+		FlxG.game.setFilters([]);
+		FlxG.bitmap.reset();
+		Paths.currentTrackedAssets.clear();
+		Paths.currentTrackedSounds.clear();
+		Paths.localTrackedAssets = [];
+		openfl.Assets.cache.clear();
+	}
+
+	/** Remembers everything that Codename changes about the game. **/
+	static function keep()
+	{
+		clearCaches();
+		ClientPrefs.saveSettings();
+
+		// Codename's save is another file, under the name that mods know it by
+		var save:FlxSave = FlxG.save;
+		save.flush();
+		FlxG.save = new FlxSave();
+		FlxG.save.bind('mods', 'ShadowMario/FNFMegaPack-Codename');
+		undo.push(() ->
+		{
+			FlxG.save.flush();
+			FlxG.save = save;
+		});
+
+		// everything that was listened to: whatever either Codename or a mod's script adds goes away again
+		var signals:Array<Dynamic> = [FlxG.signals.preStateSwitch, FlxG.signals.postStateSwitch, FlxG.signals.preStateCreate, FlxG.signals.gameResized,
+			FlxG.signals.preUpdate, FlxG.signals.postUpdate, FlxG.signals.preDraw, FlxG.signals.postDraw, FlxG.signals.focusGained, FlxG.signals.focusLost,
+			FlxG.signals.preGameReset, FlxG.signals.postGameReset, FlxG.signals.preGameStart, FlxG.signals.postGameStart,
+			FlxG.cameras.cameraAdded, FlxG.cameras.cameraRemoved, FlxG.cameras.cameraResized, FlxG.cameras.preCameraResized];
+		for (signal in signals) keepField(signal, 'handlers', true);
+
+		var window = Application.current.window;
+		var events:Array<Dynamic> = [window.onClose, window.onFocusIn, window.onFocusOut, window.onResize, window.onMove, window.onKeyDown, window.onKeyUp,
+			window.onMouseMove, window.onMouseDown, window.onMouseUp, window.onMouseWheel, window.onTextInput, window.onDropFile, window.onFullscreen];
+		for (event in events)
+			for (field in ['__listeners', '__repeat', '__priorities'])
+				keepField(event, field, true);
+
+		var title:String = window.title;
+		var pacer = window.framePacerMode;
+		undo.push(() ->
+		{
+			window.title = title;
+			window.framePacerMode = pacer;
+			#if windows funkin.backend.utils.native.Windows.resetWindowIcon(title); #end
+			#if IMGUI_ENABLED
+			var imgui = lime.tools.imgui.ImGuiHandler.instance;
+			if(imgui.parent != null) imgui.parent.removeChild(imgui);
+			#end
+		});
+
+		for (field in ['defaultTransIn', 'defaultTransOut', 'skipNextTransIn', 'skipNextTransOut'])
+			keepField(FlxTransitionableState, field);
+		for (field in ['autoPause', 'enableAntialiasing', 'fixedTimestep', 'timeScale', 'animationTimeScale'])
+			keepField(FlxG, field);
+		for (field in ['volume', 'muted', 'volumeUpKeys', 'volumeDownKeys', 'muteKeys', 'soundTrayEnabled', 'keysAllowed', 'applySoundCurve', 'reverseSoundCurve'])
+			keepField(FlxG.sound, field);
+		keepField(FlxG.sound.defaultMusicGroup, 'volume');
+		keepField(FlxG.sound.defaultSoundGroup, 'volume');
+		keepField(FlxG.mouse, 'useSystemCursor');
+		keepField(FlxG.mouse, 'visible');
+		keepField(FlxG.keys, 'preventDefaultKeys', true);
+		keepField(FlxG.stage, 'quality');
+		keepField(Main.fpsVar, 'visible');
+		keepField(flixel.FlxSprite, 'defaultAntialiasing');
+		keepField(flixel.sound.FlxSound, 'defaultTimeScaledPitch');
+		keepField(flixel.sound.FlxSoundData, 'allowStreaming');
+		keepField(flixel.addons.effects.FlxTrail, 'defaultDelayBackwardCompatibility');
+		keepField(FlxG.game, 'focusLostFramerate');
+		keepField(haxe.Log, 'trace');
+
+		var scaleMode = FlxG.scaleMode;
+		undo.push(() -> FlxG.scaleMode = scaleMode);
+		var width:Int = FlxG.initialWidth;
+		var height:Int = FlxG.initialHeight;
+		undo.push(() ->
+		{
+			funkin.backend.utils.WindowUtils.setResolution(width, height);
+		});
+
+		// each of the two can't be lower than the other, so the order depends
+		var update:Int = FlxG.updateFramerate;
+		var draw:Int = FlxG.drawFramerate;
+		undo.push(() ->
+		{
+			if(draw > FlxG.drawFramerate)
+			{
+				FlxG.updateFramerate = update;
+				FlxG.drawFramerate = draw;
+			}
+			else
+			{
+				FlxG.drawFramerate = draw;
+				FlxG.updateFramerate = update;
+			}
+		});
+
+		var plugins:Array<flixel.FlxBasic> = FlxG.plugins.list.copy();
+		undo.push(() -> for (plugin in FlxG.plugins.list.copy()) if(!plugins.contains(plugin)) FlxG.plugins.remove(plugin));
+
+		// not registerLibrary(), that unloads the one that was there
+		var library = lime.utils.Assets.libraries.get('default');
+		var cache = openfl.Assets.cache;
+		undo.push(() ->
+		{
+			lime.utils.Assets.libraries.set('default', library);
+			openfl.Assets.cache = cache;
+			flixel.system.frontEnds.LogFrontEnd.onLogs = null;
+
+			var fps = funkin.backend.system.Main.framerateSprite;
+			if(fps != null && fps.parent != null) fps.parent.removeChild(fps);
+		});
+	}
+
+	static function keepField(object:Dynamic, field:String, copy:Bool = false)
+	{
+		var value:Dynamic = Reflect.getProperty(object, field);
+		if(copy && value != null) value = value.copy();
+		undo.push(() -> Reflect.setProperty(object, field, value));
+	}
+
+	/** Psych's settings count for both engines, where both have them. **/
+	static function syncSettings()
+	{
+		var data = ClientPrefs.data;
+		Options.downscroll = data.downScroll;
+		Options.ghostTapping = data.ghostTapping;
+		Options.flashingMenu = data.flashing;
+		Options.camZoomOnBeat = data.camZooms;
+		Options.fpsCounter = data.showFPS;
+		Options.autoPause = data.autoPause;
+		Options.splashesEnabled = data.splashAlpha > 0;
+		Options.songOffset = data.noteOffset;
+		Options.framerate = data.framerate;
+		Options.framePacerMode = 0; // not the display's rate instead of that one
+		Options.quality = 2; // lets the next three be what they are
+		Options.antialiasing = data.antialiasing;
+		Options.lowMemoryMode = data.lowQuality;
+		Options.gameplayShaders = data.shaders;
+		Options.devMode = false; // its console and editors
+
+		var volume:Float = FlxG.sound.volume;
+		for (keys in [['note_left', 'NOTE_LEFT'], ['note_down', 'NOTE_DOWN'], ['note_up', 'NOTE_UP'], ['note_right', 'NOTE_RIGHT'],
+			['ui_left', 'LEFT'], ['ui_down', 'DOWN'], ['ui_up', 'UP'], ['ui_right', 'RIGHT'], ['accept', 'ACCEPT'], ['back', 'BACK'], ['pause', 'PAUSE'],
+			['reset', 'RESET'], ['volume_up', 'VOLUME_UP'], ['volume_down', 'VOLUME_DOWN'], ['volume_mute', 'VOLUME_MUTE']])
+		{
+			var bound:Array<FlxKey> = ClientPrefs.keyBinds.get(keys[0]);
+			for (player in 0...2)
+			{
+				var key:Null<FlxKey> = bound == null ? null : bound[player];
+				Reflect.setProperty(Options, 'P${player + 1}_${keys[1]}', key == null || key == NONE ? [] : [key]);
+			}
+		}
+		Options.applySettings();
+		Options.volume = FlxG.sound.volume = volume;
+		funkin.backend.system.framerate.Framerate.debugMode = data.showFPS ? 1 : 0;
+	}
+}
+
+/** In between the two engines, with nothing of either on screen. **/
+class CodenameSwitchState extends FlxState
+{
+	var mod:Null<String>;
+	var next:FlxState;
+
+	public function new(mod:Null<String>)
+	{
+		super();
+		this.mod = mod;
+	}
+
+	override function create()
+	{
+		super.create();
+		if(mod == null)
+		{
+			next = CodenameRuntime.leave();
+			return;
+		}
+
+		try
+		{
+			CodenameRuntime.enter(mod);
+			next = new MainState();
+		}
+		catch(e:haxe.Exception)
+		{
+			trace(e.details());
+			next = CodenameRuntime.leave();
+			CodenameRuntime.showError(e.message, 'Cannot start $mod');
+		}
+	}
+
+	override function update(elapsed:Float)
+	{
+		super.update(elapsed);
+		FlxG.switchState(next);
+	}
+}
+#end

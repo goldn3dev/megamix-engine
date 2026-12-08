@@ -199,6 +199,7 @@ class RainShader extends FlxShader
 
 			// prevent auto field generation
 			#define UNIFORM uniform
+			#define RAIN // or the line above and the one below are taken for one
 
 			uniform float uScale;
 			uniform float uIntensity;

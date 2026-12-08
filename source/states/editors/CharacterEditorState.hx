@@ -2,7 +2,6 @@ package states.editors;
 
 import flixel.graphics.FlxGraphic;
 
-import flixel.system.debug.interaction.tools.Pointer.GraphicCursorCross;
 import flixel.util.FlxDestroyUtil;
 
 import openfl.net.FileReference;
@@ -109,7 +108,9 @@ class CharacterEditorState extends MusicBeatState implements PsychUIEventHandler
 
 		addCharacter();
 
-		cameraFollowPointer = new FlxSprite().loadGraphic(FlxGraphic.fromClass(GraphicCursorCross));
+		cameraFollowPointer = new FlxSprite().makeGraphic(11, 11, FlxColor.TRANSPARENT);
+		cameraFollowPointer.pixels.fillRect(new openfl.geom.Rectangle(5, 0, 1, 11), FlxColor.WHITE);
+		cameraFollowPointer.pixels.fillRect(new openfl.geom.Rectangle(0, 5, 11, 1), FlxColor.WHITE);
 		cameraFollowPointer.setGraphicSize(40, 40);
 		cameraFollowPointer.updateHitbox();
 

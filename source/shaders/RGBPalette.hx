@@ -133,7 +133,6 @@ class RGBShaderReference
 
 class RGBPaletteShader extends FlxShader {
 	@:glFragmentHeader('
-		#pragma header
 		
 		uniform vec3 r;
 		uniform vec3 g;

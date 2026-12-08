@@ -1,0 +1,256 @@
+diff --git a/modchart/backend/graphics/CtxRenderer.hx b/modchart/backend/graphics/CtxRenderer.hx
+index 0b96e1e..10d4c6e 100644
+--- a/modchart/backend/graphics/CtxRenderer.hx
++++ b/modchart/backend/graphics/CtxRenderer.hx
+@@ -177,11 +177,8 @@ class CtxRenderer {
+ 
+ 				final point = FlxPoint.weak(camera.scroll.x * -item.parent.scrollFactor.x, camera.scroll.y * -item.parent.scrollFactor.y);
+ 
+-				if (item.color != null)
+-					dc.addTriangles(item.vertices.toFloatFlash(), item.indices.toIntFlash(), item.uvs.toFloatFlash(), emptyVec, point, cameraBounds,
+-						item.color);
+-				else if (item.colors != null)
+-					dc.addGradientTriangles(item.vertices.toFloatFlash(), item.indices.toIntFlash(), item.uvs.toFloatFlash(), point, cameraBounds, item.colors);
++				final colors = item.colors ?? Vector.fromArrayCopy([item.color]);
++				dc.addGradientTriangles(item.vertices.toFloatFlash(), item.indices.toIntFlash(), item.uvs.toFloatFlash(), point, cameraBounds, colors);
+ 			}
+ 			i++;
+ 		}
+diff --git a/modchart/backend/macros/Macro.macro.hx b/modchart/backend/macros/Macro.macro.hx
+index 08cf8f8..4d9a2bc 100644
+--- a/modchart/backend/macros/Macro.macro.hx
++++ b/modchart/backend/macros/Macro.macro.hx
+@@ -67,9 +67,9 @@ class Macro {
+ 			pos: pos
+ 		};
+ 		final extraField:Field = {
+-			name: "_fmExtra",
++			name: "_fmCameras", // megapack: not a new object for every sprite in the game
+ 			access: [APublic],
+-			kind: FieldType.FVar(macro :Dynamic, macro {}),
++			kind: FieldType.FVar(macro :Array<flixel.FlxCamera>),
+ 			pos: pos
+ 		};
+ 
+@@ -172,118 +172,21 @@ class Macro {
+ 					}
+ 				],
+ 				expr: macro {
+-					// hay glitches en el alpha de las holds
+-					// no es de aqui, ya llege a la conclusion de que no es dentro de aqui
+-					// otra cosa, el alpha que agarran es de los batchs anteriores (no estos)
+-					// tipo si yo pongo en el arrow renderer una alpha hardcodeadas, esa alpha se pone en las primeras holds
++					// megapack: for Codename Engine's flixel
+ 					if (position == null)
+ 						position = point.set();
+ 
+-					if (cameraBounds == null)
+-						cameraBounds = rect.set(0, 0, FlxG.width, FlxG.height);
+-
+-					var verticesLength:Int = vertices.length;
+-					var prevVerticesLength:Int = this.vertices.length;
+-					var numberOfVertices:Int = Std.int(verticesLength / 2);
+-					var prevIndicesLength:Int = this.indices.length;
+-					var prevUVTDataLength:Int = this.uvtData.length;
+-					var prevNumberOfVertices:Int = this.numVertices;
+-					var prevColorsPos:Int = colorsPosition;
+-					var prevColorsLength:Int = this.colors.length;
+-
+-					var tempX:Float, tempY:Float;
+-					var i:Int = 0;
+-					var currentVertexPosition:Int = prevVerticesLength;
+-
+-					while (i < verticesLength) {
+-						tempX = position.x + vertices[i];
+-						tempY = position.y + vertices[i + 1];
+-
+-						this.vertices[currentVertexPosition++] = tempX;
+-						this.vertices[currentVertexPosition++] = tempY;
+-
+-						if (i == 0) {
+-							bounds.set(tempX, tempY, 0, 0);
+-						} else {
+-							inflateBounds(bounds, tempX, tempY);
+-						}
+-
+-						i = i + 2;
+-					}
+-
+-					var indicesLength:Int = indices.length;
+-					if (!cameraBounds.overlaps(bounds)) {
+-						this.vertices.splice(this.vertices.length - verticesLength, verticesLength);
+-					} else {
+-						var uvtDataLength:Int = uvtData.length;
+-						for (i in 0...uvtDataLength) {
+-							this.uvtData[prevUVTDataLength + i] = uvtData[i];
+-						}
+-
+-						for (i in 0...indicesLength) {
+-							this.indices[prevIndicesLength + i] = indices[i] + prevNumberOfVertices;
+-						}
+-
+-						if (colored) {
+-							for (i in 0...numberOfVertices) {
+-								this.colors[prevColorsLength + i] = 0;
+-							}
+-
+-							colorsPosition += numberOfVertices;
+-						}
+-
+-						verticesPosition = verticesPosition + verticesLength;
+-						indicesPosition = indicesPosition + indicesLength;
++					final firstVertex:Int = this.numVertices;
++					for (i in 0...vertices.length)
++						this.vertices.push(vertices[i] + (i % 2 == 0 ? position.x : position.y));
++					for (i in 0...uvtData.length)
++						this.uvtData.push(uvtData[i]);
++					for (i in 0...indices.length) {
++						this.indices.push(firstVertex + indices[i]);
++						addColorTransform(transforms[Std.int(i / indices.length * transforms.length)]);
+ 					}
+ 
+ 					position.putWeak();
+-					cameraBounds.putWeak();
+-
+-					#if (flixel >= "5.2.0")
+-					for (_ in 0...indicesLength) {
+-						final possibleTransform = transforms[Math.floor(_ / indicesLength * transforms.length)];
+-
+-						var alphaMultiplier = 1.;
+-
+-						if (possibleTransform != null)
+-							alphaMultiplier = possibleTransform.alphaMultiplier;
+-
+-						alphas.push(alphaMultiplier);
+-					}
+-
+-					if (colored || hasColorOffsets) {
+-						if (colorMultipliers == null)
+-							colorMultipliers = [];
+-
+-						if (colorOffsets == null)
+-							colorOffsets = [];
+-
+-						for (_ in 0...indicesLength) {
+-							final transform = transforms[Math.floor(_ / indicesLength * transforms.length)];
+-							if (transform != null) {
+-								colorMultipliers.push(transform.redMultiplier);
+-								colorMultipliers.push(transform.greenMultiplier);
+-								colorMultipliers.push(transform.blueMultiplier);
+-
+-								colorOffsets.push(transform.redOffset);
+-								colorOffsets.push(transform.greenOffset);
+-								colorOffsets.push(transform.blueOffset);
+-								colorOffsets.push(transform.alphaOffset);
+-							} else {
+-								colorMultipliers.push(1);
+-								colorMultipliers.push(1);
+-								colorMultipliers.push(1);
+-
+-								colorOffsets.push(0);
+-								colorOffsets.push(0);
+-								colorOffsets.push(0);
+-								colorOffsets.push(0);
+-							}
+-
+-							colorMultipliers.push(1);
+-						}
+-					}
+-					#end
+ 				}
+ 			}),
+ 		};
+diff --git a/modchart/backend/standalone/Adapter.hx b/modchart/backend/standalone/Adapter.hx
+index 3ecfdc8..6cd5c73 100644
+--- a/modchart/backend/standalone/Adapter.hx
++++ b/modchart/backend/standalone/Adapter.hx
+@@ -1,29 +1,10 @@
+ package modchart.backend.standalone;
+ 
+-import haxe.macro.Compiler;
+-
+ class Adapter {
+ 	public static var instance:IAdapter;
+-	private static var ENGINE_NAME:String = Compiler.getDefine("FM_ENGINE");
+ 
++	// megapack: both engines are in the one game
+ 	public static function init() {
+-		if (instance != null)
+-			return;
+-
+-		final possibleClientName = ENGINE_NAME.substr(0, 1).toUpperCase() + ENGINE_NAME.substr(1).toLowerCase();
+-		final adapter = Type.createInstance(Type.resolveClass('modchart.backend.standalone.adapters.${ENGINE_NAME.toLowerCase()}.' + possibleClientName), []);
+-
+-		#if FM_VERBOSE
+-		trace('[FunkinModchart Verbose] Finding possible adapter from "modchart.backend.standalone.adapters.${ENGINE_NAME.toLowerCase()}.${possibleClientName}"');
+-		#end
+-
+-		if (adapter == null)
+-			throw 'Adapter not found for $ENGINE_NAME';
+-
+-		#if FM_VERBOSE
+-		trace('[FunkinModchart Verbose] Found Adapter!');
+-		#end
+-
+-		instance = adapter;
++		instance = flixel.FlxG.codename ? new modchart.backend.standalone.adapters.codename.Codename() : new modchart.backend.standalone.adapters.psych.Psych();
+ 	}
+ }
+diff --git a/modchart/backend/standalone/adapters/codename/Codename.hx b/modchart/backend/standalone/adapters/codename/Codename.hx
+index 812e4b9..d7bc727 100644
+--- a/modchart/backend/standalone/adapters/codename/Codename.hx
++++ b/modchart/backend/standalone/adapters/codename/Codename.hx
+@@ -164,14 +164,14 @@ class Codename implements IAdapter {
+ 			pspr[i][3] = [];
+ 
+ 			sl.forEach(str -> @:privateAccess {
+-				str._fmExtra.oldCameras = str._cameras;
++				str._fmCameras = str._cameras;
+ 				if (str._cameras == null || str._cameras.length == 0)
+ 					str._cameras = str.strumLine.cameras;
+ 			});
+ 			var st = 0;
+ 			var nt = 0;
+ 			sl.notes.forEachAlive((spr) -> @:privateAccess {
+-				spr._fmExtra.oldCameras = spr._cameras;
++				spr._fmCameras = spr._cameras;
+ 				if ((spr._cameras == null || spr._cameras.length == 0) && spr.__strumCameras != null)
+ 					spr.cameras = spr.__strumCameras;
+ 
+@@ -204,10 +204,10 @@ class Codename implements IAdapter {
+ 			if (!sl.visible)
+ 				continue;
+ 			sl.forEach(st -> {
+-				st._cameras = st._fmExtra.oldCameras;
++				st._cameras = st._fmCameras;
+ 			});
+ 			sl.notes.forEachAlive((spr) -> {
+-				spr.cameras = spr._fmExtra.oldCameras;
++				spr.cameras = spr._fmCameras;
+ 			});
+ 		}
+ 	}
+diff --git a/modchart/backend/util/ModchartUtil.hx b/modchart/backend/util/ModchartUtil.hx
+index bc5d5cb..c5af989 100644
+--- a/modchart/backend/util/ModchartUtil.hx
++++ b/modchart/backend/util/ModchartUtil.hx
+@@ -151,8 +151,8 @@ using StringTools;
+ 		// i do not like this
+ 		// but i was suggested to do this instead by theo -swordcube
+ 		var left = #if (flixel >= "6.1.0") frameUV.left #else frameUV.x #end;
+-		var right = #if (flixel >= "6.1.0") frameUV.right #else frameUV.y #end;
+-		var top = #if (flixel >= "6.1.0") frameUV.top #else frameUV.width #end;
++		var right = #if (flixel >= "6.1.1") frameUV.top #elseif (flixel >= "6.1.0") frameUV.right #else frameUV.y #end;
++		var top = #if (flixel >= "6.1.1") frameUV.right #elseif (flixel >= "6.1.0") frameUV.top #else frameUV.width #end;
+ 		var bottom = #if (flixel >= "6.1.0") frameUV.bottom #else frameUV.height #end;
+ 
+ 		var frameWidth = top - left;
+@@ -196,7 +196,7 @@ using StringTools;
+ 		// i give up
+ 		for (curSub in 0...subs) {
+ 			var uvOffset = subDivided * curSub;
+-			var subIndex = curSub * 8;
++			var subIndex = curSub * 12; // megapack: was 8, over the part before it
+ 
+ 			// uv coords before rotation
+ 			var uvCoords = [

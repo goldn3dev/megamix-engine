@@ -165,7 +165,9 @@ class Mods
 		if(folder == null || folder.length < 1) return "Friday Night Funkin'";
 		folder = root(folder);
 		var pack:Dynamic = getPack(folder);
-		return (pack != null && pack.name != null && pack.name != 'Name') ? pack.name : folder;
+		if(pack != null && pack.name != null && pack.name != 'Name') return pack.name;
+		var name:String = pack == null ? ModRuntime.codenameInfo(folder).get('NAME') : null;
+		return name == null || name.length < 1 ? folder : name;
 	}
 
 	public static var updatedOnState:Bool = false;

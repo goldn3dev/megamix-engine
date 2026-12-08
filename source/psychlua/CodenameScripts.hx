@@ -1614,18 +1614,8 @@ class CodenameNotes
 
 class CodenameSprite extends FlxSprite
 {
-	public var onDraw:Dynamic;
 	public var zoomFactor:Float = 1;
 	public var animOffsets:Map<String, FlxPoint> = [];
-	var drawing:Bool = false;
-
-	public function makeSolid(width:Float, height:Float, color:FlxColor = FlxColor.WHITE):CodenameSprite
-	{
-		makeGraphic(1, 1, color);
-		scale.set(width, height);
-		updateHitbox();
-		return this;
-	}
 
 	public function loadSprite(path:String):CodenameSprite
 	{
@@ -1657,20 +1647,18 @@ class CodenameSprite extends FlxSprite
 
 	override function draw()
 	{
-		if(onDraw == null || drawing)
+		if(onDraw != null && __drawOverrided) // calls onDraw, which calls this again
 		{
-			try
-			{
-				var before:Array<Float> = zoomFactor == 1 ? null : ModchartSprite.zoom(this, zoomFactor);
-				super.draw();
-				if(before != null) ModchartSprite.unzoom(this, before);
-			}
-			catch(e:Dynamic) visible = false; // destroyed, or on a camera that was
+			try super.draw() catch(e:Dynamic) __drawOverrided = true;
 			return;
 		}
-		drawing = true;
-		try Reflect.callMethod(null, onDraw, [this]) catch(e:Dynamic) {}
-		drawing = false;
+		try
+		{
+			var before:Array<Float> = zoomFactor == 1 ? null : ModchartSprite.zoom(this, zoomFactor);
+			super.draw();
+			if(before != null) ModchartSprite.unzoom(this, before);
+		}
+		catch(e:Dynamic) visible = false; // destroyed, or on a camera that was
 	}
 }
 
@@ -1790,15 +1778,13 @@ $CAMERA_FUNCTIONS');
 		return FileSystem.exists(path) ? File.getContent(path) : null;
 	}
 
-	override function __createGLProgram(vertexSource:String, fragmentSource:String):GLProgram
+	override function __initProgram(id:String)
 	{
-		try return super.__createGLProgram(vertexSource, fragmentSource)
-		catch(e:Dynamic)
+		shaders.ErrorHandledShader.compile(this, id, function(e:Dynamic)
 		{
 			broken = true;
 			trace('Shader "$name" does not work: ' + Std.string(e).substr(0, 300));
-		}
-		return null;
+		});
 	}
 
 	public function get(field:String):Dynamic

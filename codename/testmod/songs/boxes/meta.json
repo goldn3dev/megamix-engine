@@ -1,0 +1,1 @@
+{"displayName": "Boxes", "bpm": 120, "beatsPerMeasure": 4, "stepsPerBeat": 4, "icon": "boxer", "color": "#33CC88", "difficulties": ["normal", "hard"], "needsVoices": true, "opponentModeAllowed": true, "customValues": {"test": 5}}

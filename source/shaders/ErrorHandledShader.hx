@@ -2,7 +2,7 @@ package shaders;
 
 import flixel.system.FlxAssets.FlxShader;
 import flixel.addons.display.FlxRuntimeShader;
-import lime.graphics.opengl.GLProgram;
+import openfl.display.Shader;
 import lime.app.Application;
 
 class ErrorHandledShader extends FlxShader implements IErrorHandler
@@ -15,20 +15,28 @@ class ErrorHandledShader extends FlxShader implements IErrorHandler
 		super();
 	}
 
-	override function __createGLProgram(vertexSource:String, fragmentSource:String):GLProgram
+	override function __initProgram(id:String)
+		ErrorHandledShader.compile(this, id, error -> ErrorHandledShader.crashSave(shaderName, error, onError));
+	
+	// OpenFL's own doesn't say when it fails
+	@:access(openfl.display.Shader) @:access(openfl.display3D)
+	public static function compile(shader:Shader, id:String, onError:Dynamic->Void)
 	{
+		shader.program = shader.__context.createProgram(GLSL);
 		try
 		{
-			final res = super.__createGLProgram(vertexSource, fragmentSource);
-			return res;
+			var program = shader.program;
+			program.uploadSources(shader.__glVertexSource, shader.__glFragmentSource);
+
+			var gl = shader.__context.gl;
+			if(gl.getProgramParameter(program.__glProgram, gl.LINK_STATUS) == 0)
+				throw gl.getShaderInfoLog(program.__glVertexShader) + gl.getShaderInfoLog(program.__glFragmentShader) + gl.getProgramInfoLog(program.__glProgram);
+			if(id != null) shader.__context.__programs.set(id, shader.program);
 		}
-		catch (error)
-		{
-			ErrorHandledShader.crashSave(this.shaderName, error, onError);
-			return null;
-		}
+		catch(error:Dynamic) onError(error);
+		shader.glProgram = shader.program.__glProgram;
 	}
-	
+
 	public static function crashSave(shaderName:String, error:Dynamic, onError:Dynamic) // prevent the app from dying immediately
 	{
 		if(shaderName == null) shaderName = 'unnamed';
@@ -36,7 +44,8 @@ class ErrorHandledShader extends FlxShader implements IErrorHandler
 
 		trace(error);
 
-		#if !debug
+		#if SMOKE_TEST // which nobody would close the message of
+		#elseif !debug
 		// Save a crash log on Release builds
 		var errMsg:String = "";
 		var dateNow:String = Date.now().toString().replace(" ", "_").replace(":", "'");
@@ -65,19 +74,8 @@ class ErrorHandledRuntimeShader extends FlxRuntimeShader implements IErrorHandle
 		super(fragmentSource, vertexSource);
 	}
 
-	override function __createGLProgram(vertexSource:String, fragmentSource:String):GLProgram
-	{
-		try
-		{
-			final res = super.__createGLProgram(vertexSource, fragmentSource);
-			return res;
-		}
-		catch (error)
-		{
-			ErrorHandledShader.crashSave(this.shaderName, error, onError);
-			return null;
-		}
-	}
+	override function __initProgram(id:String)
+		ErrorHandledShader.compile(this, id, error -> ErrorHandledShader.crashSave(shaderName, error, onError));
 }
 
 interface IErrorHandler

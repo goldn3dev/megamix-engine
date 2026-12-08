@@ -84,10 +84,19 @@ class ModInstaller
 					for (game in [Path.directory(mod.dir), Path.directory(Path.directory(mod.dir))])
 						if(isDir('$game/mods') && isDir('$game/assets')) addGameExtras('$game/assets', BUILDING);
 				case PSYCH_GAME: addGameAssets(mod.dir, BUILDING);
-				case CODENAME: ModConverter.codename(mod.dir, BUILDING, log);
+				case CODENAME: #if CODENAME_ALLOWED addItem(mod.dir, BUILDING) #else ModConverter.codename(mod.dir, BUILDING, log) #end;
 				case VSLICE: ModConverter.vslice(mod.dir, BUILDING, log);
 				case LEATHER: ModConverter.leather(mod.dir, BUILDING, log);
 			}
+
+			#if CODENAME_ALLOWED
+			if(mod.kind == CODENAME) // played as it is, so nothing of Psych's is added to it
+			{
+				FileSystem.rename(BUILDING, target);
+				log('${mod.name}: installed. Its songs are in Freeplay, and its own menus start from the Mods menu.');
+				return true;
+			}
+			#end
 
 			if(!FileSystem.exists('$BUILDING/pack.json'))
 				File.saveContent('$BUILDING/pack.json', Json.stringify({name: mod.name, description: 'Installed from a ${kindName(mod.kind)}.', color: [146, 113, 253]}, '\t'));

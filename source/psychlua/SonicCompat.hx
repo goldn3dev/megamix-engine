@@ -116,7 +116,7 @@ class SonicCompat
 			{
 				var options:Array<Dynamic> = def.backdrop;
 				var spacing:Array<Float> = options[2];
-				var backdrop:FlxBackdrop = new FlxBackdrop(anims == null ? Paths.image(def.path) : null, options[0] == 'x' ? X : options[0] == 'y' ? Y : XY, pair(spacing, 0, 0), pair(spacing, 1, 0));
+				var backdrop:FlxBackdrop = new FlxBackdrop(anims == null ? Paths.image(def.path) : null, options[0] == 'x' ? X : options[0] == 'y' ? Y : XY, Std.int(pair(spacing, 0, 0)), Std.int(pair(spacing, 1, 0)));
 				backdrop.velocity.set(pair(options[1], 0, 0), pair(options[1], 1, 0));
 				sprite = backdrop;
 			}
