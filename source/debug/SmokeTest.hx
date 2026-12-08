@@ -31,6 +31,8 @@ class SmokeTest
 	static var notes:Array<String> = [];
 	static var shot:Int = 0;
 	static var preShot:Int = 0; // SMOKE_PRE: a screenshot every second before the countdown
+	static var endingTime:Float = 0;
+	static var skipStep:Int = 0;
 	static var ending:String = null; // SMOKE_END: pause after the last screenshot, then die
 	static var windowState:String;
 	static var resting:Bool = false;
@@ -61,7 +63,6 @@ class SmokeTest
 		if(args[1] != null) index = Std.parseInt(args[1]);
 		only = args[2];
 		if(Sys.getEnv('SMOKE_HIDE') != null) FlxG.stage.window.x = -4000;
-		if(Sys.getEnv('SMOKE_MODIFIERS') != null) for (key in Sys.getEnv('SMOKE_MODIFIERS').split(',')) ClientPrefs.data.gameplaySettings.set(key, true); // e.g. opponentplay; not saved
 		if(Sys.getEnv('SMOKE_SIZE') != null) // e.g. 1920x1080: a bigger window, as players have
 		{
 			var size:Array<Int> = Sys.getEnv('SMOKE_SIZE').split('x').map(Std.parseInt);
@@ -69,6 +70,7 @@ class SmokeTest
 		}
 		
 		FlxG.signals.postUpdate.add(update);
+		if(Sys.getEnv('SMOKE_PERF') != null) perf();
 	}
 
 	static function update()
@@ -161,6 +163,14 @@ class SmokeTest
 				game.remove(dialogue);
 				dialogue.finishThing();
 			}
+			if(Sys.getEnv('SMOKE_SKIP') != null && !game.startedCountdown) // Enter at 4 s, then Space held from 7 s
+			{
+				var keys = FlxG.stage.window;
+				if(skipStep == 0 && elapsed > 4) { skipStep++; keys.onKeyDown.dispatch(RETURN, 0); }
+				else if(skipStep == 1 && elapsed > 5) { skipStep++; save('reminder'); keys.onKeyUp.dispatch(RETURN, 0); }
+				else if(skipStep == 2 && elapsed > 7) { skipStep++; keys.onKeyDown.dispatch(SPACE, 0); }
+			}
+			if(skipStep == 3 && game.startedCountdown) { skipStep++; note('SKIPPED at $elapsed'); FlxG.stage.window.onKeyUp.dispatch(SPACE, 0); }
 			if(Sys.getEnv('SMOKE_PRE') != null && !game.startedCountdown && elapsed >= preShot)
 			{
 				save('pre${preShot}');
@@ -171,6 +181,15 @@ class SmokeTest
 				inSong += FlxG.elapsed;
 				FlxG.timeScale = SPEED; // unlike playbackRate, also speeds up what scripts do
 				FlxG.sound.music.pitch = game.vocals.pitch = game.opponentVocals.pitch = SPEED;
+			}
+			if(game.endingSong && Sys.getEnv('SMOKE_ENDING') != null) // what plays after the song: screenshots 3, 8 and 15 seconds in
+			{
+				FlxG.timeScale = 1;
+				var was:Float = endingTime;
+				endingTime += FlxG.elapsed;
+				for (at in [3, 8, 15]) if(was < at && endingTime >= at) save('ending$at');
+				if(endingTime > 16) finish('OK');
+				return;
 			}
 			var window = FlxG.stage.window;
 			var state:String = 'WINDOW ${window.width}x${window.height} "${window.title}"' + (window.x != windowX || window.y != windowY ? ' moved' : '') + (window.opacity < 1 ? ' see-through' : '');
@@ -201,6 +220,42 @@ class SmokeTest
 		else if(inSong > 0 && FlxG.state != game) return finish('OK'); // the song ended
 		var length:Float = EVERY > 0 ? (inSong > 0 && FlxG.sound.music != null ? FlxG.sound.music.length / 1000 : 600) : SHOTS[SHOTS.length - 1];
 		if(elapsed > 50 * SPEED + length + 10) finish(inSong > 0 ? 'OK' : 'STUCK');
+	}
+
+	// SMOKE_PERF: perf.log gets a line per second of song: frames, the worst frame, and time spent updating, drawing and presenting
+	static function perf()
+	{
+		var second:Int = -1, frames:Int = 0, worst:Float = 0, last:Float = 0, from:Float = 0, updating:Float = 0, drawing:Float = 0, rendering:Float = 0, fromRender:Float = 0;
+		function now():Float return haxe.Timer.stamp() * 1000;
+		FlxG.signals.preUpdate.add(function()
+		{
+			from = now();
+			if(last > 0) worst = Math.max(worst, from - last);
+			last = from;
+			frames++;
+			var at:Int = inSong > 0 ? Math.floor(Conductor.songPosition / 1000) : -1;
+			if(at == second) return;
+			if(second >= 0) write('$out/perf.log', '$second	$frames fps	worst ${Math.round(worst)}	update ${Math.round(updating)}	draw ${Math.round(drawing)}	music ${Math.round(FlxG.sound.music == null ? 0 : FlxG.sound.music.time - Conductor.songPosition)}	render ${Math.round(rendering)}	${Math.round(cpp.vm.Gc.memInfo64(cpp.vm.Gc.MEM_INFO_USAGE) / 1048576)} MB');
+			second = at;
+			if(at == 60) // what is in memory
+			{
+				var ram:Float = 0, card:Float = 0;
+				@:privateAccess for (key => graphic in FlxG.bitmap._cache) if(graphic.bitmap != null)
+				{
+					var size:Float = graphic.bitmap.width * graphic.bitmap.height * 4 / 1048576;
+					if(graphic.bitmap.image != null && graphic.bitmap.image.buffer != null) ram += size; else card += size;
+					if(size > 16) write('$out/images.log', '${Math.round(size)} MB	${graphic.bitmap.image != null ? 'ram' : 'gpu'}	$key');
+				}
+				write('$out/images.log', 'ram $ram card $card gc reserved ${cpp.vm.Gc.memInfo64(cpp.vm.Gc.MEM_INFO_RESERVED) / 1048576} large ${cpp.vm.Gc.memInfo64(cpp.vm.Gc.MEM_INFO_LARGE) / 1048576}');
+			}
+			frames = 0;
+			worst = updating = drawing = rendering = 0;
+		});
+		FlxG.signals.postUpdate.add(() -> updating += now() - from);
+		FlxG.signals.preDraw.add(() -> from = now());
+		FlxG.signals.postDraw.add(() -> drawing += now() - from);
+		FlxG.stage.window.onRender.add(_ -> fromRender = now(), false, 10000);
+		FlxG.stage.window.onRender.add(_ -> rendering += now() - fromRender, false, -10000);
 	}
 
 	static function clock(ms:Float):String
@@ -251,6 +306,8 @@ class SmokeTest
 		var song:SongMetadata = queue[index];
 		elapsed = inSong = 0;
 		notes = [];
+		if(Sys.getEnv('SMOKE_SHADERS') != null) ClientPrefs.data.shaders = Sys.getEnv('SMOKE_SHADERS') == '1'; // not saved
+		if(Sys.getEnv('SMOKE_MODIFIERS') != null) for (key in Sys.getEnv('SMOKE_MODIFIERS').split(',')) ClientPrefs.data.gameplaySettings.set(key, true); // e.g. opponentplay; not saved
 		write('$out/smoke.log', '$index\tSTART\t${song.folder}\t${song.songName}');
 		try
 		{

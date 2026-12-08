@@ -419,7 +419,7 @@ class GameplayCam
 		'hellbentEvents:changebg' => {BFx: -80, BFy: 1100, DADx: -80, DADy: 1100, MiddleY: 1000, OGZoom: 0.75},
 		'sexxxxxx:newbg' => {DADy: 110, MiddleY: 305},
 		'slashchangeBG:' => {BFx: 330, BFy: 250, DADx: 330, DADy: 250, OGZoom: 0.71},
-		'tripletroublebgchange:egg' => {BFx: 1200, BFy: 850},
+		'tripletroublebgchange:egg' => {BFx: 1200, BFy: 850, DADx: 650, DADy: 850},
 		'tripletroublebgchange:knux' => {BFx: 650, BFy: 850},
 		'tripletroublebgchange:xeno' => {BFx: 650, BFy: 1000},
 		'tripletroublebgchange:xeno2' => {BFx: 650, BFy: 1000},

@@ -248,6 +248,10 @@ class Paths
 		return cacheBitmap(key, parentFolder, bitmap, allowGPU);
 	}
 
+	// Codename Engine keeps its images only on the graphics card, and its mods have gigabytes of them
+	static function onGPU():Bool
+		return #if SMOKE_TEST Sys.getEnv('SMOKE_GPU') != '0' && #end FileSystem.exists(mods('${Mods.currentModDirectory}/codename'));
+
 	public static function cacheBitmap(key:String, ?parentFolder:String = null, ?bitmap:BitmapData, ?allowGPU:Bool = true):FlxGraphic
 	{
 		var file:String = getPath(key, IMAGE, parentFolder, true);
@@ -267,7 +271,7 @@ class Paths
 			}
 		}
 
-		if (allowGPU && ClientPrefs.data.cacheOnGPU && bitmap.image != null)
+		if (allowGPU && (ClientPrefs.data.cacheOnGPU || onGPU()) && bitmap.image != null)
 		{
 			bitmap.lock();
 			if (bitmap.__texture == null)

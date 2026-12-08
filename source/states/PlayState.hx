@@ -309,6 +309,7 @@ class PlayState extends MusicBeatState
 	function restoreWindow()
 	{
 		if(windowBefore == null) return;
+		@:bypassAccessor isFixedAspectRatio = isLetterboxedAspectRatio = false; // so the next song can be narrow again
 		var window = FlxG.stage.window;
 		@:privateAccess FlxG.width = FlxG.initialWidth;
 		if(FlxG.scaleMode != windowBefore.scaleMode) FlxG.scaleMode = windowBefore.scaleMode;

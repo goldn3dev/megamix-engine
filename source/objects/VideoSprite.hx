@@ -74,6 +74,7 @@ class VideoSprite extends FlxSpriteGroup {
 			return;
 
 		trace('Video destroyed');
+		if(canSkip) cutscenes.SkipHint.hide();
 		if(cover != null)
 		{
 			remove(cover);
@@ -109,7 +110,7 @@ class VideoSprite extends FlxSpriteGroup {
 	{
 		if(canSkip)
 		{
-			if(Controls.instance.pressed('accept'))
+			if(cutscenes.SkipHint.held())
 			{
 				holdingTime = Math.max(0, Math.min(_timeToSkip, holdingTime + elapsed));
 			}

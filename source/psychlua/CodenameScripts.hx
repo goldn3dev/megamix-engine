@@ -764,7 +764,10 @@ class CodenameScripts
 			if(node.get('alpha') != null) char.alpha = num('alpha', 1);
 		}
 		var scale:Float = num('scale', 1);
-		char.scale.set(char.scale.x * num('scalex', scale), char.scale.y * num('scaley', scale));
+		var by:Array<Float> = [num('scalex', scale), num('scaley', scale)];
+		char.scale.set(char.scale.x * by[0], char.scale.y * by[1]);
+		if(char.jsonScale == 1) for (offset in char.animOffsets) // Codename scales the animation offsets too
+			for (i in 0...2) offset[i] *= by[i];
 		var scroll:Float = num('scroll', 1);
 		char.scrollFactor.set(num('scrollx', scroll), num('scrolly', scroll));
 		return own ? [num('camxoffset', 0), num('camyoffset', 0)] : null;
