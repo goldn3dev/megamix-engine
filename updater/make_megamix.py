@@ -1,0 +1,59 @@
+"""Packs MegaMix Engine for a release; build it normally (no SMOKE_TEST) first.
+
+    py -3 updater/make_megamix.py v0.0.1 <exe>                  MegaMix-Engine-v0.0.1.zip, the game without mods
+    py -3 updater/make_megamix.py v0.0.2 <exe> <v0.0.1's zip>   and MegaMixEngine-update.zip, what the game's updater installs
+
+Always compare with the zip of the first release: players update from any version straight to the newest.
+Both go in export/release; version.txt and the release's tag have to be the same.
+"""
+import os, sys, zipfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BIN, OUT, TOP = f'{ROOT}/export/release/windows/bin', f'{ROOT}/export/release', 'MegaMix Engine/'
+STORE = ('.ogg', '.mp3', '.wav', '.png', '.jpg', '.mp4', '.zip')  # already compressed
+
+
+def files(exe):
+    yield 'MegaMixEngine.exe', exe
+    for f in ('lime.ndll', 'libvlc.dll', 'libvlccore.dll', 'do NOT readme.txt', 'mods/modTemplate.zip', 'mods/readme.txt'):
+        yield f, f'{BIN}/{f}'
+    for d in ('assets', 'manifest', 'plugins'):
+        for root, _, names in os.walk(f'{BIN}/{d}'):
+            for name in names:
+                path = os.path.join(root, name)
+                yield os.path.relpath(path, BIN).replace(os.sep, '/'), path
+    yield 'licenses/LICENSE-PsychEngine.txt', f'{ROOT}/LICENSE'
+    yield 'licenses/LICENSE-CodenameEngine.txt', f'{ROOT}/codename/LICENSE-CodenameEngine'
+
+
+def add(z, name, data):
+    z.writestr(name, data, zipfile.ZIP_STORED if name.lower().endswith(STORE) else zipfile.ZIP_DEFLATED)
+
+
+def read(path):
+    with open(path, 'rb') as f:
+        return f.read()
+
+
+version, exe, *since = sys.argv[1:]
+if b'--update-test' in read(exe):
+    sys.exit(f'{exe} is a test build (SMOKE_TEST): build it normally first.')
+
+full = f'{OUT}/MegaMix-Engine-{version}.zip'
+with zipfile.ZipFile(full, 'w') as z:
+    for rel, path in files(exe):
+        add(z, TOP + rel, read(path))
+    z.writestr(TOP + 'version.txt', version)
+print(full, round(os.path.getsize(full) / 1e6), 'MB')
+
+if since:
+    update = f'{OUT}/MegaMixEngine-update.zip'
+    with zipfile.ZipFile(since[0]) as old, zipfile.ZipFile(full) as new, zipfile.ZipFile(update, 'w') as z:
+        before, after = ({i.filename: i.CRC for i in x.infolist()} for x in (old, new))
+        for name in after:
+            if before.get(name) != after[name] and name != TOP + 'version.txt':  # the updater writes that
+                add(z, name[len(TOP):], new.read(name))
+        gone = [name[len(TOP):] for name in before if name not in after]
+        if gone:
+            z.writestr('deleted.txt', '\n'.join(gone))
+        print(update, round(os.path.getsize(update) / 1e6), 'MB:', *z.namelist()[:20], sep='\n  ')

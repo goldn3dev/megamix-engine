@@ -7,10 +7,10 @@ import lime.net.HTTPRequest;
 import sys.FileSystem;
 import sys.io.File;
 
-// Updates from the newest GitHub release of the pack: its update.zip holds the changed files, laid out like the game folder
+// Updates from the newest GitHub release: its MegaMixEngine-update.zip (updater/make_megamix.py) holds the changed files, laid out like the game folder
 class MegaUpdater
 {
-	public static inline var REPO:String = 'goldn3dev/fnf-mega-mix-psych';
+	public static inline var REPO:String = 'goldn3dev/megamix-engine';
 
 	public static var latest:String = null; // the release tag, once one newer than this install is found
 	static var zipUrl:String = null;
@@ -33,7 +33,7 @@ class MegaUpdater
 			{
 				var release:Dynamic = haxe.Json.parse(body);
 				var assets:Array<Dynamic> = release.assets;
-				for (asset in assets) if(asset.name == 'MegaMixEngine-update.zip') zipUrl = asset.browser_download_url; // update.zip is FNF Mega Pack's, which would replace this engine
+				for (asset in assets) if(asset.name == 'MegaMixEngine-update.zip') zipUrl = asset.browser_download_url;
 				var tag:String = release.tag_name;
 				if(zipUrl != null && tag != null && tag != installed()) latest = tag;
 			}
@@ -58,8 +58,8 @@ class MegaUpdater
 			.onError(e -> done(null, 'download failed: $e'));
 	}
 
-	// The mod downloader's list: the "mods" pre-release holds every mod in parts, built with the fixes of release `game`
-	public static inline var MODS_URL:String = 'https://github.com/$REPO/releases/download/mods';
+	// The mod downloader's list: the "mods" pre-release of FNF Mega Pack holds every mod in parts, built with the fixes of release `game`
+	public static inline var MODS_URL:String = 'https://github.com/goldn3dev/fnf-mega-mix-psych/releases/download/mods';
 
 	public static function modUrl(file:String):String
 		return file.startsWith('https://') ? file : '$MODS_URL/$file';

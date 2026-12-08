@@ -2,7 +2,7 @@
 
 Psych Engine 1.0.4 and [Codename Engine](https://github.com/CodenameCrew/CodenameEngine) 1.1 in one Friday Night Funkin' game. Psych is the main engine; mods made for Codename 1.0.1 and 1.1 play in Codename, as they are. It grew out of [FNF Mega Mix Psych](https://github.com/goldn3dev/fnf-mega-mix-psych).
 
-**This is an alpha, for Windows only.** Get it from [Releases](../../releases): unzip it anywhere and run `MegaMixEngine.exe`.
+**For Windows only.** Get it from [Releases](../../releases): unzip it anywhere and run `MegaMixEngine.exe`. It tells you when there's an update, and installs it if you want.
 
 - **Mods:** the first launch asks which ones you want and downloads only those. Get more from **Download Mods** on the main menu, or drag a mod (or the whole game it came with) onto the window.
 - **Codename mods:** start them from the Mods menu, or play their songs from Freeplay; **F10** comes back.
@@ -27,7 +27,7 @@ None of these mods are ours. All songs, art, charts and code belong to the peopl
 | [Friday Night Dashing](https://gamebanana.com/mods/399300) | The Friday Night Dashing team |
 | [Gorefield V2](https://gamebanana.com/mods/501201) | Jloor, Zero Artist and BitfoxOriginal (directors) and team |
 | [Halloween Mod](https://gamebanana.com/mods/549207) | Rozebud |
-| [Hypno's Lullaby](https://gamebanana.com/mods/332345) (and [V2](https://gamebanana.com/mods/444912)) | The Hypno's Lullaby team; V2 Psych port by Drawoon_ |
+| [Hypno's Lullaby](https://gamebanana.com/mods/332345) (and [V2](https://gamebanana.com/mods/444912) and [REBOOT](https://gamebanana.com/mods/749052)) | The Hypno's Lullaby team; V2 Psych port by Drawoon_; REBOOT with FelixBand |
 | [Mario's Madness](https://gamebanana.com/mods/359554) | Marco Antonio (director), DewottDev (main coder), Kenny L and team |
 | Mid-Fight Masses | kuroao-anomal (programming, animation), dokki.doodlez (art), Mike Geno (music); Psych port by toastergoldie |
 | Mistful Crimson Morning | Stonesteve (owner, director), VanillaaVani (co-owner, director) and team |
