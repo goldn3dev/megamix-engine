@@ -67,6 +67,7 @@ class ModsMenuState extends MusicBeatState
 		persistentUpdate = false;
 
 		modsList = Mods.parseList();
+		modsList.all = modsList.all.filter(mod -> Mods.group(mod) == mod);
 		Mods.loadTopMod();
 
 		#if DISCORD_ALLOWED
@@ -582,6 +583,7 @@ class ModsMenuState extends MusicBeatState
 				@:privateAccess
 				Mods.updateModList();
 				modsList = Mods.parseList();
+		modsList.all = modsList.all.filter(mod -> Mods.group(mod) == mod);
 				if(modsList.all.length > 0)
 				{
 					trace('mod(s) found! reloading');

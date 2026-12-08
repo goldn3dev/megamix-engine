@@ -78,6 +78,34 @@ class MegaUpdater
 			.onError(e -> done(null, 'The mod list could not be loaded from GitHub.\nCheck your internet connection, or try again in a few minutes.'));
 	}
 
+	/** Fixes to mods that come with the game: assets/fixes has a folder for each, whose megamix-fixes.txt is different in every version of them. **/
+	public static function fixMods()
+	{
+		var fixes:String = '${dir()}/assets/fixes';
+		if(FileSystem.exists(fixes)) for (mod in FileSystem.readDirectory(fixes)) try fixMod(mod) catch(e:Dynamic) trace('fixing $mod: $e');
+	}
+
+	static function fixMod(mod:String)
+	{
+		var from:String = '${dir()}/assets/fixes/$mod', to:String = '${dir()}/mods/$mod', version:String = 'megamix-fixes.txt';
+		if(!FileSystem.exists('$from/$version') || !modInstalled(mod)) return;
+		if(FileSystem.exists('$to/$version') && File.getContent('$to/$version') == File.getContent('$from/$version')) return;
+
+		function copy(sub:String)
+			for (name in FileSystem.readDirectory('$from$sub'))
+			{
+				if(name == version) continue;
+				if(FileSystem.isDirectory('$from$sub/$name'))
+				{
+					FileSystem.createDirectory('$to$sub/$name');
+					copy('$sub/$name');
+				}
+				else put('$to$sub/$name', File.getBytes('$from$sub/$name'), []);
+			}
+		copy('');
+		put('$to/$version', File.getBytes('$from/$version'), []); // last: if something went wrong, it's tried again
+	}
+
 	// A mod whose download stopped partway still has this file, and gets downloaded again in full
 	static inline var UNFINISHED:String = 'download-unfinished.txt';
 
@@ -102,7 +130,7 @@ class MegaUpdater
 			if(i >= parts.length)
 			{
 				FileSystem.deleteFile(marker);
-				return done(null);
+				return done(try { fixMod(folder); null; } catch(e:Dynamic) '$e');
 			}
 			fetch(modUrl(parts[i]), p -> progress((i + p) / parts.length), function(bytes:Bytes, error:String)
 			{

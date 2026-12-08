@@ -30,6 +30,12 @@ class ModDownloaderState extends MusicBeatState
 	];
 	#end
 
+	// Mods that aren't in the list yet
+	static final MORE:Array<Dynamic> = [
+		{folder: 'Hypno\'s Lullaby REBOOT Demo', title: 'Hypno\'s Lullaby REBOOT', by: 'The Hypno\'s Lullaby team, FelixBand', download: 364310504, into: 'mods/',
+			parts: ['https://gamebanana.com/dl/1914101'], cover: 'https://images.gamebanana.com/img/ss/mods/530-90_6b0ed41d11681.jpg'}
+	];
+
 	var firstBoot:Bool;
 	var catalog:Dynamic;
 	var cards:Array<ModCard> = [];
@@ -131,6 +137,16 @@ class ModDownloaderState extends MusicBeatState
 			catalog = data;
 			var mods:Array<Dynamic> = catalog.mods;
 			if(catalog.extra != null) mods = mods.concat(catalog.extra); // ones not on our GitHub, which older versions can't download
+			for (mod in MORE) if(!Lambda.exists(mods, m -> m.folder == mod.folder)) mods.push(mod);
+			for (mod in mods.copy()) // one card for a mod that comes in two folders
+			{
+				mod.title = Mods.withoutPort(mod.title);
+				var whole:Dynamic = Lambda.find(mods, m -> m.folder == Mods.PARTS.get(mod.folder));
+				if(whole == null) continue;
+				mods.remove(whole);
+				mod.also = whole;
+				mod.download += whole.download;
+			}
 			for (i => mod in mods)
 			{
 				var card:ModCard = new ModCard(mod, LEFT + (i % COLS) * (CARD_W + GAP), TOP + Std.int(i / COLS) * (CARD_H + GAP));
@@ -235,7 +251,7 @@ class ModDownloaderState extends MusicBeatState
 		var original = ORIGINALS.get(card.mod.folder);
 		if(original != null)
 			return openSubState(new substates.ChoiceSubState(card.mod.title, 'Which version do you want?',
-				['Psych Engine port, ${ModCard.gb(card.mod.download)}', 'Original Codename Engine version, ${ModCard.gb(original.size)} (experimental)'],
+				['Psych Engine version, ${ModCard.gb(card.mod.download)}', 'Original Codename Engine version, ${ModCard.gb(original.size)} (experimental)'],
 				picked -> enqueue(card, picked == 1 ? original.url : null)));
 		#end
 		enqueue(card);
@@ -264,7 +280,8 @@ class ModDownloaderState extends MusicBeatState
 		}
 		if(confirmingFor < 0.5) return; // a double click
 		cancelUninstall();
-		var error:String = MegaUpdater.uninstallMod(card.mod.folder);
+		var error:String = null;
+		for (mod in card.mods()) if(error == null) error = MegaUpdater.uninstallMod(mod.folder);
 		FlxG.sound.play(Paths.sound('cancelMenu'));
 		if(error != null)
 		{
@@ -325,7 +342,15 @@ class ModDownloaderState extends MusicBeatState
 		#if (windows && CODENAME_ALLOWED)
 		if(card.original != null) return MegaUpdater.downloadOriginal(card.mod.folder, card.original, progress, done);
 		#end
-		MegaUpdater.downloadMod(card.mod, progress, done);
+		var mods:Array<Dynamic> = card.mods().filter(mod -> !MegaUpdater.modInstalled(mod.folder));
+		var count:Int = 0;
+		function nextPart(error:String)
+		{
+			if(error != null || count >= mods.length) return done(error);
+			var before:Int = count++;
+			MegaUpdater.downloadMod(mods[before], p -> progress((before + p) / mods.length), nextPart);
+		}
+		nextPart(null);
 	}
 
 	function leave()
@@ -418,7 +443,7 @@ class ModCard extends FlxSpriteGroup
 		bar.origin.set(0, 0);
 		add(bar);
 
-		setState(MegaUpdater.modInstalled(mod.folder) ? INSTALLED : AVAILABLE);
+		setState(Lambda.foreach(mods(), mod -> MegaUpdater.modInstalled(mod.folder)) ? INSTALLED : AVAILABLE);
 		highlight(false);
 	}
 
@@ -430,6 +455,9 @@ class ModCard extends FlxSpriteGroup
 		cover.antialiasing = true;
 		cover.setPosition(x + PAD, y + PAD);
 	}
+
+	public function mods():Array<Dynamic>
+		return mod.also == null ? [mod] : [mod, mod.also];
 
 	public function canDownload():Bool
 		return state == AVAILABLE || state == FAILED;

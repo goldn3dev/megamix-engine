@@ -1,0 +1,146 @@
+{
+	"animations": [
+		{
+			"loop": false,
+			"offsets": [
+				0,
+				0
+			],
+			"anim": "idle",
+			"fps": 24,
+			"name": "promario idle",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				244,
+				6
+			],
+			"anim": "singLEFT",
+			"fps": 24,
+			"name": "promario left",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-192,
+				-6
+			],
+			"anim": "singRIGHT",
+			"fps": 24,
+			"name": "promario right",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-6,
+				-60
+			],
+			"anim": "singDOWN",
+			"fps": 24,
+			"name": "promario down",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-69,
+				62
+			],
+			"anim": "singUP",
+			"fps": 24,
+			"name": "promario up",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-239,
+				0
+			],
+			"anim": "idle-alt",
+			"fps": 24,
+			"name": "promario depressed idle",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-236,
+				2
+			],
+			"anim": "singLEFT-alt",
+			"fps": 24,
+			"name": "promario depressed left",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-239,
+				-3
+			],
+			"anim": "singRIGHT-alt",
+			"fps": 24,
+			"name": "promario depressed right",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-220,
+				-22
+			],
+			"anim": "singDOWN-alt",
+			"fps": 24,
+			"name": "promario depressed down",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-246,
+				38
+			],
+			"anim": "singUP-alt",
+			"fps": 24,
+			"name": "promario depressed up",
+			"indices": []
+		},
+		{
+			"offsets": [
+				7,
+				0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "depression",
+			"indices": [],
+			"name": "promario transition idle"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/Mario_PromoShow",
+	"position": [
+		-180,
+		242
+	],
+	"healthicon": "promo",
+	"flip_x": false,
+	"healthbar_colors": [
+		255,
+		44,
+		0
+	],
+	"camera_position": [
+		-300,
+		120
+	],
+	"sing_duration": 4,
+	"scale": 1,
+	"_editor_isPlayer": false
+}

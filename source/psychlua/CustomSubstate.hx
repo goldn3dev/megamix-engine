@@ -6,6 +6,7 @@ class CustomSubstate extends MusicBeatSubstate
 {
 	public static var name:String = 'unnamed';
 	public static var instance:CustomSubstate;
+	var ownName:String; // the other is already the next one's, if that was opened before this closed
 
 	#if LUA_ALLOWED
 	public static function implement(funk:FunkinLua)
@@ -62,6 +63,7 @@ class CustomSubstate extends MusicBeatSubstate
 	override function create()
 	{
 		instance = this;
+		name = ownName;
 		PlayState.instance.setOnHScript('customSubstate', instance);
 
 
@@ -72,7 +74,7 @@ class CustomSubstate extends MusicBeatSubstate
 	
 	public function new(name:String)
 	{
-		CustomSubstate.name = name;
+		ownName = CustomSubstate.name = name;
 		PlayState.instance.setOnHScript('customSubstateName', name);
 		super();
 		cameras = [FlxG.cameras.list[FlxG.cameras.list.length - 1]];
@@ -80,14 +82,14 @@ class CustomSubstate extends MusicBeatSubstate
 	
 	override function update(elapsed:Float)
 	{
-		PlayState.instance.callOnScripts('onCustomSubstateUpdate', [name, elapsed]);
+		PlayState.instance.callOnScripts('onCustomSubstateUpdate', [ownName, elapsed]);
 		super.update(elapsed);
-		PlayState.instance.callOnScripts('onCustomSubstateUpdatePost', [name, elapsed]);
+		PlayState.instance.callOnScripts('onCustomSubstateUpdatePost', [ownName, elapsed]);
 	}
 
 	override function destroy()
 	{
-		PlayState.instance.callOnScripts('onCustomSubstateDestroy', [name]);
+		PlayState.instance.callOnScripts('onCustomSubstateDestroy', [ownName]);
 		instance = null;
 		name = 'unnamed';
 

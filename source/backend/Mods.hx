@@ -37,6 +37,17 @@ class Mods
 	public static function root(folder:String):String
 		return folder == null ? null : folder.split('/packs/')[0];
 
+	/** Mods that come in two folders, the first with extra songs of the second: they are shown as one. **/
+	public static final PARTS:Map<String, String> = ['Hypnos Lullaby' => 'Hypnos Lullaby V2'];
+
+	/** The mod to list a folder's songs under. **/
+	public static function group(folder:String):String
+	{
+		var mod:String = root(folder);
+		var whole:String = PARTS.get(mod);
+		return whole != null && FileSystem.exists(Paths.mods(whole)) ? whole : mod;
+	}
+
 	public static function getGlobalMods():Array<String>
 	{
 		var root:String = root(currentModDirectory);
@@ -165,9 +176,16 @@ class Mods
 		if(folder == null || folder.length < 1) return "Friday Night Funkin'";
 		folder = root(folder);
 		var pack:Dynamic = getPack(folder);
-		if(pack != null && pack.name != null && pack.name != 'Name') return pack.name;
+		if(pack != null && pack.name != null && pack.name != 'Name') return withoutPort(pack.name);
 		var name:String = pack == null ? ModRuntime.codenameInfo(folder).get('NAME') : null;
-		return name == null || name.length < 1 ? folder : name;
+		return withoutPort(name == null || name.length < 1 ? folder : name);
+	}
+
+	/** "Gorefield (Psych port)" is just Gorefield. **/
+	public static function withoutPort(name:String):String
+	{
+		var short:String = ~/\s*-?\s*[(\[]?\b((psych|codename|v-?slice|mods folder)( engine)?( [0-9.]+)?\s+)?port[)\]]?\s*$/i.replace(name, '');
+		return short.length > 0 ? short : name;
 	}
 
 	public static var updatedOnState:Bool = false;
@@ -188,6 +206,13 @@ class Mods
 					list.enabled.push(dat[0]);
 				else
 					list.disabled.push(dat[0]);
+			}
+			for (part => whole in PARTS) // on and off together
+			{
+				var on:Bool = list.enabled.contains(whole);
+				if(!list.all.contains(whole) || list.enabled.contains(part) == on || !list.all.contains(part)) continue;
+				(on ? list.disabled : list.enabled).remove(part);
+				(on ? list.enabled : list.disabled).push(part);
 			}
 		} catch(e) {
 			trace(e);

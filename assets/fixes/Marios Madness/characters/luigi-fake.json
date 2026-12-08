@@ -1,0 +1,102 @@
+{
+	"animations": [
+		{
+			"loop": false,
+			"offsets": [
+				161,
+				-331
+			],
+			"anim": "idle",
+			"fps": 24,
+			"name": "FakerIdle",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				229,
+				-328
+			],
+			"anim": "singLEFT",
+			"fps": 24,
+			"name": "FakerLeft",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				156,
+				-315
+			],
+			"anim": "singUP",
+			"fps": 24,
+			"name": "FakerUp",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				130,
+				-338
+			],
+			"anim": "singRIGHT",
+			"fps": 24,
+			"name": "FakerRight",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				174,
+				-355
+			],
+			"anim": "singDOWN",
+			"fps": 24,
+			"name": "FakerDown",
+			"indices": []
+		},
+		{
+			"offsets": [
+				158,
+				57
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "Laugh",
+			"indices": [],
+			"name": "LuigiTransformation"
+		},
+		{
+			"offsets": [
+				-14,
+				58
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "Hey",
+			"indices": [],
+			"name": "LuigiLaugh"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/Too_Late_Luigi_Assets_causape",
+	"position": [
+		-210,
+		-230
+	],
+	"healthicon": "fake-mrl",
+	"flip_x": false,
+	"healthbar_colors": [
+		66,
+		119,
+		106
+	],
+	"camera_position": [
+		-60,
+		100
+	],
+	"sing_duration": 4,
+	"scale": 1,
+	"_editor_isPlayer": false
+}

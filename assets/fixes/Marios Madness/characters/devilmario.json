@@ -1,0 +1,135 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "idle",
+			"indices": [],
+			"name": "PowerIdle"
+		},
+		{
+			"offsets": [
+				55,
+				-183
+			],
+			"loop": false,
+			"fps": 30,
+			"anim": "singDOWN",
+			"indices": [],
+			"name": "PowerDown"
+		},
+		{
+			"offsets": [
+				58,
+				-65
+			],
+			"loop": false,
+			"fps": 30,
+			"anim": "singLEFT",
+			"indices": [],
+			"name": "PowerLeft"
+		},
+		{
+			"offsets": [
+				146,
+				40
+			],
+			"loop": false,
+			"fps": 30,
+			"anim": "singUP",
+			"indices": [],
+			"name": "PowerUp"
+		},
+		{
+			"offsets": [
+				-86,
+				98
+			],
+			"loop": false,
+			"fps": 30,
+			"anim": "singRIGHT",
+			"indices": [],
+			"name": "PowerRight"
+		},
+		{
+			"offsets": [
+				71,
+				364
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "idle-alt",
+			"indices": [],
+			"name": "ALTPowerIdle"
+		},
+		{
+			"offsets": [
+				273,
+				218
+			],
+			"loop": false,
+			"fps": 30,
+			"anim": "singLEFT-alt",
+			"indices": [],
+			"name": "ALTPowerLeft"
+		},
+		{
+			"offsets": [
+				212,
+				133
+			],
+			"loop": false,
+			"fps": 30,
+			"anim": "singDOWN-alt",
+			"indices": [],
+			"name": "ALTPowerDown"
+		},
+		{
+			"offsets": [
+				149,
+				439
+			],
+			"loop": false,
+			"fps": 30,
+			"anim": "singUP-alt",
+			"indices": [],
+			"name": "ALTPowerUp"
+		},
+		{
+			"offsets": [
+				95,
+				255
+			],
+			"loop": false,
+			"fps": 30,
+			"anim": "singRIGHT-alt",
+			"indices": [],
+			"name": "ALTPowerRight"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/PowerStar_Mario",
+	"position": [
+		-100,
+		-90
+	],
+	"healthicon": "devil",
+	"flip_x": false,
+	"healthbar_colors": [
+		230,
+		47,
+		83
+	],
+	"camera_position": [
+		-30,
+		-200
+	],
+	"sing_duration": 4,
+	"scale": 1,
+	"_editor_isPlayer": false
+}

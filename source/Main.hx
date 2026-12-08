@@ -89,6 +89,7 @@ class Main extends Sprite
 		Mods.pushGlobalMods();
 		#end
 		Mods.loadTopMod();
+		#if sys backend.MegaUpdater.fixMods(); #end
 
 		backend.SaveFile.init(Path.normalize('${lime.system.System.applicationStorageDirectory}/../../../${CoolUtil.getSavePath()}'));
 		FlxG.save.bind('funkin', CoolUtil.getSavePath());

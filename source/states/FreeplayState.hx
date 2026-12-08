@@ -138,7 +138,7 @@ class FreeplayState extends MusicBeatState
 
 		for (song in allSongs)
 		{
-			var root:String = Mods.root(song.folder);
+			var root:String = Mods.group(song.folder);
 			var entry:FreeplayModEntry = Lambda.find(mods, m -> m.folder == root);
 			if(entry == null)
 			{
@@ -263,7 +263,7 @@ class FreeplayState extends MusicBeatState
 
 	function modName(folder:String):String
 	{
-		var root:String = Mods.root(folder);
+		var root:String = Mods.group(folder);
 		if(!modNames.exists(root)) modNames.set(root, Mods.displayName(root));
 		return modNames.get(root);
 	}
@@ -282,7 +282,7 @@ class FreeplayState extends MusicBeatState
 			}
 			else if(cat != null)
 			{
-				if(Mods.root(song.folder) != cat) continue;
+				if(Mods.group(song.folder) != cat) continue;
 			}
 			else
 			{

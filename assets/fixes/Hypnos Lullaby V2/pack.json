@@ -1,0 +1,7 @@
+{
+	"name": "Hypno's Lullaby",
+	"description": "Hypno's Lullaby V2, made to work in Psych Engine by Drawoon_.",
+	"restart":false,
+	"runsGlobally": false,
+	"color": [249, 223, 68]
+}

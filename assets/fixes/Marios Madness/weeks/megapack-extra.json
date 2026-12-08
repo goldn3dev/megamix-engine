@@ -1,0 +1,369 @@
+{
+	"songs": [
+		[
+			"abandoned",
+			"wdwluigi",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"all stars",
+			"ultram",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"all stars old",
+			"ultram",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"alone",
+			"beta2",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"alone old",
+			"beta",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"apparition",
+			"wario2",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"apparition old",
+			"wario",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"bad day",
+			"bad",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"dark forest",
+			"peach",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"day out",
+			"mario-ldo",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"demise",
+			"MXdemise",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"demise old",
+			"MXdemise",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"dictator",
+			"secret",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"dictator old",
+			"secret",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"forbidden star",
+			"wario",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"golden land",
+			"gb",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"golden land old",
+			"mario-land",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"i hate you",
+			"luigiH2",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"i hate you old",
+			"luigiH",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"its a me old",
+			"marioex",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"last course",
+			"turmoil",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"mario sing and game rythm 9",
+			"somari",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"no hope",
+			"devil",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"no party",
+			"hally",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"no party old",
+			"hally",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"nourishing blood",
+			"gdad",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"oh god no",
+			"luigiP",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"overdue",
+			"fake-mrl",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"overdue old",
+			"fake-mrl",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"paranoia",
+			"v",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"powerdown",
+			"fake",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"powerdown old",
+			"MX",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"promotion",
+			"promo",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"racetraitors",
+			"race2",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"racetraitors old",
+			"race2",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"so cool",
+			"chris",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"thalassophobia",
+			"real",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"the end",
+			"costume",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"unbeatable",
+			"sys",
+			[
+				146,
+				113,
+				253
+			]
+		]
+	],
+	"hiddenUntilUnlocked": false,
+	"hideFreeplay": false,
+	"weekBackground": "",
+	"difficulties": "Normal",
+	"weekCharacters": [
+		"dad",
+		"bf",
+		"gf"
+	],
+	"storyName": "",
+	"weekName": "Marios Madness",
+	"hideStoryMode": true,
+	"weekBefore": "",
+	"startUnlocked": true
+}
