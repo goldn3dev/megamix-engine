@@ -2,6 +2,7 @@ package objects;
 
 import backend.animation.PsychAnimationController;
 import shaders.RGBPalette;
+import sys.FileSystem;
 import flixel.system.FlxAssets.FlxShader;
 
 typedef RGB = {
@@ -94,7 +95,7 @@ class NoteSplash extends FlxSprite
 			}
 			return;
 		}
-		else if (Paths.fileExists('$path.json', TEXT))
+		else if (Paths.fileExists('$path.json', TEXT) && (!Paths.modHasImage(texture) || FileSystem.exists(Paths.mods('${Mods.currentModDirectory}/$path.json')))) // not this game's for a mod's own image
 		{
 			var config:Dynamic = haxe.Json.parse(Paths.getTextFromFile('$path.json'));
 			if (config != null)

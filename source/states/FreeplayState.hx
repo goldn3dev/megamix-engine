@@ -84,6 +84,27 @@ class FreeplayState extends MusicBeatState
 	var listTitle:FlxText;
 	var countText:FlxText;
 
+	/** The icon of who a song of the current mod is against, read without parsing its whole chart. **/
+	static function opponentIcon(song:String):String
+	{
+		#if MODS_ALLOWED
+		var mod:String = Paths.mods(Mods.currentModDirectory);
+		var name:String = Paths.formatToSongPath(song);
+		var dir:String = '$mod/data/$name';
+		if(!FileSystem.exists(dir)) return null;
+		for (file in FileSystem.readDirectory(dir))
+		{
+			var opponent = ~/"player2"\s*:\s*"([^"]+)"/;
+			var icon = ~/"healthicon"\s*:\s*"([^"]+)"/;
+			if(!file.startsWith(name) || !file.endsWith('.json') || !opponent.match(File.getContent('$dir/$file'))) continue;
+
+			var character:String = '$mod/characters/${opponent.matched(1)}.json';
+			if(FileSystem.exists(character) && icon.match(File.getContent(character)) && HealthIcon.find(icon.matched(1)) != null) return icon.matched(1);
+		}
+		#end
+		return null;
+	}
+
 	override function create()
 	{
 		persistentUpdate = true;
@@ -108,7 +129,8 @@ class FreeplayState extends MusicBeatState
 		var icons:Dynamic = haxe.Json.parse(Paths.getTextFromFile('data/freeplayIcons.json', true));
 		function iconFor(mod:String, song:String, icon:String):String // some mods have no icons, as their own Freeplay shows none
 		{
-			var other:String = icon != null && icon.toLowerCase() == 'nothing' && Reflect.hasField(icons, mod) ? Reflect.field(Reflect.field(icons, mod), Paths.formatToSongPath(song)) : null;
+			var other:String = Reflect.hasField(icons, mod) ? Reflect.field(Reflect.field(icons, mod), Paths.formatToSongPath(song)) : null;
+			if(other == null && (icon == null || icon == 'face' || HealthIcon.find(icon) == null)) other = opponentIcon(song);
 			return other == null ? icon : other;
 		}
 
@@ -149,7 +171,7 @@ class FreeplayState extends MusicBeatState
 			var entry:FreeplayModEntry = Lambda.find(mods, m -> m.folder == root);
 			if(entry == null)
 			{
-				entry = {folder: root, name: modName(song.folder), songs: 0, icon: song.songCharacter, codename: song.codename != null};
+				entry = {folder: root, name: modName(song.folder), songs: 0, icon: song.songCharacter, iconFolder: song.folder, codename: song.codename != null};
 				mods.push(entry);
 			}
 			entry.songs++;
@@ -606,9 +628,9 @@ class FreeplayState extends MusicBeatState
 			{
 				persistentUpdate = false;
 				openSubState(new substates.ChoiceSubState('"${selected.songName}" is in ${versions.length} mods', 'Which version do you want to play?',
-					[for (v in versions) v.folder.length > 0 ? v.folder : "Friday Night Funkin' (base game)"], num -> playSong(versions[num])));
+					[for (v in versions) v.folder.length > 0 ? v.folder : "Friday Night Funkin' (base game)"], num -> pickVersion(versions[num])));
 			}
-			else playSong(selected);
+			else pickVersion(selected);
 		}
 		else if(controls.RESET && !player.playingMusic)
 		{
@@ -662,7 +684,18 @@ class FreeplayState extends MusicBeatState
 		}
 	}
 
-	function playSong(song:SongMetadata)
+	// A remake with the original song in it too (data/<song>/<song>-2022.json) asks which of the two to play
+	function pickVersion(song:SongMetadata)
+	{
+		var path:String = Paths.formatToSongPath(song.songName);
+		if(song.codename != null || !FileSystem.exists(Paths.mods('${song.folder}/data/$path/$path-2022.json'))) return playSong(song);
+
+		persistentUpdate = false;
+		openSubState(new substates.ChoiceSubState('"${song.songName}" has two versions', 'Which version do you want to play?',
+			['2022', '2026 (Unofficial)'], num -> playSong(song, num == 0 ? '2022' : null)));
+	}
+
+	function playSong(song:SongMetadata, ?difficulty:String)
 	{
 			persistentUpdate = false;
 			if(song != songs[curSelected])
@@ -670,6 +703,13 @@ class FreeplayState extends MusicBeatState
 				var diff:String = Difficulty.getString(curDifficulty, false);
 				loadDifficulties(song);
 				curDifficulty = Std.int(Math.max(0, Difficulty.list.indexOf(diff)));
+			}
+
+			if(difficulty != null)
+			{
+				loadDifficulties(song);
+				Difficulty.copyFrom([difficulty]);
+				curDifficulty = 0;
 			}
 
 			#if CODENAME_ALLOWED
@@ -856,7 +896,7 @@ class FreeplayState extends MusicBeatState
 	}
 }
 
-typedef FreeplayModEntry = {folder:String, name:String, songs:Int, icon:String, ?codename:Bool};
+typedef FreeplayModEntry = {folder:String, name:String, songs:Int, icon:String, ?iconFolder:String, ?codename:Bool};
 
 // One mod in the left column: its pack.png (or its first song's icon), name and song count
 class FreeplayModRow extends FlxSpriteGroup
@@ -905,7 +945,7 @@ class FreeplayModRow extends FlxSpriteGroup
 			}
 		}
 		#end
-		Mods.currentModDirectory = entry.folder == null ? '' : entry.folder;
+		Mods.currentModDirectory = entry.iconFolder == null ? '' : entry.iconFolder;
 		var icon:HealthIcon = new HealthIcon(entry.icon);
 		icon.autoAdjustOffset = false;
 		icon.setGraphicSize(0, 46);

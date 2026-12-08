@@ -433,7 +433,7 @@ class LoadingState extends MusicBeatState
 			if(PlayState.SONG.arrowSkin != null && PlayState.SONG.arrowSkin.length > 1) noteSkin = PlayState.SONG.arrowSkin;
 	
 			imagesToPrepare.push(noteSkin); // the opponent's
-			var customSkin:String = noteSkin + Note.getNoteSkinPostfix();
+			var customSkin:String = noteSkin + Note.getNoteSkinPostfix(noteSkin);
 			if(Paths.fileExists('images/$customSkin.png', IMAGE)) imagesToPrepare.push(customSkin);
 			//
 
@@ -523,6 +523,7 @@ class LoadingState extends MusicBeatState
 				prepare(imgs, snds, mscs);
 			}
 
+			if(song.variant != null) folder = Paths.formatToSongPath(Song.files(song));
 			songsToPrepare.push('$folder/Inst');
 
 			var player1:String = song.player1;

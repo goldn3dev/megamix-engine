@@ -45,5 +45,34 @@
 		"spongefunkin": "madnes_poja",
 		"those-who-know": "spongevoid",
 		"those-two-know": "spongevoid"
+	},
+	"fnf doors": {
+		"abnormality": "mutant",
+		"always-lurking": "eyes",
+		"always-watching-hell": "eyes",
+		"can-you-glitch-my-heart": "glitch",
+		"delve": "seek",
+		"demise-hell": "rush",
+		"depths-below": "figure",
+		"enjoy-your-stay": "seek",
+		"eye-spy": "eyes",
+		"eye-spy-hell": "eyes",
+		"guidance-hell": "guidingLight",
+		"not-a-sound-hell": "figure",
+		"pause-jtk": "jtk",
+		"rebound": "ambush",
+		"sencounter": "s-seek",
+		"starting-point": "bf",
+		"sweet-dreams": "jtk",
+		"test": "bf"
+	},
+	"topload": {
+		"last-chance": "top_sonic_icons"
+	},
+	"Vs Sonic/packs/GENESYS": {
+		"burning": "genesysegg"
+	},
+	"Vs Sonic/packs/PARALLAX": {
+		"expulsion": "educator"
 	}
 }

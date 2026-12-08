@@ -43,6 +43,7 @@ class ModCompat
 	public static function implement(funk:FunkinLua)
 	{
 		var lua = funk.lua;
+		funk.set('windowFuckery', true); // Vs. Rewrite's setting: songs may move the window
 
 		// Psych Engine 0.6
 		Lua_helper.add_callback(lua, 'getGlobalFromScript', function(file:String, name:String):Dynamic {

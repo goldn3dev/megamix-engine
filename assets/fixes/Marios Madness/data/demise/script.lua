@@ -74,6 +74,7 @@ function onEvent(name,v1,v2)
                 ]]
             )
         elseif v1 == '3' then
+            doTweenZoom('gameZoom','camGame',0.2,1,'cubeOut')--far away first, then slowly closer (onSectionHit)
             doTweenColor('bfColor','boyfriend','000000',1,'cubeOut')
             doTweenColor('dadColor','dad','000000',1,'cubeOut')
         elseif v1 == '4' then

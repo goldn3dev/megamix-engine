@@ -22,13 +22,14 @@ class HealthIcon extends FlxSprite
 			setPosition(sprTracker.x + sprTracker.width + 12, sprTracker.y - 30);
 	}
 
+	public static function find(char:String):String
+		return Lambda.find(['icons/$char', 'icons/icon-$char', 'icons/$char-icons'], name -> Paths.fileExists('images/$name.png', IMAGE)); // the last one is Leather Engine's
+
 	private var iconOffsets:Array<Float> = [0, 0];
 	public function changeIcon(char:String, ?allowGPU:Bool = true) {
 		if(this.char != char) {
-			var name:String = 'icons/' + char;
-			if(!Paths.fileExists('images/' + name + '.png', IMAGE)) name = 'icons/icon-' + char; //Older versions of psych engine's support
-			if(!Paths.fileExists('images/' + name + '.png', IMAGE)) name = 'icons/$char-icons'; // Leather Engine
-			if(!Paths.fileExists('images/' + name + '.png', IMAGE)) name = 'icons/icon-face'; //Prevents crash from missing icon
+			var name:String = find(char);
+			if(name == null) name = 'icons/icon-face'; //Prevents crash from missing icon
 			
 			if(Paths.fileExists('images/$name.xml', TEXT))
 			{

@@ -119,7 +119,7 @@ class StoryMenuState extends MusicBeatState
 					lock.frames = ui_tex;
 					lock.animation.addByPrefix('lock', 'lock');
 					lock.animation.play('lock');
-					lock.ID = i;
+					lock.ID = num;
 					grpLocks.add(lock);
 				}
 				num++;
@@ -268,7 +268,7 @@ class StoryMenuState extends MusicBeatState
 			else if(controls.RESET)
 			{
 				persistentUpdate = false;
-				openSubState(new ResetScoreSubState('', curDifficulty, '', curWeek));
+				openSubState(new ResetScoreSubState('', curDifficulty, '', PlayState.storyWeek));
 				//FlxG.sound.play(Paths.sound('scrollMenu'));
 			}
 			else if (controls.ACCEPT)
@@ -298,7 +298,7 @@ class StoryMenuState extends MusicBeatState
 
 	function selectWeek()
 	{
-		if (!weekIsLocked(loadedWeeks[curWeek].fileName))
+		if (!weekIsLocked(weekKey(loadedWeeks[curWeek])))
 		{
 			// We can't use Dynamic Array .copy() because that crashes HTML5, here's a workaround.
 			var songArray:Array<String> = [];
@@ -326,6 +326,8 @@ class StoryMenuState extends MusicBeatState
 			catch(e:Dynamic)
 			{
 				trace('ERROR! $e');
+				selectedWeek = false; // or the menu can't be left anymore
+				FlxG.sound.play(Paths.sound('cancelMenu'));
 				return;
 			}
 			
@@ -421,7 +423,7 @@ class StoryMenuState extends MusicBeatState
 		txtWeekTitle.text = leName.toUpperCase();
 		txtWeekTitle.x = FlxG.width - (txtWeekTitle.width + 10);
 
-		var unlocked:Bool = !weekIsLocked(leWeek.fileName);
+		var unlocked:Bool = !weekIsLocked(weekKey(leWeek));
 		for (num => item in grpWeekText.members)
 		{
 			item.alpha = 0.6;
@@ -436,7 +438,7 @@ class StoryMenuState extends MusicBeatState
 		} else {
 			bgSprite.loadGraphic(Paths.image('menubackgrounds/menu_' + assetName));
 		}
-		PlayState.storyWeek = curWeek;
+		PlayState.storyWeek = WeekData.weeksList.indexOf(weekKey(leWeek));
 
 		Difficulty.loadFromWeek();
 		difficultySelectors.visible = unlocked;
@@ -454,6 +456,9 @@ class StoryMenuState extends MusicBeatState
 		}
 		updateText();
 	}
+
+	function weekKey(week:WeekData):String
+		return WeekData.weekKey(week.folder, week.fileName);
 
 	function weekIsLocked(name:String):Bool {
 		return WeekData.isLocked(name);

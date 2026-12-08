@@ -490,6 +490,10 @@ class Paths
 	inline static public function modsImagesJson(key:String)
 		return modFolders('images/' + key + '.json');
 
+	/** Whether the mod being played has that image itself, which then goes before the player's own skins. **/
+	public static function modHasImage(key:String):Bool
+		return Mods.currentModDirectory != null && Mods.currentModDirectory.length > 0 && FileSystem.exists(mods('${Mods.currentModDirectory}/images/$key.png'));
+
 	static public function modFolders(key:String)
 	{
 		if(Mods.currentModDirectory != null && Mods.currentModDirectory.length > 0)

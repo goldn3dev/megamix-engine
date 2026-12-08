@@ -403,7 +403,7 @@ class Note extends FlxSprite
 
 		var skinPixel:String = skin;
 		var lastScaleY:Float = scale.y;
-		var skinPostfix:String = ownSkin ? getNoteSkinPostfix() : '';
+		var skinPostfix:String = ownSkin ? getNoteSkinPostfix((PlayState.isPixelStage ? 'pixelUI/' : '') + skin) : '';
 		var customSkin:String = skin + skinPostfix;
 		var path:String = PlayState.isPixelStage ? 'pixelUI/' : '';
 		if(customSkin == _lastValidChecked || Paths.fileExists('images/' + path + customSkin + '.png', IMAGE))
@@ -459,12 +459,16 @@ class Note extends FlxSprite
 		updateHitbox();
 
 		if(animName != null)
+		{
 			animation.play(animName, true);
+			if(isSustainNote) updateHitbox(); // the hold's, which is drawn and cut off by it, not its end's
+		}
 	}
 
-	public static function getNoteSkinPostfix()
+	public static function getNoteSkinPostfix(?modSkin:String)
 	{
 		var skin:String = '';
+		if(modSkin != null && Paths.modHasImage(modSkin)) return skin;
 		if(ClientPrefs.data.noteSkin != ClientPrefs.defaultData.noteSkin)
 			skin = '-' + ClientPrefs.data.noteSkin.trim().toLowerCase().replace(' ', '_');
 		return skin;

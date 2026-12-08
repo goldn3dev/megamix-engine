@@ -181,8 +181,31 @@ class PlayState extends MusicBeatState
 	public var timeBarBG:FlxSprite;
 	public var camFollowPos:FlxObject;
 	public var camOverlay:FlxCamera;
-	public var camVideo:FlxCamera;
-	public var camFX:FlxCamera;
+	// Cameras Vs. Rewrite's engine has: videos behind the HUD, and backgrounds behind the characters. Only songs that use them have them
+	public var camVideo(get, null):FlxCamera;
+	function get_camVideo():FlxCamera
+	{
+		if(camVideo == null)
+		{
+			if(psychlua.SonicCompat.made(Paths.mods(Mods.currentModDirectory + '/'))) return camHUD;
+			camVideo = new FlxCamera(0, 0, camGame.width, camGame.height);
+			camVideo.bgColor = FlxColor.TRANSPARENT;
+			FlxG.cameras.insert(camVideo, FlxG.cameras.list.indexOf(camHUD), false);
+		}
+		return camVideo;
+	}
+	public var camFX(get, null):FlxCamera;
+	function get_camFX():FlxCamera
+	{
+		if(camFX == null)
+		{
+			if(psychlua.SonicCompat.made(Paths.mods(Mods.currentModDirectory + '/'))) return camOther;
+			camFX = new FlxCamera(0, 0, camGame.width, camGame.height);
+			FlxG.cameras.insert(camFX, FlxG.cameras.list.indexOf(camGame), false);
+			camGame.bgColor = FlxColor.TRANSPARENT;
+		}
+		return camFX;
+	}
 	public var whosTurn:String = 'dad';
 	public var displayName:String;
 	public var countdownDelay:Float = 0;
@@ -556,8 +579,7 @@ class PlayState extends MusicBeatState
 		if(isPixelStage) introSoundsSuffix = '-pixel';
 
 		modchartSprites = modchartTexts = variables;
-		camOverlay = camFX = camOther;
-		camVideo = camHUD;
+		camOverlay = camOther;
 		stage = this;
 		var window = FlxG.stage.window;
 		windowBefore = {x: window.x, y: window.y, width: window.width, height: window.height, title: window.title, borderless: window.borderless, opacity: window.opacity, fullscreen: FlxG.fullscreen, maximized: window.maximized, scaleMode: FlxG.scaleMode};
@@ -634,8 +656,10 @@ class PlayState extends MusicBeatState
 		
 		#if (LUA_ALLOWED || HSCRIPT_ALLOWED)
 		// STAGE SCRIPTS
-		#if LUA_ALLOWED startLuasNamed('stages/' + curStage + '.lua'); #end
-		#if HSCRIPT_ALLOWED startHScriptsNamed('stages/' + curStage + '.hx'); #end
+		var stageScript:String = 'stages/' + curStage;
+		if(SONG.variant != null && (Paths.fileExists('$stageScript-${SONG.variant}.lua', TEXT) || Paths.fileExists('$stageScript-${SONG.variant}.hx', TEXT))) stageScript += '-${SONG.variant}';
+		#if LUA_ALLOWED startLuasNamed(stageScript + '.lua'); #end
+		#if HSCRIPT_ALLOWED startHScriptsNamed(stageScript + '.hx'); #end
 
 		// CHARACTER SCRIPTS
 		if(gf != null) startCharacterScripts(gf.curCharacter);
@@ -763,7 +787,7 @@ class PlayState extends MusicBeatState
 
 		// SONG SPECIFIC SCRIPTS
 		#if (LUA_ALLOWED || HSCRIPT_ALLOWED)
-		for (folder in Mods.directoriesWithFile(Paths.getSharedPath(), 'data/$songName/'))
+		for (folder in Mods.directoriesWithFile(Paths.getSharedPath(), 'data/${SONG.variant == null ? songName : Paths.formatToSongPath(Song.files(SONG))}/'))
 			for (file in FileSystem.readDirectory(folder))
 			{
 				#if LUA_ALLOWED
@@ -1476,10 +1500,10 @@ class PlayState extends MusicBeatState
 		{
 			if (songData.needsVoices)
 			{
-				var playerVocals = Paths.voices(songData.song, (boyfriend.vocalsFile == null || boyfriend.vocalsFile.length < 1) ? 'Player' : boyfriend.vocalsFile);
-				vocals.loadEmbedded(playerVocals != null ? playerVocals : Paths.voices(songData.song));
+				var playerVocals = Paths.voices(Song.files(songData), (boyfriend.vocalsFile == null || boyfriend.vocalsFile.length < 1) ? 'Player' : boyfriend.vocalsFile);
+				vocals.loadEmbedded(playerVocals != null ? playerVocals : Paths.voices(Song.files(songData)));
 				
-				var oppVocals = Paths.voices(songData.song, (dad.vocalsFile == null || dad.vocalsFile.length < 1) ? 'Opponent' : dad.vocalsFile);
+				var oppVocals = Paths.voices(Song.files(songData), (dad.vocalsFile == null || dad.vocalsFile.length < 1) ? 'Opponent' : dad.vocalsFile);
 				if(oppVocals != null && oppVocals.length > 0) opponentVocals.loadEmbedded(oppVocals);
 			}
 		}
@@ -1501,7 +1525,7 @@ class PlayState extends MusicBeatState
 		inst = new FlxSound();
 		try
 		{
-			inst.loadEmbedded(Paths.inst(songData.song));
+			inst.loadEmbedded(Paths.inst(Song.files(songData)));
 		}
 		catch (e:Dynamic) {}
 		FlxG.sound.list.add(inst);
@@ -1511,7 +1535,7 @@ class PlayState extends MusicBeatState
 
 		try
 		{
-			var eventsChart:SwagSong = Song.getChart('events', songName);
+			var eventsChart:SwagSong = Song.getChart('events', SONG.variant == null ? songName : Song.files(SONG));
 			if(eventsChart != null)
 				for (event in eventsChart.events) //Event Notes
 					for (i in 0...event[1].length)
@@ -1864,6 +1888,9 @@ class PlayState extends MusicBeatState
 
 	override public function update(elapsed:Float)
 	{
+		// The middle of the game stays in the middle of the window, however wide a script makes that or wherever it moves the cameras
+		if(FlxG.scaleMode is NarrowScaleMode) FlxG.game.x = (FlxG.stage.window.width * FlxG.stage.window.scale - camGame.width * FlxG.scaleMode.scale.x) / 2 - camGame.x * FlxG.scaleMode.scale.x;
+
 		if(!inCutscene && !paused && !freezeCamera) {
 			FlxG.camera.followLerp = 0.04 * cameraSpeed * playbackRate;
 			var idleAnim:Bool = (boyfriend.getAnimationName().startsWith('idle') || boyfriend.getAnimationName().startsWith('danceLeft') || boyfriend.getAnimationName().startsWith('danceRight'));

@@ -72,6 +72,7 @@ class Main extends Sprite
 		super();
 
 		#if (cpp && windows)
+		backend.Native.allowSeeThrough();
 		backend.Native.fixScaling();
 		#end
 
@@ -82,7 +83,7 @@ class Main extends Sprite
 		Sys.setCwd(lime.system.System.applicationStorageDirectory);
 		#end
 		#if VIDEOS_ALLOWED
-		hxvlc.util.Handle.init(['--file-caching=60']); // it has --no-lua by itself
+		hxvlc.util.Handle.init(['--file-caching=60', '--avcodec-threads=1']); // more threads hold frames back for longer than that, and late ones are dropped: half of a 15 fps video's
 		#end
 
 		#if LUA_ALLOWED
@@ -214,6 +215,31 @@ class Main extends Sprite
 			if (FlxG.game != null)
 			resetSpriteCache(FlxG.game);
 		});
+
+		#if desktop
+		var window = Application.current.window;
+		// A song that resizes the window breaks if the player then changes it
+		lime.ui.Window.onResizing = function()
+		{
+			var psych:Bool = FlxG.state is PlayState;
+			if(backend.Native.sizeLocked || !(psych #if CODENAME_ALLOWED || FlxG.state is funkin.game.PlayState #end)) return;
+			if(window.fullscreen) window.fullscreen = false;
+			if(window.maximized) window.maximized = false;
+			if(psych) @:privateAccess PlayState.windowResized = true;
+			backend.Native.lockSize(true);
+		};
+		window.onKeyDown.add((key, modifier) -> if(backend.Native.sizeLocked && key == RETURN && modifier.altKey) window.onKeyDown.cancel(), false, 1000);
+
+		// And what songs did to the window is undone after them. This is once the last state is gone, so a new song's scripts come later
+		var title:String = window.title;
+		FlxG.signals.preStateCreate.add(function(_)
+		{
+			backend.Native.lockSize(false);
+			#if CODENAME_ALLOWED if(backend.CodenameRuntime.mod != null) return; #end // names the window itself until it's closed
+			window.title = title;
+			backend.Native.resetIcon();
+		});
+		#end
 	}
 
 	static function resetSpriteCache(sprite:Sprite):Void {

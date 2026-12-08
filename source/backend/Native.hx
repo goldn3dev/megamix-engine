@@ -36,7 +36,8 @@ BOOL CALLBACK findByPID(HWND handle, LPARAM lParam) {
 	DWORD curPID = 0;
 
 	GetWindowThreadProcessId(handle, &curPID);
-	if (targetPID != curPID || GetWindow(handle, GW_OWNER) != (HWND)0 || !IsWindowVisible(handle)) {
+	if (targetPID != curPID || GetWindow(handle, GW_OWNER) != (HWND)0 || !IsWindowVisible(handle)
+		|| (GetWindowLongPtrW(handle, GWL_STYLE) & WS_CAPTION) != WS_CAPTION) { // other things make windows too, but the game has the one with a title bar
 		return TRUE;
 	}
 
@@ -52,6 +53,18 @@ void getHandle() {
 		EnumWindows(findByPID, (LPARAM)&data);
 		curHandle = data.handle;
 	}
+}
+
+WNDPROC windowProc = 0;
+bool sizeLocked = false;
+LRESULT CALLBACK stayLayered(HWND handle, UINT message, WPARAM wParam, LPARAM lParam) {
+	LRESULT result = CallWindowProcW(windowProc, handle, message, wParam, lParam);
+	if (message == WM_STYLECHANGING && (int)wParam == GWL_EXSTYLE && !(((STYLESTRUCT*)lParam)->styleNew & WS_EX_LAYERED)) {
+		((STYLESTRUCT*)lParam)->styleNew |= WS_EX_LAYERED;
+		SetLayeredWindowAttributes(handle, 0, 255, LWA_ALPHA);
+	}
+	if (message == WM_STYLECHANGING && (int)wParam == GWL_STYLE && sizeLocked) ((STYLESTRUCT*)lParam)->styleNew &= ~WS_MAXIMIZEBOX;
+	return result;
 }
 ')
 #end
@@ -82,6 +95,70 @@ class Native
 		');
 		#end
 	}
+
+	/**
+		Newer NVIDIA drivers decide at the first frame whether a window can ever be see-through, long before a mod's script makes it so
+		(SetLayeredWindowAttributes). The window then has to stay a layered one, as without that it freezes once it's resized.
+	**/
+	public static function allowSeeThrough():Void
+	{
+		#if (cpp && windows)
+		untyped __cpp__('
+			getHandle();
+			if (curHandle != (HWND)0) {
+				SetWindowLongPtrW(curHandle, GWL_EXSTYLE, GetWindowLongPtrW(curHandle, GWL_EXSTYLE) | WS_EX_LAYERED);
+				SetLayeredWindowAttributes(curHandle, 0, 255, LWA_ALPHA);
+				windowProc = (WNDPROC)SetWindowLongPtrW(curHandle, GWLP_WNDPROC, (LONG_PTR)stayLayered);
+			}
+		');
+		#end
+	}
+
+	public static var sizeLocked(default, null):Bool = false;
+	/** Whether the player can't maximise the window, or make it fullscreen with Alt+Enter (Main). The game and scripts still can. **/
+	public static function lockSize(lock:Bool):Void
+	{
+		if (sizeLocked == lock) return;
+		sizeLocked = lock;
+
+		#if (cpp && windows)
+		untyped __cpp__('
+			::sizeLocked = {0};
+			getHandle();
+			if (curHandle != (HWND)0) {
+				LONG_PTR style = GetWindowLongPtrW(curHandle, GWL_STYLE);
+				if ({0}) style &= ~WS_MAXIMIZEBOX;
+				else if (style & WS_THICKFRAME) style |= WS_MAXIMIZEBOX;
+				SetWindowLongPtrW(curHandle, GWL_STYLE, style);
+			}
+		', lock);
+		#end
+	}
+
+	/** Back to the program's own icon, if a mod's script changed it **/
+	public static function resetIcon():Void
+	{
+		#if (cpp && windows)
+		untyped __cpp__('
+			getHandle();
+			if (curHandle != (HWND)0) {
+				SendMessageW(curHandle, WM_SETICON, ICON_BIG, 0);
+				SendMessageW(curHandle, WM_SETICON, ICON_SMALL, 0);
+			}
+		');
+		#end
+	}
+
+	#if SMOKE_TEST
+	public static function describeWindow():String
+	{
+		untyped __cpp__('getHandle()');
+		var maximize:Bool = untyped __cpp__('(GetWindowLongPtrW(curHandle, GWL_STYLE) & WS_MAXIMIZEBOX) != 0');
+		var icon:Bool = untyped __cpp__('SendMessageW(curHandle, WM_GETICON, ICON_BIG, 0) != 0');
+		var own:Bool = untyped __cpp__('GetClassLongPtrW(curHandle, GCLP_HICON) != 0');
+		return (maximize ? '' : ' no-maximize') + (icon ? ' mod-icon' : '') + (own ? '' : ' NO OWN ICON');
+	}
+	#end
 
 	private static var fixedScaling:Bool = false;
 	public static function fixScaling():Void

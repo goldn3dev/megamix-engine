@@ -30,6 +30,8 @@ typedef SwagSong =
 
 	@:optional var arrowSkin:String;
 	@:optional var splashSkin:String;
+
+	@:optional var variant:String; // another version of the song, such as "2022": see Song.files
 }
 
 typedef SwagSection =
@@ -139,6 +141,10 @@ class Song
 		StageData.loadDirectory(PlayState.SONG);
 		return PlayState.SONG;
 	}
+
+	// The folder with the song's audio and scripts: a variant has its own, but is the same song to scripts
+	public static function files(song:SwagSong):String
+		return song.variant == null ? song.song : '${song.song}-${song.variant}';
 
 	static var _lastPath:String;
 	public static function getChart(jsonInput:String, ?folder:String):SwagSong

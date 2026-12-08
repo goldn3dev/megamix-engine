@@ -79,3 +79,73 @@ index e041219..0795612 100644
  
  		makeGraphic(1, 1, FlxColor.TRANSPARENT);
  
+diff --git a/source/hxvlc/openfl/Video.hx b/source/hxvlc/openfl/Video.hx
+--- a/source/hxvlc/openfl/Video.hx
++++ b/source/hxvlc/openfl/Video.hx
+@@ -206,6 +206,10 @@
+ 	private var alFrameSize:Null<Int>;
+ 	#end
+ 
++	/** megamix: LibVLC ignores a pause while it's still opening the video, which then is paused once it plays. */
++	@:noCompletion
++	private var paused:Bool = false;
++
+ 	/**
+ 	 * Initializes a Video object.
+ 	 * 
+@@ -237,7 +241,13 @@
+ 		// crashes the whole thing, so by dispatching the events inside the main thread we bypass this issue, obviously this isnt the best solution
+ 		// but it is what it is
+ 		this.mediaPlayerEvents.onOpening = () -> MainLoop.runInMainThread(() -> onOpening.dispatch());
+-		this.mediaPlayerEvents.onPlaying = () -> MainLoop.runInMainThread(() -> onPlaying.dispatch());
++		this.mediaPlayerEvents.onPlaying = () -> MainLoop.runInMainThread(() ->
++		{
++			if (paused)
++				mediaPlayer.pause();
++
++			onPlaying.dispatch();
++		});
+ 		this.mediaPlayerEvents.onStopped = () -> MainLoop.runInMainThread(() -> onStopped.dispatch());
+ 		this.mediaPlayerEvents.onPaused = () -> MainLoop.runInMainThread(() -> onPaused.dispatch());
+ 		this.mediaPlayerEvents.onEndReached = () -> MainLoop.runInMainThread(() -> onEndReached.dispatch());
+@@ -448,30 +458,40 @@
+ 	 */
+ 	public function play():Bool
+ 	{
++		paused = false;
++
+ 		return mediaPlayer.play();
+ 	}
+ 
+ 	/** Stops playback. */
+ 	public function stop():Void
+ 	{
++		paused = false;
++
+ 		mediaPlayer.stop();
+ 	}
+ 
+ 	/** Pauses playback. */
+ 	public function pause():Void
+ 	{
++		paused = true;
++
+ 		mediaPlayer.pause();
+ 	}
+ 
+ 	/** Resumes playback. */
+ 	public function resume():Void
+ 	{
++		paused = false;
++
+ 		mediaPlayer.resume();
+ 	}
+ 
+ 	/** Toggles the pause state. */
+ 	public function togglePaused():Void
+ 	{
++		paused = false;
++
+ 		mediaPlayer.togglePaused();
+ 	}
+ 

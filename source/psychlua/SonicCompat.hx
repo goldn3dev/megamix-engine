@@ -617,4 +617,7 @@ class SonicVideo extends hxvlc.flixel.FlxVideoSprite
 	public function isPlaying():Bool return bitmap.isPlaying;
 	public function seekToSeconds(seconds:Float) bitmap.time = cast seconds * 1000;
 	public function setVideoPercent(percent:Float) bitmap.position = percent;
+
+	// a hidden one that's only being loaded: Too Fest's green screen shader would make it all black
+	override function draw() if(alpha > 0.001) super.draw();
 }

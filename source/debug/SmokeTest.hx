@@ -21,6 +21,8 @@ class SmokeTest
 	static final LAST:Null<Int> = Sys.getEnv('SMOKE_LAST') == null ? null : Std.parseInt(Sys.getEnv('SMOKE_LAST')); // the last song to play
 	static final SPEED:Float = Sys.getEnv('SMOKE_SPEED') == null ? 4 : Std.parseFloat(Sys.getEnv('SMOKE_SPEED'));
 
+	static final UNTIL:Float = Sys.getEnv('SMOKE_UNTIL') == null ? -1 : Std.parseFloat(Sys.getEnv('SMOKE_UNTIL')); // to watch: muted and at SPEED until this second, then as it is; pressing a note key takes over from the bot
+	static var taken:Bool = false;
 	static var out:String = Sys.getEnv('SMOKE_OUT');
 	static var queue:Array<SongMetadata> = null;
 	static var index:Int = 0;
@@ -131,15 +133,21 @@ class SmokeTest
 			write('$out/smoke.log', 'SETTINGS	' + haxe.Json.stringify(backend.SettingsImport.current()));
 			Sys.exit(0);
 		}
-		if(Sys.getEnv('SMOKE_UI') != null) // mods/<mod> or freeplay/<search>: that menu, ENTER, then F10
+		if(Sys.getEnv('SMOKE_UI') != null) // mods/<mod>, freeplay/<search> or story/<week number>: that menu, ENTER, then F10
 		{
 			while(codenameKeys.length > 0) @:privateAccess FlxG.keys.getKey(codenameKeys.pop()).release();
 			var ui:Array<String> = Sys.getEnv('SMOKE_UI').split('/');
-			if(elapsed > 1 && !running) { running = true; MusicBeatState.switchState(ui[0] == 'mods' ? new states.ModsMenuState(ui[1]) : new states.FreeplayState()); }
+			if(elapsed > 1 && !running) { running = true; MusicBeatState.switchState(ui[0] == 'mods' ? new states.ModsMenuState(ui[1]) : ui[0] == 'story' ? new states.StoryMenuState() : new states.FreeplayState()); }
 			else if(elapsed > 4 && shot == 0)
 			{
 				shot = ui[0] == 'freeplay' ? -1 : 1;
 				if(shot < 0) pressKey(TAB);
+				if(ui[0] == 'story') @:privateAccess // every week, then the one with that number
+				{
+					var story = (cast FlxG.state:states.StoryMenuState);
+					for (i in 0...story.loadedWeeks.length + Std.parseInt(ui[1])) { story.changeWeek(1); story.changeDifficulty(); }
+					write('$out/smoke.log', 'WEEKS	${[for (week in story.loadedWeeks) week.folder + ":" + week.fileName].join(", ")}');
+				}
 			}
 			else if(elapsed > 4.5 && shot == -1) // typed, as a player would
 			{
@@ -276,7 +284,10 @@ class SmokeTest
 		}
 		if(FlxG.state == game && game != null && game.boyfriend != null)
 		{
-			game.cpuControlled = true;
+			var arrived:Bool = UNTIL >= 0 && inSong > 0 && Conductor.songPosition >= UNTIL * 1000;
+			if(arrived && (game.controls.NOTE_LEFT_P || game.controls.NOTE_DOWN_P || game.controls.NOTE_UP_P || game.controls.NOTE_RIGHT_P)) taken = true;
+			if(UNTIL >= 0) FlxG.sound.muted = !arrived;
+			game.cpuControlled = !taken;
 			game.practiceMode = true;
 			if(game.psychDialogue != null && elapsed > 9)
 			{
@@ -304,8 +315,9 @@ class SmokeTest
 				lastPosition = Conductor.songPosition;
 				if(inSong == 0) note(runtime());
 				inSong += FlxG.elapsed;
-				FlxG.timeScale = SPEED; // unlike playbackRate, also speeds up what scripts do
-				FlxG.sound.music.pitch = game.vocals.pitch = game.opponentVocals.pitch = SPEED;
+				var speed:Float = arrived ? 1 : SPEED;
+				FlxG.timeScale = speed; // unlike playbackRate, also speeds up what scripts do
+				FlxG.sound.music.pitch = game.vocals.pitch = game.opponentVocals.pitch = speed;
 			}
 			if(game.endingSong && Sys.getEnv('SMOKE_ENDING') != null) // what plays after the song: screenshots 3, 8 and 15 seconds in
 			{
@@ -317,7 +329,7 @@ class SmokeTest
 				return;
 			}
 			var window = FlxG.stage.window;
-			var state:String = 'WINDOW ${window.width}x${window.height} "${window.title}"' + (window.x != windowX || window.y != windowY ? ' moved' : '') + (window.opacity < 1 ? ' see-through' : '');
+			var state:String = 'WINDOW ${window.width}x${window.height} "${window.title}"' + (window.x != windowX || window.y != windowY ? ' moved' : '') + (window.opacity < 1 ? ' see-through' : '') + backend.Native.describeWindow();
 			if(state != windowState) note(windowState = state);
 			if(EVERY > 0)
 			{
@@ -621,7 +633,7 @@ class SmokeTest
 		windowState = 'WINDOW 1280x720 "MegaMix Engine"';
 		if(index >= queue.length || (LAST != null && index > LAST))
 		{
-			write('$out/smoke.log', 'END');
+			write('$out/smoke.log', 'END "${FlxG.stage.window.title}" ${FlxG.stage.window.width}x${FlxG.stage.window.height}' + backend.Native.describeWindow());
 			Sys.exit(0);
 		}
 
@@ -634,6 +646,7 @@ class SmokeTest
 		try
 		{
 			FreeplayState.loadDifficulties(song);
+			if(Sys.getEnv('SMOKE_DIFF') != null) Difficulty.copyFrom([Sys.getEnv('SMOKE_DIFF')]);
 			PlayState.storyWeek = song.week;
 			PlayState.storyDifficulty = Difficulty.list.length - 1;
 			var path:String = Paths.formatToSongPath(song.songName);

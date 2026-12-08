@@ -535,6 +535,8 @@ class LuaUtils
 			case 'camgame' | 'game': return PlayState.instance.camGame;
 			case 'camhud' | 'hud': return PlayState.instance.camHUD;
 			case 'camother' | 'other': return PlayState.instance.camOther;
+			case 'camvideo' | 'video': return PlayState.instance.camVideo;
+			case 'camfx' | 'fx': return PlayState.instance.camFX;
 		}
 		var camera:FlxCamera = MusicBeatState.getVariables().get(cam);
 		if (camera == null || !Std.isOfType(camera, FlxCamera)) camera = PlayState.instance.camGame;
