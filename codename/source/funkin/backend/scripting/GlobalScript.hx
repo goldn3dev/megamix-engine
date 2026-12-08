@@ -68,12 +68,18 @@ class GlobalScript {
 			call("preStateCreate", [state]);
 		});
 		FlxG.signals.preStateSwitch.add(function() {
+			var next:Dynamic = @:privateAccess FlxG.game._requestedState;
 			call("preStateSwitch");
 
 			if (Flags.PATHS_CACHE_RESET_ON_SWITCH_STATE) Paths.assetsTree.resetAssetPathCache();
 
-			var next:Dynamic = @:privateAccess FlxG.game._requestedState;
-			if (!(next is FlxState) || next is backend.CodenameRuntime.CodenameSwitchState) return; // the latter leaves Codename, which a mod has no say in
+			// leaving Codename, which a mod has no say in even if it just asked for its own menu instead
+			if (next is FlxState) next = backend.CodenameRuntime.redirect(next);
+			if (next is backend.CodenameRuntime.CodenameSwitchState) {
+				@:privateAccess FlxG.game._requestedState = next;
+				return;
+			}
+			if (!(@:privateAccess FlxG.game._requestedState is FlxState)) return;
 
 			var stateName = Type.getClassName(Type.getClass(@:privateAccess FlxG.game._requestedState));
 			stateName = stateName.substring(stateName.lastIndexOf(".") + 1);
@@ -84,7 +90,6 @@ class GlobalScript {
 					else FlxG.game._requestedState = new funkin.backend.scripting.ModState(Flags.MOD_REDIRECT_STATES.get(stateName));
 				}
 			}
-			else @:privateAccess FlxG.game._requestedState = backend.CodenameRuntime.redirect(next);
 		});
 
 		FlxG.signals.preUpdate.add(function() {
