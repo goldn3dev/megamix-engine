@@ -58,8 +58,8 @@ class MegaUpdater
 			.onError(e -> done(null, 'download failed: $e'));
 	}
 
-	// The mod downloader's list: the "mods" pre-release of FNF Mega Pack holds every mod in parts, built with the fixes of release `game`
-	public static inline var MODS_URL:String = 'https://github.com/goldn3dev/fnf-mega-mix-psych/releases/download/mods';
+	// The mod downloader's list, and the mods that don't come from their makers: the "mods" pre-release
+	public static inline var MODS_URL:String = 'https://github.com/goldn3dev/megamix-engine/releases/download/mods';
 
 	public static function modUrl(file:String):String
 		return file.startsWith('https://') ? file : '$MODS_URL/$file';

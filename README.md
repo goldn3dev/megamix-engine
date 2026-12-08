@@ -1,6 +1,6 @@
 # MegaMix Engine
 
-Psych Engine 1.0.4 and [Codename Engine](https://github.com/CodenameCrew/CodenameEngine) 1.1 in one Friday Night Funkin' game. Psych is the main engine; mods made for Codename 1.0.1 and 1.1 play in Codename, as they are. It grew out of [FNF Mega Mix Psych](https://github.com/goldn3dev/fnf-mega-mix-psych).
+Psych Engine 1.0.4 and [Codename Engine](https://github.com/CodenameCrew/CodenameEngine) 1.1 in one Friday Night Funkin' game. Psych is the main engine; mods made for Codename 1.0.1 and 1.1 play in Codename, as they are.
 
 **For Windows only.** Get it from [Releases](../../releases): unzip it anywhere and run `MegaMixEngine.exe`. It tells you when there's an update, and installs it if you want.
 
