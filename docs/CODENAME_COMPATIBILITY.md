@@ -7,7 +7,21 @@ Mods made for Codename Engine 1.0.1 and 1.1, both on its 1.1 runtime (8f56593a, 
 - **Partial**: works except for what is noted.
 - **Unsupported**: doesn't work.
 
-Beyond the test mod and six songs of Codename's own repository, **one song of a downloaded mod has been compared with Codename Engine itself**: Steamunlocked of Bikini Horrors 3.5.0 (made for 1.1), played to its end by the bot in both. No crash, and at 49 times of the song the same objects, cameras, shaders, characters, videos and events, except for what is random or free-running there and differs between two runs of Codename itself too. Nobody has played it by hand yet. For seven downloaded mods, detection was checked, and what their 761 scripts import was compared with what is there, without running them.
+## Real mods
+
+The bot played the first 45 seconds or more of every song of seven downloaded Codename mods, unmodified and in a sandbox, next to the copies of them that were converted to Psych. All but two songs ran, and both of those are explained below. On every mod Codename looked as good as the converted copy or better, so the Codename version is the one to use; the converted copy stays installed, turned off, as a fallback. One song (Steamunlocked of Bikini Horrors) has also been compared with Codename Engine itself, to its end. Nobody has played them by hand yet.
+
+| Mod | What is better on Codename | What is still wrong |
+|---|---|---|
+| Bikini Horrors | health icons, cameras, videos that cover the song in the converted copy | Some songs end in the mod's own menus instead of Freeplay (F10 goes back): Flintstone, Rumbeling, Unheard, Mega Mortal Madness, Corre Corre. Cucarachabob goes straight back to Freeplay. No Phone Zone has a key to press, which the bot doesn't. `PlayScripts.hx:74` (`setFormat`) and Infinete ES mix (`rand`) log errors |
+| Gorefield | health icons, cameras, the colour of shaders | |
+| Dustin | whole backgrounds and dialogue that the converted copy lacks | songs with `{"events":null}` and the close-up of Bonetravaganza log errors |
+| DELTATUNE | its own screens | pausing and leaving opens the mod's TV menu (F10 goes back); `onFocusLostFramerate` is logged |
+| TENNATUNES | its own screens | `DR_UI_ES.hx:173` logs an error. One crash in an older build, never again |
+| MCM | stages and scripts | Surrogate logs an error (`shadowOffset`) |
+| Tricky erect mix | stages and scripts | `catbotEnabled` is logged |
+
+The errors that are logged are of the mods' own scripts; they don't stop the song.
 
 ## Mods and switching
 
@@ -17,7 +31,7 @@ Beyond the test mod and six songs of Codename's own repository, **one song of a 
 | Changing the engine by hand | Implemented | C in the Mods menu. The mods menu shows it, the key itself is untested |
 | Starting from the Mods menu and Freeplay | Verified | |
 | Going back: F10, the mod switch menu, the end of a song | Verified | also when the mod's `preStateSwitch` asks for a menu of its own instead |
-| A song straight from Freeplay | Partial | the mod's own first menus don't run before it, so what they set up isn't there. In Bikini Horrors that is its pause menu: Codename's is shown instead until the mod has been opened once from the Mods menu |
+| A song straight from Freeplay | Verified | the mod's global scripts start first, as when it is opened from the Mods menu; a menu they ask for is skipped |
 | Repeated switching | Verified | 16 launches in a row of mods for 1.0.1 and 1.1 in one run: 240 fps, memory levels off |
 | Psych after Codename | Verified | all 26 base songs, Lua, HScript, a shader, a converted Codename mod. Memory is that of a run without Codename |
 | Installing without changes | Verified | the installed files are identical |
@@ -32,7 +46,7 @@ Beyond the test mod and six songs of Codename's own repository, **one song of a 
 |---|---|---|
 | Codename charts, `meta.json`, `events.json` | Verified | |
 | Older FNF and Psych charts in a Codename mod | Implemented | |
-| Characters (XML, scripts), icons | Verified | Sparrow sheets; Animate atlases are only Implemented |
+| Characters (XML, scripts), icons | Verified | Sparrow sheets and Animate atlases |
 | Stages (XML, scripts, `high-memory`, `solid`) | Verified | |
 | Notes, holds, several strumlines, pixel notes | Verified | |
 | Keys, score, rating, misses | Verified | the bound keys, pressed by the bot |
@@ -73,7 +87,7 @@ Beyond the test mod and six songs of Codename's own repository, **one song of a 
 | Feature | State | Notes |
 |---|---|---|
 | Title, main, story and freeplay menus, mod switcher | Verified | |
-| `postGameStart` of global scripts | Verified | when the mod is opened from the Mods menu; not for a song from Freeplay, as mods open their menus in it |
+| `postGameStart` of global scripts | Verified | from the Mods menu and from Freeplay |
 | Options, credits | Implemented | the credits need GitHub's API, which is left out |
 | Settings from Psych | Verified | downscroll and keys, by playing. Codename's options aren't copied back |
 | Editors, console | Implemented | off, until "developer mode" is turned on in the options of the mod's menu, and off again the next time |

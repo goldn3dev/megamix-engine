@@ -428,7 +428,7 @@ class Character extends FunkinSprite implements IBeatReceiver implements IOffset
 		else XMLUtil.appendSpriteSheetsFromXML(this, xml, 'characters/');
 		
 		if (xml.x.exists("centercam")) centeredCamera = (xml.x.get("centercam") == "true");
-		else if (Flags.USE_LEGACY_CENTER_CAM) centeredCamera = true;
+		else if (Flags.USE_LEGACY_CENTER_CAM) centeredCamera = !isAnimate || Flags.MOD_API_VERSION >= 2; // in 1.0.1 an animate atlas had no size, so its midpoint was its position
 		else centeredCamera = !isAnimate;
 		
 		for(node in xml.elements) {
