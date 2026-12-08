@@ -390,9 +390,19 @@ class SmokeTest
 		}
 		else if(FlxG.state == game && game != null && (game.startTimer != null || !game.startingSong))
 		{
-			for (line in game.strumLines) line.cpu = Sys.getEnv('SMOKE_KEYS') == null || line.data.type != PLAYER;
-			if(Sys.getEnv('SMOKE_KEYS') != null) pressNotes(game);
-			else game.health = game.maxHealth / 2; // nobody is there to dodge
+			CodenameProbe.play(game);
+			if(Sys.getEnv('SMOKE_KEYS') == null && Sys.getEnv('SMOKE_PROBE') == null) game.health = game.maxHealth / 2; // nobody is there to dodge
+			if(Sys.getEnv('SMOKE_PROBE') != null)
+			{
+				CodenameProbe.frame(game);
+				if(shot < SHOTS.length && funkin.backend.system.Conductor.songPosition / 1000 >= SHOTS[shot])
+				{
+					CodenameProbe.save(game, '$out/' + StringTools.lpad('$shot', '0', 2));
+					write('$out/smoke.log', 'CODENAME SHOT	$shot	' + CodenameProbe.status(game));
+					shot++;
+				}
+			}
+			else
 			if(shot < SHOTS.length && funkin.backend.system.Conductor.songPosition / 1000 >= SHOTS[shot])
 			{
 				save('codename_${codenameStep}_${item.join("_")}_$shot');
@@ -438,26 +448,6 @@ class SmokeTest
 	{
 		@:privateAccess FlxG.keys.getKey(key).press();
 		codenameKeys.push(key);
-	}
-
-	// SMOKE_KEYS: plays the notes with the keys that are bound to them, as a player would
-	static function pressNotes(game:funkin.game.PlayState)
-	{
-		var position:Float = funkin.backend.system.Conductor.songPosition;
-		var binds = [funkin.options.Options.P1_NOTE_LEFT, funkin.options.Options.P1_NOTE_DOWN, funkin.options.Options.P1_NOTE_UP, funkin.options.Options.P1_NOTE_RIGHT];
-		for (line in game.strumLines)
-		{
-			if(line.cpu) continue;
-			var hold:Array<Bool> = [false, false, false, false];
-			for (note in line.notes.members)
-				if(note != null && note.alive && !note.avoid && note.strumTime <= position && position < note.strumTime + Math.max(note.sustainLength, 50)) hold[note.noteData] = true;
-			for (i => bind in binds) @:privateAccess
-			{
-				var key = FlxG.keys.getKey(bind[0]);
-				if(hold[i] && !key.pressed) key.press();
-				else if(!hold[i] && key.pressed) key.release();
-			}
-		}
 	}
 	#end
 

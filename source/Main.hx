@@ -165,6 +165,7 @@ class Main extends Sprite
 		addChild(flxGame);
 		#if MODS_ALLOWED states.ModInstallState.listen(); #end
 		#if SMOKE_TEST debug.SmokeTest.start(); #end
+		#if RUNTIME_LOG debug.RuntimeLog.start(); #end
 
 		#if !mobile
 		fpsVar = new FPSCounter(10, 3, 0xFFFFFF);

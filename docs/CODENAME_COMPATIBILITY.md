@@ -7,7 +7,7 @@ Mods made for Codename Engine 1.0.1 and 1.1, both on its 1.1 runtime (8f56593a, 
 - **Partial**: works except for what is noted.
 - **Unsupported**: doesn't work.
 
-**No downloaded Codename mod has been played with it yet**, only the test mod and six songs of Codename's own repository. For seven downloaded ones, detection was checked, and what their 761 scripts import was compared with what is there, without running them. And it has not been compared side by side with Codename Engine itself.
+Beyond the test mod and six songs of Codename's own repository, **one song of a downloaded mod has been compared with Codename Engine itself**: Steamunlocked of Bikini Horrors 3.5.0 (made for 1.1), played to its end by the bot in both. No crash, and at 49 times of the song the same objects, cameras, shaders, characters, videos and events, except for what is random or free-running there and differs between two runs of Codename itself too. Nobody has played it by hand yet. For seven downloaded mods, detection was checked, and what their 761 scripts import was compared with what is there, without running them.
 
 ## Mods and switching
 
@@ -16,7 +16,8 @@ Mods made for Codename Engine 1.0.1 and 1.1, both on its 1.1 runtime (8f56593a, 
 | Detection | Verified | 7 downloaded Codename mods and the 54 mods of the main game, all right |
 | Changing the engine by hand | Implemented | C in the Mods menu. The mods menu shows it, the key itself is untested |
 | Starting from the Mods menu and Freeplay | Verified | |
-| Going back: F10, the mod switch menu, the end of a song | Verified | |
+| Going back: F10, the mod switch menu, the end of a song | Verified | also when the mod's `preStateSwitch` asks for a menu of its own instead |
+| A song straight from Freeplay | Partial | the mod's own first menus don't run before it, so what they set up isn't there. In Bikini Horrors that is its pause menu: Codename's is shown instead until the mod has been opened once from the Mods menu |
 | Repeated switching | Verified | 16 launches in a row of mods for 1.0.1 and 1.1 in one run: 240 fps, memory levels off |
 | Psych after Codename | Verified | all 26 base songs, Lua, HScript, a shader, a converted Codename mod. Memory is that of a run without Codename |
 | Installing without changes | Verified | the installed files are identical |
@@ -72,6 +73,7 @@ Mods made for Codename Engine 1.0.1 and 1.1, both on its 1.1 runtime (8f56593a, 
 | Feature | State | Notes |
 |---|---|---|
 | Title, main, story and freeplay menus, mod switcher | Verified | |
+| `postGameStart` of global scripts | Verified | when the mod is opened from the Mods menu; not for a song from Freeplay, as mods open their menus in it |
 | Options, credits | Implemented | the credits need GitHub's API, which is left out |
 | Settings from Psych | Verified | downscroll and keys, by playing. Codename's options aren't copied back |
 | Editors, console | Implemented | off, until "developer mode" is turned on in the options of the mod's menu, and off again the next time |

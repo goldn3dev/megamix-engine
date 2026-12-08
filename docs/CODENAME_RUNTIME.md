@@ -114,7 +114,10 @@ The smoke bot (`source/debug/SmokeTest.hx`, builds with `-DSMOKE_TEST`) plays Co
 | `SMOKE_KEYS=1` | plays the notes with the bound keys instead of the bot |
 | `SMOKE_WALK=DOWN,ENTER,...` | keys to press in the menus, one after every shot |
 | `SMOKE_END=1`, `SMOKE_END=song` | pauses and dies after the last shot; or plays the song to its end |
+| `SMOKE_PROBE=1` | what is on screen at each shot also in numbers, which can be compared with another engine's; the player doesn't die |
 | `SMOKE_UI=mods/<mod>`, `SMOKE_UI=freeplay/<search>` | starts it from that menu with ENTER, and leaves with F10 |
+
+A build with `-DRUNTIME_LOG` instead is for playing by hand: everything goes to `logs/<when>/log.txt`, with the events, misses and slow frames of Codename's songs, and F8 saves a picture and the numbers of what is on screen.
 
 `codename/testmod` is a Codename 1.0.1 mod made for this, and with `codename/testmod11` copied over it, a 1.1 one. Copy it to `mods`; its scripts write `PASS` or `FAIL` to the output for each thing that they try.
 `--detect <mods folder> <output file>` tells which engine each mod is for.
