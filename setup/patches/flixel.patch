@@ -304,3 +304,16 @@ index 5bd0a102..fb3673ec 100644
  		_buffer = null;
  	}
  
+diff --git a/flixel/util/FlxSignal.hx b/flixel/util/FlxSignal.hx
+index 66ec7863..c81da2eb 100644
+--- a/flixel/util/FlxSignal.hx
++++ b/flixel/util/FlxSignal.hx
+@@ -292,7 +292,7 @@ class Macro
+ 		return macro
+ 		{
+ 			processingListeners = true;
+-			for (handler in handlers)
++			if (handlers != null) for (handler in handlers) // megapack: an animation's callback can have destroyed its sprite
+ 			{
+ 				handler.listener($a{exprs});
+ 

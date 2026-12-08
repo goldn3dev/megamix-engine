@@ -9,8 +9,8 @@ import states.FreeplayState;
 
 /**
  * Developer tool, only in builds made with -DSMOKE_TEST:
- *   FNFMegaPack.exe --install <folder>...   installs mods without opening the game
- *   FNFMegaPack.exe --smoke [first] [mod]   plays a few seconds of every song and writes smoke.log and smoke/*.png
+ *   MegaMixEngine.exe --install <folder>...   installs mods without opening the game
+ *   MegaMixEngine.exe --smoke [first] [mod]   plays a few seconds of every song and writes smoke.log and smoke/*.png
 **/
 @:access(states.PlayState)
 @:access(substates.PauseSubState)
@@ -53,6 +53,11 @@ class SmokeTest
 		if(args[0] == '--convert') // a Codename mod to a Psych one, as the installer did before the Codename runtime
 		{
 			backend.ModConverter.codename(args[1], args[2], line -> write('install.log', line));
+			Sys.exit(0);
+		}
+		if(args[0] == '--uninstall') // a mod, as the mod downloader does
+		{
+			write('uninstall.log', '${args[1]}	${backend.MegaUpdater.uninstallMod(args[1])}');
 			Sys.exit(0);
 		}
 		if(args[0] == '--detect') // which engine the mods in a folder are for
@@ -124,8 +129,8 @@ class SmokeTest
 				if(ui[0] == 'freeplay') @:privateAccess { var f = (cast FlxG.state:states.FreeplayState); f.search.text = ui[1]; f.refreshList(true); }
 			}
 			else if(elapsed > 6 && shot == 1) { shot = 2; save('ui_menu'); pressKey(ENTER); }
-			else if(elapsed > 18 && shot == 2) { shot = 3; save('ui_playing'); write('$out/smoke.log', 'PLAYING	${backend.CodenameRuntime.mod}	${Type.getClassName(Type.getClass(FlxG.state))}'); pressKey(F10); }
-			else if(elapsed > 22) { save('ui_back'); write('$out/smoke.log', 'BACK	${backend.CodenameRuntime.mod}	${Type.getClassName(Type.getClass(FlxG.state))}'); Sys.exit(0); }
+			else if(elapsed > 18 && shot == 2) { shot = 3; save('ui_playing'); write('$out/smoke.log', 'PLAYING	${runtime()}'); pressKey(F10); }
+			else if(elapsed > 22) { save('ui_back'); write('$out/smoke.log', 'BACK	${runtime()}'); Sys.exit(0); }
 			return;
 		}
 		#end
@@ -141,11 +146,38 @@ class SmokeTest
 		{
 			if(elapsed > 1 && !running) { running = true; MusicBeatState.switchState(new states.ModDownloaderState(Sys.getEnv('SMOKE_DOWNLOADER') == 'first')); }
 			if(elapsed > 5 && Sys.getEnv('SMOKE_DOWNLOADER') == 'end') @:privateAccess { var d = (cast FlxG.state:states.ModDownloaderState); d.scrollTarget = d.maxScroll(); if(shot == 0) { shot = 1; for (card in d.cards.slice(-2)) d.request(card); } if(elapsed > 15 && d.busy) { if(shot == 1) { shot = 2; save('downloading'); } return; } }
+			if(Sys.getEnv('SMOKE_DOWNLOADER') == 'uninstall') @:privateAccess // asks to uninstall the first installed mod, twice at once and then again
+			{
+				var d = (cast FlxG.state:states.ModDownloaderState);
+				if(elapsed > 10 && shot == 0) { shot = 1; for (i => card in d.cards) if(card.installed()) { d.select(i); d.reveal(); d.uninstall(card); d.uninstall(card); break; } }
+				else if(elapsed > 12 && shot == 1) { shot = 2; save('uninstall'); write('$out/smoke.log', 'ASKED	${d.confirming == null ? null : d.confirming.mod.folder}'); if(d.confirming != null) d.uninstall(d.confirming); }
+			}
 			if(elapsed > 15) { save('downloader'); Sys.exit(0); }
 			return;
 		}
 		#if CODENAME_ALLOWED
 		if(codename != null && codename.length > 0) return updateCodename();
+		if(before != null) // after the last one
+		{
+			if(elapsed < 2 || backend.CodenameRuntime.mod != null) return;
+			checkRestored();
+			before = null;
+		}
+		if(Sys.getEnv('SMOKE_ROUTES') != null) // which engine Freeplay would play every song with
+		{
+			if(elapsed > 1 && !running) { running = true; MusicBeatState.switchState(new FreeplayState()); }
+			else if(elapsed > 8)
+			{
+				@:privateAccess for (song in (cast FlxG.state:FreeplayState).allSongs)
+				{
+					var plays:String = song.codename == null ? 'psych' : 'codename';
+					var meant:String = song.folder == null || song.folder.length < 1 ? 'psych' : backend.ModRuntime.of(Mods.root(song.folder));
+					write('$out/smoke.log', 'ROUTE	$plays	${song.folder}	${song.songName}' + (plays == meant ? '' : '	WRONG RUNTIME: the mod is for $meant'));
+				}
+				Sys.exit(0);
+			}
+			return;
+		}
 		#end
 		if(queue == null)
 		{
@@ -234,6 +266,7 @@ class SmokeTest
 			{
 				if(inSong > 0) jump = Math.max(jump, Conductor.songPosition - lastPosition);
 				lastPosition = Conductor.songPosition;
+				if(inSong == 0) note(runtime());
 				inSong += FlxG.elapsed;
 				FlxG.timeScale = SPEED; // unlike playbackRate, also speeds up what scripts do
 				FlxG.sound.music.pitch = game.vocals.pitch = game.opponentVocals.pitch = SPEED;
@@ -326,6 +359,8 @@ class SmokeTest
 		{
 			// at rest in one of Psych's states
 			if(elapsed < 2 || backend.CodenameRuntime.mod != null) return;
+			if(before == null) before = snapshot();
+			else checkRestored();
 			running = true;
 			elapsed = shot = 0;
 			write('$out/smoke.log', 'CODENAME START	${codename[0]}	${backend.ModRuntime.detect(Paths.mods(item[0]))}');
@@ -353,14 +388,15 @@ class SmokeTest
 				game.gameOver();
 			}
 		}
-		else if(FlxG.state == game && game != null && game.startTimer != null)
+		else if(FlxG.state == game && game != null && (game.startTimer != null || !game.startingSong))
 		{
 			for (line in game.strumLines) line.cpu = Sys.getEnv('SMOKE_KEYS') == null || line.data.type != PLAYER;
 			if(Sys.getEnv('SMOKE_KEYS') != null) pressNotes(game);
+			else game.health = game.maxHealth / 2; // nobody is there to dodge
 			if(shot < SHOTS.length && funkin.backend.system.Conductor.songPosition / 1000 >= SHOTS[shot])
 			{
 				save('codename_${codenameStep}_${item.join("_")}_$shot');
-				write('$out/smoke.log', 'CODENAME SCORE	${game.songScore} misses ${game.misses} accuracy ${game.accuracy} health ${game.health}');
+				write('$out/smoke.log', 'CODENAME SCORE	${game.songScore} misses ${game.misses} accuracy ${game.accuracy} health ${game.health}	${runtime()}');
 				if(++shot >= SHOTS.length)
 				{
 					if(Sys.getEnv('SMOKE_END') == null) result = 'OK';
@@ -376,7 +412,7 @@ class SmokeTest
 		else if(item[1] == null && elapsed > SHOTS[shot])
 		{
 			save('codename_${codenameStep}_${item.join("_")}_$shot');
-			write('$out/smoke.log', 'CODENAME STATE	${Type.getClassName(Type.getClass(FlxG.state))}');
+			write('$out/smoke.log', 'CODENAME STATE	${runtime()}');
 			var walk:String = Sys.getEnv('SMOKE_WALK'); // the key to press after each shot, such as DOWN,ENTER; ENTER to go on through the menus
 			pressKey(walk == null || walk.split(',')[shot] == null ? ENTER : flixel.input.keyboard.FlxKey.fromString(walk.split(',')[shot]));
 			if(++shot >= SHOTS.length) result = 'OK';
@@ -384,7 +420,7 @@ class SmokeTest
 		if(result == null && elapsed > SHOTS[SHOTS.length - 1] + 60) result = 'STUCK in ${Type.getClassName(Type.getClass(FlxG.state))}';
 		if(result == null) return;
 
-		write('$out/smoke.log', 'CODENAME $result	${codename[0]}	fps ${Main.fpsVar.currentFPS}' + (game == null || backend.CodenameRuntime.mod == null ? '' : '	${game.curStage} ${[for (line in game.strumLines) [for (char in line.characters) char.curCharacter]]} score ${game.songScore} misses ${game.misses} scripts ${game.scripts.scripts.length}'));
+		write('$out/smoke.log', 'CODENAME $result	${codename[0]}	${runtime()}	fps ${Main.fpsVar.currentFPS}' + (game == null || backend.CodenameRuntime.mod == null ? '' : '	${game.curStage} ${[for (line in game.strumLines) [for (char in line.characters) char.curCharacter]]} score ${game.songScore} misses ${game.misses} scripts ${game.scripts.scripts.length}'));
 		codename.shift();
 		codenameStep++;
 		running = false;
@@ -425,6 +461,88 @@ class SmokeTest
 	}
 	#end
 
+	// the engine that is running right now, by what is really there
+	static function runtime():String
+	{
+		var state:String = Type.getClassName(Type.getClass(FlxG.state));
+		#if CODENAME_ALLOWED
+		var mod:String = backend.CodenameRuntime.mod;
+		if(FlxG.codename != (mod != null) || state.startsWith(mod == null ? 'funkin.' : 'states.')) return 'WRONG RUNTIME: $state, codename=${FlxG.codename}, mod=$mod';
+		if(mod != null) return 'RUNTIME codename ($state, API ${funkin.backend.system.Flags.MOD_API_VERSION})';
+		#end
+		return 'RUNTIME psych ($state)';
+	}
+
+	// for a song that didn't get as far as having it noted
+	static function noteRuntime()
+	{
+		if(!Lambda.exists(notes, text -> text.indexOf('RUNTIME') >= 0)) notes.push(runtime());
+		var folder:String = Mods.root(queue[index].folder);
+		if(folder != null && folder.length > 0 && backend.ModRuntime.of(folder) != PSYCH) note('WRONG RUNTIME: $folder is for ${backend.ModRuntime.of(folder)}');
+	}
+
+	#if CODENAME_ALLOWED
+	// everything Codename may change about the game, to see that it's all back after
+	static var before:Map<String, String> = null;
+
+	static function snapshot():Map<String, String>
+	{
+		var all:Map<String, String> = [];
+		function add(name:String, object:Dynamic, fields:String)
+			for (field in fields.split(' ')) all.set('$name.$field', Std.string(Reflect.getProperty(object, field)));
+		function same(name:String, object:Dynamic) // whether it is the one that it was at first
+		{
+			if(!firsts.exists(name)) firsts.set(name, object);
+			all.set(name, '' + (firsts.get(name) == object || Reflect.compareMethods(firsts.get(name), object)));
+		}
+
+		var window = FlxG.stage.window;
+		add('FlxG', FlxG, 'codename width height initialWidth initialHeight updateFramerate drawFramerate fixedTimestep timeScale animationTimeScale');
+		add('FlxG.sound', FlxG.sound, 'volume soundTrayEnabled keysAllowed volumeUpKeys volumeDownKeys muteKeys');
+		add('FlxG.mouse', FlxG.mouse, 'useSystemCursor');
+		add('FlxG.keys', FlxG.keys, 'preventDefaultKeys enabled');
+		add('FlxG.game', FlxG.game, 'focusLostFramerate numChildren');
+		add('FlxG.stage', FlxG.stage, 'quality color numChildren');
+		add('window', window, 'title x y width height resizable borderless fullscreen maximized opacity framePacerMode');
+		add('FlxObject', flixel.FlxObject, 'defaultPixelPerfectPosition');
+		add('FlxSprite', flixel.FlxSprite, 'defaultAntialiasing');
+		add('FlxCamera', flixel.FlxCamera, 'defaultZoom');
+		add('FlxSound', flixel.sound.FlxSound, 'defaultTimeScaledPitch');
+		add('FlxSoundData', flixel.sound.FlxSoundData, 'allowStreaming');
+		add('FlxTrail', flixel.addons.effects.FlxTrail, 'defaultDelayBackwardCompatibility');
+		add('FlxAssets', flixel.system.FlxAssets, 'FONT_DEFAULT');
+		add('FlxG.save', FlxG.save, 'name path');
+		add('fpsVar', Main.fpsVar, 'visible');
+		for (signal in ['preStateSwitch', 'postStateSwitch', 'preStateCreate', 'gameResized', 'preUpdate', 'postUpdate', 'preDraw', 'postDraw', 'focusGained', 'focusLost'])
+			all.set('signals.$signal', '' + (Reflect.field(Reflect.getProperty(FlxG.signals, signal), 'handlers'):Array<Dynamic>).length);
+		for (event in ['onClose', 'onFocusIn', 'onFocusOut', 'onResize', 'onKeyDown', 'onKeyUp', 'onMouseMove', 'onTextInput', 'onDropFile'])
+			all.set('window.$event', '' + (Reflect.field(Reflect.getProperty(window, event), '__listeners'):Array<Dynamic>).length);
+		all.set('signals.onVolumeChange', '' + (Reflect.field(FlxG.sound.onVolumeChange, 'handlers'):Array<Dynamic>).length);
+		all.set('plugins', '' + FlxG.plugins.list.length);
+		all.set('inputs', '' + FlxG.inputs.list.length);
+		all.set('filters', '' + (FlxG.game.filters == null ? 0 : FlxG.game.filters.length));
+		all.set('folder', Sys.getCwd());
+		all.set('settings', haxe.Serializer.run(ClientPrefs.data));
+		all.set('keys', haxe.Serializer.run(ClientPrefs.keyBinds));
+		same('scaleMode', FlxG.scaleMode);
+		same('assets', lime.utils.Assets.getLibrary('default'));
+		same('assets cache', openfl.Assets.cache);
+		same('sound curve', FlxG.sound.applySoundCurve);
+		same('trace', haxe.Log.trace);
+		same('transition in', flixel.addons.transition.FlxTransitionableState.defaultTransIn);
+		return all;
+	}
+
+	static var firsts:Map<String, Dynamic> = [];
+
+	static function checkRestored()
+	{
+		var now:Map<String, String> = snapshot();
+		var changed:Array<String> = [for (name => value in before) if(now.get(name) != value) '$name: $value -> ${now.get(name)}'];
+		write('$out/smoke.log', changed.length < 1 ? 'RESTORED	${runtime()}	${Lambda.count(before)} settings are as before' : 'NOT RESTORED	${runtime()}	${changed.join(', ')}');
+	}
+	#end
+
 	static function clock(ms:Float):String
 	{
 		var s:Int = Math.floor(ms / 1000);
@@ -451,6 +569,7 @@ class SmokeTest
 			notes.push('ratings ${[for (rating in PlayState.instance.ratingsData) rating.hits]} jump ${Math.round(jump)} ms ${Main.fpsVar.currentFPS} fps ${Math.round(cpp.vm.Gc.memInfo64(cpp.vm.Gc.MEM_INFO_USAGE) / 1048576)} MB');
 			jump = 0;
 		}
+		noteRuntime();
 		// a song that "ends" before its first shot was usually switched away by the previous song's leftover menu switch: play it once more
 		var retry:Bool = result == 'OK' && EVERY > 0 && shot == 0 && !retried;
 		write('$out/smoke.log', '$index\t${retry ? 'RETRY' : result}\t${queue[index].folder}\t${queue[index].songName}\t${notes.join(" ~ ")}');
@@ -473,7 +592,7 @@ class SmokeTest
 		ending = null;
 		windowX = FlxG.stage.window.x;
 		windowY = FlxG.stage.window.y;
-		windowState = 'WINDOW 1280x720 "FNF Mega Pack"';
+		windowState = 'WINDOW 1280x720 "MegaMix Engine"';
 		if(index >= queue.length || (LAST != null && index > LAST))
 		{
 			write('$out/smoke.log', 'END');
@@ -521,6 +640,7 @@ class SmokeTest
 			if(Sys.args()[0] == '--smoke') Sys.exit(1);
 			return;
 		}
+		noteRuntime();
 		note(error);
 		write('$out/smoke.log', '$index\tCRASH\t${queue[index].folder}\t${queue[index].songName}\t${notes.join(" ~ ")}');
 		Sys.exit(1);

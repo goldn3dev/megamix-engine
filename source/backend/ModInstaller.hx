@@ -65,6 +65,15 @@ class ModInstaller
 	static function installMod(mod:FoundMod, log:String->Void):Bool
 	{
 		var target:String = Paths.mods(mod.name);
+		// only if the game will then also play it with Codename, not one that looks like Psych's too
+		var native:Bool = #if CODENAME_ALLOWED mod.kind == CODENAME && ModRuntime.detect(mod.dir).runtime == CODENAME #else false #end;
+		var converted:String = null;
+		if(native && isDir('$target/codename')) // beside the one that was converted to Psych before
+		{
+			converted = mod.name;
+			mod.name += ' (Codename)';
+			target = Paths.mods(mod.name);
+		}
 		if(FileSystem.exists(target))
 		{
 			log('${mod.name}: already installed');
@@ -84,19 +93,22 @@ class ModInstaller
 					for (game in [Path.directory(mod.dir), Path.directory(Path.directory(mod.dir))])
 						if(isDir('$game/mods') && isDir('$game/assets')) addGameExtras('$game/assets', BUILDING);
 				case PSYCH_GAME: addGameAssets(mod.dir, BUILDING);
-				case CODENAME: #if CODENAME_ALLOWED addItem(mod.dir, BUILDING) #else ModConverter.codename(mod.dir, BUILDING, log) #end;
+				case CODENAME: if(native) addItem(mod.dir, BUILDING); else ModConverter.codename(mod.dir, BUILDING, log);
 				case VSLICE: ModConverter.vslice(mod.dir, BUILDING, log);
 				case LEATHER: ModConverter.leather(mod.dir, BUILDING, log);
 			}
 
-			#if CODENAME_ALLOWED
-			if(mod.kind == CODENAME) // played as it is, so nothing of Psych's is added to it
+			if(native) // played as it is, so nothing of Psych's is added to it
 			{
 				FileSystem.rename(BUILDING, target);
 				log('${mod.name}: installed. Its songs are in Freeplay, and its own menus start from the Mods menu.');
+				if(converted != null)
+				{
+					if(FileSystem.exists('modsList.txt')) File.saveContent('modsList.txt', [for (line in CoolUtil.coolTextFile('modsList.txt')) line == '$converted|1' ? '$converted|0' : line].join(String.fromCharCode(10)));
+					log('$converted: the one that was converted to Psych Engine is turned off now. The Mods menu can turn it on again.');
+				}
 				return true;
 			}
-			#end
 
 			if(!FileSystem.exists('$BUILDING/pack.json'))
 				File.saveContent('$BUILDING/pack.json', Json.stringify({name: mod.name, description: 'Installed from a ${kindName(mod.kind)}.', color: [146, 113, 253]}, '\t'));
@@ -201,6 +213,7 @@ class ModInstaller
 		var songs:Array<String> = subfolders('$dir/songs');
 		for (song in songs)
 			if(isDir('$dir/songs/$song/charts')) return CODENAME;
+		#if CODENAME_ALLOWED if(ModRuntime.detect(dir).runtime == CODENAME) return CODENAME; #end // only menus, say
 
 		if(songs.length > 0 && isDir('$dir/data')) return PSYCH;
 		if(Lambda.exists(list('$dir/weeks'), file -> file.endsWith('.json'))) return PSYCH;

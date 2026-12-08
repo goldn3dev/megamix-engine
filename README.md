@@ -12,6 +12,14 @@ On first launch it asks which mods you want and downloads only those. Get more a
 
 Mods you add yourself (drag a mod folder onto the game window) have a high chance of not working unless they are Psych Engine ports. Ports made for old Psych versions (0.4 to 0.7) get a compatibility layer for the things those versions did differently.
 
+## MegaMix Engine
+
+MegaMix Engine is this game with [Codename Engine](https://github.com/CodenameCrew/CodenameEngine) 1.1 built in next to Psych Engine, so mods made for Codename 1.0.1 and 1.1 play as they are (on Windows). It is not released yet: the downloads above are the version without it.
+
+Drag a Codename mod, or the whole game it came with, onto the window to install it. Start it from the Mods menu, or play its songs from Freeplay; **F10** comes back. It keeps its own saves, apart from FNF Mega Pack's. See [how it works](docs/CODENAME_RUNTIME.md) and [what works](docs/CODENAME_COMPATIBILITY.md).
+
+Codename Engine is by the [Codename Crew](https://github.com/CodenameCrew/CodenameEngine/graphs/contributors), under the [Apache 2.0 licence](codename/LICENSE-CodenameEngine).
+
 ## Mod credits
 
 None of these mods are ours. All songs, art, charts and code belong to the people below; the pack only makes them run together. Each mod's own credits menu has its full team. **If you made one of these mods and want it out of the pack, open an issue and it will be removed.**

@@ -167,7 +167,7 @@ ${e.details()}', 'Codename Engine mod');
 		var save:FlxSave = FlxG.save;
 		save.flush();
 		FlxG.save = new FlxSave();
-		FlxG.save.bind('mods', 'ShadowMario/FNFMegaPack-Codename');
+		FlxG.save.bind('mods', 'ShadowMario/MegaMixEngine-Codename');
 		undo.push(() ->
 		{
 			FlxG.save.flush();
@@ -178,7 +178,8 @@ ${e.details()}', 'Codename Engine mod');
 		var signals:Array<Dynamic> = [FlxG.signals.preStateSwitch, FlxG.signals.postStateSwitch, FlxG.signals.preStateCreate, FlxG.signals.gameResized,
 			FlxG.signals.preUpdate, FlxG.signals.postUpdate, FlxG.signals.preDraw, FlxG.signals.postDraw, FlxG.signals.focusGained, FlxG.signals.focusLost,
 			FlxG.signals.preGameReset, FlxG.signals.postGameReset, FlxG.signals.preGameStart, FlxG.signals.postGameStart,
-			FlxG.cameras.cameraAdded, FlxG.cameras.cameraRemoved, FlxG.cameras.cameraResized, FlxG.cameras.preCameraResized];
+			FlxG.cameras.cameraAdded, FlxG.cameras.cameraRemoved, FlxG.cameras.cameraResized, FlxG.cameras.preCameraResized,
+			FlxG.sound.onVolumeChange];
 		for (signal in signals) keepField(signal, 'handlers', true);
 
 		var window = Application.current.window;
@@ -189,11 +190,25 @@ ${e.details()}', 'Codename Engine mod');
 				keepField(event, field, true);
 
 		var title:String = window.title;
+		var resizable:Bool = window.resizable, borderless:Bool = window.borderless, fullscreen:Bool = window.fullscreen, maximized:Bool = window.maximized;
+		var opacity:Float = window.opacity, x:Int = window.x, y:Int = window.y, w:Int = window.width, h:Int = window.height;
 		var pacer = window.framePacerMode;
 		undo.push(() ->
 		{
 			window.title = title;
 			window.framePacerMode = pacer;
+			// setting these, even to what they are, can change the window's size
+			if(window.opacity != opacity) window.opacity = opacity;
+			if(window.borderless != borderless) window.borderless = borderless;
+			if(window.resizable != resizable) window.resizable = resizable;
+			if(window.fullscreen != fullscreen) window.fullscreen = fullscreen;
+			if(window.maximized != maximized) window.maximized = maximized;
+			if(!fullscreen && !maximized)
+			{
+				if(window.width != w || window.height != h) window.resize(w, h);
+				if(window.x != x || window.y != y) window.move(x, y);
+			}
+			FlxG.mouse.load(); // the cursor that a mod's script put
 			#if windows funkin.backend.utils.native.Windows.resetWindowIcon(title); #end
 			#if IMGUI_ENABLED
 			var imgui = lime.tools.imgui.ImGuiHandler.instance;
@@ -214,7 +229,11 @@ ${e.details()}', 'Codename Engine mod');
 		keepField(FlxG.keys, 'preventDefaultKeys', true);
 		keepField(FlxG.stage, 'quality');
 		keepField(Main.fpsVar, 'visible');
+		keepField(FlxG.stage, 'color');
 		keepField(flixel.FlxSprite, 'defaultAntialiasing');
+		keepField(flixel.FlxObject, 'defaultPixelPerfectPosition');
+		keepField(flixel.FlxCamera, 'defaultZoom');
+		keepField(flixel.system.FlxAssets, 'FONT_DEFAULT');
 		keepField(flixel.sound.FlxSound, 'defaultTimeScaledPitch');
 		keepField(flixel.sound.FlxSoundData, 'allowStreaming');
 		keepField(flixel.addons.effects.FlxTrail, 'defaultDelayBackwardCompatibility');
@@ -249,6 +268,21 @@ ${e.details()}', 'Codename Engine mod');
 
 		var plugins:Array<flixel.FlxBasic> = FlxG.plugins.list.copy();
 		undo.push(() -> for (plugin in FlxG.plugins.list.copy()) if(!plugins.contains(plugin)) FlxG.plugins.remove(plugin));
+
+		// videos that a mod's script took out of its state without destroying them, which would play on
+		var children = [for (i in 0...FlxG.game.numChildren) FlxG.game.getChildAt(i)];
+		undo.push(() ->
+		{
+			for (child in [for (i in 0...FlxG.game.numChildren) FlxG.game.getChildAt(i)])
+			{
+				if(children.contains(child)) continue;
+				#if hxvlc
+				if(child is hxvlc.openfl.Video)
+					try (cast child:hxvlc.openfl.Video).dispose() catch(e:haxe.Exception) trace('A Codename video: ${e.message}');
+				#end
+				FlxG.game.removeChild(child);
+			}
+		});
 
 		// not registerLibrary(), that unloads the one that was there
 		var library = lime.utils.Assets.libraries.get('default');

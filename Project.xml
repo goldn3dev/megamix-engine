@@ -2,7 +2,7 @@
 <project>
 	<!-- _________________________ Application Settings _________________________ -->
 
-	<app title="FNF Mega Pack" file="FNFMegaPack" packageName="com.goldn3dev.fnfmegapack" package="com.goldn3dev.fnfmegapack" main="Main" version="0.2.8" company="ShadowMario" />
+	<app title="MegaMix Engine" file="MegaMixEngine" packageName="com.goldn3dev.megamixengine" package="com.goldn3dev.megamixengine" main="Main" version="0.2.8" company="ShadowMario" />
 
 	<!--Switch Export with Unique ApplicationID and Icon-->
 	<set name="APP_ID" value="0x0100f6c013bbc000" />
@@ -234,9 +234,9 @@
 		<haxedef name="lime_disable_assets_version" />
 		<haxedef name="IMGUI_ENABLED" if="lime-imgui" />
 		<!-- not the saves of a Codename Engine that is installed on its own -->
-		<haxedef name="SAVE_PATH" value="ShadowMario/FNFMegaPack-Codename" />
+		<haxedef name="SAVE_PATH" value="ShadowMario/MegaMixEngine-Codename" />
 		<haxedef name="SAVE_NAME" value="save-default" />
-		<haxedef name="SAVE_OPTIONS_PATH" value="ShadowMario/FNFMegaPack-Codename" />
+		<haxedef name="SAVE_OPTIONS_PATH" value="ShadowMario/MegaMixEngine-Codename" />
 		<haxedef name="SAVE_OPTIONS_NAME" value="options" />
 
 		<haxeflag name="-dce" value="no" />

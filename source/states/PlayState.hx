@@ -214,7 +214,7 @@ class PlayState extends MusicBeatState
 	function set_defaultCamHUD(value:Float) return defaultHudZoom = value;
 	public static var firstPlay:Bool = true;
 	public static var hasRestarted:Bool = false;
-	public static var prevWindowTitle:String = "Friday Night Funkin': Mega Pack";
+	public static var prevWindowTitle:String = "MegaMix Engine";
 	public static var hitboxesHeld:Array<Bool> = [false, false, false, false];
 	public static function resetSunkyHelp() {}
 	public function updateStrumDefaults() {}

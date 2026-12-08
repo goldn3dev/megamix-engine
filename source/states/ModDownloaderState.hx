@@ -33,6 +33,8 @@ class ModDownloaderState extends MusicBeatState
 	var installedCount:Int = 0;
 	var leaving:Bool = false;
 	var loadFailed:Bool = false;
+	var confirming:ModCard = null; // the card that was asked to uninstall its mod once
+	var confirmingFor:Float = 0;
 
 	var subtitle:FlxText;
 	var warning:FlxText;
@@ -91,7 +93,7 @@ class ModDownloaderState extends MusicBeatState
 		warning = label(LEFT, 102, FlxG.width - LEFT * 2, 16, 0xFFFFD84A);
 		add(warning);
 
-		status = label(LEFT, BOTTOM + 12, 700, 15, FlxColor.WHITE);
+		status = label(LEFT, BOTTOM + 12, FlxG.width - LEFT * 2, 15, FlxColor.WHITE);
 		add(status);
 		hint = label(FlxG.width - LEFT - 800, BOTTOM + 12, 800, 15, 0xFFBBBBBB);
 		hint.alignment = RIGHT;
@@ -145,7 +147,7 @@ class ModDownloaderState extends MusicBeatState
 	function refreshHint()
 	{
 		hint.text = busy ? 'Please keep this screen open while mods download.'
-			: 'Click a download button or press ENTER   ARROWS / WHEEL: move   ESCAPE: ' + (firstBoot ? 'skip for now' : 'back');
+			: 'Click a button or press ENTER   DELETE: uninstall   ARROWS / WHEEL: move   ESCAPE: ' + (firstBoot ? 'skip for now' : 'back');
 	}
 
 	function select(i:Int)
@@ -153,6 +155,7 @@ class ModDownloaderState extends MusicBeatState
 		if(cards.length == 0) return;
 		cur = Std.int(FlxMath.bound(i, 0, cards.length - 1));
 		for (j => card in cards) card.highlight(j == cur);
+		if(confirming != null && confirming != cards[cur]) cancelUninstall();
 	}
 
 	function maxScroll():Float
@@ -199,15 +202,24 @@ class ModDownloaderState extends MusicBeatState
 		if(FlxG.mouse.justMoved && inGrid)
 			for (i => card in cards) if(i != cur && FlxG.mouse.overlaps(card.bg)) select(i);
 		for (card in cards) card.hoverButton(inGrid && FlxG.mouse.overlaps(card.button));
+		confirmingFor += elapsed;
+		hint.visible = status.textField.textWidth + hint.textField.textWidth < FlxG.width - LEFT * 2 - 20; // not on top of each other
 
 		if(controls.ACCEPT && cards.length > 0) request(cards[cur]);
+		else if(FlxG.keys.justPressed.DELETE && cards.length > 0) uninstall(cards[cur]);
 		else if(FlxG.mouse.justPressed && inGrid)
 		{
-			for (card in cards) if(card.button.visible && FlxG.mouse.overlaps(card.button)) request(card);
+			for (card in cards)
+			{
+				if(!FlxG.mouse.overlaps(card.button)) continue;
+				if(card.installed()) uninstall(card);
+				else request(card);
+			}
 		}
 		else if(controls.BACK)
 		{
-			if(busy) status.text = 'Mods are still downloading: please wait for them to finish.';
+			if(confirming != null) cancelUninstall();
+			else if(busy) status.text = 'Mods are still downloading: please wait for them to finish.';
 			else leave();
 		}
 	}
@@ -219,6 +231,41 @@ class ModDownloaderState extends MusicBeatState
 		card.setState(QUEUED);
 		queue.push(card);
 		if(!busy) next();
+	}
+
+	function uninstall(card:ModCard)
+	{
+		if(!card.installed()) return;
+		if(confirming != card)
+		{
+			confirming = card;
+			confirmingFor = 0;
+			hint.text = '';
+			status.text = 'Uninstall ${card.mod.title}? This deletes its folder. Do it again to confirm, or ESCAPE to keep it.';
+			FlxG.sound.play(Paths.sound('scrollMenu'));
+			return;
+		}
+		if(confirmingFor < 0.5) return; // a double click
+		cancelUninstall();
+		var error:String = MegaUpdater.uninstallMod(card.mod.folder);
+		FlxG.sound.play(Paths.sound('cancelMenu'));
+		if(error != null)
+		{
+			status.text = '${card.mod.title} could not be uninstalled: $error';
+			return;
+		}
+		card.setState(AVAILABLE);
+		status.text = '${card.mod.title} was uninstalled.';
+		Mods.updatedOnState = false;
+		Mods.pushGlobalMods();
+		Mods.loadTopMod();
+	}
+
+	function cancelUninstall()
+	{
+		confirming = null;
+		status.text = '';
+		refreshHint();
 	}
 
 	function next()
@@ -290,7 +337,8 @@ class ModCard extends FlxSpriteGroup
 
 	public var mod:Dynamic;
 	public var bg:FlxSprite;
-	public var button:FlxSprite;
+	public var button:FlxSprite; // downloads, or uninstalls once it's installed
+	var trash:FlxSprite;
 	var cover:FlxSprite;
 	var badge:FlxSprite;
 	var badgeText:FlxText;
@@ -327,6 +375,14 @@ class ModCard extends FlxSpriteGroup
 		button.antialiasing = true;
 		add(button);
 
+		trash = new FlxSprite(button.x - x, button.y - y).makeGraphic(46, 46, FlxColor.TRANSPARENT, true);
+		FlxSpriteUtil.drawRoundRect(trash, 1, 1, 44, 44, 12, 12, 0xFFA02B2B, {thickness: 3, color: FlxColor.WHITE});
+		FlxSpriteUtil.drawLine(trash, 13, 15, 33, 15, line);
+		FlxSpriteUtil.drawLine(trash, 20, 12, 26, 12, line);
+		FlxSpriteUtil.drawPolygon(trash, [FlxPoint.get(15, 18), FlxPoint.get(31, 18), FlxPoint.get(29, 35), FlxPoint.get(17, 35)], FlxColor.WHITE);
+		trash.antialiasing = true;
+		add(trash);
+
 		badge = ModDownloaderState.box(92, 28, 8, 0xFF2B8A2B, FlxColor.WHITE);
 		badge.setPosition(PAD + COVER_W - 100, PAD + COVER_H - 36);
 		add(badge);
@@ -357,11 +413,17 @@ class ModCard extends FlxSpriteGroup
 	public function canDownload():Bool
 		return state == AVAILABLE || state == FAILED;
 
+	public function installed():Bool
+		return state == INSTALLED;
+
 	public function highlight(on:Bool)
 		bg.color = on ? FlxColor.WHITE : 0xFF555555;
 
 	public function hoverButton(on:Bool)
+	{
 		button.color = on && canDownload() ? 0xFFB6FFB6 : FlxColor.WHITE;
+		trash.color = on ? 0xFFFFB6B6 : FlxColor.WHITE;
+	}
 
 	public function progress(p:Float)
 		bar.scale.x = FlxMath.bound(p, 0, 1);
@@ -372,6 +434,7 @@ class ModCard extends FlxSpriteGroup
 		var installed:Bool = s == INSTALLED;
 		badge.visible = badgeText.visible = installed;
 		button.visible = canDownload();
+		trash.visible = installed;
 		barBack.visible = bar.visible = s == DOWNLOADING || s == QUEUED;
 		progress(0);
 		var size:String = gb(mod.download);

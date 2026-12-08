@@ -40,6 +40,7 @@ class HScript extends Script {
 		super.onCreate(path);
 
 		interp = new Interp();
+		interp.useRedirects = Flags.MOD_API_VERSION <= 1; // megapack: static fields through instances, as in Codename 1.0.1
 
 		try {
 			if(Assets.exists(rawPath)) code = Assets.getText(rawPath);

@@ -1,6 +1,6 @@
 # Codename runtime
 
-The game plays Codename Engine mods as they are, next to Psych's. Codename Engine **1.1** (8f56593a) is compiled into the same program, and the two engines take turns. It plays mods made for 1.0.1 too.
+MegaMix Engine plays Codename Engine mods as they are, next to Psych's. Codename Engine **1.1** (8f56593a) is compiled into the same program, and the two engines take turns. It plays mods made for 1.0.1 too.
 What works and what doesn't is in [CODENAME_COMPATIBILITY.md](CODENAME_COMPATIBILITY.md). The task this came from is [CODENAME_RUNTIME_BRIEF.md](CODENAME_RUNTIME_BRIEF.md).
 
 ## Playing a Codename mod
@@ -14,7 +14,7 @@ If the engine was guessed wrong, **C** in the Mods menu changes it. That is kept
 
 ## Before publishing
 
-Nothing here has been published. Two things to settle first:
+No build with this has been released. Two things to settle first:
 
 - **Ask the Codename team.** The licences allow this (Codename is Apache-2.0; FunkinModchart too; flixel and the other libraries are MIT).
   But Codename's README asks people not to make a "side/new" engine with its code, and not to release all of Codename. It asks to be contacted about anything else, and their CONTRIBUTING refuses AI-generated code (for pull requests).
@@ -43,7 +43,7 @@ There is no interface that both implement. With two engines, one of which is the
 
 **Errors.** Codename reports mistakes in scripts and files in the log and goes on. Those that it doesn't catch used to end the game; they now go back to Psych with a message (`CodenameRuntime.failed`).
 
-**Saves and settings.** Codename's saves are in `ShadowMario/FNFMegaPack-Codename`, apart from Psych's and from any Codename Engine installed on its own. Psych's settings and keys are copied over every time Codename starts (`syncSettings`); what is changed in Codename's options is not copied back.
+**Saves and settings.** Codename's saves are in `ShadowMario/MegaMixEngine-Codename`, apart from Psych's and from any Codename Engine installed on its own. Psych's settings and keys are copied over every time Codename starts (`syncSettings`); what is changed in Codename's options is not copied back.
 
 **Detection** goes by what is in the mod's folder:
 
@@ -51,7 +51,7 @@ There is no interface that both implement. With two engines, one of which is the
 |---|---|
 | `pack.json`; `weeks`, `characters` or `stages` with `.json`; `data/<song>` with Lua or a chart | `songs/<song>/charts` or `meta.json`; `data/characters`, `data/stages`, `data/weeks/weeks` with `.xml`; `data/config/modpack.ini`; `data/global.hx`; `data/states` |
 
-Both at once count as Psych, so that no mod that worked stops working, and the Mods menu says so and offers C.
+Both at once count as Psych, so that no mod that worked stops working, and the Mods menu says so and offers C. The installer goes by the same rules: what counts as Codename's is installed as it is, and the rest is converted as before.
 
 ## Why this way
 

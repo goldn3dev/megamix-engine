@@ -25,7 +25,7 @@ class OutdatedSubState extends MusicBeatSubstate
 
 		var current:String = MegaUpdater.installed();
 		warnText = new FlxText(0, 0, FlxG.width,
-			'A new FNF Mega Pack update is out!\n\n'
+			'A new MegaMix Engine update is out!\n\n'
 			+ 'Installed: ${current == '' ? 'unknown' : current}\nNew: ${MegaUpdater.latest}\n\n'
 			+ 'Press ENTER to download it, install it\nand restart the game.\n\n'
 			+ 'Press ESCAPE to keep playing for now.\n\n'

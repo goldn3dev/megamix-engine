@@ -43,6 +43,9 @@ class ModRuntime
 
 	public static function detect(dir:String):Detected
 	{
+		// ModConverter's: made for Codename once, for Psych now
+		if(isDir('$dir/codename') && FileSystem.exists('$dir/pack.json')) return {runtime: PSYCH, sure: true, why: 'was converted to Psych'};
+
 		var psych:Array<String> = [];
 		var codename:Array<String> = [];
 
@@ -50,7 +53,7 @@ class ModRuntime
 		for (folder in ['weeks', 'characters', 'stages'])
 			if(anyFile('$dir/$folder', '.json')) psych.push('$folder/*.json');
 		for (song in folders('$dir/data'))
-			if(anyFile('$dir/data/$song', '.lua') || FileSystem.exists('$dir/data/$song/$song.json'))
+			if(anyFile('$dir/data/$song', '.lua') || Lambda.exists(FileSystem.readDirectory('$dir/data/$song'), file -> file.startsWith(song) && file.endsWith('.json')))
 			{
 				psych.push('data/$song');
 				break;
@@ -112,7 +115,7 @@ class ModRuntime
 			if(diffs == null || diffs.length < 1)
 			{
 				if(!isDir('$dir/$id/charts')) continue;
-				diffs = [for (file in FileSystem.readDirectory('$dir/$id/charts')) if(file.toLowerCase().endsWith('.json')) file.substr(0, file.length - 5)];
+				diffs = [for (file in FileSystem.readDirectory('$dir/$id/charts')) if(file.toLowerCase().endsWith('.json') && file.toLowerCase() != 'events.json') file.substr(0, file.length - 5)];
 				var order:Array<String> = ['easy', 'normal', 'hard'];
 				diffs.sort((a, b) -> order.indexOf(a.toLowerCase()) - order.indexOf(b.toLowerCase()));
 			}

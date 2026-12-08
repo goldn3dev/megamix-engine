@@ -109,6 +109,7 @@ class FreeplayState extends MusicBeatState
 		{
 			var leWeek:WeekData = WeekData.weeksLoaded.get(WeekData.weeksList[i]);
 			if(leWeek.songs == null) continue;
+			#if CODENAME_ALLOWED if(leWeek.folder != null && leWeek.folder.length > 0 && ModRuntime.of(Mods.root(leWeek.folder)) == CODENAME) continue; #end // listed below
 			WeekData.setDirectoryFromWeek(leWeek);
 			for (song in leWeek.songs)
 			{

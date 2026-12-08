@@ -98,7 +98,7 @@ class MainMenuState extends MusicBeatState
 		}
 
 		#if sys
-		var megaVer:FlxText = new FlxText(12, FlxG.height - 64, 0, "Mega Mix " + backend.MegaUpdater.installed(), 12);
+		var megaVer:FlxText = new FlxText(12, FlxG.height - 64, 0, "MegaMix Engine " + backend.MegaUpdater.installed(), 12);
 		megaVer.scrollFactor.set();
 		megaVer.setFormat(Paths.font("vcr.ttf"), 16, FlxColor.WHITE, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		add(megaVer);

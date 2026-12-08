@@ -26,14 +26,14 @@ class MegaUpdater
 		cleanUp();
 		if(!ClientPrefs.data.checkForUpdates) return;
 		var request:HTTPRequest<String> = new HTTPRequest<String>('https://api.github.com/repos/$REPO/releases/latest');
-		request.userAgent = 'FNFMegaPack-Updater';
+		request.userAgent = 'MegaMixEngine-Updater';
 		request.load().onComplete(function(body:String)
 		{
 			try
 			{
 				var release:Dynamic = haxe.Json.parse(body);
 				var assets:Array<Dynamic> = release.assets;
-				for (asset in assets) if(asset.name == 'update.zip') zipUrl = asset.browser_download_url;
+				for (asset in assets) if(asset.name == 'MegaMixEngine-update.zip') zipUrl = asset.browser_download_url; // update.zip is FNF Mega Pack's, which would replace this engine
 				var tag:String = release.tag_name;
 				if(zipUrl != null && tag != null && tag != installed()) latest = tag;
 			}
@@ -51,7 +51,7 @@ class MegaUpdater
 	public static function fetch(url:String, progress:Float->Void, done:(Bytes, String)->Void)
 	{
 		var request:HTTPRequest<Bytes> = new HTTPRequest<Bytes>(url);
-		request.userAgent = 'FNFMegaPack-Updater';
+		request.userAgent = 'MegaMixEngine-Updater';
 		request.load()
 			.onProgress((got, total) -> progress(total > 0 ? got / total : 0))
 			.onComplete(bytes -> done(bytes, null))
@@ -67,7 +67,7 @@ class MegaUpdater
 	public static function fetchCatalog(done:(Dynamic, String)->Void)
 	{
 		var request:HTTPRequest<String> = new HTTPRequest<String>('$MODS_URL/catalog.json');
-		request.userAgent = 'FNFMegaPack-Updater';
+		request.userAgent = 'MegaMixEngine-Updater';
 		request.load()
 			.onComplete(function(body:String)
 			{
@@ -89,7 +89,7 @@ class MegaUpdater
 	{
 		var parts:Array<String> = mod.parts;
 		var folder:String = mod.folder;
-		if(folder == null || folder.contains('/') || folder.contains('\\') || !safe('mods/$folder')) return done('the mod list has a bad folder name: $folder');
+		if(!safeFolder(folder)) return done('the mod list has a bad folder name: $folder');
 		var marker:String = '${dir()}/mods/$folder/$UNFINISHED';
 		try
 		{
@@ -112,6 +112,23 @@ class MegaUpdater
 			});
 		}
 		next(0);
+	}
+
+	static function safeFolder(folder:String):Bool
+		return folder != null && folder.trim().length > 0 && folder != '.' && !folder.contains('/') && !folder.contains('\\') && safe('mods/$folder');
+
+	/** Deletes a mod's folder; returns an error, or null. **/
+	public static function uninstallMod(folder:String):String
+	{
+		if(!safeFolder(folder)) return 'the mod list has a bad folder name: $folder';
+		// moved out of mods first: that works for all of it or, if something in it is open, for nothing
+		var trash:String = '${dir()}/uninstalled-${Std.int(Date.now().getTime() / 1000)}-${Std.random(100000)}';
+		try FileSystem.rename('${dir()}/mods/$folder', trash)
+		catch(e:Dynamic) return 'its folder is in use, or can\'t be changed';
+		// the system's own commands, which unlike a loop here don't follow a link to a folder elsewhere
+		#if windows new sys.io.Process('rmdir /s /q "' + Path.normalize(trash).split('/').join('\\') + '"');
+		#else new sys.io.Process('rm', ['-rf', trash]); #end
+		return null;
 	}
 
 	/**
