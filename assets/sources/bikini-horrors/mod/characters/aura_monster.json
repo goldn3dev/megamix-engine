@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "idle",
+			"loop": true,
+			"name": "auraidle"
+		},
+		{
+			"offsets": [
+				11,
+				105
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singUP",
+			"loop": false,
+			"name": "auraup"
+		},
+		{
+			"offsets": [
+				136,
+				-19
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFT",
+			"loop": false,
+			"name": "auraleft"
+		},
+		{
+			"offsets": [
+				-84,
+				-40
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHT",
+			"loop": false,
+			"name": "auraright"
+		},
+		{
+			"offsets": [
+				69,
+				-94
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWN",
+			"loop": false,
+			"name": "auradown"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/sirope/aura_monster",
+	"position": [
+		0,
+		0
+	],
+	"healthicon": "isaacicon1",
+	"flip_x": true,
+	"healthbar_colors": [
+		65,
+		160,
+		255
+	],
+	"camera_position": [
+		1800,
+		-700
+	],
+	"sing_duration": 6.1,
+	"scale": 1
+}

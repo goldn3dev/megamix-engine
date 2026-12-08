@@ -1,0 +1,1079 @@
+{
+	"objects": [
+		{
+			"animations": null,
+			"image": "stages/xMassCityMall/farbg",
+			"x": -2500,
+			"y": -1950,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.75,
+				0.75
+			],
+			"antialiasing": true,
+			"name": "bg",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/xMassCityMall/farRail",
+			"x": -2560,
+			"y": -1910,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.8,
+				0.8
+			],
+			"antialiasing": true,
+			"name": "object2",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/xMassCityMall/rail-buds-far",
+			"x": -760,
+			"y": -435,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.81,
+				0.81
+			],
+			"antialiasing": true,
+			"name": "object3",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/xMassCityMall/heyitsmegoku",
+			"x": -155,
+			"y": -400,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.81,
+				0.81
+			],
+			"antialiasing": true,
+			"name": "goku",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": "1st rail"
+				}
+			],
+			"image": "stages/xMassCityMall/1stRail",
+			"x": -790,
+			"y": -280,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.825,
+				0.825
+			],
+			"antialiasing": true,
+			"name": "object5",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						0
+					],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": "bobby"
+				}
+			],
+			"image": "stages/xMassCityMall/bobby",
+			"x": -920,
+			"y": -407,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.815,
+				0.815
+			],
+			"antialiasing": true,
+			"name": "object6",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/xMassCityMall/rail-buds-left",
+			"x": -2360,
+			"y": -1187,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.815,
+				0.815
+			],
+			"antialiasing": true,
+			"name": "object7",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/xMassCityMall/rail-miku",
+			"x": 735,
+			"y": -470,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.815,
+				0.815
+			],
+			"antialiasing": true,
+			"name": "object8",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": "monster symb"
+				}
+			],
+			"image": "stages/xMassCityMall/rail-monster",
+			"x": 745,
+			"y": -605,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.815,
+				0.815
+			],
+			"antialiasing": true,
+			"name": "object9",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/xMassCityMall/rail-buds-right",
+			"x": 970,
+			"y": -1125,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.815,
+				0.815
+			],
+			"antialiasing": true,
+			"name": "object10",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/xMassCityMall/sideRail",
+			"x": 330,
+			"y": -1240,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.825,
+				0.825
+			],
+			"antialiasing": true,
+			"name": "rightRail",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/xMassCityMall/sideRail",
+			"x": -2675,
+			"y": -1240,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.825,
+				0.825
+			],
+			"antialiasing": true,
+			"name": "leftRail",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				-1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/xMassCityMall/from_the_fog",
+			"x": -2150,
+			"y": -1240,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0.87,
+			"angle": 0,
+			"scroll": [
+				0.825,
+				0.825
+			],
+			"antialiasing": true,
+			"name": "blend1",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/xMassCityMall/from_the_fog",
+			"x": -2150,
+			"y": -1240,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0.67,
+			"angle": 0,
+			"scroll": [
+				0.825,
+				0.825
+			],
+			"antialiasing": true,
+			"name": "blend2",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/xMassCityMall/candy",
+			"x": -100,
+			"y": -550,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.85,
+				0.85
+			],
+			"antialiasing": true,
+			"name": "candy",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/xMassCityMall/alienship",
+			"x": -650,
+			"y": -1275,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.875,
+				0.875
+			],
+			"antialiasing": true,
+			"name": "alien_ship",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": "tree dumbs"
+				}
+			],
+			"image": "stages/xMassCityMall/tree_crushers",
+			"x": -360,
+			"y": -900,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.885,
+				0.885
+			],
+			"antialiasing": true,
+			"name": "object17",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": "meatbo"
+				}
+			],
+			"image": "stages/xMassCityMall/meatboy",
+			"x": 1800,
+			"y": 50,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.925,
+				0.925
+			],
+			"antialiasing": true,
+			"name": "object18",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": "zonet"
+				}
+			],
+			"image": "stages/xMassCityMall/zonet",
+			"x": 175,
+			"y": -450,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.975,
+				0.975
+			],
+			"antialiasing": true,
+			"name": "zonet",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14
+					],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": "cass"
+				},
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [
+						8,
+						9
+					],
+					"fps": 4,
+					"anim": "idle-loop",
+					"loop": true,
+					"name": "cass"
+				}
+			],
+			"image": "stages/xMassCityMall/cass",
+			"x": -425,
+			"y": -500,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.975,
+				0.975
+			],
+			"antialiasing": true,
+			"name": "casset",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": "dagang"
+				},
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15
+					],
+					"fps": 24,
+					"anim": "idle-loop",
+					"loop": true,
+					"name": "dagang"
+				}
+			],
+			"image": "stages/xMassCityMall/dagang",
+			"x": -2100,
+			"y": -125,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.925,
+				0.925
+			],
+			"antialiasing": true,
+			"name": "gang",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": "iforgothisname"
+				}
+			],
+			"image": "stages/xMassCityMall/coolbud",
+			"x": -1150,
+			"y": -225,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.95,
+				0.95
+			],
+			"antialiasing": true,
+			"name": "coolbud",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/xMassCityMall/fg-snow-grad",
+			"x": -2400,
+			"y": -475,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.975,
+				0.975
+			],
+			"antialiasing": true,
+			"name": "snowfgrad",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/xMassCityMall/fg-snow",
+			"x": -2500,
+			"y": 100,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "snowfg",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "danceLeft",
+					"loop": true,
+					"name": "nightmare cops idle0"
+				},
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "danceRight",
+					"loop": true,
+					"name": "nightmare cops idle 2"
+				},
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7
+					],
+					"fps": 24,
+					"anim": "laugh",
+					"loop": true,
+					"name": "laught nightmarecops"
+				},
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "throw",
+					"loop": true,
+					"name": "nightmare cops throw"
+				}
+			],
+			"image": "stages/xMassCityMall/cops",
+			"x": 700,
+			"y": -210,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "cops",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": "bandage girl"
+				}
+			],
+			"image": "stages/xMassCityMall/bandage_girl",
+			"x": 1430,
+			"y": 0,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "bandage_girl",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"type": "gf"
+		},
+		{
+			"type": "dad"
+		},
+		{
+			"type": "boyfriend"
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": "santa"
+				}
+			],
+			"image": "stages/xMassCityMall/santa",
+			"x": -1600,
+			"y": -125,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "santa",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/xMassCityMall/snowman",
+			"x": 500,
+			"y": -50,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1.2,
+				1.2
+			],
+			"antialiasing": true,
+			"name": "snowman",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/xMassCityMall/overlay",
+			"x": -2500,
+			"y": -1550,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "overlay",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [
+						0
+					],
+					"fps": 1,
+					"anim": "1",
+					"loop": true,
+					"name": "ceiling toys"
+				}
+			],
+			"image": "stages/xMassCityMall/toys",
+			"x": -1150,
+			"y": -1500,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "object33",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "1",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [
+						1
+					],
+					"fps": 1,
+					"anim": "1",
+					"loop": true,
+					"name": "ceiling toys"
+				}
+			],
+			"image": "stages/xMassCityMall/toys",
+			"x": 450,
+			"y": -1500,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "object34",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "1",
+			"scale": [
+				1,
+				1
+			]
+		}
+	],
+	"camera_opponent": [
+		542.5,
+		387
+	],
+	"girlfriend": [
+		-326.5,
+		-332
+	],
+	"camera_girlfriend": [
+		0,
+		0
+	],
+	"boyfriend": [
+		390.5,
+		-330
+	],
+	"opponent": [
+		-935,
+		-340
+	],
+	"hide_girlfriend": false,
+	"directory": "",
+	"camera_speed": 1,
+	"defaultZoom": 0.525,
+	"stageUI": "normal",
+	"camera_boyfriend": [
+		-108.0,
+		-70
+	]
+}

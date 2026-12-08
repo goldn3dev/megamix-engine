@@ -169,6 +169,7 @@ ${e.details()}', 'Codename Engine mod');
 		FunkinSave.highscores.clear();
 		FlxSave.room = 'mods/$mod';
 		FlxG.save.bind('mods', SAVE_PATH);
+		if(mod == 'bikini-horrors') FlxG.save.data.adUnlocked = true; // Made in China's skip button, which the song has to be played through for otherwise
 	}
 
 	static function keep()

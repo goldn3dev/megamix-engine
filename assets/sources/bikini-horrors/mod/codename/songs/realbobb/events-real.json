@@ -1,0 +1,161 @@
+{
+	"events": [
+		{
+			"params": [
+				true,
+				0.2,
+				4,
+				"linear",
+				"In",
+				"camHUD"
+			],
+			"name": "Cinematic Bars",
+			"time": 13241.3793103448
+		},
+		{
+			"params": [
+				0,
+				"im",
+				true
+			],
+			"name": "Play Animation",
+			"time": 13241.3793103448
+		},
+		{
+			"params": [
+				2,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 13241.3793103448
+		},
+		{
+			"params": [
+				false,
+				-1,
+				4,
+				"camHUD"
+			],
+			"name": "Camera Flash",
+			"time": 14896.5517241379
+		},
+		{
+			"params": [
+				true,
+				0,
+				4,
+				"linear",
+				"In",
+				"camHUD"
+			],
+			"name": "Cinematic Bars",
+			"time": 14896.5517241379
+		},
+		{
+			"params": [
+				1.2,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 14896.5517241379
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 14896.5517241379,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 21827.5862068966,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 28137.9310344828,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 31448.275862069,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 43862.0689655172,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 50068.9655172414,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 57000,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0,
+				"erupto",
+				true
+			],
+			"time": 70448.275862069,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 77379.3103448276,
+			"name": "Camera Movement"
+		}
+	],
+	"name": "realbobb",
+	"lines": [
+		{
+			"position": "dad",
+			"slot": "dad",
+			"type": 0,
+			"strumPos": [
+				0,
+				50
+			],
+			"strumLinePos": 0.25,
+			"strumScale": 1,
+			"visible": true,
+			"characters": [
+				"realbob"
+			]
+		},
+		{
+			"position": "boyfriend",
+			"slot": "bf",
+			"type": 1,
+			"strumPos": [
+				0,
+				50
+			],
+			"strumLinePos": 0.75,
+			"strumScale": 1,
+			"visible": true,
+			"characters": [
+				"mihijo"
+			]
+		}
+	]
+}

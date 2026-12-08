@@ -1,0 +1,68 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "idle",
+			"loop": true,
+			"name": "idle"
+		},
+		{
+			"offsets": [
+				12,
+				25
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "confused",
+			"loop": false,
+			"name": "confused"
+		},
+		{
+			"offsets": [
+				1,
+				41
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "jump",
+			"loop": false,
+			"name": "jump"
+		},
+		{
+			"offsets": [
+				12,
+				24
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "look",
+			"loop": true,
+			"name": "look"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/corre/warrior_minigame",
+	"position": [
+		230,
+		460
+	],
+	"healthicon": "icon-cc-warrior-tarde",
+	"flip_x": true,
+	"healthbar_colors": [
+		141,
+		97,
+		163
+	],
+	"camera_position": [
+		200,
+		-280
+	],
+	"sing_duration": 6.1,
+	"scale": 1
+}

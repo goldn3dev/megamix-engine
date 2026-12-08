@@ -1,0 +1,266 @@
+{
+	"events": [
+		{
+			"params": [
+				2
+			],
+			"time": 0,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				999,
+				1
+			],
+			"time": 0,
+			"name": "Camera Modulo Change"
+		},
+		{
+			"params": [
+				true,
+				true,
+				0
+			],
+			"name": "Alt Animation Toggle",
+			"time": 39276.3157894737
+		},
+		{
+			"params": [
+				false,
+				false,
+				0
+			],
+			"name": "Alt Animation Toggle",
+			"time": 41842.1052631579
+		},
+		{
+			"params": [
+				true,
+				true,
+				0
+			],
+			"time": 44802.6315789474,
+			"name": "Alt Animation Toggle"
+		},
+		{
+			"params": [
+				false,
+				false,
+				0
+			],
+			"name": "Alt Animation Toggle",
+			"time": 45197.3684210526
+		},
+		{
+			"params": [
+				true,
+				true,
+				0
+			],
+			"time": 45789.4736842105,
+			"name": "Alt Animation Toggle"
+		},
+		{
+			"params": [
+				false,
+				false,
+				0
+			],
+			"name": "Alt Animation Toggle",
+			"time": 46776.3157894737
+		},
+		{
+			"params": [
+				true,
+				true,
+				0
+			],
+			"time": 51710.5263157895,
+			"name": "Alt Animation Toggle"
+		},
+		{
+			"params": [
+				false,
+				false,
+				0
+			],
+			"name": "Alt Animation Toggle",
+			"time": 54276.3157894737
+		},
+		{
+			"params": [
+				true,
+				true,
+				0
+			],
+			"time": 54868.4210526316,
+			"name": "Alt Animation Toggle"
+		},
+		{
+			"params": [
+				false,
+				false,
+				0
+			],
+			"name": "Alt Animation Toggle",
+			"time": 58026.3157894737
+		},
+		{
+			"params": [
+				"Add Text",
+				"I don't really like you",
+				-3856344,
+				false
+			],
+			"name": "Lyrics",
+			"time": 76184.2105263158
+		},
+		{
+			"params": [
+				"Set Color",
+				"",
+				-3856344,
+				false
+			],
+			"name": "Lyrics",
+			"time": 76184.2105263158
+		},
+		{
+			"params": [
+				"Add Text",
+				"and you must die",
+				-3856344,
+				false
+			],
+			"time": 77565.7894736842,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"I am super evil",
+				-3856344,
+				false
+			],
+			"name": "Lyrics",
+			"time": 79342.1052631579
+		},
+		{
+			"params": [
+				"Add Text",
+				"for you to die",
+				-3856344,
+				false
+			],
+			"time": 80723.6842105263,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"I feel my heart burning",
+				-3856344,
+				false
+			],
+			"name": "Lyrics",
+			"time": 82302.6315789474
+		},
+		{
+			"params": [
+				"Add Text",
+				"There's no hope remaining",
+				-3856344,
+				false
+			],
+			"time": 83881.5789473684,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"ME CAGO EN TUS PUTOS MUERTOS",
+				-3856344,
+				false
+			],
+			"name": "Lyrics",
+			"time": 85657.8947368421
+		},
+		{
+			"params": [
+				1,
+				"wtf",
+				true
+			],
+			"time": 86447.3684210526,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				"Add Text",
+				"Ostia ahi me he pasado lo siento lo siento perdoname",
+				-3856344,
+				false
+			],
+			"time": 86842.1052631579,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Force remove all text",
+				"I don't really like you",
+				-3856344,
+				false
+			],
+			"name": "Lyrics",
+			"time": 88421.0526315789
+		}
+	],
+	"name": "so-retro",
+	"lines": [
+		{
+			"position": "dad",
+			"slot": "dad",
+			"type": 0,
+			"strumPos": [
+				0,
+				50
+			],
+			"strumLinePos": 0.75,
+			"strumScale": 1,
+			"visible": false,
+			"characters": [
+				"soretro_b"
+			]
+		},
+		{
+			"position": "boyfriend",
+			"slot": "bf",
+			"type": 1,
+			"strumPos": [
+				0,
+				50
+			],
+			"strumLinePos": 0.25,
+			"strumScale": 1,
+			"visible": true,
+			"characters": [
+				"soretro_m"
+			]
+		},
+		{
+			"position": "girlfriend",
+			"slot": "gf",
+			"type": 2,
+			"strumPos": [
+				0,
+				50
+			],
+			"strumLinePos": 0.25,
+			"strumScale": 1,
+			"visible": false,
+			"characters": [
+				"mic_gf_r"
+			]
+		}
+	]
+}

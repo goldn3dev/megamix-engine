@@ -1,0 +1,882 @@
+{
+	"objects": [
+		{
+			"animations": null,
+			"image": "stages/bob_cave/cave",
+			"x": -1821.55,
+			"y": -2116.55,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "cave",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				0.7,
+				0.7
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/bob_cave/emerald",
+			"x": -1730.55,
+			"y": -2139.55,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1.05,
+				1
+			],
+			"antialiasing": true,
+			"name": "emerald",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				0.7,
+				0.7
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/bob_cave/no_se_xd",
+			"x": -1823.55,
+			"y": -2117.55,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1.1,
+				1
+			],
+			"antialiasing": true,
+			"name": "floor",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				0.7,
+				0.7
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": ""
+				}
+			],
+			"image": "stages/bob_cave/patrisio",
+			"x": 1303.75,
+			"y": 110.85,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "patrisio",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				0.7,
+				0.7
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/bob_cave/space/0",
+			"x": -1285,
+			"y": -5885,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				0,
+				0.9
+			],
+			"antialiasing": true,
+			"name": "spaceBg1",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				3,
+				3
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/bob_cave/space/0",
+			"x": -1285,
+			"y": -5885,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				0,
+				0.9
+			],
+			"antialiasing": true,
+			"name": "spaceBg2",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				3,
+				3
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/bob_cave/space/1",
+			"x": -1247.75,
+			"y": -5692.5,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				0.9,
+				0.9
+			],
+			"antialiasing": true,
+			"name": "stars1",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.25,
+				1.25
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/bob_cave/space/2",
+			"x": -1247.75,
+			"y": -5692.5,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				0.9,
+				0.9
+			],
+			"antialiasing": true,
+			"name": "stars2",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.25,
+				1.25
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/bob_cave/space/3",
+			"x": -1247.75,
+			"y": -5692.5,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				0.9,
+				0.9
+			],
+			"antialiasing": true,
+			"name": "stars3",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.25,
+				1.25
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/bob_cave/space/1",
+			"x": 352.25,
+			"y": -5692.5,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				0.9,
+				0.9
+			],
+			"antialiasing": true,
+			"name": "stars7",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.25,
+				1.25
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/bob_cave/space/2",
+			"x": 352.25,
+			"y": -5692.5,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				0.9,
+				0.9
+			],
+			"antialiasing": true,
+			"name": "stars8",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.25,
+				1.25
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/bob_cave/space/3",
+			"x": 352.25,
+			"y": -5692.5,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				0.9,
+				0.9
+			],
+			"antialiasing": true,
+			"name": "stars9",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.25,
+				1.25
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/bob_cave/space/4",
+			"x": -795.5,
+			"y": -6065,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				0.9,
+				0.9
+			],
+			"antialiasing": true,
+			"name": "galaxy1",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.5,
+				1.5
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/bob_cave/space/5",
+			"x": -795.5,
+			"y": -6065,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				0.9,
+				0.9
+			],
+			"antialiasing": true,
+			"name": "galaxy2",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.5,
+				1.5
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/bob_cave/space/1",
+			"x": -1247.75,
+			"y": -5692.5,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				0.9,
+				0.9
+			],
+			"antialiasing": true,
+			"name": "stars4",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.25,
+				1.25
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/bob_cave/space/2",
+			"x": -1247.75,
+			"y": -5692.5,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				0.9,
+				0.9
+			],
+			"antialiasing": true,
+			"name": "stars5",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.25,
+				1.25
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/bob_cave/space/3",
+			"x": -1247.75,
+			"y": -5692.5,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				0.9,
+				0.9
+			],
+			"antialiasing": true,
+			"name": "stars6",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.25,
+				1.25
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/bob_cave/space/1",
+			"x": 352.25,
+			"y": -5692.5,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				0.9,
+				0.9
+			],
+			"antialiasing": true,
+			"name": "stars10",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.25,
+				1.25
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/bob_cave/space/2",
+			"x": 352.25,
+			"y": -5692.5,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				0.9,
+				0.9
+			],
+			"antialiasing": true,
+			"name": "stars11",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.25,
+				1.25
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/bob_cave/space/3",
+			"x": 352.25,
+			"y": -5692.5,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				0.9,
+				0.9
+			],
+			"antialiasing": true,
+			"name": "stars12",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.25,
+				1.25
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/bob_cave/space/4",
+			"x": -795.5,
+			"y": -6065,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				0.9,
+				0.9
+			],
+			"antialiasing": true,
+			"name": "galaxy3",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.5,
+				1.5
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/bob_cave/space/5",
+			"x": -795.5,
+			"y": -6065,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				0.9,
+				0.9
+			],
+			"antialiasing": true,
+			"name": "galaxy4",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.5,
+				1.5
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/bob_cave/space/7",
+			"x": -160,
+			"y": -5410,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				0.9,
+				0.9
+			],
+			"antialiasing": true,
+			"name": "luno",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.25,
+				1.25
+			]
+		},
+		{
+			"type": "gf"
+		},
+		{
+			"type": "dad"
+		},
+		{
+			"type": "boyfriend"
+		},
+		{
+			"animations": null,
+			"image": "stages/bob_cave/foreground",
+			"x": -2001.55,
+			"y": -2184.55,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1.4,
+				1.4
+			],
+			"antialiasing": true,
+			"name": "foreground",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				0.7,
+				0.7
+			]
+		},
+		{
+			"x": 0,
+			"y": 0,
+			"filters": 3,
+			"alpha": 0.0,
+			"angle": 0,
+			"scroll": [
+				0.0,
+				0.0
+			],
+			"name": "white",
+			"color": "ffffff",
+			"type": "square",
+			"scale": [
+				1280,
+				720
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/bob_cave/renders/intro",
+			"x": 0,
+			"y": 0,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "introPanel",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/bob_cave/renders/keep-up",
+			"x": 0,
+			"y": 0,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "keepupPanel",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/bob_cave/renders/laugh",
+			"x": 0,
+			"y": 0,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "laughPanel",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/bob_cave/renders/bob-transform",
+			"x": 0,
+			"y": 0,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "bobTransform",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/bob_cave/renders/bf-transform",
+			"x": 1000,
+			"y": 542.75,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "bfTransform",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				0.5,
+				0.5
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/bob_cave/renders/tartar-sauce",
+			"x": 800.25,
+			"y": 471.5,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "tartarSauce",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				0.5,
+				0.5
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/bob_cave/space/6",
+			"x": -495.5,
+			"y": -4065,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				0.9,
+				0.9
+			],
+			"antialiasing": true,
+			"name": "shine1",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.5,
+				1.5
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/bob_cave/space/6",
+			"x": -495.5,
+			"y": -4065,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				0.9,
+				0.9
+			],
+			"antialiasing": true,
+			"name": "shine2",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.5,
+				1.5
+			]
+		},
+		{
+			"x": 0,
+			"y": 0,
+			"filters": 3,
+			"alpha": 0.0,
+			"angle": 0,
+			"scroll": [
+				0.0,
+				0.0
+			],
+			"name": "darkLights",
+			"color": "a1a300",
+			"type": "square",
+			"scale": [
+				1280,
+				720
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/bob_cave/trans",
+			"x": -270,
+			"y": -396.75,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				0,
+				0
+			],
+			"antialiasing": true,
+			"name": "transition",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.5,
+				1.5
+			]
+		}
+	],
+	"camera_opponent": [
+		0,
+		0
+	],
+	"girlfriend": [
+		-477,
+		-48
+	],
+	"camera_girlfriend": [
+		0,
+		0
+	],
+	"boyfriend": [
+		988,
+		315
+	],
+	"opponent": [
+		-50,
+		-188
+	],
+	"hide_girlfriend": false,
+	"directory": "",
+	"camera_speed": 1,
+	"defaultZoom": 0.6,
+	"stageUI": "normal",
+	"camera_boyfriend": [
+		0,
+		0
+	]
+}

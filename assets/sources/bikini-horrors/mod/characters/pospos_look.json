@@ -1,0 +1,123 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				-384,
+				-216
+			],
+			"indices": [],
+			"fps": 18,
+			"anim": "idle",
+			"loop": false,
+			"name": "idle"
+		},
+		{
+			"offsets": [
+				-391,
+				-210
+			],
+			"indices": [],
+			"fps": 18,
+			"anim": "singUP",
+			"loop": false,
+			"name": "up"
+		},
+		{
+			"offsets": [
+				-374,
+				-216
+			],
+			"indices": [],
+			"fps": 18,
+			"anim": "singLEFT",
+			"loop": false,
+			"name": "left"
+		},
+		{
+			"offsets": [
+				-394,
+				-216
+			],
+			"indices": [],
+			"fps": 18,
+			"anim": "singRIGHT",
+			"loop": false,
+			"name": "right"
+		},
+		{
+			"offsets": [
+				-383,
+				-219
+			],
+			"indices": [],
+			"fps": 18,
+			"anim": "singDOWN",
+			"loop": false,
+			"name": "down"
+		},
+		{
+			"offsets": [
+				-391,
+				-210
+			],
+			"indices": [],
+			"fps": 18,
+			"anim": "singUPmiss",
+			"loop": false,
+			"name": "up"
+		},
+		{
+			"offsets": [
+				-374,
+				-216
+			],
+			"indices": [],
+			"fps": 18,
+			"anim": "singLEFTmiss",
+			"loop": false,
+			"name": "left"
+		},
+		{
+			"offsets": [
+				-394,
+				-216
+			],
+			"indices": [],
+			"fps": 18,
+			"anim": "singRIGHTmiss",
+			"loop": false,
+			"name": "right"
+		},
+		{
+			"offsets": [
+				-383,
+				-219
+			],
+			"indices": [],
+			"fps": 18,
+			"anim": "singDOWNmiss",
+			"loop": false,
+			"name": "down"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/pojapija/pospos_2",
+	"position": [
+		100,
+		530
+	],
+	"healthicon": "icon-pospos",
+	"flip_x": true,
+	"healthbar_colors": [
+		102,
+		102,
+		102
+	],
+	"camera_position": [
+		100,
+		-190
+	],
+	"sing_duration": 6.1,
+	"scale": 1.4
+}

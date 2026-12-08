@@ -1,0 +1,27 @@
+{
+	"songs": [
+		[
+			"top loader",
+			"top_sonic_icons",
+			[
+				146,
+				113,
+				253
+			]
+		]
+	],
+	"hiddenUntilUnlocked": false,
+	"hideFreeplay": false,
+	"weekBackground": "",
+	"difficulties": "Normal",
+	"weekCharacters": [
+		"dad",
+		"bf",
+		"gf"
+	],
+	"storyName": "",
+	"weekName": "topload",
+	"hideStoryMode": true,
+	"weekBefore": "",
+	"startUnlocked": true
+}

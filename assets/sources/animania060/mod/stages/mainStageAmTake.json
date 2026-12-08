@@ -1,0 +1,1021 @@
+{
+	"objects": [
+		{
+			"animations": null,
+			"image": "stages/mainStageAmTake/stagewall",
+			"x": -900,
+			"y": -350,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.975,
+				0.975
+			],
+			"antialiasing": true,
+			"name": "stageWall",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.1,
+				1.1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/mainStageAmTake/daddy poster",
+			"x": -100,
+			"y": -75,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.975,
+				0.975
+			],
+			"antialiasing": true,
+			"name": "posterDad",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.1,
+				1.1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/mainStageAmTake/bf poster",
+			"x": 1100,
+			"y": -75,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.975,
+				0.975
+			],
+			"antialiasing": true,
+			"name": "posterPlayer",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.1,
+				1.1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/mainStageAmTake/stage floor",
+			"x": -1090,
+			"y": 700,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.99,
+				0.99
+			],
+			"antialiasing": true,
+			"name": "stageFloor",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "y",
+					"loop": true,
+					"name": "weed2"
+				}
+			],
+			"image": "stages/mainStageAmTake/bgSmoke",
+			"x": -200,
+			"y": 640,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.97,
+				0.97
+			],
+			"antialiasing": true,
+			"name": "object5",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "y",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "y",
+					"loop": true,
+					"name": "weed3"
+				}
+			],
+			"image": "stages/mainStageAmTake/bgSmoke",
+			"x": 510,
+			"y": 610,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.97,
+				0.97
+			],
+			"antialiasing": true,
+			"name": "object6",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "y",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": "right boomboxes"
+				}
+			],
+			"image": "stages/mainStageAmTake/right boombox stage",
+			"x": 1400,
+			"y": 300,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.98,
+				0.98
+			],
+			"antialiasing": true,
+			"name": "boomBoxStageRight",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": "boombox stage"
+				}
+			],
+			"image": "stages/mainStageAmTake/boombox stage",
+			"x": -400,
+			"y": 450,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.98,
+				0.98
+			],
+			"antialiasing": true,
+			"name": "boomBoxStageLeft",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": "stage speakers0"
+				}
+			],
+			"image": "stages/base_speakers",
+			"x": 340,
+			"y": 430,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.99,
+				0.99
+			],
+			"antialiasing": true,
+			"name": "gfBoomBoxSpeakers",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"type": "gf"
+		},
+		{
+			"type": "dad"
+		},
+		{
+			"type": "boyfriend"
+		},
+		{
+			"animations": null,
+			"image": "stages/mainStageAmTake/stageframe",
+			"x": -760,
+			"y": -310,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1.1,
+				1.1
+			],
+			"antialiasing": true,
+			"name": "stageFrames",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.1,
+				1.1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": "frame boombox"
+				}
+			],
+			"image": "stages/mainStageAmTake/frame boombox",
+			"x": -100,
+			"y": -250,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1.1,
+				1.1
+			],
+			"antialiasing": true,
+			"name": "boomBoxFramesLeft",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": "frame boombox"
+				}
+			],
+			"image": "stages/mainStageAmTake/frame boombox",
+			"x": 1100,
+			"y": -250,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1.1,
+				1.1
+			],
+			"antialiasing": true,
+			"name": "boomBoxFramesRight",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "y",
+					"loop": true,
+					"name": "weed1"
+				}
+			],
+			"image": "stages/mainStageAmTake/bgSmoke",
+			"x": -350,
+			"y": 750,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.99,
+				0.99
+			],
+			"antialiasing": true,
+			"name": "object16",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "y",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "y",
+					"loop": true,
+					"name": "weed4"
+				}
+			],
+			"image": "stages/mainStageAmTake/bgSmoke",
+			"x": 600,
+			"y": 715,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.99,
+				0.99
+			],
+			"antialiasing": true,
+			"name": "object17",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "y",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "off",
+					"loop": true,
+					"name": "spotlight off0"
+				},
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "on",
+					"loop": true,
+					"name": "spotlight0"
+				}
+			],
+			"image": "stages/mainStageAmTake/spotlight",
+			"x": -400,
+			"y": -250,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1.1,
+				1.1
+			],
+			"antialiasing": true,
+			"name": "stoplightLeftLeft",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "on",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "off",
+					"loop": true,
+					"name": "spotlight off0"
+				},
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "on",
+					"loop": true,
+					"name": "spotlight0"
+				}
+			],
+			"image": "stages/mainStageAmTake/spotlight",
+			"x": 250,
+			"y": -250,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1.1,
+				1.1
+			],
+			"antialiasing": true,
+			"name": "stoplightLeftRight",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "on",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "off",
+					"loop": true,
+					"name": "spotlight off0"
+				},
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "on",
+					"loop": true,
+					"name": "spotlight0"
+				}
+			],
+			"image": "stages/mainStageAmTake/spotlight",
+			"x": 850,
+			"y": -250,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1.1,
+				1.1
+			],
+			"antialiasing": true,
+			"name": "stoplightRightLeft",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "on",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "off",
+					"loop": true,
+					"name": "spotlight off0"
+				},
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "on",
+					"loop": true,
+					"name": "spotlight0"
+				}
+			],
+			"image": "stages/mainStageAmTake/spotlight",
+			"x": 1500,
+			"y": -250,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1.1,
+				1.1
+			],
+			"antialiasing": true,
+			"name": "stoplightRightRight",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "on",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 1,
+					"anim": "off",
+					"loop": true,
+					"name": "floor light off"
+				},
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 1,
+					"anim": "on",
+					"loop": true,
+					"name": "floor light0"
+				}
+			],
+			"image": "stages/mainStageAmTake/down lights",
+			"x": -500,
+			"y": 900,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1.015,
+				1.015
+			],
+			"antialiasing": true,
+			"name": "floorLightBged",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "off",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 1,
+					"anim": "y",
+					"loop": true,
+					"name": "light rings floor"
+				}
+			],
+			"image": "stages/mainStageAmTake/down lights",
+			"x": -447,
+			"y": 946,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1.015,
+				1.015
+			],
+			"antialiasing": true,
+			"name": "floorLights",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "y",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 1,
+					"anim": "y",
+					"loop": true,
+					"name": "down light"
+				}
+			],
+			"image": "stages/mainStageAmTake/down lights",
+			"x": -790,
+			"y": 600,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0.5,
+			"angle": 0,
+			"scroll": [
+				1.015,
+				1.015
+			],
+			"antialiasing": true,
+			"name": "floorLightsBlendy",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "y",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 1,
+					"anim": "y",
+					"loop": true,
+					"name": "stagecurtain"
+				}
+			],
+			"image": "stages/mainStageAmTake/curtains",
+			"x": -1250,
+			"y": -350,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1.15,
+				1.15
+			],
+			"antialiasing": true,
+			"name": "bigCurtainLeft",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "y",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 1,
+					"anim": "y",
+					"loop": true,
+					"name": "stagecurtain"
+				}
+			],
+			"image": "stages/mainStageAmTake/curtains",
+			"x": 1580,
+			"y": -350,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1.15,
+				1.15
+			],
+			"antialiasing": true,
+			"name": "bigCurtainRight",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "y",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 1,
+					"anim": "y",
+					"loop": true,
+					"name": "curtains far"
+				}
+			],
+			"image": "stages/mainStageAmTake/curtains",
+			"x": -1125,
+			"y": -425,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1.12,
+				1.12
+			],
+			"antialiasing": true,
+			"name": "bigCurtainUpFar",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "y",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 1,
+					"anim": "y",
+					"loop": true,
+					"name": "curtains top 2"
+				}
+			],
+			"image": "stages/mainStageAmTake/curtains",
+			"x": -1125,
+			"y": -650,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1.155,
+				1.155
+			],
+			"antialiasing": true,
+			"name": "bigCurtainUpTOp1",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "y",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 1,
+					"anim": "y",
+					"loop": true,
+					"name": "curtains top 1"
+				}
+			],
+			"image": "stages/mainStageAmTake/curtains",
+			"x": -750,
+			"y": -625,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1.2,
+				1.2
+			],
+			"antialiasing": true,
+			"name": "bigCurtainUpTOp2",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "y",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/mainStageAmTake/vin1",
+			"x": -820,
+			"y": -450,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				0.9,
+				0.9
+			],
+			"antialiasing": true,
+			"name": "vin1",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.45,
+				1.4
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/mainStageAmTake/vin2",
+			"x": -820,
+			"y": -450,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0.8,
+			"angle": 0,
+			"scroll": [
+				0.9,
+				0.9
+			],
+			"antialiasing": true,
+			"name": "vin2",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.4,
+				1.4
+			]
+		}
+	],
+	"camera_opponent": [
+		391.5,
+		436
+	],
+	"girlfriend": [
+		373.5,
+		122
+	],
+	"camera_girlfriend": [
+		0,
+		0
+	],
+	"boyfriend": [
+		1000.5,
+		135
+	],
+	"opponent": [
+		15,
+		140
+	],
+	"hide_girlfriend": false,
+	"directory": "",
+	"camera_speed": 1,
+	"defaultZoom": 0.58,
+	"stageUI": "normal",
+	"camera_boyfriend": [
+		10.0,
+		209
+	]
+}

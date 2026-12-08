@@ -118,6 +118,16 @@ class MegaUpdater
 		var parts:Array<String> = mod.parts;
 		var folder:String = mod.folder;
 		if(!safeFolder(folder)) return done('the mod list has a bad folder name: $folder');
+		#if windows
+		var from = source(folder);
+		if(from != null)
+			return downloadArchive(folder, from.url, function(file:String)
+			{
+				ModInstaller.rebuild(file, folder, '${dir()}/assets/sources/$folder');
+				fixMod(folder);
+				return null;
+			}, progress, done);
+		#end
 		var marker:String = '${dir()}/mods/$folder/$UNFINISHED';
 		try
 		{
@@ -142,9 +152,28 @@ class MegaUpdater
 		next(0);
 	}
 
-	#if (windows && CODENAME_ALLOWED)
+	/** Where the makers of a mod have it, if it isn't downloaded from our GitHub; assets/sources says which of its files to use. **/
+	public static function source(folder:String):{url:String, size:Float}
+	{
+		#if windows
+		var list:String = '${dir()}/assets/sources/sources.json';
+		if(FileSystem.exists(list)) return Reflect.field(haxe.Json.parse(File.getContent(list)), folder);
+		#end
+		return null;
+	}
+
+	#if windows
 	/** Downloads the original of a Codename mod from its makers, and installs it as if it was dropped on the window. **/
 	public static function downloadOriginal(folder:String, url:String, progress:Float->Void, done:String->Void)
+		downloadArchive(folder, url, function(file:String)
+		{
+			var last:String = '';
+			var names:Array<String> = ModInstaller.install(file, line -> last = line);
+			return names.length < 1 ? last : (names.contains(folder) ? null : 'it was installed as ${names.join(", ")}');
+		}, progress, done);
+
+	// install is given the file, returns an error or null, and runs on another thread
+	static function downloadArchive(folder:String, url:String, install:String->String, progress:Float->Void, done:String->Void)
 	{
 		var error:String = null;
 		if(modInstalled(folder)) error = 'it is already installed';
@@ -174,14 +203,17 @@ class MegaUpdater
 				catch(e:haxe.io.Eof) {}
 				var failed:Bool = curl.exitCode() != 0;
 				curl.close();
-				if(failed) error = 'the download failed';
+				if(!failed) // Google Drive has a web page for it when a file was downloaded too much
+				{
+					var start = File.read(file);
+					failed = start.readByte() == '<'.code;
+					start.close();
+				}
+				if(failed) error = 'the download failed, try again later';
 				else
 				{
 					part = 1;
-					var last:String = '';
-					var names:Array<String> = ModInstaller.install(file, line -> last = line);
-					if(names.length < 1) error = last;
-					else if(!names.contains(folder)) error = 'it was installed as ${names.join(", ")}';
+					error = install(file);
 				}
 			}
 			catch(e:haxe.Exception) error = e.message;

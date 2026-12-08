@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				-6,
+				-13
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "idle",
+			"loop": false,
+			"name": "sw_down"
+		},
+		{
+			"offsets": [
+				-40,
+				38
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singUP",
+			"loop": false,
+			"name": "sw_up"
+		},
+		{
+			"offsets": [
+				-36,
+				-4
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFT",
+			"loop": false,
+			"name": "sw_right"
+		},
+		{
+			"offsets": [
+				-22,
+				37
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHT",
+			"loop": false,
+			"name": "sw_left"
+		},
+		{
+			"offsets": [
+				-5,
+				-13
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWN",
+			"loop": false,
+			"name": "sw_down"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/pool_parti/sw_sprite",
+	"position": [
+		0,
+		0
+	],
+	"healthicon": "icon-bfinfinete",
+	"flip_x": true,
+	"healthbar_colors": [
+		0,
+		1,
+		251
+	],
+	"camera_position": [
+		-150,
+		200
+	],
+	"sing_duration": 6.1,
+	"scale": 1
+}

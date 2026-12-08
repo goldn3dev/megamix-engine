@@ -180,6 +180,14 @@ class SmokeTest
 				if(shot < 2 || d.busy) return;
 				write('$out/smoke.log', 'DOWNLOADED	${d.status.text}');
 			}
+			if(Sys.getEnv('SMOKE_DOWNLOADER').startsWith('get/')) @:privateAccess // downloads mods: get/<folder>,<folder>
+			{
+				var d = (cast FlxG.state:states.ModDownloaderState);
+				if(elapsed > 8 && shot == 0) { shot = 1; for (card in d.cards) if(Sys.getEnv('SMOKE_DOWNLOADER').substr(4).split(',').contains(card.mod.folder)) d.enqueue(card); }
+				if(shot > 0 && d.failure != null && !notes.contains(d.failure)) { notes.push(d.failure); write('$out/smoke.log', d.failure); }
+				if(shot < 1 || d.busy) return;
+				write('$out/smoke.log', 'DOWNLOADED	${d.status.text}');
+			}
 			if(elapsed > 15) { save('downloader'); Sys.exit(0); }
 			return;
 		}

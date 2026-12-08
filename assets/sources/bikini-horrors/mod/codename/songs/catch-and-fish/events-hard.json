@@ -1,0 +1,846 @@
+{
+	"events": [
+		{
+			"params": [
+				0
+			],
+			"time": 0,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0.8,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 0
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 3478.26086956522
+		},
+		{
+			"params": [
+				0.7,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 3478.26086956522
+		},
+		{
+			"params": [
+				0,
+				"burp",
+				true
+			],
+			"time": 6086.95652173913,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				0,
+				"look_right",
+				true
+			],
+			"name": "Play Animation",
+			"time": 6521.73913043478
+		},
+		{
+			"params": [
+				0,
+				"look_left",
+				true
+			],
+			"time": 6739.13043478261,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 6956.52173913043,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0.6,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 6956.52173913043
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 10434.7826086957
+		},
+		{
+			"params": [
+				0.1,
+				"camGame"
+			],
+			"time": 10434.7826086957,
+			"name": "Add Camera Zoom"
+		},
+		{
+			"params": [
+				0,
+				"jj_fake_no"
+			],
+			"time": 10434.7826086957,
+			"name": "Change Character"
+		},
+		{
+			"params": [
+				0.1,
+				"camGame"
+			],
+			"name": "Add Camera Zoom",
+			"time": 10869.5652173913
+		},
+		{
+			"params": [
+				0.1,
+				"camGame"
+			],
+			"name": "Add Camera Zoom",
+			"time": 11304.347826087
+		},
+		{
+			"params": [
+				0.1,
+				"camGame"
+			],
+			"time": 11739.1304347826,
+			"name": "Add Camera Zoom"
+		},
+		{
+			"params": [
+				true,
+				true,
+				0
+			],
+			"time": 12065.2173913043,
+			"name": "Alt Animation Toggle"
+		},
+		{
+			"params": [
+				0.1,
+				"camGame"
+			],
+			"name": "Add Camera Zoom",
+			"time": 12173.9130434783
+		},
+		{
+			"params": [
+				0.1,
+				"camGame"
+			],
+			"time": 12608.6956521739,
+			"name": "Add Camera Zoom"
+		},
+		{
+			"params": [
+				0.1,
+				"camGame"
+			],
+			"name": "Add Camera Zoom",
+			"time": 13043.4782608696
+		},
+		{
+			"params": [
+				false,
+				false,
+				0
+			],
+			"time": 13804.347826087,
+			"name": "Alt Animation Toggle"
+		},
+		{
+			"params": [
+				0,
+				"jose-juan"
+			],
+			"time": 13850.5434782609,
+			"name": "Change Character"
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 13913.0434782609,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0.5,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 13913.0434782609
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 17391.3043478261
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 20869.5652173913,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 24347.8260869565
+		},
+		{
+			"params": [
+				0.7,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 27826.0869565217
+		},
+		{
+			"params": [
+				"0.006"
+			],
+			"name": "CameraSpeed",
+			"time": 27826.0869565217
+		},
+		{
+			"params": [
+				true,
+				0.2,
+				4,
+				"quad",
+				"Out",
+				"camGame"
+			],
+			"name": "Cinematic Bars",
+			"time": 27826.0869565217
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 34782.6086956522,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				true,
+				false,
+				0
+			],
+			"time": 34782.6086956522,
+			"name": "Alt Animation Toggle"
+		},
+		{
+			"params": [
+				false,
+				false,
+				0
+			],
+			"time": 41304.347826087,
+			"name": "Alt Animation Toggle"
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 41739.1304347826,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				"0.05"
+			],
+			"name": "CameraSpeed",
+			"time": 41739.1304347826
+		},
+		{
+			"params": [
+				0.5,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 41739.1304347826
+		},
+		{
+			"params": [
+				true,
+				0,
+				4,
+				"quad",
+				"Out",
+				"camGame"
+			],
+			"name": "Cinematic Bars",
+			"time": 41739.1304347826
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 45217.3913043478
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 48695.652173913,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 52173.9130434783
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 55652.1739130435,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				148
+			],
+			"time": 55652.1739130435,
+			"name": "BPM Change"
+		},
+		{
+			"params": [
+				true,
+				false,
+				0
+			],
+			"time": 58490.0117508813,
+			"name": "Alt Animation Toggle"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 58895.4171562868
+		},
+		{
+			"params": [
+				false,
+				false,
+				0
+			],
+			"time": 59199.4712103408,
+			"name": "Alt Animation Toggle"
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 62138.66039953,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 65381.9036427732
+		},
+		{
+			"params": [
+				0,
+				"jj_corre"
+			],
+			"time": 67761.1265856131,
+			"name": "Change Character"
+		},
+		{
+			"params": [
+				true,
+				true,
+				0
+			],
+			"time": 68118.3901292597,
+			"name": "Alt Animation Toggle"
+		},
+		{
+			"params": [
+				0,
+				"idle-alt",
+				true
+			],
+			"time": 68118.3901292597,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				0,
+				"jj_nose"
+			],
+			"name": "Change Character",
+			"time": 68422.4441833138
+		},
+		{
+			"params": [
+				false,
+				false,
+				0
+			],
+			"time": 68422.4441833138,
+			"name": "Alt Animation Toggle"
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 68625.1468860164,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 71868.3901292597
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 75111.6333725029,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 78354.8766157462
+		},
+		{
+			"params": [
+				138
+			],
+			"name": "BPM Change",
+			"time": 81598.1198589894
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 81598.1198589894,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0,
+				"jose-juan-pato"
+			],
+			"name": "Change Character",
+			"time": 81598.1198589894
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 85076.3807285546
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 88554.6415981198,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 92032.902467685
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 95511.1633372499,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0,
+				"jj_jesus"
+			],
+			"time": 95511.1633372499,
+			"name": "Change Character"
+		},
+		{
+			"params": [
+				true,
+				0.4,
+				8,
+				"linear",
+				"In",
+				"camHUD"
+			],
+			"time": 95511.1633372499,
+			"name": "Cinematic Bars"
+		},
+		{
+			"params": [
+				true,
+				1.5,
+				16,
+				"linear",
+				"In"
+			],
+			"time": 95511.1633372499,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 100728.554641598
+		},
+		{
+			"params": [
+				0.8,
+				"camGame"
+			],
+			"time": 100728.554641598,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				0,
+				"anim",
+				true
+			],
+			"time": 101163.337250294,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				0,
+				"aura",
+				true
+			],
+			"time": 102141.598119859,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				128
+			],
+			"time": 102467.685076381,
+			"name": "BPM Change"
+		},
+		{
+			"params": [
+				0,
+				"jj_maracca"
+			],
+			"name": "Change Character",
+			"time": 102467.685076381
+		},
+		{
+			"params": [
+				0.5,
+				"camGame"
+			],
+			"time": 102467.685076381,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				false,
+				0,
+				4,
+				"linear",
+				"In",
+				"camHUD"
+			],
+			"time": 102467.685076381,
+			"name": "Cinematic Bars"
+		},
+		{
+			"params": [
+				false,
+				1,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 102467.685076381,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 109967.68507638,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 117467.68507638
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 124967.68507638,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				true,
+				-16777216,
+				1,
+				4,
+				"quad",
+				"In",
+				"camHUD",
+				"front"
+			],
+			"name": "Screen Coverer",
+			"time": 132467.685076381
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 133873.935076381,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				169
+			],
+			"time": 133873.935076381,
+			"name": "BPM Change"
+		},
+		{
+			"params": [
+				0,
+				"jose-juan-god"
+			],
+			"name": "Change Character",
+			"time": 133873.935076381
+		},
+		{
+			"params": [
+				true,
+				-16777216,
+				0,
+				4,
+				"quad",
+				"In",
+				"camHUD",
+				"front"
+			],
+			"time": 133962.692472831,
+			"name": "Screen Coverer"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 145234.881821943
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 155175.71022431,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0,
+				"dead",
+				true
+			],
+			"time": 155175.71022431,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				0,
+				"spin",
+				true
+			],
+			"time": 156595.828567505,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 156595.828567505,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 168045.532709517
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 179317.722058629,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0,
+				"twerk",
+				true
+			],
+			"name": "Play Animation",
+			"time": 190678.668804191
+		},
+		{
+			"params": [
+				false,
+				-1,
+				4,
+				"camGame"
+			],
+			"time": 190678.668804191,
+			"name": "Camera Flash"
+		},
+		{
+			"params": [
+				1,
+				4
+			],
+			"time": 190678.668804191,
+			"name": "Camera Modulo Change"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 190678.668804191
+		},
+		{
+			"params": [
+				0,
+				"seizure",
+				true
+			],
+			"time": 202039.615549754,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 202039.615549754,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0,
+				"dead",
+				true
+			],
+			"time": 212690.503123718,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				433,
+				0.1
+			],
+			"name": "Camera Modulo Change",
+			"time": 212690.503123718
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 212690.503123718
+		}
+	],
+	"name": "catch-and-fish",
+	"lines": [
+		{
+			"position": "dad",
+			"slot": "dad",
+			"type": 0,
+			"strumPos": [
+				0,
+				50
+			],
+			"strumLinePos": 0.25,
+			"strumScale": 1,
+			"visible": true,
+			"characters": [
+				"jj_fake"
+			]
+		},
+		{
+			"position": "boyfriend",
+			"slot": "bf",
+			"type": 1,
+			"strumPos": [
+				0,
+				50
+			],
+			"strumLinePos": 0.75,
+			"strumScale": 1,
+			"visible": true,
+			"characters": [
+				"boyfriday"
+			]
+		},
+		{
+			"position": "girlfriend",
+			"slot": "gf",
+			"type": 2,
+			"strumPos": [
+				0,
+				50
+			],
+			"strumLinePos": 0.25,
+			"strumScale": 1,
+			"visible": false,
+			"characters": [
+				"girlfriday"
+			]
+		}
+	]
+}

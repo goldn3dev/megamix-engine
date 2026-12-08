@@ -1,0 +1,123 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				31,
+				29
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "idle",
+			"loop": false,
+			"name": "BF Idle"
+		},
+		{
+			"offsets": [
+				33,
+				31
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFT",
+			"loop": false,
+			"name": "BF L"
+		},
+		{
+			"offsets": [
+				28,
+				26
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWN",
+			"loop": false,
+			"name": "BF Down"
+		},
+		{
+			"offsets": [
+				26,
+				33
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singUP",
+			"loop": false,
+			"name": "BF Up"
+		},
+		{
+			"offsets": [
+				26,
+				32
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHT",
+			"loop": false,
+			"name": "BF R"
+		},
+		{
+			"offsets": [
+				33,
+				31
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFTmiss",
+			"loop": false,
+			"name": "MISS LEFT"
+		},
+		{
+			"offsets": [
+				28,
+				26
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWNmiss",
+			"loop": false,
+			"name": "MISS DOWN"
+		},
+		{
+			"offsets": [
+				26,
+				33
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singUPmiss",
+			"loop": false,
+			"name": "MISS UP"
+		},
+		{
+			"offsets": [
+				26,
+				31
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHTmiss",
+			"loop": false,
+			"name": "MISS RIGHT"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/bf-bw",
+	"position": [
+		-1045,
+		390
+	],
+	"healthicon": "bf-final",
+	"flip_x": true,
+	"healthbar_colors": [
+		153,
+		153,
+		153
+	],
+	"camera_position": [
+		-270,
+		130
+	],
+	"sing_duration": 4,
+	"scale": 0.4
+}

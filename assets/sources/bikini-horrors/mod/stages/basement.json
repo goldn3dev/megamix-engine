@@ -1,0 +1,1140 @@
+{
+	"objects": [
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": ""
+				}
+			],
+			"image": "stages/basement/pixel/basement_pixel",
+			"x": -2522,
+			"y": 875,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0.01,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": false,
+			"name": "pixelBasement",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				2,
+				2
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": ""
+				}
+			],
+			"image": "stages/basement/pixel/fondo_evil",
+			"x": -2630,
+			"y": 835.5,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0.001,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "pixelEvil",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				4,
+				4
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": ""
+				}
+			],
+			"image": "stages/basement/transitionBG",
+			"x": -1070.5,
+			"y": -976,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0.001,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "transitionBG",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				2.75,
+				2.75
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": ""
+				}
+			],
+			"image": "stages/basement/pov/POV_BG",
+			"x": -368,
+			"y": -2114,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0.001,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "povBg",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				1.5,
+				1.5
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/basement/basement1_1",
+			"x": 0,
+			"y": 0,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "bg_basement",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/basement/basementglitch_1",
+			"x": 0,
+			"y": 0,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "bg_glitch",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/basement/downpour/downpourfloor",
+			"x": 0,
+			"y": 0,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0.001,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "downpourFloor",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": ""
+				}
+			],
+			"image": "stages/basement/downpour/reflection",
+			"x": 10,
+			"y": 15.5,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "reflection",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				2,
+				2
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": ""
+				}
+			],
+			"image": "stages/basement/downpour/ripple",
+			"x": -4,
+			"y": 8.5,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "ripple",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				2,
+				2
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/basement/downpour/downpourwalls",
+			"x": 0,
+			"y": 0,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0.01,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "downpourWalls",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": ""
+				}
+			],
+			"image": "stages/basement/flowerglitch",
+			"x": 0,
+			"y": 0,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "flowersglitch",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": ""
+				}
+			],
+			"image": "stages/basement/downpour/flowers_downpour",
+			"x": 0,
+			"y": 0,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0.01,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "flowersDownpour",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": ""
+				}
+			],
+			"image": "stages/basement/downpour/rain_impact",
+			"x": -209,
+			"y": -5.5,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "rainImpact",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				2,
+				2
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": ""
+				}
+			],
+			"image": "stages/basement/MOSKA",
+			"x": 178.7,
+			"y": 619.1,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1.05,
+				1
+			],
+			"antialiasing": true,
+			"name": "fly",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				0.4,
+				0.4
+			]
+		},
+		{
+			"type": "gf"
+		},
+		{
+			"x": 0,
+			"y": 0,
+			"filters": 3,
+			"alpha": 0.0,
+			"angle": 0,
+			"scroll": [
+				0.0,
+				0.0
+			],
+			"name": "redTint",
+			"color": "ff0000",
+			"type": "square",
+			"scale": [
+				1280,
+				720
+			]
+		},
+		{
+			"type": "dad"
+		},
+		{
+			"type": "boyfriend"
+		},
+		{
+			"animations": null,
+			"image": "stages/basement/basement1_2",
+			"x": -789.25,
+			"y": 0,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0.4,
+			"angle": 0,
+			"scroll": [
+				1.25,
+				1
+			],
+			"antialiasing": true,
+			"name": "light",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.5,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/basement/basementglitch_2",
+			"x": -789.25,
+			"y": 0,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				1.25,
+				1
+			],
+			"antialiasing": true,
+			"name": "lightGlitch",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.5,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/basement/basement1_3",
+			"x": 200,
+			"y": 0,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1.5,
+				1
+			],
+			"antialiasing": true,
+			"name": "front",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/basement/basementglitch_3",
+			"x": 200,
+			"y": 0,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0.001,
+			"angle": 0,
+			"scroll": [
+				1.5,
+				1
+			],
+			"antialiasing": true,
+			"name": "front_glitch",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": ""
+				}
+			],
+			"image": "stages/basement/downpour/rain1",
+			"x": 12,
+			"y": -1.5,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "rain1",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				2,
+				2
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": ""
+				}
+			],
+			"image": "stages/basement/downpour/rain2",
+			"x": -3,
+			"y": -14.5,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "rain2",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				2,
+				2
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/basement/downpour/downpourskyglow",
+			"x": 142,
+			"y": 0,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0.001,
+			"angle": 0,
+			"scroll": [
+				1.25,
+				1
+			],
+			"antialiasing": true,
+			"name": "downpourLight",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/basement/downpour/downpourcolumn",
+			"x": 400,
+			"y": 0,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0.001,
+			"angle": 0,
+			"scroll": [
+				1.5,
+				1
+			],
+			"antialiasing": true,
+			"name": "downpourColumn",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": ""
+				}
+			],
+			"image": "stages/basement/pov/povcolumnaizq",
+			"x": 135,
+			"y": -2500,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0.005,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "columnaIzq1",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": ""
+				}
+			],
+			"image": "stages/basement/pov/povcolumnaizq",
+			"x": 135,
+			"y": -2500,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0.005,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "columnaIzq2",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": ""
+				}
+			],
+			"image": "stages/basement/pov/povcolumnader",
+			"x": 1760,
+			"y": -2500,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0.001,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "columnaDer1",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": ""
+				}
+			],
+			"image": "stages/basement/pov/povcolumnader",
+			"x": 1760,
+			"y": -2500,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0.001,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "columnaDer2",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": ""
+				}
+			],
+			"image": "stages/basement/pixel/flechasaviso",
+			"x": -1374.5,
+			"y": 1209.5,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": false,
+			"name": "arrowsWarning",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				4,
+				4
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/basement/sad/voidbg",
+			"x": -6266,
+			"y": 831,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "voidBg",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				3,
+				3
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": ""
+				}
+			],
+			"image": "stages/basement/sad/personajesfondovoid",
+			"x": -3403,
+			"y": 3657,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0.001,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "tijuana",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/basement/sad/shadowvoid",
+			"x": -2149,
+			"y": 4782,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "isaacShadow",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/basement/sad/shadowvoid",
+			"x": -438.1,
+			"y": 4830.8,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "meatboyShadow",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				0.8,
+				0.8
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/basement/sad/shadowvoid",
+			"x": -3451.1,
+			"y": 4807.8,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "castleShadow",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				0.8,
+				0.8
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "feathers",
+					"loop": false,
+					"name": "plumas"
+				}
+			],
+			"image": "stages/basement/sad/voidplumas",
+			"x": -2578,
+			"y": 4073,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "feathers",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "feathers",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/basement/pillars/bg",
+			"x": 7519,
+			"y": -368,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "steamBg",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				0.7,
+				0.7
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": ""
+				}
+			],
+			"image": "stages/basement/pillars/columna",
+			"x": 7500,
+			"y": -375.75,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "pillars",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				4.25,
+				4.25
+			]
+		}
+	],
+	"camera_opponent": [
+		-200,
+		200
+	],
+	"girlfriend": [
+		500,
+		300
+	],
+	"camera_girlfriend": [
+		800,
+		500
+	],
+	"boyfriend": [
+		2363,
+		1040
+	],
+	"opponent": [
+		866,
+		30
+	],
+	"hide_girlfriend": false,
+	"directory": "",
+	"camera_speed": 1,
+	"defaultZoom": 0.45,
+	"stageUI": "normal",
+	"camera_boyfriend": [
+		-200,
+		-100
+	]
+}

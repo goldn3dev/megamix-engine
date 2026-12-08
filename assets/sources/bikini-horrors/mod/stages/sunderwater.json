@@ -1,0 +1,180 @@
+{
+	"objects": [
+		{
+			"animations": null,
+			"image": "stages/sunderwater/cielo",
+			"x": -1123.8,
+			"y": -429.2,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.2,
+				0.2
+			],
+			"antialiasing": true,
+			"name": "cielo",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.4,
+				1.4
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/sunderwater/fondo2",
+			"x": -1134.8,
+			"y": -860.2,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "fondo2",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.4,
+				1.4
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/sunderwater/fondo",
+			"x": -1143.8,
+			"y": -853.2,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": false,
+			"name": "fondo",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.4,
+				1.4
+			]
+		},
+		{
+			"type": "dad"
+		},
+		{
+			"animations": null,
+			"image": "stages/sunderwater/luz",
+			"x": -1140.8,
+			"y": -860.2,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": false,
+			"name": "luz",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.4,
+				1.4
+			]
+		},
+		{
+			"type": "boyfriend"
+		},
+		{
+			"animations": null,
+			"image": "stages/sunderwater/niebla",
+			"x": -690,
+			"y": -715,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1.3,
+				1.3
+			],
+			"antialiasing": false,
+			"name": "niebla",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				2.2,
+				2.2
+			]
+		},
+		{
+			"type": "gf"
+		},
+		{
+			"x": 0,
+			"y": 0,
+			"filters": 3,
+			"alpha": 1.0,
+			"angle": 0,
+			"scroll": [
+				0.0,
+				0.0
+			],
+			"name": "darkLights",
+			"color": "d7c3f7",
+			"type": "square",
+			"scale": [
+				1280,
+				720
+			]
+		}
+	],
+	"camera_opponent": [
+		370,
+		200
+	],
+	"girlfriend": [
+		400,
+		130
+	],
+	"camera_girlfriend": [
+		0,
+		0
+	],
+	"boyfriend": [
+		546,
+		-29
+	],
+	"opponent": [
+		-345,
+		-240
+	],
+	"hide_girlfriend": true,
+	"directory": "",
+	"camera_speed": 1,
+	"defaultZoom": 0.8,
+	"stageUI": "normal",
+	"camera_boyfriend": [
+		-180,
+		-180
+	]
+}

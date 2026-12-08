@@ -1,0 +1,734 @@
+{
+	"events": [
+		{
+			"params": [
+				1
+			],
+			"time": 0,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0.75,
+				"camGame"
+			],
+			"time": 0,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				true,
+				-16777216,
+				0,
+				4,
+				"linear",
+				"In",
+				"camHUD",
+				"back"
+			],
+			"name": "Screen Coverer",
+			"time": 0
+		},
+		{
+			"params": [
+				"almendra-pelada"
+			],
+			"name": "VideoSprite",
+			"time": 0
+		},
+		{
+			"params": [
+				false,
+				0,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 307.692307692308,
+			"name": "Change HUD Alpha"
+		},
+		{
+			"params": [
+				false,
+				0,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Change HUD Alpha",
+			"time": 615.384615384615
+		},
+		{
+			"params": [
+				false,
+				0,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Change HUD Alpha",
+			"time": 692.307692307692
+		},
+		{
+			"params": [
+				true,
+				1,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Change HUD Alpha",
+			"time": 21538.4615384615
+		},
+		{
+			"params": [
+				0.65,
+				"camGame"
+			],
+			"time": 36923.0769230769,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				2
+			],
+			"time": 51692.3076923077,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				false,
+				-16777216,
+				1,
+				4,
+				"linear",
+				"In",
+				"camGame",
+				"front"
+			],
+			"name": "Screen Coverer",
+			"time": 66153.8461538462
+		},
+		{
+			"params": [
+				"hot-milk"
+			],
+			"name": "VideoSprite",
+			"time": 66461.5384615385
+		},
+		{
+			"params": [
+				1,
+				"fysd_phase_3"
+			],
+			"time": 90769.2307692308,
+			"name": "Change Character"
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 90769.2307692308,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				true,
+				-16777216,
+				0,
+				4,
+				"linear",
+				"In",
+				"camGame",
+				"front"
+			],
+			"name": "Screen Coverer",
+			"time": 96000
+		},
+		{
+			"params": [
+				false,
+				0,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Change HUD Alpha",
+			"time": 123692.307692308
+		},
+		{
+			"params": [
+				1,
+				"fysd_phase_4_bob"
+			],
+			"time": 124923.076923077,
+			"name": "Change Character"
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 124923.076923077,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				"0.3"
+			],
+			"time": 124923.076923077,
+			"name": "CameraSpeed"
+		},
+		{
+			"params": [
+				0.8,
+				"camGame"
+			],
+			"time": 124923.076923077,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				true,
+				-16777216,
+				1,
+				4,
+				"linear",
+				"In",
+				"camHUD",
+				"back"
+			],
+			"time": 124923.076923077,
+			"name": "Screen Coverer"
+		},
+		{
+			"params": [
+				true,
+				-16777216,
+				0,
+				4,
+				"linear",
+				"In",
+				"camHUD",
+				"back"
+			],
+			"time": 125538.461538462,
+			"name": "Screen Coverer"
+		},
+		{
+			"params": [
+				"0.05"
+			],
+			"time": 125538.461538462,
+			"name": "CameraSpeed"
+		},
+		{
+			"params": [
+				0.65,
+				"camGame"
+			],
+			"time": 125538.461538462,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				true,
+				1,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Change HUD Alpha",
+			"time": 128307.692307692
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 129230.769230769,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 132923.076923077
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 136615.384615385
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 140307.692307692,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 142461.538461538,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 144000
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 146153.846153846
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 147692.307692308,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 149538.461538462,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 151384.615384615
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 152615.384615385
+		},
+		{
+			"params": [
+				"Add Text",
+				"Apollo looked back",
+				-1,
+				false
+			],
+			"time": 160307.692307692,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"porno"
+			],
+			"name": "VideoSprite",
+			"time": 160615.384615385
+		},
+		{
+			"params": [
+				"Add Text",
+				"Daphne's arms turned to bark",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 162153.846153846
+		},
+		{
+			"params": [
+				"Add Text",
+				"As what once felt like palms",
+				-1,
+				false
+			],
+			"time": 164000,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"Became ends of a branch",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 165538.461538462
+		},
+		{
+			"params": [
+				"Add Text",
+				"I'll gather her stems",
+				-1,
+				false
+			],
+			"time": 167692.307692308,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"an coal from this hell",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 169538.461538462
+		},
+		{
+			"params": [
+				"Add Text",
+				"I'll make pencil and paper",
+				-1,
+				false
+			],
+			"time": 171384.615384615,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"and you'll read some day:",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 173230.769230769
+		},
+		{
+			"params": [
+				"Add Text",
+				"IF THAT IS YOUR WILL",
+				-1,
+				false
+			],
+			"time": 175076.923076923,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"IF YOUR HEART FEARS MY LOVE",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 176923.076923077
+		},
+		{
+			"params": [
+				"Add Text",
+				"WILL YOU COME FLIP THE PATTY OF",
+				-1,
+				false
+			],
+			"time": 178769.230769231,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"MY GILT ON THE STOVE",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 180615.384615385
+		},
+		{
+			"params": [
+				3
+			],
+			"time": 181846.153846154,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1,
+				"fysd_phase_5"
+			],
+			"time": 181846.153846154,
+			"name": "Change Character"
+		},
+		{
+			"params": [
+				0,
+				"fysd_subaru"
+			],
+			"time": 181846.153846154,
+			"name": "Change Character"
+		},
+		{
+			"params": [
+				"Add Text",
+				"COULD YOU FALL DOWN FROM GRACE SO I",
+				-1,
+				false
+			],
+			"time": 182461.538461538,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"WON'T FEEL ALONE",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 184615.384615385
+		},
+		{
+			"params": [
+				"Add Text",
+				"Oh, to feel your hand's graze",
+				-1,
+				false
+			],
+			"time": 186461.538461538,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"from heavens above",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 188307.692307692
+		},
+		{
+			"params": [
+				"Force remove all text",
+				"from heavens above",
+				-1,
+				false
+			],
+			"time": 190153.846153846,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				0,
+				"free",
+				true
+			],
+			"time": 204615.384615385,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				"Add Text",
+				"The burning of heart",
+				-1,
+				false
+			],
+			"time": 204615.384615385,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				true,
+				true,
+				1
+			],
+			"time": 204923.076923077,
+			"name": "Alt Animation Toggle"
+		},
+		{
+			"params": [
+				999,
+				1
+			],
+			"time": 204923.076923077,
+			"name": "Camera Modulo Change"
+		},
+		{
+			"params": [
+				0,
+				"para_cojones",
+				true
+			],
+			"time": 205230.769230769,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				"Add Text",
+				"One that I've come to know",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 206461.538461538
+		},
+		{
+			"params": [
+				true,
+				0,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 208307.692307692,
+			"name": "Change HUD Alpha"
+		},
+		{
+			"params": [
+				"Add Text",
+				"Am I less of a monster",
+				-1,
+				false
+			],
+			"time": 208307.692307692,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"than those from below?",
+				-1,
+				false
+			],
+			"time": 210153.846153846,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"As I babble tongue-twisters",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 212000
+		},
+		{
+			"params": [
+				"Add Text",
+				"that sounds like an ode",
+				-1,
+				false
+			],
+			"time": 213846.153846154,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"Oh... Little star,",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 216307.692307692
+		},
+		{
+			"params": [
+				"Add Text",
+				"won't you twinkle above",
+				-1,
+				false
+			],
+			"time": 217846.153846154,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				true,
+				-16053493,
+				1,
+				4,
+				"linear",
+				"In",
+				"camHUD",
+				"back"
+			],
+			"time": 221076.923076923,
+			"name": "Screen Coverer"
+		},
+		{
+			"params": [
+				"Force remove all text",
+				"",
+				-1,
+				false
+			],
+			"time": 221076.923076923,
+			"name": "Lyrics"
+		}
+	],
+	"name": "for-you-someday",
+	"lines": [
+		{
+			"position": "dad",
+			"slot": "dad",
+			"type": 0,
+			"strumPos": [
+				0,
+				50
+			],
+			"strumLinePos": 0.25,
+			"strumScale": 1,
+			"visible": false,
+			"characters": [
+				"fysd_phase_4_lord"
+			]
+		},
+		{
+			"position": "boyfriend",
+			"slot": "bf",
+			"type": 1,
+			"strumPos": [
+				0,
+				50
+			],
+			"strumLinePos": 0.75,
+			"strumScale": 1,
+			"visible": true,
+			"characters": [
+				"fysd_phase_1"
+			]
+		},
+		{
+			"position": "boyfriend",
+			"slot": "gf",
+			"type": 2,
+			"strumPos": [
+				0,
+				50
+			],
+			"strumLinePos": 0.25,
+			"strumScale": 1,
+			"visible": false,
+			"characters": [
+				"fysd_phase_2"
+			]
+		},
+		{
+			"position": "girlfriend",
+			"slot": "gf",
+			"type": 2,
+			"strumPos": [
+				0,
+				50
+			],
+			"strumLinePos": 0.25,
+			"strumScale": 1,
+			"visible": false,
+			"characters": [
+				"mic_gf_l"
+			]
+		}
+	]
+}

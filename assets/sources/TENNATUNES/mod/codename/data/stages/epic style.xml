@@ -1,0 +1,10 @@
+<!DOCTYPE codename-engine-stage>
+<stage folder="tennaStageEpicStyle/" name="TVTime" zoom="0.5">
+	<combo x="1770.5" y="649.75"/>
+	<girlfriend/>
+	<sprite antialiasing="false" x="-739" sprite="wooowoooFountain" y="-1182" name="fountain"/>
+	<sprite antialiasing="false" x="-1599" sprite="floorEpicStyle_1" y="382" type="none" name="floor"/>
+	<sprite antialiasing="false" x="-1684" sprite="i can&#039;t say the name of this or i die in real life" y="517" type="none" name="snow"/>
+	<dad x="756.00811245378" y="-181.454995893396"/>
+	<boyfriend x="180.375248096709" y="67.1439061764451"/>
+</stage>

@@ -1,0 +1,35 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "rd",
+			"loop": false,
+			"name": "rd"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/rainbowcrashout",
+	"position": [
+		-400,
+		750
+	],
+	"healthicon": "icon-sans",
+	"flip_x": true,
+	"healthbar_colors": [
+		253,
+		253,
+		253
+	],
+	"camera_position": [
+		150,
+		-150
+	],
+	"sing_duration": 6.1,
+	"scale": 1
+}

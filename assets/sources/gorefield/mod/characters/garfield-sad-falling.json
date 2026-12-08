@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "idle",
+			"loop": true,
+			"name": "garfield acepta su destino idle"
+		},
+		{
+			"offsets": [
+				90,
+				-4
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFT",
+			"loop": false,
+			"name": "garfield acepta su destino left0"
+		},
+		{
+			"offsets": [
+				-57,
+				-73
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWN",
+			"loop": false,
+			"name": "garfield acepta su destino down0"
+		},
+		{
+			"offsets": [
+				-18,
+				68
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singUP",
+			"loop": false,
+			"name": "garfield acepta su destino up0"
+		},
+		{
+			"offsets": [
+				-157,
+				16
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHT",
+			"loop": false,
+			"name": "garfield acepta su destino right0"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/garfield_acepta_su_destino",
+	"position": [
+		-790,
+		-170
+	],
+	"healthicon": "icon-garsad",
+	"flip_x": true,
+	"healthbar_colors": [
+		212,
+		77,
+		41
+	],
+	"camera_position": [
+		-300,
+		280
+	],
+	"sing_duration": 1.1,
+	"scale": 1
+}

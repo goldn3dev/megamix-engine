@@ -1,0 +1,134 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "idle",
+			"loop": true,
+			"name": "sad_idle"
+		},
+		{
+			"offsets": [
+				-4,
+				77
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singUP",
+			"loop": false,
+			"name": "sad_up"
+		},
+		{
+			"offsets": [
+				154,
+				-41
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFT",
+			"loop": false,
+			"name": "sad_left"
+		},
+		{
+			"offsets": [
+				-5,
+				-24
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHT",
+			"loop": false,
+			"name": "sad_right"
+		},
+		{
+			"offsets": [
+				4,
+				-99
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWN",
+			"loop": false,
+			"name": "sad_down"
+		},
+		{
+			"offsets": [
+				-3,
+				50
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singUP-alt",
+			"loop": false,
+			"name": "angry_up"
+		},
+		{
+			"offsets": [
+				141,
+				-46
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFT-alt",
+			"loop": false,
+			"name": "angry_left"
+		},
+		{
+			"offsets": [
+				-1,
+				-7
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHT-alt",
+			"loop": false,
+			"name": "angry_right"
+		},
+		{
+			"offsets": [
+				10,
+				-79
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWN-alt",
+			"loop": false,
+			"name": "angry_down"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "idle-alt",
+			"loop": true,
+			"name": "angry_idle"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/rd",
+	"position": [
+		-400,
+		750
+	],
+	"healthicon": "icon-rd",
+	"flip_x": true,
+	"healthbar_colors": [
+		70,
+		81,
+		141
+	],
+	"camera_position": [
+		150,
+		-150
+	],
+	"sing_duration": 6.1,
+	"scale": 1
+}

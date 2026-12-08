@@ -1,0 +1,123 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "idle",
+			"loop": true,
+			"name": "garfield negocia idle"
+		},
+		{
+			"offsets": [
+				95,
+				20
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFT",
+			"loop": false,
+			"name": "garfield negocia left0"
+		},
+		{
+			"offsets": [
+				48,
+				-28
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWN",
+			"loop": false,
+			"name": "garfield negocia down0"
+		},
+		{
+			"offsets": [
+				17,
+				68
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singUP",
+			"loop": false,
+			"name": "garfield negocia up0"
+		},
+		{
+			"offsets": [
+				-16,
+				6
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHT",
+			"loop": false,
+			"name": "garfield negocia right0"
+		},
+		{
+			"offsets": [
+				107,
+				101
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFTmiss",
+			"loop": false,
+			"name": "garfield negocia left miss"
+		},
+		{
+			"offsets": [
+				40,
+				41
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWNmiss",
+			"loop": false,
+			"name": "garfield negocia down miss"
+		},
+		{
+			"offsets": [
+				-13,
+				180
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singUPmiss",
+			"loop": false,
+			"name": "garfield negocia up miss"
+		},
+		{
+			"offsets": [
+				-70,
+				-11
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHTmiss",
+			"loop": false,
+			"name": "garfield negocia right miss"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/garfield_negocia",
+	"position": [
+		-350,
+		10
+	],
+	"healthicon": "icon-garsad",
+	"flip_x": true,
+	"healthbar_colors": [
+		212,
+		77,
+		41
+	],
+	"camera_position": [
+		250,
+		40
+	],
+	"sing_duration": 1.5,
+	"scale": 1
+}

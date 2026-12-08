@@ -1,0 +1,763 @@
+{
+	"events": [
+		{
+			"params": [
+				false,
+				2.5,
+				0.25,
+				"linear",
+				"In"
+			],
+			"time": 0,
+			"name": "Scroll Speed Change"
+		},
+		{
+			"params": [
+				true,
+				0.2,
+				4,
+				"linear",
+				"In",
+				"camHUD"
+			],
+			"time": 0,
+			"name": "Cinematic Bars"
+		},
+		{
+			"params": [
+				"Add Text",
+				"HEY SKIBIDI",
+				-2031616,
+				false
+			],
+			"time": 305.769230769231,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				1.5,
+				"camGame"
+			],
+			"time": 305.769230769231,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				"Add Text",
+				"hey",
+				-32256,
+				false
+			],
+			"time": 1500,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				0.5,
+				"camGame"
+			],
+			"time": 1500,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				"Add Text",
+				"I'VE BEEN TRYING",
+				-2031616,
+				false
+			],
+			"name": "Lyrics",
+			"time": 2307.69230769231
+		},
+		{
+			"params": [
+				1,
+				"camGame"
+			],
+			"time": 2307.69230769231,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				"Add Text",
+				"TO MAKE SOME FRIENDS.....",
+				-2031616,
+				false
+			],
+			"time": 3230.76923076923,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"huh?",
+				-32256,
+				false
+			],
+			"name": "Lyrics",
+			"time": 5076.92307692308
+		},
+		{
+			"params": [
+				0.5,
+				"camGame"
+			],
+			"time": 5076.92307692308,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				"Add Text",
+				"START MEWING WITH THEM....",
+				-2031616,
+				false
+			],
+			"name": "Lyrics",
+			"time": 6000
+		},
+		{
+			"params": [
+				1.2,
+				"camGame"
+			],
+			"time": 6000,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				1.2,
+				"camGame"
+			],
+			"time": 6576.92307692308,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				true,
+				0.5,
+				4,
+				"linear",
+				"In",
+				"camHUD"
+			],
+			"time": 6576.92307692308,
+			"name": "Cinematic Bars"
+		},
+		{
+			"params": [
+				"Add Text",
+				"yeah",
+				-32256,
+				false
+			],
+			"time": 8076.92307692308,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				true,
+				0.2,
+				4,
+				"linear",
+				"In",
+				"camHUD"
+			],
+			"time": 8076.92307692308,
+			"name": "Cinematic Bars"
+		},
+		{
+			"params": [
+				0.75,
+				"camGame"
+			],
+			"time": 8076.92307692308,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				"Add Text",
+				"BUT YOU KNOW....",
+				-2031616,
+				false
+			],
+			"time": 8653.84615384615,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				1.1,
+				"camGame"
+			],
+			"time": 8653.84615384615,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				"Add Text",
+				"...",
+				-2031616,
+				false
+			],
+			"time": 9461.53846153846,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"THEY'RE EASILY MOGGED",
+				-2031616,
+				false
+			],
+			"name": "Lyrics",
+			"time": 10153.8461538462
+		},
+		{
+			"params": [
+				false,
+				0.4,
+				4,
+				"linear",
+				"In",
+				"camHUD"
+			],
+			"time": 10153.8461538462,
+			"name": "Cinematic Bars"
+		},
+		{
+			"params": [
+				1.2,
+				"camGame"
+			],
+			"time": 10153.8461538462,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				true,
+				10,
+				2,
+				"linear",
+				"In"
+			],
+			"time": 11192.3076923077,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				0.5,
+				4,
+				"linear",
+				"In",
+				"camHUD"
+			],
+			"time": 11192.3076923077,
+			"name": "Cinematic Bars"
+		},
+		{
+			"params": [
+				2,
+				"camGame"
+			],
+			"time": 11192.3076923077,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				"Add Text",
+				"HUH?!?",
+				-32256,
+				false
+			],
+			"name": "Lyrics",
+			"time": 11769.2307692308
+		},
+		{
+			"params": [
+				false,
+				0.1,
+				4,
+				"linear",
+				"In",
+				"camHUD"
+			],
+			"time": 11769.2307692308,
+			"name": "Cinematic Bars"
+		},
+		{
+			"params": [
+				0.2,
+				"camGame"
+			],
+			"time": 11769.2307692308,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				1,
+				"camGame"
+			],
+			"time": 12115.3846153846,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				"Add Text",
+				"I LOOK AT YOUT GYATT",
+				-2031616,
+				false
+			],
+			"name": "Lyrics",
+			"time": 12461.5384615385
+		},
+		{
+			"params": [
+				"Add Text",
+				"AND THINK THAT WE COULD MAYBE",
+				-2031616,
+				false
+			],
+			"time": 14769.2307692308,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"MAYBE WATCH",
+				-2031616,
+				false
+			],
+			"name": "Lyrics",
+			"time": 17076.9230769231
+		},
+		{
+			"params": [
+				"Add Text",
+				"TIK",
+				-2031616,
+				false
+			],
+			"time": 17884.6153846154,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"TOK",
+				-2031616,
+				false
+			],
+			"name": "Lyrics",
+			"time": 18184.6153846154
+		},
+		{
+			"params": [
+				"Add Text",
+				"TOGETHER.",
+				-2031616,
+				false
+			],
+			"time": 18461.5384615385,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"yeah man",
+				-32256,
+				false
+			],
+			"time": 18923.0769230769,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"or maybe you are just making fun of me",
+				-2031616,
+				false
+			],
+			"name": "Lyrics",
+			"time": 19730.7692307692
+		},
+		{
+			"params": [
+				"Add Text",
+				"NO!",
+				-32256,
+				false
+			],
+			"name": "Lyrics",
+			"time": 21807.6923076923
+		},
+		{
+			"params": [
+				"Add Text",
+				"YES...",
+				-2031616,
+				false
+			],
+			"time": 22497.1153846154,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"YOU ARE BETWEEN THEM",
+				-2031616,
+				false
+			],
+			"name": "Lyrics",
+			"time": 23307.6923076923
+		},
+		{
+			"params": [
+				"Add Text",
+				"NO NO!!!!",
+				-32256,
+				false
+			],
+			"name": "Lyrics",
+			"time": 24461.5384615385
+		},
+		{
+			"params": [
+				"Add Text",
+				"YOU ARE BETWEEN...",
+				-2031616,
+				false
+			],
+			"time": 24923.0769230769,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"...",
+				-2031616,
+				false
+			],
+			"name": "Lyrics",
+			"time": 25846.1538461538
+		},
+		{
+			"params": [
+				"Add Text",
+				"THOSE",
+				-2031616,
+				false
+			],
+			"time": 27576.9230769231,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				0.75,
+				"camGame"
+			],
+			"time": 27576.9230769231,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				1,
+				"camGame"
+			],
+			"time": 27576.9230769231,
+			"name": "Add Camera Zoom"
+		},
+		{
+			"params": [
+				1,
+				"camGame"
+			],
+			"time": 28153.8461538462,
+			"name": "Add Camera Zoom"
+		},
+		{
+			"params": [
+				"Add Text",
+				"WHO",
+				-2031616,
+				false
+			],
+			"name": "Lyrics",
+			"time": 28384.6153846154
+		},
+		{
+			"params": [
+				"Add Text",
+				"KNOW",
+				-2031616,
+				false
+			],
+			"time": 28615.3846153846,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				1,
+				"camGame"
+			],
+			"time": 28615.3846153846,
+			"name": "Add Camera Zoom"
+		},
+		{
+			"params": [
+				1,
+				"camGame"
+			],
+			"time": 28846.1538461538,
+			"name": "Add Camera Zoom"
+		},
+		{
+			"params": [
+				1,
+				"camGame"
+			],
+			"name": "Add Camera Zoom",
+			"time": 29076.9230769231
+		},
+		{
+			"params": [
+				1,
+				"camGame"
+			],
+			"time": 29192.3076923077,
+			"name": "Add Camera Zoom"
+		},
+		{
+			"params": [
+				1,
+				"camGame"
+			],
+			"name": "Add Camera Zoom",
+			"time": 29307.6923076923
+		},
+		{
+			"params": [
+				1,
+				"camGame"
+			],
+			"time": 29423.0769230769,
+			"name": "Add Camera Zoom"
+		},
+		{
+			"params": [
+				1,
+				"camGame"
+			],
+			"name": "Add Camera Zoom",
+			"time": 29538.4615384615
+		},
+		{
+			"params": [
+				false,
+				-1,
+				4,
+				"camHUD"
+			],
+			"time": 29538.4615384615,
+			"name": "Camera Flash"
+		},
+		{
+			"params": [
+				"Force remove all text",
+				"",
+				-1,
+				false
+			],
+			"time": 29538.4615384615,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				false,
+				0,
+				0.25,
+				"linear",
+				"In",
+				"camHUD"
+			],
+			"time": 29538.4615384615,
+			"name": "Cinematic Bars"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"linear",
+				"In"
+			],
+			"time": 29538.4615384615,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				"Add Text",
+				"YES",
+				-1,
+				false
+			],
+			"time": 51692.3076923077,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"YOU KNWO HOW SIGMA I AM....",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 52615.3846153846
+		},
+		{
+			"params": [
+				"Add Text",
+				"YOU KNOW IT....",
+				-1,
+				false
+			],
+			"time": 55153.8461538462,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"*INPHONKHALES*",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 56192.3076923077
+		},
+		{
+			"params": [
+				"Add Text",
+				"YOU KNOW YOU ARE",
+				-131587,
+				false
+			],
+			"time": 56769.2307692308,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"EL ELEGIDO",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 58038.4615384615
+		},
+		{
+			"params": [
+				390
+			],
+			"time": 58153.8461538462,
+			"name": "BPM Change"
+		},
+		{
+			"params": [
+				130
+			],
+			"time": 59076.9230769231,
+			"name": "BPM Change"
+		},
+		{
+			"params": [
+				"Force remove all text",
+				"",
+				-1,
+				false
+			],
+			"time": 59076.9230769231,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				2
+			],
+			"name": "Camera Movement",
+			"time": 88846.1538461539
+		},
+		{
+			"params": [
+				5,
+				"camGame"
+			],
+			"time": 88846.1538461539,
+			"name": "Add Camera Zoom"
+		},
+		{
+			"params": [
+				10,
+				"camHUD"
+			],
+			"time": 88846.1538461539,
+			"name": "Add Camera Zoom"
+		},
+		{
+			"params": [
+				true,
+				0,
+				4,
+				"cube",
+				"In"
+			],
+			"time": 88846.1538461539,
+			"name": "Change HUD Alpha"
+		}
+	],
+	"name": "THOSE WHO KNOW",
+	"lines": [
+		{
+			"position": "dad",
+			"slot": "dad",
+			"type": 0,
+			"strumPos": [
+				0,
+				50
+			],
+			"strumLinePos": 0.16,
+			"strumScale": 0.87,
+			"visible": true,
+			"characters": [
+				"spongevoid"
+			]
+		},
+		{
+			"position": "boyfriend",
+			"slot": "bf",
+			"type": 1,
+			"strumPos": [
+				0,
+				50
+			],
+			"strumLinePos": 0.84,
+			"strumScale": 0.87,
+			"visible": true,
+			"characters": [
+				"picovoid"
+			]
+		},
+		{
+			"position": "dad",
+			"slot": "dad",
+			"type": 0,
+			"strumPos": [
+				0,
+				50
+			],
+			"strumLinePos": 0.25,
+			"strumScale": 1,
+			"visible": false,
+			"characters": [
+				"franco"
+			]
+		}
+	]
+}

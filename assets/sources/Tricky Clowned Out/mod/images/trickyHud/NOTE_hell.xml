@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?><TextureAtlas imagePath="NOTE_fire.png">
+	<!-- Created with Adobe Animate version 21.0.3.38773 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="blue0000" x="0" y="2313" width="269" height="397" frameX="-13" frameY="-11" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="blue0001" x="0" y="1894" width="281" height="419" frameX="-7" frameY="0" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="blue0002" x="1124" y="1894" width="278" height="399" frameX="-1" frameY="-23" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="blue0003" x="1172" y="1439" width="275" height="451" frameX="-5" frameY="-3" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="blue0004" x="0" y="976" width="280" height="463" frameX="0" frameY="-3" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="blue0005" x="280" y="976" width="278" height="463" frameX="-6" frameY="-10" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="blue0006" x="1108" y="506" width="269" height="465" frameX="-7" frameY="-18" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="blue0007" x="1108" y="0" width="279" height="475" frameX="-2" frameY="-17" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="blue0008" x="0" y="506" width="277" height="470" frameX="-5" frameY="-22" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="blue0009" x="0" y="0" width="277" height="506" frameX="-13" frameY="-19" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="blue0010" x="0" y="1439" width="293" height="455" frameX="-2" frameY="-18" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="blue0011" x="1076" y="2313" width="259" height="367" frameX="-18" frameY="-28" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="green0000" x="269" y="2313" width="269" height="397" frameX="-13" frameY="-11" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="green0001" x="281" y="1894" width="281" height="419" frameX="-7" frameY="0" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="green0002" x="1402" y="1894" width="278" height="399" frameX="-1" frameY="-23" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="green0003" x="1447" y="1439" width="275" height="451" frameX="-5" frameY="-3" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="green0004" x="558" y="976" width="280" height="463" frameX="0" frameY="-3" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="green0005" x="838" y="976" width="278" height="463" frameX="-6" frameY="-10" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="green0006" x="1377" y="506" width="269" height="465" frameX="-7" frameY="-18" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="green0007" x="1387" y="0" width="279" height="475" frameX="-2" frameY="-17" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="green0008" x="277" y="506" width="277" height="470" frameX="-5" frameY="-22" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="green0009" x="277" y="0" width="277" height="506" frameX="-13" frameY="-19" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="green0010" x="293" y="1439" width="293" height="455" frameX="-2" frameY="-18" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="green0011" x="1335" y="2313" width="259" height="367" frameX="-18" frameY="-28" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="purple0000" x="538" y="2313" width="269" height="397" frameX="-13" frameY="-11" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="purple0001" x="562" y="1894" width="281" height="419" frameX="-7" frameY="0" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="purple0002" x="1680" y="1894" width="278" height="399" frameX="-1" frameY="-23" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="purple0003" x="1722" y="1439" width="275" height="451" frameX="-5" frameY="-3" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="purple0004" x="1116" y="976" width="280" height="463" frameX="0" frameY="-3" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="purple0005" x="1396" y="976" width="278" height="463" frameX="-6" frameY="-10" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="purple0006" x="1646" y="506" width="269" height="465" frameX="-7" frameY="-18" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="purple0007" x="1666" y="0" width="279" height="475" frameX="-2" frameY="-17" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="purple0008" x="554" y="506" width="277" height="470" frameX="-5" frameY="-22" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="purple0009" x="554" y="0" width="277" height="506" frameX="-13" frameY="-19" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="purple0010" x="586" y="1439" width="293" height="455" frameX="-2" frameY="-18" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="purple0011" x="1594" y="2313" width="259" height="367" frameX="-18" frameY="-28" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="red0000" x="807" y="2313" width="269" height="397" frameX="-13" frameY="-11" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="red0001" x="843" y="1894" width="281" height="419" frameX="-7" frameY="0" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="red0002" x="1958" y="1894" width="278" height="399" frameX="-1" frameY="-23" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="red0003" x="1997" y="1439" width="275" height="451" frameX="-5" frameY="-3" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="red0004" x="1674" y="976" width="280" height="463" frameX="0" frameY="-3" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="red0005" x="1954" y="976" width="278" height="463" frameX="-6" frameY="-10" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="red0006" x="1915" y="506" width="269" height="465" frameX="-7" frameY="-18" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="red0007" x="1945" y="0" width="279" height="475" frameX="-2" frameY="-17" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="red0008" x="831" y="506" width="277" height="470" frameX="-5" frameY="-22" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="red0009" x="831" y="0" width="277" height="506" frameX="-13" frameY="-19" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="red0010" x="879" y="1439" width="293" height="455" frameX="-2" frameY="-18" frameWidth="295" frameHeight="525"/>
+	<SubTexture name="red0011" x="1853" y="2313" width="259" height="367" frameX="-18" frameY="-28" frameWidth="295" frameHeight="525"/>
+</TextureAtlas>

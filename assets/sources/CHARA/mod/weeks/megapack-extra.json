@@ -1,0 +1,36 @@
+{
+	"songs": [
+		[
+			"hyperlink reloaded",
+			"neo",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"megalo strike back",
+			"charaicon",
+			[
+				146,
+				113,
+				253
+			]
+		]
+	],
+	"hiddenUntilUnlocked": false,
+	"hideFreeplay": false,
+	"weekBackground": "",
+	"difficulties": "Normal",
+	"weekCharacters": [
+		"dad",
+		"bf",
+		"gf"
+	],
+	"storyName": "",
+	"weekName": "CHARA",
+	"hideStoryMode": true,
+	"weekBefore": "",
+	"startUnlocked": true
+}

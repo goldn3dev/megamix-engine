@@ -1,0 +1,4141 @@
+{
+	"events": [
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 0
+		},
+		{
+			"params": [
+				"SUNDER_1"
+			],
+			"time": 0,
+			"name": "VideoSprite"
+		},
+		{
+			"params": [
+				true,
+				0,
+				4,
+				"linear",
+				"In",
+				"camHUD"
+			],
+			"time": 0,
+			"name": "Cinematic Bars"
+		},
+		{
+			"params": [
+				false,
+				0,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 0,
+			"name": "Change HUD Alpha"
+		},
+		{
+			"params": [
+				false,
+				0.5,
+				4
+			],
+			"time": 0,
+			"name": "Screen Vignette"
+		},
+		{
+			"params": [
+				"0.01"
+			],
+			"time": 530.973451327434,
+			"name": "CameraSpeed"
+		},
+		{
+			"params": [
+				false,
+				-16777216,
+				1,
+				4,
+				"linear",
+				"In",
+				"camHUD",
+				"front"
+			],
+			"time": 5973.45132743363,
+			"name": "Screen Coverer"
+		},
+		{
+			"params": [
+				true,
+				-16777216,
+				0,
+				8,
+				"quad",
+				"Out",
+				"camHUD",
+				"front"
+			],
+			"name": "Screen Coverer",
+			"time": 6637.16814159292
+		},
+		{
+			"params": [
+				false,
+				1,
+				8,
+				"quad",
+				"Out"
+			],
+			"time": 6637.16814159292,
+			"name": "Change HUD Alpha"
+		},
+		{
+			"params": [
+				"Add Text",
+				"EPILEPSY WARNING",
+				-65536,
+				false
+			],
+			"name": "Lyrics",
+			"time": 6902.65486725664
+		},
+		{
+			"params": [
+				"Set Color",
+				"",
+				-65536,
+				false
+			],
+			"time": 6902.65486725664,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Set Size",
+				"50",
+				-1,
+				false
+			],
+			"time": 6902.65486725664,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Force remove all text",
+				"EPILEPSY WARNING",
+				-1,
+				false
+			],
+			"time": 10619.4690265487,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 14867.2566371681,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 23362.8318584071
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 31858.407079646,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				false,
+				-1,
+				4,
+				"camGame"
+			],
+			"time": 40353.982300885,
+			"name": "Camera Flash"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 40353.982300885
+		},
+		{
+			"params": [
+				125
+			],
+			"name": "BPM Change",
+			"time": 40353.982300885
+		},
+		{
+			"params": [
+				false,
+				2.5,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Scroll Speed Change",
+			"time": 40353.982300885
+		},
+		{
+			"params": [
+				1,
+				"squidwirdy_second"
+			],
+			"time": 40353.982300885,
+			"name": "Change Character"
+		},
+		{
+			"params": [
+				0,
+				"spongebud_less_black"
+			],
+			"name": "Change Character",
+			"time": 40353.982300885
+		},
+		{
+			"params": [
+				true,
+				0.1,
+				4,
+				"expo",
+				"Out",
+				"camHUD"
+			],
+			"time": 40353.982300885,
+			"name": "Cinematic Bars"
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 48033.982300885,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				172
+			],
+			"name": "BPM Change",
+			"time": 55713.982300885
+		},
+		{
+			"params": [
+				false,
+				2.6,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Scroll Speed Change",
+			"time": 55713.982300885
+		},
+		{
+			"params": [
+				true,
+				0,
+				4,
+				"back",
+				"In",
+				"camHUD"
+			],
+			"time": 55713.982300885,
+			"name": "Cinematic Bars"
+		},
+		{
+			"params": [
+				true,
+				1.5,
+				32,
+				"linear",
+				"Out"
+			],
+			"time": 55713.982300885,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				0.8,
+				"camGame"
+			],
+			"time": 55713.982300885,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 55713.982300885,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				"0.01"
+			],
+			"time": 55713.982300885,
+			"name": "CameraSpeed"
+		},
+		{
+			"params": [
+				true,
+				0.75,
+				8,
+				"linear",
+				"In"
+			],
+			"time": 55713.982300885,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				-16777216,
+				1,
+				8,
+				"linear",
+				"In",
+				"camHUD",
+				"back"
+			],
+			"name": "Screen Coverer",
+			"time": 55713.982300885
+		},
+		{
+			"params": [
+				true,
+				-16777216,
+				0,
+				4,
+				"linear",
+				"In",
+				"camHUD",
+				"back"
+			],
+			"name": "Screen Coverer",
+			"time": 57109.3311380943
+		},
+		{
+			"params": [
+				1,
+				"camGame"
+			],
+			"time": 57458.1683473966,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				"0.03"
+			],
+			"name": "CameraSpeed",
+			"time": 59115.1450915826
+		},
+		{
+			"params": [
+				0.8,
+				"camGame"
+			],
+			"time": 59202.3543939082,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 59202.3543939082,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				false,
+				3,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 59202.3543939082,
+			"name": "Bloom Effect"
+		},
+		{
+			"params": [
+				false,
+				1.2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 59202.3543939082,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.1,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 59202.3543939082,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1.25,
+				7,
+				"linear",
+				"In"
+			],
+			"time": 59289.5636962338,
+			"name": "Bloom Effect"
+		},
+		{
+			"params": [
+				0.2,
+				"camGame"
+			],
+			"name": "Add Camera Zoom",
+			"time": 63388.4009055361
+		},
+		{
+			"params": [
+				0.2,
+				"camGame"
+			],
+			"time": 63911.6567194896,
+			"name": "Add Camera Zoom"
+		},
+		{
+			"params": [
+				0.2,
+				"camGame"
+			],
+			"name": "Add Camera Zoom",
+			"time": 64434.9125334431
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 64783.7497427454
+		},
+		{
+			"params": [
+				0.2,
+				"camGame"
+			],
+			"time": 68969.7962543733,
+			"name": "Add Camera Zoom"
+		},
+		{
+			"params": [
+				0.2,
+				"camGame"
+			],
+			"name": "Add Camera Zoom",
+			"time": 69493.0520683268
+		},
+		{
+			"params": [
+				0.2,
+				"camGame"
+			],
+			"time": 70016.3078822803,
+			"name": "Add Camera Zoom"
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 70365.1450915826,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0.2,
+				"camGame"
+			],
+			"name": "Add Camera Zoom",
+			"time": 71760.493928792
+		},
+		{
+			"params": [
+				0.2,
+				"camGame"
+			],
+			"time": 72283.7497427454,
+			"name": "Add Camera Zoom"
+		},
+		{
+			"params": [
+				0.2,
+				"camGame"
+			],
+			"name": "Add Camera Zoom",
+			"time": 72807.0055566989
+		},
+		{
+			"params": [
+				0.2,
+				"camGame"
+			],
+			"time": 74551.1916032106,
+			"name": "Add Camera Zoom"
+		},
+		{
+			"params": [
+				0.2,
+				"camGame"
+			],
+			"name": "Add Camera Zoom",
+			"time": 75074.447417164
+		},
+		{
+			"params": [
+				0.2,
+				"camGame"
+			],
+			"time": 75597.7032311175,
+			"name": "Add Camera Zoom"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 75946.5404404199
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 81527.9357892571,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				false,
+				-16777216,
+				1,
+				4,
+				"linear",
+				"In",
+				"camHUD",
+				"front"
+			],
+			"name": "Screen Coverer",
+			"time": 81527.9357892571
+		},
+		{
+			"params": [
+				"0.1"
+			],
+			"time": 81789.5636962338,
+			"name": "CameraSpeed"
+		},
+		{
+			"params": [
+				false,
+				-1,
+				0,
+				4,
+				"linear",
+				"In",
+				"camHUD",
+				"front"
+			],
+			"name": "Screen Coverer",
+			"time": 81876.7729985594
+		},
+		{
+			"params": [
+				false,
+				-1,
+				4,
+				"camHUD"
+			],
+			"name": "Camera Flash",
+			"time": 81876.7729985594
+		},
+		{
+			"params": [
+				false,
+				3,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Scroll Speed Change",
+			"time": 81876.7729985594
+		},
+		{
+			"params": [
+				0,
+				"spongebud"
+			],
+			"name": "Change Character",
+			"time": 81876.7729985594
+		},
+		{
+			"params": [
+				1,
+				"squiwirdy"
+			],
+			"name": "Change Character",
+			"time": 81876.7729985594
+		},
+		{
+			"params": [
+				false,
+				1,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 81876.7729985594,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				1,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 81876.7729985594,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 81876.7729985594,
+			"name": "Bloom Effect"
+		},
+		{
+			"params": [
+				"2024"
+			],
+			"name": "ChangeStage",
+			"time": 81876.7729985594
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 87109.3311380943
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 89900.0288125129,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 92690.7264869315
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 98272.1218357687,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				"0.01"
+			],
+			"name": "CameraSpeed",
+			"time": 103766.30788228
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 103853.517184606
+		},
+		{
+			"params": [
+				false,
+				5,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 103853.517184606,
+			"name": "Bloom Effect"
+		},
+		{
+			"params": [
+				true,
+				1.1,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 103853.517184606,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1.5,
+				2,
+				"linear",
+				"In"
+			],
+			"time": 103853.517184606,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				0.5,
+				4
+			],
+			"time": 103853.517184606,
+			"name": "Screen Vignette"
+		},
+		{
+			"params": [
+				true,
+				2.5,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 103940.726486931,
+			"name": "Bloom Effect"
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 112051.191603211,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 115016.30788228,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 126179.098579955,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				true,
+				1.25,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 126179.098579955,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 126179.098579955,
+			"name": "Bloom Effect"
+		},
+		{
+			"params": [
+				true,
+				0.5,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 126179.098579955,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				0.5,
+				4
+			],
+			"time": 126179.098579955,
+			"name": "Screen Vignette"
+		},
+		{
+			"params": [
+				true,
+				0,
+				4
+			],
+			"time": 147807.005556699,
+			"name": "Screen Vignette"
+		},
+		{
+			"params": [
+				"0.2"
+			],
+			"time": 148417.470672978,
+			"name": "CameraSpeed"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 148504.679975304
+		},
+		{
+			"params": [
+				true,
+				0.2,
+				4,
+				"quad",
+				"Out",
+				"camGame"
+			],
+			"time": 148504.679975304,
+			"name": "Cinematic Bars"
+		},
+		{
+			"params": [
+				0,
+				"spongebud_angry"
+			],
+			"time": 148504.679975304,
+			"name": "Change Character"
+		},
+		{
+			"params": [
+				false,
+				1,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 148504.679975304,
+			"name": "Bloom Effect"
+		},
+		{
+			"params": [
+				false,
+				1,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 148504.679975304,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				1,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 148504.679975304,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				-1,
+				4,
+				"camHUD"
+			],
+			"time": 148504.679975304,
+			"name": "Camera Flash"
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 154086.075324141,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0,
+				"singUP",
+				true
+			],
+			"name": "Play Animation",
+			"time": 158969.796254373
+		},
+		{
+			"params": [
+				0,
+				"singUP",
+				true
+			],
+			"time": 159144.214859025,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				0,
+				"singUP",
+				true
+			],
+			"name": "Play Animation",
+			"time": 159318.633463676
+		},
+		{
+			"params": [
+				0,
+				"singUP",
+				true
+			],
+			"time": 159493.052068327,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 159667.470672978
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 165248.866021815,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				"0.05"
+			],
+			"name": "CameraSpeed",
+			"time": 170743.052068327
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 170830.261370652
+		},
+		{
+			"params": [
+				true,
+				-16579837,
+				1,
+				4,
+				"quad",
+				"Out",
+				"camHUD",
+				"front"
+			],
+			"time": 170830.261370652,
+			"name": "Screen Coverer"
+		},
+		{
+			"params": [
+				false,
+				0,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 171440.726486931,
+			"name": "Change HUD Alpha"
+		},
+		{
+			"params": [
+				"SUNDER_2"
+			],
+			"time": 171440.726486931,
+			"name": "VideoSprite"
+		},
+		{
+			"params": [
+				true,
+				-16777216,
+				0,
+				4,
+				"linear",
+				"In",
+				"camHUD",
+				"back"
+			],
+			"time": 171440.726486931,
+			"name": "Screen Coverer"
+		},
+		{
+			"params": [
+				182
+			],
+			"name": "BPM Change",
+			"time": 172923.284626466
+		},
+		{
+			"params": [
+				true,
+				1,
+				4,
+				"quad",
+				"Out"
+			],
+			"time": 174901.306604488,
+			"name": "Change HUD Alpha"
+		},
+		{
+			"params": [
+				0,
+				"spongebud_void"
+			],
+			"time": 175230.976934159,
+			"name": "Change Character"
+		},
+		{
+			"params": [
+				1,
+				"squidwirdy_final"
+			],
+			"time": 175230.976934159,
+			"name": "Change Character"
+		},
+		{
+			"params": [
+				"0.3"
+			],
+			"time": 175478.229681411,
+			"name": "CameraSpeed"
+		},
+		{
+			"params": [
+				false,
+				-1,
+				6,
+				"camGame"
+			],
+			"name": "Camera Flash",
+			"time": 175560.647263829
+		},
+		{
+			"params": [
+				false,
+				3,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Scroll Speed Change",
+			"time": 175560.647263829
+		},
+		{
+			"params": [
+				false,
+				0,
+				4,
+				"linear",
+				"In",
+				"camHUD"
+			],
+			"time": 175560.647263829,
+			"name": "Cinematic Bars"
+		},
+		{
+			"params": [
+				0.35,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 175560.647263829
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 175890.317593499
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 175972.735175917,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 176219.98792317,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 176302.405505588
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 176549.65825284,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 176632.075835258,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 176879.32858251
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 176961.746164928
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 177208.998912181,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 177291.416494599,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 177538.669241851
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 177621.086824269
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 177868.339571521,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 177950.757153939,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 178198.009901192
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 178280.42748361
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 178527.680230862,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 178610.09781328,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 178857.350560532
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 178939.76814295
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 179187.020890203,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 179269.438472621,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 179516.691219873
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 179599.108802291
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 179846.361549543,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 179928.779131961,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 180176.031879214
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 180258.449461631
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 180505.702208884,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 180588.119791301,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 180835.372538554
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 180917.790120972
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 181165.042868225,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 181247.460450642,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 181494.713197895
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 181577.130780313
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 181824.383527565,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 181906.801109983,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 182154.053857236
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 182236.471439653
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 182483.724186906,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 182566.141769324,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 182813.394516576
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 182895.812098994
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 182895.812098994,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 182895.812098994
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 183143.064846247
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 183225.482428664,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 183472.735175917,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 183555.152758334
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 183802.405505587
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 183884.823088005,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 184132.075835258,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 184214.493417676
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 184461.746164928
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 184544.163747346,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 184791.416494598,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 184873.834077016
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 185121.086824269
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 185203.504406686,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 185450.757153939,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 185533.174736357
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 185780.427483609
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 185862.845066027,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 186110.09781328
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 186110.09781328
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 186192.515395697,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 186439.76814295,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 186522.185725368
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 186769.43847262
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 186851.856055038,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 187099.108802291,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 187181.526384708
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 187428.779131961
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 187511.196714378,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 187758.449461631,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 187840.867044049
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 188088.119791301
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 188170.537373719,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 188417.790120972,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 188500.207703389
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 188747.460450642
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 188829.87803306,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 189077.130780312,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 189159.54836273
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 189406.801109983
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 189489.2186924,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 189736.471439653,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 189818.889022071,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 190066.141769323
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 190148.559351741
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 190395.812098994,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 190478.229681411,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 190725.482428664
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 190807.900011082
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 191055.152758334,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 191137.570340752,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 191384.823088005
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 191467.240670422
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 191714.493417675,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 191796.911000093,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 192044.163747345
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 192126.581329763
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 192373.834077016,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 192456.251659433,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 192703.504406686
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 192785.921989104
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 193033.174736356,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 193115.592318774,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 193362.845066027
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 193445.262648444
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 193692.515395697,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 193774.932978115,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 194022.185725367
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 194104.603307785
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 194351.856055038,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 194434.273637455
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 194681.526384708
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 194763.943967126,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 195011.196714378,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 195093.614296796
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 195340.867044049
+		},
+		{
+			"params": [
+				0.5,
+				"camGame"
+			],
+			"time": 195340.867044049,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 195423.284626466,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 195670.537373719,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 195752.954956137
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 196000.207703389
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 196082.625285807,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 196329.87803306,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				0.1,
+				"camGame"
+			],
+			"time": 196329.87803306,
+			"name": "Add Camera Zoom"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 196412.295615477
+		},
+		{
+			"params": [
+				192
+			],
+			"name": "BPM Change",
+			"time": 196659.54836273
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 196659.54836273,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				false,
+				3.2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Scroll Speed Change",
+			"time": 196659.54836273
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 196659.54836273
+		},
+		{
+			"params": [
+				0.35,
+				"camGame"
+			],
+			"time": 196659.54836273,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 196737.67336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 196972.04836273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 197050.17336273
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 197284.54836273
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 197362.67336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 197597.04836273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 197675.17336273
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 197909.54836273
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 197987.67336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 198222.04836273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 198300.17336273
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 198534.54836273
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 198612.67336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 198847.04836273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 198925.17336273
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 199159.54836273
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 199237.67336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 199472.04836273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 199550.17336273
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 199784.54836273
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 199862.67336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 200097.04836273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 200175.17336273
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 200409.54836273
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 200487.67336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 200722.04836273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 200800.17336273
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 201034.54836273
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 201112.67336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 201347.04836273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 201425.17336273
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 201659.54836273
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 201737.67336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 201972.04836273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 202050.17336273
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 202284.54836273
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 202362.67336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 202597.04836273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 202675.17336273
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 202909.54836273
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 202987.67336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 203222.04836273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 203300.17336273
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 203534.54836273
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 203612.67336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 203847.04836273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 203925.17336273
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 204159.54836273
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 204237.67336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 204472.04836273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 204550.17336273
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 204784.54836273
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 204862.67336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 205097.04836273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 205175.17336273
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 205409.54836273
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 205487.67336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 205722.04836273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 205800.17336273
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 206034.54836273
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 206112.67336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 206347.04836273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 206425.17336273
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 206659.54836273
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 206659.54836273,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 206737.67336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 206972.04836273
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 207050.17336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 207284.54836273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 207362.67336273
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 207597.04836273
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 207675.17336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 207909.54836273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 207987.67336273
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 208222.04836273
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 208300.17336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 208534.54836273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 208612.67336273
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 208847.04836273
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 208925.17336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 209159.54836273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 209237.67336273
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 209472.04836273
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 209550.17336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 209784.54836273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 209862.67336273
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 210097.04836273
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 210175.17336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 210409.54836273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 210487.67336273
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 210722.04836273
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 210800.17336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 211034.54836273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 211112.67336273
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 211347.04836273
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 211425.17336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 211659.54836273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 211737.67336273
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 211972.04836273
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 212050.17336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 212284.54836273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 212362.67336273
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 212597.04836273
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 212675.17336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 212909.54836273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 212987.67336273
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 213222.04836273
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 213300.17336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 213534.54836273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 213612.67336273
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 213847.04836273
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 213925.17336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 214159.54836273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 214237.67336273
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 214472.04836273
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 214550.17336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 214784.54836273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 214862.67336273
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 215097.04836273
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 215175.17336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 215409.54836273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 215487.67336273
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 215722.04836273
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 215800.17336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 216034.54836273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 216112.67336273
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 216347.04836273
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 216425.17336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 216659.54836273,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0.4,
+				"camGame"
+			],
+			"time": 216659.54836273,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				false,
+				5,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 216659.54836273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				0.1,
+				"camGame"
+			],
+			"time": 216659.54836273,
+			"name": "Add Camera Zoom"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Contrast Effect",
+			"time": 216737.67336273
+		},
+		{
+			"params": [
+				false,
+				5,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 217128.29836273
+		},
+		{
+			"params": [
+				0.5,
+				"camGame"
+			],
+			"time": 217128.29836273,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				0.1,
+				"camGame"
+			],
+			"time": 217128.29836273,
+			"name": "Add Camera Zoom"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 217206.42336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				5,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 217597.04836273
+		},
+		{
+			"params": [
+				0.65,
+				"camGame"
+			],
+			"time": 217597.04836273,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				0.1,
+				"camGame"
+			],
+			"time": 217597.04836273,
+			"name": "Add Camera Zoom"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 217675.17336273,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				"SUNDER_3"
+			],
+			"time": 218065.79836273,
+			"name": "VideoSprite"
+		},
+		{
+			"params": [
+				false,
+				0,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 218065.79836273,
+			"name": "Change HUD Alpha"
+		},
+		{
+			"params": [
+				400,
+				0.1
+			],
+			"time": 218065.79836273,
+			"name": "Camera Modulo Change"
+		}
+	],
+	"name": "sunderwater",
+	"lines": [
+		{
+			"position": "dad",
+			"slot": "dad",
+			"type": 0,
+			"strumPos": [
+				0,
+				50
+			],
+			"strumLinePos": 0.25,
+			"strumScale": 1,
+			"visible": true,
+			"characters": [
+				"spongebud_black"
+			]
+		},
+		{
+			"position": "boyfriend",
+			"slot": "bf",
+			"type": 1,
+			"strumPos": [
+				0,
+				50
+			],
+			"strumLinePos": 0.75,
+			"strumScale": 1,
+			"visible": true,
+			"characters": [
+				"squiwirdy_first"
+			]
+		}
+	]
+}

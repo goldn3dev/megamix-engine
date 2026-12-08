@@ -764,6 +764,7 @@ class ModsMenuState extends MusicBeatState
 		if(ModRuntime.picked(mod)) ModRuntime.pick(mod, null);
 		else if(runtime == CODENAME) ModRuntime.pick(mod, PSYCH);
 		else if(!ModRuntime.detect(Paths.mods(mod)).sure) ModRuntime.pick(mod, CODENAME);
+		modsGroup.members[curSelectedMod].showEngine();
 		updateModDisplayData();
 		FlxG.sound.play(Paths.sound('scrollMenu'), 0.6);
 	}
@@ -868,6 +869,7 @@ class ModItem extends FlxSpriteGroup
 	public var selectBg:FlxSprite;
 	public var icon:FlxSprite;
 	public var text:FlxText;
+	var engine:FlxText;
 	public var totalFrames:Int = 0;
 
 	// options
@@ -921,6 +923,10 @@ class ModItem extends FlxSpriteGroup
 		text.y -= Std.int(text.height / 2);
 		add(text);
 
+		engine = new FlxText(95, 62, 230, "", 14);
+		engine.setFormat(Paths.font("vcr.ttf"), 14, ModRuntime.CODENAME_COLOR, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		add(engine);
+
 		var isPixel = false;
 		var file:String = Paths.mods('$folder/pack.png');
 		if (!FileSystem.exists(file))
@@ -961,6 +967,7 @@ class ModItem extends FlxSpriteGroup
 			this.mustRestart = (pack.restart == true);
 		}
 		text.text = this.name;
+		showEngine();
 
 		if(bmp != null)
 		{
@@ -971,6 +978,9 @@ class ModItem extends FlxSpriteGroup
 		selectBg.scale.set(width + 5, height + 5);
 		selectBg.updateHitbox();
 	}
+
+	public function showEngine()
+		engine.text = #if CODENAME_ALLOWED ModRuntime.of(folder) == CODENAME ? 'Codename Engine' : #end '';
 }
 
 class MenuButton extends FlxSpriteGroup

@@ -1,0 +1,123 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "idle",
+			"loop": true,
+			"name": "idle"
+		},
+		{
+			"offsets": [
+				79,
+				-9
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFT",
+			"loop": false,
+			"name": "left garfield anime0"
+		},
+		{
+			"offsets": [
+				-2,
+				-18
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWN",
+			"loop": false,
+			"name": "down garfield anime0"
+		},
+		{
+			"offsets": [
+				-63,
+				38
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singUP",
+			"loop": false,
+			"name": "up garfield anime0"
+		},
+		{
+			"offsets": [
+				-45,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHT",
+			"loop": false,
+			"name": "right garfield anime0"
+		},
+		{
+			"offsets": [
+				95,
+				19
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFTmiss",
+			"loop": false,
+			"name": "left garfield anime miss"
+		},
+		{
+			"offsets": [
+				15,
+				41
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWNmiss",
+			"loop": false,
+			"name": "down garfield anime miss"
+		},
+		{
+			"offsets": [
+				-68,
+				100
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singUPmiss",
+			"loop": false,
+			"name": "up garfield anime miss"
+		},
+		{
+			"offsets": [
+				-43,
+				61
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHTmiss",
+			"loop": false,
+			"name": "right garfield anime miss"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/garfield_anime",
+	"position": [
+		-550,
+		-60
+	],
+	"healthicon": "icon-garsad",
+	"flip_x": true,
+	"healthbar_colors": [
+		212,
+		77,
+		41
+	],
+	"camera_position": [
+		-200,
+		120
+	],
+	"sing_duration": 1.5,
+	"scale": 1
+}

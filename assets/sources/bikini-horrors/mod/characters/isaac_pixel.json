@@ -1,0 +1,178 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "idle",
+			"loop": true,
+			"name": "idle"
+		},
+		{
+			"offsets": [
+				2,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWN",
+			"loop": false,
+			"name": "down"
+		},
+		{
+			"offsets": [
+				1,
+				1
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFT",
+			"loop": false,
+			"name": "left"
+		},
+		{
+			"offsets": [
+				2,
+				1
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHT",
+			"loop": false,
+			"name": "right"
+		},
+		{
+			"offsets": [
+				2,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singUP",
+			"loop": false,
+			"name": "up"
+		},
+		{
+			"offsets": [
+				-24,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "moveleft",
+			"loop": false,
+			"name": "moveleft"
+		},
+		{
+			"offsets": [
+				1,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "moveright",
+			"loop": false,
+			"name": "moveright"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "moveup",
+			"loop": false,
+			"name": "moveup"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "movedown",
+			"loop": false,
+			"name": "movedown"
+		},
+		{
+			"offsets": [
+				-224,
+				30
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "hurt",
+			"loop": false,
+			"name": "da\u00f1o"
+		},
+		{
+			"offsets": [
+				-150,
+				-10
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "missLEFT",
+			"loop": false,
+			"name": "MISSleft"
+		},
+		{
+			"offsets": [
+				-150,
+				-10
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "missUP",
+			"loop": false,
+			"name": "MISSup"
+		},
+		{
+			"offsets": [
+				-165,
+				-5
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "missRIGHT",
+			"loop": false,
+			"name": "MISSright"
+		},
+		{
+			"offsets": [
+				-55,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "missDOWN",
+			"loop": false,
+			"name": "MISSdown"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": true,
+	"image": "characters/sirope/pixelisaac",
+	"position": [
+		-22,
+		5
+	],
+	"healthicon": "nothing",
+	"flip_x": true,
+	"healthbar_colors": [
+		237,
+		255,
+		205
+	],
+	"camera_position": [
+		-60,
+		77
+	],
+	"sing_duration": 4,
+	"scale": 1
+}

@@ -1,0 +1,545 @@
+mods/CHARA/characters/NEO-backup.json	characters/NEO-backup.json
+mods/CHARA/characters/NEO.json	characters/NEO.json
+mods/CHARA/characters/bfUTbattle.json	characters/bfUTbattle.json
+mods/CHARA/characters/bffflip.json	characters/bffflip.json
+mods/CHARA/characters/bfpixelUT.json	characters/bfpixelUT.json
+mods/CHARA/characters/bfpixelUTend.json	characters/bfpixelUTend.json
+mods/CHARA/characters/chara.json	characters/chara.json
+mods/CHARA/characters/charaangry.json	characters/charaangry.json
+mods/CHARA/characters/charabattle.json	characters/charabattle.json
+mods/CHARA/characters/charabattleangy.json	characters/charabattleangy.json
+mods/CHARA/characters/charaflip.json	characters/charaflip.json
+mods/CHARA/characters/charainvisible.json	characters/charainvisible.json
+mods/CHARA/characters/charanot.json	characters/charanot.json
+mods/CHARA/characters/charasave.json	characters/charasave.json
+mods/CHARA/characters/events.json	characters/events.json
+mods/CHARA/characters/gfUT.json	characters/gfUT.json
+mods/CHARA/characters/gf_but_where_the_fuck_did_she_go.json	characters/gf_but_where_the_fuck_did_she_go.json
+mods/CHARA/characters/gfbattle.json	characters/gfbattle.json
+mods/CHARA/characters/gfflip.json	characters/gfflip.json
+mods/CHARA/characters/gfinvisible.json	characters/gfinvisible.json
+mods/CHARA/characters/kris_p1.json	characters/kris_p1.json
+mods/CHARA/characters/nobody.json	characters/nobody.json
+assets/shared/characters/pico-player.json	characters/pico-player.json
+mods/CHARA/characters/readme.txt	characters/readme.txt
+mods/CHARA/characters/soul.json	characters/soul.json
+assets/shared/characters/tankman-player.json	characters/tankman-player.json
+mods/CHARA/characters/uselsess/chara.png	characters/uselsess/chara.png
+mods/CHARA/characters/uselsess/chara.xml	characters/uselsess/chara.xml
+mods/CHARA/characters/uselsess/martin1.png	characters/uselsess/martin1.png
+mods/CHARA/characters/uselsess/martin1.xml	characters/uselsess/martin1.xml
+mods/CHARA/characters/uselsess/martin2.png	characters/uselsess/martin2.png
+mods/CHARA/characters/uselsess/martin2.xml	characters/uselsess/martin2.xml
+mods/CHARA/characters/uselsess/martin3.png	characters/uselsess/martin3.png
+mods/CHARA/characters/uselsess/martin3.xml	characters/uselsess/martin3.xml
+mods/CHARA/characters/uselsess/martin4.png	characters/uselsess/martin4.png
+mods/CHARA/characters/uselsess/martin4.xml	characters/uselsess/martin4.xml
+mods/CHARA/credits/shadowmario.png	credits/shadowmario.png
+mods/CHARA/custom_events/Activate extra keys.txt	custom_events/Activate extra keys.txt
+mods/CHARA/custom_events/Add Background.lua	custom_events/Add Background.lua
+mods/CHARA/custom_events/Add Background.txt	custom_events/Add Background.txt
+mods/CHARA/custom_events/Add Background.lua	custom_events/Add Background2.lua
+mods/CHARA/custom_events/Add Background.txt	custom_events/Add Background2.txt
+mods/CHARA/custom_events/Add Overlay.lua	custom_events/Add Overlay.lua
+mods/CHARA/custom_events/Add Background.txt	custom_events/Add Overlay.txt
+mods/CHARA/custom_events/Arrow flip.lua	custom_events/Arrow flip.lua
+mods/CHARA/custom_events/Arrow flip.txt	custom_events/Arrow flip.txt
+mods/CHARA/custom_events/ArrowDisappear.lua	custom_events/ArrowDisappear.lua
+mods/CHARA/custom_events/ArrowDisappear.txt	custom_events/ArrowDisappear.txt
+mods/CHARA/custom_events/BF Fade.lua	custom_events/BF Fade.lua
+mods/CHARA/custom_events/BF Fade.txt	custom_events/BF Fade.txt
+mods/CHARA/custom_events/BotPlay.lua	custom_events/BotPlay.lua
+mods/CHARA/custom_events/BotPlay.txt	custom_events/BotPlay.txt
+mods/CHARA/custom_events/Cam Boom Speed.lua	custom_events/Cam Boom Speed.lua
+mods/CHARA/custom_events/Cam Boom Speed.txt	custom_events/Cam Boom Speed.txt
+mods/CHARA/custom_events/Cam OFF.lua	custom_events/Cam OFF.lua
+mods/CHARA/custom_events/Cam OFF.txt	custom_events/Cam OFF.txt
+mods/CHARA/custom_events/Cam Zoom Tween.lua	custom_events/Cam Zoom Tween.lua
+mods/CHARA/custom_events/Cam Zoom Tween.txt	custom_events/Cam Zoom Tween.txt
+mods/CHARA/custom_events/CamHUDFlipEvent.lua	custom_events/CamHUDFlipEvent.lua
+mods/CHARA/custom_events/CameraFlipEvent.txt	custom_events/CamHUDFlipEvent.txt
+mods/CHARA/custom_events/CameraControl.lua	custom_events/CameraControl.lua
+mods/CHARA/custom_events/CameraControl.txt	custom_events/CameraControl.txt
+mods/CHARA/custom_events/CameraFlipAndHUDFlip.lua	custom_events/CameraFlipAndHUDFlip.lua
+mods/CHARA/custom_events/CameraFlipAndHUDFlip.txt	custom_events/CameraFlipAndHUDFlip.txt
+mods/CHARA/custom_events/CameraFlipAndHUDFlipBACK.lua	custom_events/CameraFlipAndHUDFlipBACK.lua
+mods/CHARA/custom_events/CameraFlipAndHUDFlipBACK.txt	custom_events/CameraFlipAndHUDFlipBACK.txt
+mods/CHARA/custom_events/CameraFlipEvent.lua	custom_events/CameraFlipEvent.lua
+mods/CHARA/custom_events/CameraFlipEvent.txt	custom_events/CameraFlipEvent.txt
+mods/CHARA/custom_events/Change Botplay Text.lua	custom_events/Change Botplay Text.lua
+mods/CHARA/custom_events/Change Botplay Text.txt	custom_events/Change Botplay Text.txt
+mods/CHARA/custom_events/Change P1 Mania.txt	custom_events/Change P1 Mania.txt
+mods/CHARA/custom_events/Change P1 Mania.txt	custom_events/Change P2 Mania.txt
+mods/CHARA/custom_events/Change Scrolltype.lua	custom_events/Change Scrolltype.lua
+mods/CHARA/custom_events/Change Scrolltype.txt	custom_events/Change Scrolltype.txt
+mods/CHARA/custom_events/ChangeSecondaryCharacter.lua	custom_events/ChangeSecondaryCharacter.lua
+mods/CHARA/custom_events/ChangeSecondaryCharacter.txt	custom_events/ChangeSecondaryCharacter.txt
+mods/CHARA/custom_events/Change_stage.lua	custom_events/Change_stage.lua
+mods/CHARA/custom_events/Change_stage.txt	custom_events/Change_stage.txt
+mods/CHARA/custom_events/Cinematics.lua	custom_events/Cinematics.lua
+mods/CHARA/custom_events/Cinematics.txt	custom_events/Cinematics.txt
+mods/CHARA/custom_events/Disable extra keys.txt	custom_events/Disable extra keys.txt
+mods/CHARA/custom_events/DodgeEvent.lua	custom_events/DodgeEvent.lua
+mods/CHARA/custom_events/DodgeEvent.txt	custom_events/DodgeEvent.txt
+mods/CHARA/custom_events/Drain.lua	custom_events/Drain.lua
+mods/CHARA/custom_events/Drain.txt	custom_events/Drain.txt
+mods/CHARA/custom_events/Flash Camera.lua	custom_events/Flash Camera.lua
+mods/CHARA/custom_events/Flash Camera.txt	custom_events/Flash Camera.txt
+mods/CHARA/custom_events/Flash.lua	custom_events/Flash.lua
+mods/CHARA/custom_events/Flash.txt	custom_events/Flash.txt
+mods/CHARA/custom_events/Flicker.lua	custom_events/Flicker.lua
+mods/CHARA/custom_events/Flicker.txt	custom_events/Flicker.txt
+mods/CHARA/custom_events/FlipUI.lua	custom_events/FlipUI.lua
+mods/CHARA/custom_events/FlipUI.txt	custom_events/FlipUI.txt
+mods/CHARA/custom_events/GF Fade.lua	custom_events/GF Fade.lua
+mods/CHARA/custom_events/GF Fade.txt	custom_events/GF Fade.txt
+mods/CHARA/custom_events/Gain.lua	custom_events/Gain.lua
+mods/CHARA/custom_events/Gain.txt	custom_events/Gain.txt
+mods/CHARA/custom_events/HUDandNotesgoneSmoothly.lua	custom_events/HUDandNotesgoneSmoothly.lua
+mods/CHARA/custom_events/HUDandNotesgoneSmoothly.txt	custom_events/HUDandNotesgoneSmoothly.txt
+mods/CHARA/custom_events/HideHud.lua	custom_events/HideHud.lua
+mods/CHARA/custom_events/HideHud.txt	custom_events/HideHud.txt
+mods/CHARA/custom_events/Hide_HealthBar.lua	custom_events/Hide_HealthBar.lua
+mods/CHARA/custom_events/Hide_HealthBar.txt	custom_events/Hide_HealthBar.txt
+mods/CHARA/custom_events/HudGone.lua	custom_events/HudGone.lua
+mods/CHARA/custom_events/HudGone.txt	custom_events/HudGone.txt
+mods/CHARA/custom_events/Image Appearance.lua	custom_events/Image Appearance.lua
+mods/CHARA/custom_events/Image Appearance.txt	custom_events/Image Appearance.txt
+mods/CHARA/custom_events/Image Flash.lua	custom_events/Image Flash.lua
+mods/CHARA/custom_events/Image Flash.txt	custom_events/Image Flash.txt
+mods/CHARA/custom_events/MoveArrow.lua	custom_events/MoveArrow.lua
+mods/CHARA/custom_events/MoveArrow.txt	custom_events/MoveArrow.txt
+mods/CHARA/custom_events/Note Fade.lua	custom_events/Note Fade.lua
+mods/CHARA/custom_events/Note Fade.txt	custom_events/Note Fade.txt
+mods/CHARA/custom_events/NoteSpin.lua	custom_events/NoteSpin.lua
+mods/CHARA/custom_events/NoteSpin.txt	custom_events/NoteSpin.txt
+mods/CHARA/custom_events/Opponent Fade.lua	custom_events/Opponent Fade.lua
+mods/CHARA/custom_events/Opponent Fade.txt	custom_events/Opponent Fade.txt
+mods/CHARA/custom_events/Opponent Notes Left Side.lua	custom_events/Opponent Notes Left Side.lua
+assets/fonts/fonts-go-here.txt	custom_events/Opponent Notes Left Side.txt
+mods/CHARA/custom_events/Opponent Notes Right Side.lua	custom_events/Opponent Notes Right Side.lua
+assets/fonts/fonts-go-here.txt	custom_events/Opponent Notes Right Side.txt
+mods/CHARA/custom_events/Play Sound.lua	custom_events/Play Sound.lua
+mods/CHARA/custom_events/Play Sound.txt	custom_events/Play Sound.txt
+mods/CHARA/custom_events/QT Dodge.lua	custom_events/QT Dodge.lua
+mods/CHARA/custom_events/QT Dodge.txt	custom_events/QT Dodge.txt
+mods/CHARA/custom_events/Random Note.lua	custom_events/Random Note.lua
+assets/fonts/fonts-go-here.txt	custom_events/Random Note.txt
+mods/CHARA/custom_events/Remove Background.lua	custom_events/Remove Background.lua
+mods/CHARA/custom_events/Remove Background.txt	custom_events/Remove Background.txt
+mods/CHARA/custom_events/Remove Overlay.lua	custom_events/Remove Overlay.lua
+mods/CHARA/custom_events/Remove Overlay.txt	custom_events/Remove Overlay.txt
+mods/CHARA/custom_events/Replace stage layer.lua	custom_events/Replace stage layer.lua
+mods/CHARA/custom_events/Replace stage layer.txt	custom_events/Replace stage layer.txt
+mods/CHARA/custom_events/RightScroll.lua	custom_events/RightScroll.lua
+mods/CHARA/custom_events/RightScroll.txt	custom_events/RightScroll.txt
+mods/CHARA/custom_events/Set Cam Zoom.lua	custom_events/Set Cam Zoom.lua
+mods/CHARA/custom_events/Set Cam Zoom.txt	custom_events/Set Cam Zoom.txt
+mods/CHARA/custom_events/Set_Health.lua	custom_events/Set_Health.lua
+mods/CHARA/custom_events/Set_Health.txt	custom_events/Set_Health.txt
+mods/CHARA/custom_events/Stage switch.lua	custom_events/Stage switch.lua
+mods/CHARA/custom_events/Stage switch.txt	custom_events/Stage switch.txt
+mods/CHARA/custom_events/SuperDrain.lua	custom_events/SuperDrain.lua
+mods/CHARA/custom_events/SuperDrain.txt	custom_events/SuperDrain.txt
+mods/CHARA/custom_events/ToPhilly.lua	custom_events/ToPhilly.lua
+mods/CHARA/custom_events/ToPhilly.txt	custom_events/ToPhilly.txt
+mods/CHARA/custom_events/Toggle Trail.lua	custom_events/Toggle Trail.lua
+mods/CHARA/custom_events/Toggle Trail.txt	custom_events/Toggle Trail.txt
+mods/CHARA/custom_events/TweenSpin.lua	custom_events/TweenSpin.lua
+mods/CHARA/custom_events/TweenSpin.txt	custom_events/TweenSpin.txt
+mods/CHARA/custom_events/Uproar Screen Thing.lua	custom_events/Uproar Screen Thing.lua
+mods/CHARA/custom_events/Uproar Zoom.lua	custom_events/Uproar Zoom.lua
+mods/CHARA/custom_events/Woof (HealthDrain).lua	custom_events/Woof (HealthDrain).lua
+mods/CHARA/custom_events/Woof (HealthDrain).txt	custom_events/Woof (HealthDrain).txt
+mods/CHARA/custom_events/Zoom Camera.lua	custom_events/Zoom Camera.lua
+mods/CHARA/custom_events/Zoom Camera.txt	custom_events/Zoom Camera.txt
+mods/CHARA/custom_events/addPoison.lua	custom_events/addPoison.lua
+mods/CHARA/custom_events/addPoison.txt	custom_events/addPoison.txt
+mods/CHARA/custom_events/bgchange.lua	custom_events/bgchange.lua
+mods/CHARA/custom_events/bgchange.txt	custom_events/bgchange.txt
+mods/CHARA/custom_events/bgremove.lua	custom_events/bgremove.lua
+mods/CHARA/custom_events/bgremove.txt	custom_events/bgremove.txt
+mods/CHARA/custom_events/change scroll.lua	custom_events/change scroll.lua
+mods/CHARA/custom_events/change scroll.txt	custom_events/change scroll.txt
+mods/CHARA/custom_events/downscroll.lua	custom_events/downscroll.lua
+mods/CHARA/custom_events/downscroll.txt	custom_events/downscroll.txt
+mods/CHARA/custom_events/game crash.lua	custom_events/game crash.lua
+mods/CHARA/custom_events/game crash.txt	custom_events/game crash.txt
+mods/CHARA/custom_events/health_drain.lua	custom_events/health_drain.lua
+mods/CHARA/custom_events/health_drain.txt	custom_events/health_drain.txt
+mods/CHARA/custom_events/lyrics.lua	custom_events/lyrics.lua
+mods/CHARA/custom_events/lyrics.txt	custom_events/lyrics.txt
+mods/CHARA/custom_events/middlescroll.lua	custom_events/middlescroll.lua
+assets/fonts/fonts-go-here.txt	custom_events/middlescroll.txt
+mods/CHARA/custom_events/missingno mechanic v2.lua	custom_events/missingno mechanic v2.lua
+mods/CHARA/custom_events/missingno mechanic v2.txt	custom_events/missingno mechanic v2.txt
+mods/CHARA/custom_events/missingno mechanic.lua	custom_events/missingno mechanic.lua
+mods/CHARA/custom_events/missingno mechanic.txt	custom_events/missingno mechanic.txt
+mods/CHARA/custom_events/modchart.lua	custom_events/modchart.lua
+mods/CHARA/custom_events/modchart.txt	custom_events/modchart.txt
+mods/CHARA/custom_events/no chart editor.lua	custom_events/no chart editor.lua
+mods/CHARA/custom_events/no chart editor.txt	custom_events/no chart editor.txt
+mods/CHARA/custom_events/note dance.lua	custom_events/note dance.lua
+mods/CHARA/custom_events/note dance.txt	custom_events/note dance.txt
+mods/CHARA/custom_events/Arrow flip.lua	custom_events/note position reset.lua
+mods/CHARA/custom_events/note position reset.txt	custom_events/note position reset.txt
+mods/CHARA/custom_events/noteskinchange.lua	custom_events/noteskinchange.lua
+mods/CHARA/custom_events/noteskinchange.txt	custom_events/noteskinchange.txt
+mods/CHARA/custom_events/noteskinchangeBF.lua	custom_events/noteskinchangeBF.lua
+mods/CHARA/custom_events/noteskinchangeBF.txt	custom_events/noteskinchangeBF.txt
+mods/CHARA/custom_events/noteskinchangeOPPT.lua	custom_events/noteskinchangeOPPT.lua
+mods/CHARA/custom_events/noteskinchangeOPPT.txt	custom_events/noteskinchangeOPPT.txt
+mods/CHARA/custom_events/playsound.lua	custom_events/playsound.lua
+mods/CHARA/custom_events/playsound.txt	custom_events/playsound.txt
+mods/CHARA/custom_events/readme.txt	custom_events/readme.txt
+mods/CHARA/custom_events/shakey arrows complex.lua	custom_events/shakey arrows complex.lua
+mods/CHARA/custom_events/shakey arrows complex.txt	custom_events/shakey arrows complex.txt
+mods/CHARA/custom_events/shakey arrows.lua	custom_events/shakey arrows.lua
+mods/CHARA/custom_events/shakey arrows.txt	custom_events/shakey arrows.txt
+mods/CHARA/custom_events/sing shake.lua	custom_events/sing shake.lua
+mods/CHARA/custom_events/sing shake.txt	custom_events/sing shake.txt
+mods/CHARA/custom_events/sound player.lua	custom_events/sound player.lua
+mods/CHARA/custom_events/sound player.txt	custom_events/sound player.txt
+mods/CHARA/custom_events/static V2.lua	custom_events/static V2.lua
+mods/CHARA/custom_events/static V2.txt	custom_events/static V2.txt
+mods/CHARA/custom_events/transparent notes.lua	custom_events/transparent notes.lua
+mods/CHARA/custom_events/transparent notes.txt	custom_events/transparent notes.txt
+mods/CHARA/custom_events/unfairSpin.lua	custom_events/unfairSpin.lua
+mods/CHARA/custom_events/unfairSpin.txt	custom_events/unfairSpin.txt
+mods/CHARA/custom_events/unfairness mechanic.lua	custom_events/unfairness mechanic.lua
+mods/CHARA/custom_events/unfairness mechanic.txt	custom_events/unfairness mechanic.txt
+mods/CHARA/custom_events/zad.lua	custom_events/zad.lua
+mods/CHARA/custom_events/zad.txt	custom_events/zad.txt
+mods/CHARA/custom_notetypes/readme.txt	custom_notetypes/readme.txt
+mods/CHARA/custom_notetypes/shield.lua	custom_notetypes/shield.lua
+mods/CHARA/data/credits.txt	data/credits.txt
+assets/fonts/fonts-go-here.txt	data/data-goes-here.txt
+mods/CHARA/data/hyperlink-reloaded/1HUD-BULLSHIT.lua	data/hyperlink-reloaded/1HUD-BULLSHIT.lua
+mods/CHARA/data/hyperlink-reloaded/2COMBO.lua	data/hyperlink-reloaded/2COMBO.lua
+mods/CHARA/data/hyperlink-reloaded/GameOverScriptDR.lua	data/hyperlink-reloaded/GameOverScriptDR.lua
+mods/CHARA/data/hyperlink-reloaded/PressF1ForHelp.lua	data/hyperlink-reloaded/PressF1ForHelp.lua
+mods/CHARA/data/hyperlink-reloaded/events.json	data/hyperlink-reloaded/events.json
+mods/CHARA/data/hyperlink-reloaded/fountainBG.lua	data/hyperlink-reloaded/fountainBG.lua
+mods/CHARA/data/hyperlink-reloaded/healthdrain.lua	data/hyperlink-reloaded/healthdrain.lua
+mods/CHARA/data/hyperlink-reloaded/hyperlink-reloaded.json	data/hyperlink-reloaded/hyperlink-reloaded.json
+mods/CHARA/data/hyperlink-reloaded/iconchange.lua	data/hyperlink-reloaded/iconchange.lua
+assets/shared/data/main-view.xml	data/main-view.xml
+mods/CHARA/data/megalo-strike-back/1HUD-BULLSHIT.lua	data/megalo-strike-back/1HUD-BULLSHIT.lua
+mods/CHARA/data/megalo-strike-back/GameOverScript.lua	data/megalo-strike-back/GameOverScript.lua
+mods/CHARA/data/megalo-strike-back/megalo-strike-back.json	data/megalo-strike-back/megalo-strike-back.json
+mods/CHARA/data/megalo-strike-back/script.lua	data/megalo-strike-back/script.lua
+mods/CHARA/data/readme.txt	data/readme.txt
+mods/CHARA/fonts/DRHP.ttf	fonts/DRHP.ttf
+mods/CHARA/fonts/DRhud.ttf	fonts/DRhud.ttf
+assets/fonts/DTM-Mono.ttf	fonts/DTM-Mono.ttf
+assets/fonts/DTM-Sans.ttf	fonts/DTM-Sans.ttf
+mods/CHARA/fonts/UThud.ttf	fonts/UThud.ttf
+assets/fonts/pixel.otf	fonts/pixel.otf
+mods/CHARA/images/99999.png	images/99999.png
+mods/CHARA/images/CharaBG.png	images/CharaBG.png
+mods/CHARA/images/CharaBG2.png	images/CharaBG2.png
+mods/CHARA/images/CharaBG3.png	images/CharaBG3.png
+mods/CHARA/images/CharaBG4.png	images/CharaBG4.png
+mods/CHARA/images/FILE3LOAD.png	images/FILE3LOAD.png
+mods/CHARA/images/NoteSplashUT.png	images/NoteSplashUT.png
+mods/CHARA/images/NoteSplashUT.xml	images/NoteSplashUT.xml
+mods/CHARA/images/SOUL.png	images/SOUL.png
+assets/shared/images/UNDERTALEINTRO/spr_introboarder.png	images/UNDERTALEINTRO/spr_introboarder.png
+assets/shared/images/UNDERTALEINTRO/spr_introimage_0.png	images/UNDERTALEINTRO/spr_introimage_0.png
+assets/shared/images/UNDERTALEINTRO/spr_introimage_1.png	images/UNDERTALEINTRO/spr_introimage_1.png
+assets/shared/images/UNDERTALEINTRO/spr_introimage_10.png	images/UNDERTALEINTRO/spr_introimage_10.png
+assets/shared/images/UNDERTALEINTRO/spr_introimage_2.png	images/UNDERTALEINTRO/spr_introimage_2.png
+assets/shared/images/UNDERTALEINTRO/spr_introimage_3.png	images/UNDERTALEINTRO/spr_introimage_3.png
+assets/shared/images/UNDERTALEINTRO/spr_introimage_10.png	images/UNDERTALEINTRO/spr_introimage_4.png
+assets/shared/images/UNDERTALEINTRO/spr_introimage_5.png	images/UNDERTALEINTRO/spr_introimage_5.png
+assets/shared/images/UNDERTALEINTRO/spr_introimage_6.png	images/UNDERTALEINTRO/spr_introimage_6.png
+assets/shared/images/UNDERTALEINTRO/spr_introimage_7.png	images/UNDERTALEINTRO/spr_introimage_7.png
+assets/shared/images/UNDERTALEINTRO/spr_introimage_8.png	images/UNDERTALEINTRO/spr_introimage_8.png
+assets/shared/images/UNDERTALEINTRO/spr_introimage_9.png	images/UNDERTALEINTRO/spr_introimage_9.png
+assets/shared/images/UNDERTALEINTRO/spr_introlast_0.png	images/UNDERTALEINTRO/spr_introlast_0.png
+assets/shared/images/UNDERTALEINTRO/spr_titleimage_0.png	images/UNDERTALEINTRO/spr_titleimage_0.png
+assets/shared/images/UNDERTALEMENU/Continue.png	images/UNDERTALEMENU/Continue.png
+assets/shared/images/UNDERTALEMENU/Credits.png	images/UNDERTALEMENU/Credits.png
+assets/shared/images/UNDERTALEMENU/Options.png	images/UNDERTALEMENU/Options.png
+assets/shared/images/UNDERTALEMENU/Reset.png	images/UNDERTALEMENU/Reset.png
+assets/shared/images/UNDERTALEMENU/background.png	images/UNDERTALEMENU/background.png
+assets/shared/images/UNDERTALEMENU/saveFile.png	images/UNDERTALEMENU/saveFile.png
+mods/CHARA/images/bad.png	images/bad.png
+mods/CHARA/images/bg2.png	images/bg2.png
+mods/CHARA/images/bg3.png	images/bg3.png
+mods/CHARA/images/characters/bfUTbattle.png	images/characters/bfUTbattle.png
+mods/CHARA/images/characters/bfbattle.png	images/characters/bfbattle.png
+mods/CHARA/images/characters/bfbattle.xml	images/characters/bfbattle.xml
+mods/CHARA/images/characters/bfflip.png	images/characters/bfflip.png
+mods/CHARA/images/characters/boyfriendUT.png	images/characters/boyfriendUT.png
+mods/CHARA/images/characters/boyfriendUT.xml	images/characters/boyfriendUT.xml
+mods/CHARA/images/characters/boyfriendUTend.png	images/characters/boyfriendUTend.png
+mods/CHARA/images/characters/boyfriendUTend.xml	images/characters/boyfriendUTend.xml
+mods/CHARA/images/characters/chara.png	images/characters/chara.png
+mods/CHARA/images/characters/chara.xml	images/characters/chara.xml
+mods/CHARA/images/characters/charabattle.png	images/characters/charabattle.png
+mods/CHARA/images/characters/charabattle.xml	images/characters/charabattle.xml
+mods/CHARA/images/characters/charabattleangy.png	images/characters/charabattleangy.png
+mods/CHARA/images/characters/charabattle.xml	images/characters/charabattleangy.xml
+mods/CHARA/images/characters/charaflip.png	images/characters/charaflip.png
+mods/CHARA/images/characters/charainvisible.png	images/characters/charainvisible.png
+mods/CHARA/images/characters/charainvisible.xml	images/characters/charainvisible.xml
+mods/CHARA/images/characters/charasave.png	images/characters/charasave.png
+mods/CHARA/images/characters/charasave.xml	images/characters/charasave.xml
+mods/CHARA/images/characters/gfUT.png	images/characters/gfUT.png
+mods/CHARA/images/characters/gfinvisible.xml	images/characters/gfUT.xml
+mods/CHARA/images/characters/gfbattle.png	images/characters/gfbattle.png
+mods/CHARA/images/characters/gfbattle.xml	images/characters/gfbattle.xml
+mods/CHARA/images/characters/gfbeta.png	images/characters/gfbeta.png
+mods/CHARA/images/characters/gfinvisible.png	images/characters/gfinvisible.png
+mods/CHARA/images/characters/gfinvisible.xml	images/characters/gfinvisible.xml
+mods/CHARA/images/characters/kris.png	images/characters/kris.png
+mods/CHARA/images/characters/kris.xml	images/characters/kris.xml
+mods/CHARA/images/characters/nelson.png	images/characters/nelson.png
+mods/CHARA/images/characters/nelson.xml	images/characters/nelson.xml
+mods/CHARA/images/characters/readme.txt	images/characters/readme.txt
+mods/CHARA/images/characters/soul.png	images/characters/soul.png
+mods/CHARA/images/characters/soul.xml	images/characters/soul.xml
+mods/CHARA/images/characters/soul2.png	images/characters/soul2.png
+mods/CHARA/images/characters/soul2.xml	images/characters/soul2.xml
+mods/CHARA/characters/uselsess/chara.png	images/characters/useless/chara.png
+mods/CHARA/characters/uselsess/chara.xml	images/characters/useless/chara.xml
+mods/CHARA/characters/uselsess/martin1.png	images/characters/useless/martin1.png
+mods/CHARA/characters/uselsess/martin1.xml	images/characters/useless/martin1.xml
+mods/CHARA/characters/uselsess/martin2.png	images/characters/useless/martin2.png
+mods/CHARA/characters/uselsess/martin2.xml	images/characters/useless/martin2.xml
+mods/CHARA/characters/uselsess/martin3.png	images/characters/useless/martin3.png
+mods/CHARA/characters/uselsess/martin3.xml	images/characters/useless/martin3.xml
+mods/CHARA/characters/uselsess/martin4.png	images/characters/useless/martin4.png
+mods/CHARA/characters/uselsess/martin4.xml	images/characters/useless/martin4.xml
+assets/shared/images/chart_quant.png	images/chart_quant.png
+assets/shared/images/chart_quant.xml	images/chart_quant.xml
+mods/CHARA/images/combo.png	images/combo.png
+mods/CHARA/images/credits/anp.png	images/credits/anp.png
+mods/CHARA/images/credits/fuck.png	images/credits/fuck.png
+mods/CHARA/images/credits/jann.png	images/credits/jann.png
+mods/CHARA/images/credits/jer.png	images/credits/jer.png
+mods/CHARA/images/credits/juno.png	images/credits/juno.png
+assets/shared/images/credits/proxy.png	images/credits/proxy.png
+mods/CHARA/images/credits/sammu.png	images/credits/sammu.png
+mods/CHARA/images/credits/seek.png	images/credits/seek.png
+mods/CHARA/images/credits/snow.png	images/credits/snow.png
+mods/CHARA/images/credits/sunspirit.png	images/credits/sunspirit.png
+assets/shared/images/credits/tahir.png	images/credits/tahir.png
+mods/CHARA/images/credits/trash.png	images/credits/trash.png
+assets/shared/images/cry_about_it.png	images/cry_about_it.png
+mods/CHARA/images/deltaruneLogo.png	images/deltaruneLogo.png
+mods/CHARA/images/dialogue/readme.txt	images/dialogue/readme.txt
+assets/shared/images/eventArrow.png	images/eventArrow.png
+mods/CHARA/images/fc.png	images/fc.png
+mods/CHARA/images/fountainBottom.png	images/fountainBottom.png
+mods/CHARA/images/fountainColour.png	images/fountainColour.png
+mods/CHARA/images/fountainEdge.png	images/fountainEdge.png
+mods/CHARA/images/fountainEffect.png	images/fountainEffect.png
+mods/CHARA/images/fountainEffect2.png	images/fountainEffect2.png
+mods/CHARA/images/fountainPath.png	images/fountainPath.png
+mods/CHARA/images/gameOverAssets.png	images/gameOverAssets.png
+mods/CHARA/images/gameOverAssets.xml	images/gameOverAssets.xml
+mods/CHARA/images/gameOverAssetsDR.png	images/gameOverAssetsDR.png
+mods/CHARA/images/gameOverAssetsDR.xml	images/gameOverAssetsDR.xml
+mods/CHARA/images/gameover/GAMEOVER.png	images/gameover/GAMEOVER.png
+mods/CHARA/images/gameover/GAMEOVERDR.png	images/gameover/GAMEOVERDR.png
+mods/CHARA/images/gameover/SOUL.png	images/gameover/SOUL.png
+mods/CHARA/images/gameover/SOULBREAK.png	images/gameover/SOULBREAK.png
+mods/CHARA/images/gameover/goText1.png	images/gameover/goText1.png
+mods/CHARA/images/gameover/goText1.xml	images/gameover/goText1.xml
+mods/CHARA/images/gameover/goText2.png	images/gameover/goText2.png
+mods/CHARA/images/gameover/goText2.xml	images/gameover/goText2.xml
+mods/CHARA/images/gameover/goText3.png	images/gameover/goText3.png
+mods/CHARA/images/gameover/goText3.xml	images/gameover/goText3.xml
+mods/CHARA/images/gameover/goText4.png	images/gameover/goText4.png
+mods/CHARA/images/gameover/goText4.xml	images/gameover/goText4.xml
+mods/CHARA/images/gameover/goText5.png	images/gameover/goText5.png
+mods/CHARA/images/gameover/goText5.xml	images/gameover/goText5.xml
+mods/CHARA/images/gameover/pellet1.png	images/gameover/pellet1.png
+mods/CHARA/images/gameover/pellet2.png	images/gameover/pellet2.png
+mods/CHARA/images/gameover/pellet3.png	images/gameover/pellet3.png
+mods/CHARA/images/gameover/pellet2.png	images/gameover/pellet4.png
+mods/CHARA/images/redSOUL.png	images/gameover/redSOUL.png
+mods/CHARA/images/gameover/redSOULBREAK.png	images/gameover/redSOULBREAK.png
+mods/CHARA/images/gameover/redpellet1.png	images/gameover/redpellet1.png
+mods/CHARA/images/gameover/redpellet2.png	images/gameover/redpellet2.png
+mods/CHARA/images/gameover/redpellet3.png	images/gameover/redpellet3.png
+mods/CHARA/images/gameover/redpellet2.png	images/gameover/redpellet4.png
+mods/CHARA/images/go.png	images/go.png
+mods/CHARA/images/good.png	images/good.png
+mods/CHARA/images/gradient.png	images/gradient.png
+assets/shared/images/hahadumb.png	images/hahadumb.png
+mods/CHARA/images/healthBar.png	images/healthBar.png
+mods/CHARA/images/healthBarDR.png	images/healthBarDR.png
+mods/CHARA/images/hp.png	images/hp.png
+mods/CHARA/images/hud.png	images/hud.png
+mods/CHARA/images/hud1.png	images/hud1.png
+mods/CHARA/images/hud2.png	images/hud2.png
+mods/CHARA/images/hudBox.png	images/hudBox.png
+mods/CHARA/images/hudEasy.png	images/hudEasy.png
+mods/CHARA/images/hudKrisAct.png	images/hudKrisAct.png
+mods/CHARA/images/hudKrisDefend.png	images/hudKrisDefend.png
+mods/CHARA/images/hudKrisIdle.png	images/hudKrisIdle.png
+assets/shared/images/hugeW.png	images/hugeW.png
+mods/CHARA/images/icons/bficon.png	images/icons/bficon.png
+mods/CHARA/images/icons/charaicon.png	images/icons/charaicon.png
+mods/CHARA/images/icons/icon-kris.png	images/icons/icon-kris.png
+mods/CHARA/images/icons/icon-neo.png	images/icons/icon-neo.png
+mods/CHARA/images/icons/readme.txt	images/icons/readme.txt
+mods/CHARA/images/icons/win-chara.png	images/icons/win-chara.png
+assets/fonts/fonts-go-here.txt	images/images-go-here.txt
+mods/CHARA/images/krisIntro.png	images/krisIntro.png
+mods/CHARA/images/krisIntro.xml	images/krisIntro.xml
+mods/CHARA/images/krisOof.png	images/krisOof.png
+mods/CHARA/images/krisUp.png	images/krisUp.png
+assets/shared/images/logo.png	images/logo.png
+assets/shared/images/mainmenu/menu_awards.png	images/mainmenu/menu_awards.png
+assets/shared/images/mainmenu/menu_awards.xml	images/mainmenu/menu_awards.xml
+assets/shared/images/mainmenu/menu_donate.png	images/mainmenu/menu_donate.png
+assets/shared/images/mainmenu/menu_donate.xml	images/mainmenu/menu_donate.xml
+mods/CHARA/images/menuBG.png	images/menuBG.png
+mods/CHARA/images/menuBGBlue.png	images/menuBGBlue.png
+mods/CHARA/images/menuBGMagenta.png	images/menuBGMagenta.png
+mods/CHARA/images/menuDesat.png	images/menuDesat.png
+mods/CHARA/images/menubackgrounds/menu_bgchara.png	images/menubackgrounds/menu_bgchara.png
+mods/CHARA/images/menubackgrounds/readme.txt	images/menubackgrounds/readme.txt
+mods/CHARA/images/menucharacters/charamenu.json	images/menucharacters/charamenu.json
+mods/CHARA/images/menucharacters/charamenu.png	images/menucharacters/charamenu.png
+mods/CHARA/images/menucharacters/charamenu.xml	images/menucharacters/charamenu.xml
+mods/CHARA/images/menucharacters/gfbattle.json	images/menucharacters/gfbattle.json
+mods/CHARA/images/menucharacters/menu_bfbattle.json	images/menucharacters/menu_bfbattle.json
+mods/CHARA/images/menucharacters/menu_bfbattle.png	images/menucharacters/menu_bfbattle.png
+mods/CHARA/images/menucharacters/menu_bfbattle.xml	images/menucharacters/menu_bfbattle.xml
+mods/CHARA/images/menucharacters/menu_gfbattle.json	images/menucharacters/menu_gfbattle.json
+mods/CHARA/images/characters/gfbattle.png	images/menucharacters/menu_gfbattle.png
+mods/CHARA/images/characters/gfbattle.xml	images/menucharacters/menu_gfbattle.xml
+mods/CHARA/images/menucharacters/readme.txt	images/menucharacters/readme.txt
+assets/shared/images/noteSplashes/noteSplashes-diamond.txt	images/noteSplashes/noteSplashes-diamond.txt
+assets/shared/images/noteSplashes/noteSplashes-electric.txt	images/noteSplashes/noteSplashes-electric.txt
+assets/shared/images/noteSplashes/noteSplashes-sparkles.txt	images/noteSplashes/noteSplashes-sparkles.txt
+assets/shared/images/noteSplashes/noteSplashes-vanilla.txt	images/noteSplashes/noteSplashes-vanilla.txt
+assets/shared/images/noteSplashes/noteSplashes.txt	images/noteSplashes/noteSplashes.txt
+mods/CHARA/images/notesUT.png	images/notesUT.png
+mods/CHARA/images/notesUT.xml	images/notesUT.xml
+mods/CHARA/images/num0.png	images/num0.png
+mods/CHARA/images/num1.png	images/num1.png
+mods/CHARA/images/num2.png	images/num2.png
+mods/CHARA/images/num3.png	images/num3.png
+mods/CHARA/images/num4.png	images/num4.png
+mods/CHARA/images/num5.png	images/num5.png
+mods/CHARA/images/num6.png	images/num6.png
+mods/CHARA/images/num7.png	images/num7.png
+mods/CHARA/images/num8.png	images/num8.png
+mods/CHARA/images/num9.png	images/num9.png
+mods/CHARA/images/ready.png	images/ready.png
+mods/CHARA/images/red.png	images/red.png
+mods/CHARA/images/redSOUL.png	images/redSOUL.png
+mods/CHARA/images/remakethewholeshit.png	images/remakethewholeshit.png
+mods/CHARA/images/set.png	images/set.png
+mods/CHARA/images/shield_note.png	images/shield_note.png
+mods/CHARA/images/shield_note.xml	images/shield_note.xml
+mods/CHARA/images/shit.png	images/shit.png
+mods/CHARA/images/sick.png	images/sick.png
+mods/CHARA/images/slice.png	images/slice.png
+mods/CHARA/images/slice.xml	images/slice.xml
+mods/CHARA/images/smbSplashes.png	images/smbSplashes.png
+mods/CHARA/images/smbSplashes.xml	images/smbSplashes.xml
+mods/CHARA/images/spammyHeal.png	images/spammyHeal.png
+mods/CHARA/images/spammyHeal.xml	images/spammyHeal.xml
+mods/CHARA/images/spamtong.png	images/spamtong.png
+mods/CHARA/images/storymenu/chara.png	images/storymenu/chara.png
+mods/CHARA/images/storymenu/readme.txt	images/storymenu/readme.txt
+mods/CHARA/images/strings.png	images/strings.png
+mods/CHARA/images/textBoxEmpty.png	images/textBoxEmpty.png
+mods/CHARA/images/textbox/death/deathBox1.png	images/textbox/death/deathBox1.png
+mods/CHARA/images/textbox/death/deathBox1.xml	images/textbox/death/deathBox1.xml
+mods/CHARA/images/textbox/death/deathBox2.png	images/textbox/death/deathBox2.png
+mods/CHARA/images/textbox/death/deathBox2.xml	images/textbox/death/deathBox2.xml
+mods/CHARA/images/textbox/death/deathBox3.png	images/textbox/death/deathBox3.png
+mods/CHARA/images/textbox/death/deathBox3.xml	images/textbox/death/deathBox3.xml
+mods/CHARA/images/textbox/death/deathBox4.png	images/textbox/death/deathBox4.png
+mods/CHARA/images/textbox/death/deathBox4.xml	images/textbox/death/deathBox4.xml
+mods/CHARA/images/textbox/death/deathBox5.png	images/textbox/death/deathBox5.png
+mods/CHARA/images/textbox/death/deathBox5.xml	images/textbox/death/deathBox5.xml
+mods/CHARA/images/textbox/death/deathBox6.png	images/textbox/death/deathBox6.png
+mods/CHARA/images/textbox/death/deathBox6.xml	images/textbox/death/deathBox6.xml
+mods/CHARA/images/textbox/death/deathBox7.png	images/textbox/death/deathBox7.png
+mods/CHARA/images/textbox/death/deathBox7.xml	images/textbox/death/deathBox7.xml
+mods/CHARA/images/textbox/death/deathBox8.png	images/textbox/death/deathBox8.png
+mods/CHARA/images/textbox/death/deathBox8.xml	images/textbox/death/deathBox8.xml
+mods/CHARA/images/textbox/death/deathBox9.png	images/textbox/death/deathBox9.png
+mods/CHARA/images/textbox/death/deathBox9.xml	images/textbox/death/deathBox9.xml
+mods/CHARA/images/textbox/death/deathBoxMax.png	images/textbox/death/deathBoxMax.png
+mods/CHARA/images/textbox/death/deathBoxMax.xml	images/textbox/death/deathBoxMax.xml
+mods/CHARA/images/textbox/death/textBoxWin.png	images/textbox/death/textBoxWin.png
+mods/CHARA/images/textbox/death/textBoxWin.xml	images/textbox/death/textBoxWin.xml
+mods/CHARA/images/textbox/textbox1.png	images/textbox/textbox1.png
+mods/CHARA/images/textbox/textbox1.xml	images/textbox/textbox1.xml
+mods/CHARA/images/textbox/textbox2.png	images/textbox/textbox2.png
+mods/CHARA/images/textbox/textbox2.xml	images/textbox/textbox2.xml
+mods/CHARA/images/textbox/textbox3.png	images/textbox/textbox3.png
+mods/CHARA/images/textbox/textbox3.xml	images/textbox/textbox3.xml
+mods/CHARA/images/textbox/textbox4.png	images/textbox/textbox4.png
+mods/CHARA/images/textbox/textbox4.xml	images/textbox/textbox4.xml
+mods/CHARA/images/textbox/textbox5.png	images/textbox/textbox5.png
+mods/CHARA/images/textbox/textbox5.xml	images/textbox/textbox5.xml
+mods/CHARA/images/textbox/textbox6.png	images/textbox/textbox6.png
+mods/CHARA/images/textbox/textbox6.xml	images/textbox/textbox6.xml
+mods/CHARA/images/tpBack.png	images/tpBack.png
+mods/CHARA/images/tpBorder.png	images/tpBorder.png
+mods/CHARA/images/tpBorderMax.png	images/tpBorderMax.png
+mods/CHARA/images/tpMax.png	images/tpMax.png
+mods/CHARA/images/undertaleLogo.png	images/undertaleLogo.png
+mods/CHARA/images/useless/CharaBG.png	images/useless/CharaBG.png
+assets/shared/music/UNDERTALEINTRO.ogg	music/UNDERTALEINTRO.ogg
+assets/shared/music/UNDERTALEMENU.ogg	music/UNDERTALEMENU.ogg
+mods/CHARA/music/notded.ogg	music/notded.ogg
+mods/CHARA/music/silence.ogg	music/silence.ogg
+mods/CHARA/music/urdedlol.ogg	music/urdedlol.ogg
+assets/fonts/fonts-go-here.txt	scripts/^^^ - Remove '.bak' to turn this script on
+mods/CHARA/shaders/glitch.frag	shaders/glitch.frag
+mods/CHARA/shaders/mirrorMode.frag	shaders/mirrorMode.frag
+mods/CHARA/songs/hyperlink-reloaded/Inst.ogg	songs/hyperlink-reloaded/Inst.ogg
+mods/CHARA/songs/hyperlink-reloaded/Voices-Opponent.ogg	songs/hyperlink-reloaded/Voices-Opponent.ogg
+mods/CHARA/songs/hyperlink-reloaded/Voices-Player.ogg	songs/hyperlink-reloaded/Voices-Player.ogg
+mods/CHARA/songs/hyperlink-reloaded/Voices-Opponent.ogg	songs/hyperlink-reloaded/Voices.ogg
+mods/CHARA/songs/megalo-strike-back/Inst.ogg	songs/megalo-strike-back/Inst.ogg
+mods/CHARA/songs/megalo-strike-back/Voices-Opponent.ogg	songs/megalo-strike-back/Voices-Opponent.ogg
+mods/CHARA/songs/megalo-strike-back/Voices-Player.ogg	songs/megalo-strike-back/Voices-Player.ogg
+mods/CHARA/songs/megalo-strike-back/Voices.ogg	songs/megalo-strike-back/Voices.ogg
+mods/CHARA/songs/readme.txt	songs/readme.txt
+mods/CHARA/sounds/DRBattleStart.ogg	sounds/DRBattleStart.ogg
+mods/CHARA/sounds/Slice.ogg	sounds/Slice.ogg
+mods/CHARA/sounds/SliceHit.ogg	sounds/SliceHit.ogg
+assets/shared/sounds/UTBUMPER.ogg	sounds/UTBUMPER.ogg
+assets/shared/sounds/UTTEXT.ogg	sounds/UTTEXT.ogg
+mods/CHARA/sounds/battleStart.ogg	sounds/battleStart.ogg
+mods/CHARA/sounds/click.ogg	sounds/click.ogg
+mods/CHARA/sounds/ded.ogg	sounds/ded.ogg
+mods/CHARA/sounds/defend.ogg	sounds/defend.ogg
+mods/CHARA/sounds/dies.ogg	sounds/dies.ogg
+mods/CHARA/sounds/ending.ogg	sounds/ending.ogg
+mods/CHARA/sounds/gameOver.ogg	sounds/gameOver.ogg
+mods/CHARA/sounds/gameOverDR.ogg	sounds/gameOverDR.ogg
+mods/CHARA/sounds/heal.ogg	sounds/heal.ogg
+assets/shared/sounds/hurt.ogg	sounds/hurt.ogg
+mods/CHARA/sounds/click.ogg	sounds/intro1.ogg
+mods/CHARA/sounds/click.ogg	sounds/intro2.ogg
+mods/CHARA/sounds/click.ogg	sounds/intro3.ogg
+mods/CHARA/sounds/battleStart.ogg	sounds/introGo.ogg
+mods/CHARA/sounds/readme.txt	sounds/readme.txt
+mods/CHARA/music/silence.ogg	sounds/silence.ogg
+mods/CHARA/sounds/slash.ogg	sounds/slash.ogg
+mods/CHARA/sounds/snd_icespell.ogg	sounds/snd_icespell.ogg
+mods/CHARA/sounds/snd_txtral.ogg	sounds/snd_txtral.ogg
+mods/CHARA/sounds/snd_txtsus.ogg	sounds/snd_txtsus.ogg
+mods/CHARA/sounds/soulShatter.ogg	sounds/soulShatter.ogg
+mods/CHARA/sounds/soulSplit.ogg	sounds/soulSplit.ogg
+mods/CHARA/stages/CharaBG.json	stages/CharaBG.json
+mods/CHARA/stages/neo2.json	stages/neo2.json
+mods/CHARA/stages/readme.txt	stages/readme.txt
+mods/CHARA/videos/readme.txt	videos/readme.txt
+mods/CHARA/weeks/chara.json	weeks/chara.json
+mods/CHARA/weeks/readme.txt	weeks/readme.txt
+mods/CHARA/weeks/spamton.json	weeks/spamton.json

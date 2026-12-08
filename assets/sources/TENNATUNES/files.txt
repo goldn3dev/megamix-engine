@@ -1,0 +1,166 @@
+data/events/FocusCamera.hx	codename/data/events/FocusCamera.hx
+data/events/ZoomCamera.hx	codename/data/events/ZoomCamera.hx
+data/events/video event.hx	codename/data/events/video event.hx
+data/notes/Alt Anim Note.hx	codename/data/notes/Alt Anim Note.hx
+data/notes/Kris Note.hx	codename/data/notes/Kris Note.hx
+data/notes/No Anim Note.hx	codename/data/notes/No Anim Note.hx
+data/notes/Ralsei Note.hx	codename/data/notes/Ralsei Note.hx
+data/notes/Susie Note.hx	codename/data/notes/Susie Note.hx
+data/stages/battlePlaceholder.xml	codename/data/stages/battlePlaceholder.xml
+songs/CamMovement.hx	codename/songs/CamMovement.hx
+songs/broadcast-1/scripts/game over.hx	codename/songs/broadcast-1/game over.hx
+songs/broadcast/scripts/DR_UI.hx	codename/songs/broadcast/DR_UI.hx
+songs/broadcast/scripts/game over.hx	codename/songs/broadcast/game over.hx
+songs/credits/scripts/video.hx	codename/songs/credits/video.hx
+fonts/8bitoperator_jve.ttf	fonts/8bitoperator_jve.ttf
+fonts/PixelOperator-Bold.ttf	fonts/PixelOperator-Bold.ttf
+fonts/Pixel_NES.ttf	fonts/Pixel_NES.ttf
+fonts/holdupringdingdingwingding.ttf	fonts/holdupringdingdingwingding.ttf
+images/battleBG.png	images/battleBG.png
+images/battleBG.xml	images/battleBG.xml
+images/borders/backstage.png	images/borders/backstage.png
+images/borders/black.png	images/borders/black.png
+images/borders/dark_tenna.png	images/borders/dark_tenna.png
+images/borders/finest hour.png	images/borders/finest hour.png
+images/borders/green.png	images/borders/green.png
+images/borders/pre-board.png	images/borders/pre-board.png
+images/borders/tenna.png	images/borders/tenna.png
+images/characters/MOTORMOUTH.png	images/characters/MOTORMOUTH.png
+images/characters/MOTORMOUTH.xml	images/characters/MOTORMOUTH.xml
+images/characters/bf-dead.png	images/characters/bf-dead.png
+images/characters/bf-dead.xml	images/characters/bf-dead.xml
+images/characters/fluff.png	images/characters/fluff.png
+images/characters/fluff.xml	images/characters/fluff.xml
+images/characters/krismasFix.png	images/characters/krismasFix.png
+images/characters/krismasFix.xml	images/characters/krismasFix.xml
+images/characters/shoutout to my barber dawg.png	images/characters/shoutout to my barber dawg.png
+images/characters/shoutout to my barber dawg.xml	images/characters/shoutout to my barber dawg.xml
+images/characters/sussie.png	images/characters/sussie.png
+images/characters/sussie.xml	images/characters/sussie.xml
+images/characters/tenna.png	images/characters/tenna.png
+images/characters/tenna.xml	images/characters/tenna.xml
+images/game/cool shit bitch OUUUHH.png	images/game/cool shit bitch OUUUHH.png
+images/characters/bf-dead.png	images/game/nayfin.png
+images/game/tpBar.png	images/game/tpBar.png
+images/game/tpBarEpicStyle_empty.png	images/game/tpBarEpicStyle_empty.png
+images/game/tpBarEpicStyle_filled.png	images/game/tpBarEpicStyle_filled.png
+images/game/tpBar_empty.png	images/game/tpBar_empty.png
+images/game/tpBar_filled.png	images/game/tpBar_filled.png
+images/icons/grandma coco.png	images/icons/grandma coco.png
+images/icons/motormouth.png	images/icons/motormouth.png
+images/icons/ralsei.png	images/icons/ralsei.png
+images/icons/soul.png	images/icons/soul.png
+images/icons/susie.png	images/icons/susie.png
+images/icons/tenna.png	images/icons/tenna.png
+images/icons/tenna_es.png	images/icons/tenna_es.png
+images/menus/credits/arrowLeft.png	images/menus/credits/arrowLeft.png
+images/menus/credits/arrowLeft.xml	images/menus/credits/arrowLeft.xml
+images/menus/credits/arrowRight.png	images/menus/credits/arrowRight.png
+images/menus/credits/arrowRight.xml	images/menus/credits/arrowRight.xml
+images/menus/credits/coo what the fuck does this mean.png	images/menus/credits/coo what the fuck does this mean.png
+images/menus/credits/icons/coo.png	images/menus/credits/icons/coo.png
+images/menus/credits/icons/difficultbit.png	images/menus/credits/icons/difficultbit.png
+images/menus/credits/icons/fiffi.png	images/menus/credits/icons/fiffi.png
+images/menus/credits/icons/keegan.png	images/menus/credits/icons/keegan.png
+images/menus/credits/icons/lilac.png	images/menus/credits/icons/lilac.png
+images/menus/credits/icons/miracle.png	images/menus/credits/icons/miracle.png
+images/menus/credits/icons/otherworldrue.png	images/menus/credits/icons/otherworldrue.png
+images/menus/credits/icons/placeholder.png	images/menus/credits/icons/placeholder.png
+images/menus/credits/icons/playeahfuro.png	images/menus/credits/icons/playeahfuro.png
+images/menus/credits/icons/quietriot.png	images/menus/credits/icons/quietriot.png
+images/menus/credits/icons/rudie.png	images/menus/credits/icons/rudie.png
+images/menus/credits/icons/tobyfox.png	images/menus/credits/icons/tobyfox.png
+images/menus/credits/icons/vibreee.png	images/menus/credits/icons/vibreee.png
+images/menus/credits/whoopwhoop.png	images/menus/credits/whoopwhoop.png
+images/menus/credits/whoopwhoop.xml	images/menus/credits/whoopwhoop.xml
+images/menus/freeplay/freeplayBGs.png	images/menus/freeplay/freeplayBGs.png
+images/menus/freeplay/freeplayBGs.xml	images/menus/freeplay/freeplayBGs.xml
+images/menus/freeplay/portraitsTennatunes.png	images/menus/freeplay/portraitsTennatunes.png
+images/menus/freeplay/portraitsTennatunes.xml	images/menus/freeplay/portraitsTennatunes.xml
+images/menus/goner/IMAGE_DEPTHS.png	images/menus/goner/IMAGE_DEPTHS.png
+images/menus/goner/blurrySoul.png	images/menus/goner/blurrySoul.png
+images/menus/goner/evilassdepthsanimation.png	images/menus/goner/evilassdepthsanimation.png
+images/menus/goner/evilassdepthsanimation.xml	images/menus/goner/evilassdepthsanimation.xml
+images/menus/goner/heart_animation.png	images/menus/goner/heart_animation.png
+images/menus/goner/heart_animation.xml	images/menus/goner/heart_animation.xml
+images/menus/mainmenu/FunGang.png	images/menus/mainmenu/FunGang.png
+images/menus/mainmenu/FunGang.xml	images/menus/mainmenu/FunGang.xml
+images/menus/mainmenu/GloobyRoom.png	images/menus/mainmenu/GloobyRoom.png
+images/menus/mainmenu/GloobyRoom.xml	images/menus/mainmenu/GloobyRoom.xml
+images/menus/mainmenu/gradientMenu.png	images/menus/mainmenu/gradientMenu.png
+images/menus/mainmenu/television.png	images/menus/mainmenu/television.png
+images/menus/mainmenu/television.xml	images/menus/mainmenu/television.xml
+images/menus/mainmenu/titleLogo.png	images/menus/mainmenu/titleLogo.png
+images/menus/menuBG.png	images/menus/menuBG.png
+images/menus/menuBGBlue.png	images/menus/menuBGBlue.png
+images/menus/menuBGMagenta.png	images/menus/menuBGMagenta.png
+images/menus/menuContrast.png	images/menus/menuContrast.png
+images/menus/menuDesat.png	images/menus/menuDesat.png
+images/menus/menuEditors.png	images/menus/menuEditors.png
+images/menus/menuTransparent.png	images/menus/menuTransparent.png
+images/menus/titlescreen/enterbutton.png	images/menus/titlescreen/enterbutton.png
+images/menus/titlescreen/enterbutton.xml	images/menus/titlescreen/enterbutton.xml
+images/menus/titlescreen/floorFountain.png	images/menus/titlescreen/floorFountain.png
+images/menus/titlescreen/fountainBottomHalf.png	images/menus/titlescreen/fountainBottomHalf.png
+images/menus/titlescreen/fountainFull.png	images/menus/titlescreen/fountainFull.png
+images/menus/titlescreen/fountainTopHalf.png	images/menus/titlescreen/fountainTopHalf.png
+images/menus/titlescreen/funGang.png	images/menus/titlescreen/funGang.png
+images/menus/titlescreen/funGang.xml	images/menus/titlescreen/funGang.xml
+images/menus/titlescreen/gradientMenuTitle.png	images/menus/titlescreen/gradientMenuTitle.png
+images/menus/titlescreen/logo.png	images/menus/titlescreen/logo.png
+images/characters/bf-dead.png	images/nayfin.png
+images/tennaComing.png	images/tennaComing.png
+images/tennaComing.xml	images/tennaComing.xml
+images/tennaStage/THEHIGHFRAMEDAUDIENCE.png	images/tennaStage/THEHIGHFRAMEDAUDIENCE.png
+images/tennaStage/THEHIGHFRAMEDAUDIENCE.xml	images/tennaStage/THEHIGHFRAMEDAUDIENCE.xml
+images/tennaStage/backstageBack.png	images/tennaStage/backstageBack.png
+images/tennaStage/bstage.png	images/tennaStage/bstage.png
+images/tennaStage/curtain.png	images/tennaStage/curtain.png
+images/tennaStage/floor.png	images/tennaStage/floor.png
+images/tennaStage/tv.png	images/tennaStage/tv.png
+images/tennaStage/wall_2.png	images/tennaStage/wall_2.png
+images/tennaStageEpicStyle/evil ass gradient.png	images/tennaStageEpicStyle/evil ass gradient.png
+images/tennaStageEpicStyle/floorEpicStyle.png	images/tennaStageEpicStyle/floorEpicStyle.png
+images/tennaStageEpicStyle/floorEpicStyle_1.png	images/tennaStageEpicStyle/floorEpicStyle_1.png
+images/tennaStageEpicStyle/i can't say the name of this or i die in real life.png	images/tennaStageEpicStyle/i can't say the name of this or i die in real life.png
+images/tennaStageEpicStyle/wooowoooFountain.png	images/tennaStageEpicStyle/wooowoooFountain.png
+images/tennaStageEpicStyle/wooowoooFountain.xml	images/tennaStageEpicStyle/wooowoooFountain.xml
+music/freakyMenu.ini	music/freakyMenu.ini
+music/freakyMenu.ogg	music/freakyMenu.ogg
+music/gameOver.ogg	music/gameOver.ogg
+music/goner_drone.ogg	music/goner_drone.ogg
+music/goner_him.ogg	music/goner_him.ogg
+shaders/crossShader.frag	shaders/crossShader.frag
+shaders/ripple.frag	shaders/ripple.frag
+songs/broadcast-1/song/Inst.ogg	songs/broadcast-1/Inst.ogg
+songs/broadcast-1/song/Voices-tenna.ogg	songs/broadcast-1/Voices-Opponent.ogg
+songs/broadcast-1/song/Voices-kris.ogg	songs/broadcast-1/Voices-Player.ogg
+songs/broadcast/song/Inst.ogg	songs/broadcast/Inst.ogg
+songs/broadcast/song/Voices-tenna.ogg	songs/broadcast/Voices-Opponent.ogg
+songs/broadcast/song/Voices-kris.ogg	songs/broadcast/Voices-Player.ogg
+songs/credits/song/Inst.ogg	songs/credits/Inst.ogg
+sounds/AUDIO_INTRONOISE.ogg	sounds/AUDIO_INTRONOISE.ogg
+music/gameOver.ogg	sounds/creditsnayfin/intro1.ogg
+music/gameOver.ogg	sounds/creditsnayfin/intro2.ogg
+music/gameOver.ogg	sounds/creditsnayfin/intro3.ogg
+music/gameOver.ogg	sounds/creditsnayfin/introGo.ogg
+sounds/b/evil file-3.ogg	sounds/evil file.ogg
+music/gameOver.ogg	sounds/gameOverEnd.ogg
+music/gameOver.ogg	sounds/gameOverSFX.ogg
+sounds/goner_appear.ogg	sounds/goner_appear.ogg
+sounds/intro1.ogg	sounds/intro1.ogg
+sounds/intro2.ogg	sounds/intro2.ogg
+sounds/intro3.ogg	sounds/intro3.ogg
+sounds/introGo.ogg	sounds/introGo.ogg
+sounds/tennaComing.ogg	sounds/tennaComing.ogg
+videos/creditsPlaceholder.mp4	videos/creditsPlaceholder.mp4
+videos/depths_loop.mp4	videos/depths_loop.mp4
+videos/hit that shit bruh.mp4	videos/hit that shit bruh.mp4
+videos/i cant be yo man.mp4	videos/i cant be yo man.mp4
+videos/just for you.mp4	videos/just for you.mp4
+videos/rest in grease.mp4	videos/rest in grease.mp4
+videos/shine.mp4	videos/shine.mp4
+videos/shoutouts to my barber dawg.mp4	videos/shoutouts to my barber dawg.mp4
+videos/tenna.mp4	videos/tenna.mp4
+videos/test.mp4	videos/test.mp4
+videos/vii (me) coding something and doesnt work immediately (it should work every time trust).mp4	videos/vii (me) coding something and doesnt work immediately (it should work every time trust).mp4

@@ -1,0 +1,3728 @@
+{
+	"events": [
+		{
+			"params": [
+				0
+			],
+			"time": 0,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				false,
+				3,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 0
+		},
+		{
+			"params": [
+				false,
+				0.01,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Saturation Effect",
+			"time": 0
+		},
+		{
+			"params": [
+				false,
+				0.5,
+				4
+			],
+			"name": "Screen Vignette",
+			"time": 0
+		},
+		{
+			"params": [
+				true,
+				0.2,
+				4,
+				"linear",
+				"In",
+				"camGame"
+			],
+			"name": "Cinematic Bars",
+			"time": 0
+		},
+		{
+			"params": [
+				1.3,
+				"camGame"
+			],
+			"time": 0,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				"0.03"
+			],
+			"time": 0,
+			"name": "CameraSpeed"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 5333.33333333333
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 10666.6666666667,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 16000,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				true,
+				0,
+				32,
+				"linear",
+				"In",
+				"camGame"
+			],
+			"time": 16000,
+			"name": "Cinematic Bars"
+		},
+		{
+			"params": [
+				1.3,
+				"camGame"
+			],
+			"time": 16000,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 18666.6666666667,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1.2,
+				"camGame"
+			],
+			"time": 18666.6666666667,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				1.1,
+				"camGame"
+			],
+			"time": 20000,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				true,
+				-16777216,
+				1,
+				4,
+				"linear",
+				"In",
+				"camHUD",
+				"back"
+			],
+			"time": 20000,
+			"name": "Screen Coverer"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 21333.3333333333
+		},
+		{
+			"params": [
+				1.3,
+				"camGame"
+			],
+			"time": 21333.3333333333,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				true,
+				-16777216,
+				0,
+				1,
+				"quad",
+				"Out",
+				"camHUD",
+				"back"
+			],
+			"time": 21333.3333333333,
+			"name": "Screen Coverer"
+		},
+		{
+			"params": [
+				true,
+				2.8,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 22000,
+			"name": "Scroll Speed Change"
+		},
+		{
+			"params": [
+				true,
+				0.8,
+				4,
+				"quad",
+				"In"
+			],
+			"time": 22000,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				1.4,
+				"camGame"
+			],
+			"time": 22000,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				1.1,
+				"camGame"
+			],
+			"time": 22333.3333333333,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				false,
+				1.2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 22666.6666666667
+		},
+		{
+			"params": [
+				"0.1"
+			],
+			"name": "CameraSpeed",
+			"time": 22666.6666666667
+		},
+		{
+			"params": [
+				false,
+				0,
+				4
+			],
+			"name": "Screen Vignette",
+			"time": 22666.6666666667
+		},
+		{
+			"params": [
+				119
+			],
+			"time": 22666.6666666667,
+			"name": "BPM Change"
+		},
+		{
+			"params": [
+				1,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 22666.6666666667
+		},
+		{
+			"params": [
+				1,
+				1.8
+			],
+			"name": "Camera Modulo Change",
+			"time": 22666.6666666667
+		},
+		{
+			"params": [
+				false,
+				-1,
+				2,
+				"camGame"
+			],
+			"name": "Camera Flash",
+			"time": 22666.6666666667
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Saturation Effect",
+			"time": 22666.6666666667
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 23170.8683473389
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 23675.0700280112,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 23801.1204481793,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 24179.2717086835
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 24305.3221288515
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 24683.4733893557,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 24809.5238095238,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 25187.675070028
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 25313.7254901961
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 25691.8767507003,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 25817.9271708684,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 26196.0784313726
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 26322.1288515406
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 26700.2801120448
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 26826.3305322129
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 27204.4817927171,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 27330.5322128852,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 27708.6834733894
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 27834.7338935574
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 28212.8851540616,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 28338.9355742297,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 28717.0868347339
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 28843.137254902
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 29221.2885154062,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 29347.3389355742,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 29725.4901960784,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 29851.5406162465,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 30229.6918767507
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 30355.7422969188
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 30733.893557423,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 30733.893557423
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 30859.943977591,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 31238.0952380952
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 31364.1456582633
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 31742.2969187675,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 31868.3473389356,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 32246.4985994398
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 32246.4985994398
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 32372.5490196078
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 32750.700280112
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 32876.7507002801
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 33254.9019607843,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 33380.9523809524,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 33759.1036414566
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 33885.1540616247
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 34263.3053221289,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 34389.3557422969,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 34767.5070028011
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 34893.5574229692
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 35271.7086834734,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 35397.7591036415,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 35775.9103641457,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 35901.9607843137,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 36280.1120448179
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 36406.162464986
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 36784.3137254902
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 36910.3641456583
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 37288.5154061625,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 37414.5658263305,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 37792.7170868347,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 37918.7675070028,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				0.5,
+				8
+			],
+			"name": "Screen Vignette",
+			"time": 38044.8179271709
+		},
+		{
+			"params": [
+				true,
+				0.2,
+				6,
+				"quart",
+				"In",
+				"camGame"
+			],
+			"name": "Cinematic Bars",
+			"time": 38044.8179271709
+		},
+		{
+			"params": [
+				1.4,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 38296.918767507
+		},
+		{
+			"params": [
+				true,
+				2,
+				4,
+				"quart",
+				"In"
+			],
+			"name": "Scroll Speed Change",
+			"time": 38296.918767507
+		},
+		{
+			"params": [
+				1,
+				1.3
+			],
+			"name": "Camera Modulo Change",
+			"time": 38801.1204481793
+		},
+		{
+			"params": [
+				1.2,
+				"camGame"
+			],
+			"time": 38801.1204481793,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 38801.1204481793
+		},
+		{
+			"params": [
+				"0.05"
+			],
+			"name": "CameraSpeed",
+			"time": 38801.1204481793
+		},
+		{
+			"params": [
+				false,
+				0.7,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Saturation Effect",
+			"time": 38801.1204481793
+		},
+		{
+			"params": [
+				false,
+				-1,
+				2,
+				"camGame"
+			],
+			"name": "Camera Flash",
+			"time": 38801.1204481793
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 46868.3473389356,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 54935.5742296919,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				"0.01"
+			],
+			"time": 54935.5742296919,
+			"name": "CameraSpeed"
+		},
+		{
+			"params": [
+				444,
+				0.1
+			],
+			"time": 54935.5742296919,
+			"name": "Camera Modulo Change"
+		},
+		{
+			"params": [
+				true,
+				0,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Change HUD Alpha",
+			"time": 55439.7759103638
+		},
+		{
+			"params": [
+				0,
+				"transform",
+				true
+			],
+			"name": "Play Animation",
+			"time": 57456.5826330532
+		},
+		{
+			"params": [
+				"0.15"
+			],
+			"time": 57456.5826330532,
+			"name": "CameraSpeed"
+		},
+		{
+			"params": [
+				true,
+				2,
+				2,
+				"quart",
+				"In"
+			],
+			"time": 57708.6834733893,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				0,
+				"carmalandfase2"
+			],
+			"name": "Change Character",
+			"time": 57834.733893557
+		},
+		{
+			"params": [
+				true,
+				1,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 57960.7843137255,
+			"name": "Change HUD Alpha"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 57960.7843137255
+		},
+		{
+			"params": [
+				true,
+				3,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 57960.7843137255,
+			"name": "Scroll Speed Change"
+		},
+		{
+			"params": [
+				0.15,
+				"camGame"
+			],
+			"time": 57960.7843137255,
+			"name": "Add Camera Zoom"
+		},
+		{
+			"params": [
+				164
+			],
+			"time": 57960.7843137255,
+			"name": "BPM Change"
+		},
+		{
+			"params": [
+				0.9,
+				"camGame"
+			],
+			"time": 57960.7843137255,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 60887.6135820182,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 63814.4428503109
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 66741.2721186035,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1,
+				"camGame"
+			],
+			"time": 68204.6867527499,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				1.1,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 68570.5404112865
+		},
+		{
+			"params": [
+				1.2,
+				"camGame"
+			],
+			"time": 68936.3940698231,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				1.3,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 69302.2477283596
+		},
+		{
+			"params": [
+				0.75,
+				"camGame"
+			],
+			"time": 69668.1013868962,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				true,
+				0,
+				4,
+				"quad",
+				"Out",
+				"camHUD"
+			],
+			"time": 69668.1013868962,
+			"name": "Cinematic Bars"
+		},
+		{
+			"params": [
+				2
+			],
+			"time": 69668.1013868962,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 81375.418460067,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0.9,
+				"camGame"
+			],
+			"time": 81375.418460067,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				1.1,
+				"camGame"
+			],
+			"time": 85765.662362506,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				true,
+				0.3,
+				1,
+				"quad",
+				"Out"
+			],
+			"time": 85765.662362506,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				0.9,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 86131.5160210426
+		},
+		{
+			"params": [
+				true,
+				0.7,
+				1,
+				"quad",
+				"Out"
+			],
+			"time": 86131.5160210426,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				1.1,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 86497.3696795792
+		},
+		{
+			"params": [
+				true,
+				0.3,
+				1,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 86497.3696795792
+		},
+		{
+			"params": [
+				0.9,
+				"camGame"
+			],
+			"time": 86863.2233381157,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				true,
+				0.7,
+				1,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 86863.2233381157
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 87229.0769966523
+		},
+		{
+			"params": [
+				1.1,
+				"camGame"
+			],
+			"time": 91619.3208990914,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				true,
+				0.3,
+				1,
+				"quad",
+				"Out"
+			],
+			"time": 91619.3208990914,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				0.9,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 91985.1745576279
+		},
+		{
+			"params": [
+				true,
+				0.7,
+				1,
+				"quad",
+				"Out"
+			],
+			"time": 91985.1745576279,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				1.1,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 92351.0282161645
+		},
+		{
+			"params": [
+				true,
+				0.3,
+				1,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 92351.0282161645
+		},
+		{
+			"params": [
+				"Add Text",
+				"\u00a1Eh!",
+				-1,
+				false
+			],
+			"time": 92625.418460067,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				0.9,
+				"camGame"
+			],
+			"time": 92716.8818747011,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				true,
+				0.7,
+				1,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 92716.8818747011
+		},
+		{
+			"params": [
+				true,
+				0.2,
+				4,
+				"linear",
+				"In",
+				"camHUD"
+			],
+			"time": 93082.7355332377,
+			"name": "Cinematic Bars"
+		},
+		{
+			"params": [
+				"Force remove all text",
+				"",
+				-1,
+				false
+			],
+			"time": 93082.7355332377,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				1,
+				"camGame"
+			],
+			"time": 93082.7355332377,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 98936.3940698231,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 104790.052606408,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 110643.711142994
+		},
+		{
+			"params": [
+				0.9,
+				"camGame"
+			],
+			"time": 115033.955045433,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				"Add Text",
+				"\u00a1BAJA ESO!",
+				-1,
+				false
+			],
+			"time": 115582.735533238,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				0.85,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 115857.12577714
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 116497.369679579,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				true,
+				0.4,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 116497.369679579,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				1.2,
+				"camGame"
+			],
+			"time": 116497.369679579,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				"0.05"
+			],
+			"time": 116497.369679579,
+			"name": "CameraSpeed"
+		},
+		{
+			"params": [
+				true,
+				2.3,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 116497.369679579,
+			"name": "Scroll Speed Change"
+		},
+		{
+			"params": [
+				"Force remove all text",
+				"",
+				-1,
+				false
+			],
+			"time": 116863.223338116,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 122351.028216165,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 128936.394069823
+		},
+		{
+			"params": [
+				"0.15"
+			],
+			"time": 128936.394069823,
+			"name": "CameraSpeed"
+		},
+		{
+			"params": [
+				true,
+				0,
+				8,
+				"quad",
+				"Out",
+				"camGame"
+			],
+			"time": 128936.394069823,
+			"name": "Cinematic Bars"
+		},
+		{
+			"params": [
+				0,
+				"carmalanddancing"
+			],
+			"name": "Change Character",
+			"time": 129302.247728359
+		},
+		{
+			"params": [
+				0,
+				"startDancing",
+				true
+			],
+			"name": "Play Animation",
+			"time": 129311.394069823
+		},
+		{
+			"params": [
+				true,
+				2.8,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Scroll Speed Change",
+			"time": 129485.174557628
+		},
+		{
+			"params": [
+				1.1,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 129668.101386896
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 129668.101386896
+		},
+		{
+			"params": [
+				false,
+				1.2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 130399.808703969,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				"0.1"
+			],
+			"time": 130399.808703969,
+			"name": "CameraSpeed"
+		},
+		{
+			"params": [
+				false,
+				0,
+				4
+			],
+			"time": 130399.808703969,
+			"name": "Screen Vignette"
+		},
+		{
+			"params": [
+				1,
+				"camGame"
+			],
+			"time": 130399.808703969,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				1,
+				1.8
+			],
+			"time": 130399.808703969,
+			"name": "Camera Modulo Change"
+		},
+		{
+			"params": [
+				false,
+				-1,
+				2,
+				"camGame"
+			],
+			"time": 130399.808703969,
+			"name": "Camera Flash"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 130399.808703969,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				0,
+				"dancingLoop",
+				true
+			],
+			"name": "Play Animation",
+			"time": 130399.808703969
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 130399.808703969
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 130491.272118603
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 130765.662362506,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 130857.12577714,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 131131.516021043
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 131222.979435677
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 131497.369679579,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 131588.833094213,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 131863.223338116
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 131954.68675275
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 132229.076996652,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 132320.540411286,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 132594.930655189
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 132686.394069823
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 132960.784313725,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 133052.24772836,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 133326.637972262
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 133418.101386896
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 133692.491630799,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 133783.955045433,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 134058.345289335
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 134149.808703969
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 134424.198947872,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 134515.662362506,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 134790.052606408
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 134881.516021043
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 135155.906264945,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 135247.369679579,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 135521.759923482
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 135613.223338116
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 135887.613582018,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 135979.076996652,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 136253.467240555
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 136344.930655189
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 136619.320899091,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 136710.784313726,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 136985.174557628
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 137076.637972262
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 137351.028216165,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 137442.491630799,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 137716.881874701
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 137808.345289335
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 138082.735533238,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 138174.198947872,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 138448.589191774,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 138540.052606408,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 138814.442850311
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 138905.906264945
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 139180.296508847,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 139271.759923482,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 139546.150167384
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 139637.613582018
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 139912.003825921,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 140003.467240555,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 140277.857484457
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 140369.320899091
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 140643.711142994,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 140735.174557628,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 141009.56480153
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 141101.028216165
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 141375.418460067,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 141466.881874701,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 141741.272118604
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 141832.735533238
+		},
+		{
+			"params": [
+				0,
+				"carmalandfase2"
+			],
+			"name": "Change Character",
+			"time": 142107.12577714
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 142107.12577714
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 142107.12577714,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 142198.589191774,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 142472.979435677
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 142564.442850311
+		},
+		{
+			"params": [
+				1,
+				"carmendance"
+			],
+			"name": "Change Character",
+			"time": 142660.479458048
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 142660.479458048,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1,
+				"startdancing",
+				true
+			],
+			"time": 142671.912384877,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 142838.833094213,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 142930.296508847,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 143204.68675275
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 143296.150167384
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 143570.540411286,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 143662.003825921,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 143936.394069823
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 144027.857484457
+		},
+		{
+			"params": [
+				1,
+				"dancingloop",
+				true
+			],
+			"name": "Play Animation",
+			"time": 144302.24772836
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 144302.24772836,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 144393.711142994,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 144668.101386896
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 144759.56480153
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 145033.955045433,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 145125.418460067,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 145399.808703969
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 145491.272118604
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 145765.662362506,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 145857.12577714,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 146131.516021043
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 146222.979435677
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 146497.369679579,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 146588.833094213,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 146863.223338116
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 146954.68675275
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 147229.076996652,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 147320.540411286,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 147594.930655189
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 147686.394069823
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 147960.784313725,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 148052.24772836,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 148326.637972262
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 148418.101386896
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 148692.491630799,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 148783.955045433,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 149058.345289335
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 149149.808703969
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 149424.198947872,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 149515.662362506,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 149790.052606408
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 149881.516021043
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 150155.906264945
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 150247.369679579
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 150521.759923482,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 150613.223338116,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 150887.613582018
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 150979.076996652
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 151253.467240555,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 151344.930655189,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 151619.320899091
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 151710.784313726
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 151985.174557628,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 152076.637972262,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 152351.028216165
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 152442.491630799
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 152716.881874701,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 152808.345289335,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 153082.735533238
+		},
+		{
+			"params": [
+				true,
+				0,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 153082.735533238,
+			"name": "Change HUD Alpha"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 153174.198947872
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 153448.589191774,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 153540.052606408,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				1.2,
+				"camGame"
+			],
+			"time": 153814.442850311,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				true,
+				0.7,
+				16,
+				"quart",
+				"In"
+			],
+			"time": 153814.442850311,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1.5,
+				16,
+				"quart",
+				"In"
+			],
+			"time": 153814.442850311,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				1,
+				"carmen"
+			],
+			"time": 153814.442850311,
+			"name": "Change Character"
+		},
+		{
+			"params": [
+				"0.15"
+			],
+			"name": "CameraSpeed",
+			"time": 153814.442850311
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 153814.442850311
+		},
+		{
+			"params": [
+				2
+			],
+			"time": 155277.857484457,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				true,
+				3,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Scroll Speed Change",
+			"time": 155277.857484457
+		},
+		{
+			"params": [
+				0.15,
+				"camGame"
+			],
+			"name": "Add Camera Zoom",
+			"time": 155277.857484457
+		},
+		{
+			"params": [
+				0.75,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 155277.857484457
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"linear",
+				"In"
+			],
+			"time": 155277.857484457,
+			"name": "Change HUD Alpha"
+		},
+		{
+			"params": [
+				true,
+				0.5,
+				4
+			],
+			"name": "Screen Vignette",
+			"time": 155277.857484457
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 166985.174557628,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0.9,
+				"camGame"
+			],
+			"time": 166985.174557628,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				1.1,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 171375.418460067
+		},
+		{
+			"params": [
+				true,
+				0.3,
+				1,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 171375.418460067
+		},
+		{
+			"params": [
+				0.9,
+				"camGame"
+			],
+			"time": 171741.272118604,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				true,
+				0.7,
+				1,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 171741.272118604
+		},
+		{
+			"params": [
+				1.1,
+				"camGame"
+			],
+			"time": 172107.12577714,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				true,
+				0.3,
+				1,
+				"quad",
+				"Out"
+			],
+			"time": 172107.12577714,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				0.9,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 172472.979435677
+		},
+		{
+			"params": [
+				true,
+				0.7,
+				1,
+				"quad",
+				"Out"
+			],
+			"time": 172472.979435677,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 172838.833094213,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1.1,
+				"camGame"
+			],
+			"time": 177229.076996652,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				true,
+				0.3,
+				1,
+				"quad",
+				"Out"
+			],
+			"time": 177229.076996652,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				0.9,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 177594.930655189
+		},
+		{
+			"params": [
+				true,
+				0.7,
+				1,
+				"quad",
+				"Out"
+			],
+			"time": 177594.930655189,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				1.1,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 177960.784313726
+		},
+		{
+			"params": [
+				true,
+				0.3,
+				1,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 177960.784313726
+		},
+		{
+			"params": [
+				0.9,
+				"camGame"
+			],
+			"time": 178326.637972262,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				true,
+				0.7,
+				1,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 178326.637972262
+		},
+		{
+			"params": [
+				true,
+				0.2,
+				4,
+				"linear",
+				"In",
+				"camHUD"
+			],
+			"name": "Cinematic Bars",
+			"time": 178692.491630799
+		},
+		{
+			"params": [
+				1,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 178692.491630799
+		},
+		{
+			"params": [
+				true,
+				0.01,
+				2,
+				"linear",
+				"In"
+			],
+			"name": "Saturation Effect",
+			"time": 178692.491630799
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 178692.491630799
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 185003.467240555,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 191314.442850311
+		},
+		{
+			"params": [
+				false,
+				-1,
+				2,
+				"camGame"
+			],
+			"name": "Camera Flash",
+			"time": 192960.784313725
+		},
+		{
+			"params": [
+				0.75,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 192960.784313725
+		},
+		{
+			"params": [
+				2
+			],
+			"name": "Camera Movement",
+			"time": 192960.784313725
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 192960.784313725
+		},
+		{
+			"params": [
+				false,
+				0.7,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Saturation Effect",
+			"time": 192960.784313725
+		},
+		{
+			"params": [
+				false,
+				2.5,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Bloom Effect",
+			"time": 192960.784313725
+		},
+		{
+			"params": [
+				true,
+				0,
+				4,
+				"quad",
+				"Out",
+				"camHUD"
+			],
+			"name": "Cinematic Bars",
+			"time": 192960.784313725
+		},
+		{
+			"params": [
+				false,
+				0.01,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Saturation Effect",
+			"time": 215552.24772836
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 215552.24772836
+		},
+		{
+			"params": [
+				1,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 215552.24772836
+		},
+		{
+			"params": [
+				true,
+				0.2,
+				4,
+				"linear",
+				"In",
+				"camHUD"
+			],
+			"name": "Cinematic Bars",
+			"time": 215552.24772836
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 217015.662362506
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 218479.076996652
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 221040.052606408,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				true,
+				-16777216,
+				1,
+				8,
+				"linear",
+				"In",
+				"camHUD",
+				"front"
+			],
+			"name": "Screen Coverer",
+			"time": 221863.223338116
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 223836.950342701,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 225300.364976847
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 226763.779610993,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 228227.19424514
+		}
+	],
+	"name": "carmaland",
+	"lines": [
+		{
+			"position": "dad",
+			"slot": "dad",
+			"type": 0,
+			"strumPos": [
+				0,
+				50
+			],
+			"strumLinePos": 0.25,
+			"strumScale": 1,
+			"visible": true,
+			"characters": [
+				"carmalandfase1"
+			]
+		},
+		{
+			"position": "boyfriend",
+			"slot": "bf",
+			"type": 1,
+			"strumPos": [
+				0,
+				50
+			],
+			"strumLinePos": 0.75,
+			"strumScale": 1,
+			"visible": true,
+			"characters": [
+				"carmen"
+			]
+		},
+		{
+			"position": "girlfriend",
+			"slot": "gf",
+			"type": 2,
+			"strumPos": [
+				0,
+				50
+			],
+			"strumLinePos": 0.25,
+			"strumScale": 1,
+			"visible": false,
+			"characters": [
+				"boyfriday"
+			]
+		}
+	]
+}

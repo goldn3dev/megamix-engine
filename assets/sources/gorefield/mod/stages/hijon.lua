@@ -1,0 +1,12 @@
+function onCreatePost()
+	setProperty("bgFinal.visible", false)
+	setProperty("lightFinal.visible", false)
+	setProperty("cloudsFinal.visible", false)
+	setProperty("frontFinal.visible", false)
+	setProperty("black.active", false)
+	setProperty("black.visible", false)
+	setProperty("black_overlay.active", false)
+	setProperty("black_overlay.visible", false)
+	setProperty("red_overlay.active", false)
+	setProperty("red_overlay.visible", false)
+end

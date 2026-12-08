@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="normalnes.png">
+<SubTexture name="idle0000" x="0" y="0" width="156" height="204" frameX="-78" frameY="-84" frameWidth="258" frameHeight="300" />
+<SubTexture name="idle0001" x="156" y="0" width="150" height="210" frameX="-78" frameY="-78" frameWidth="258" frameHeight="300" />
+<SubTexture name="idle0002" x="306" y="0" width="138" height="222" frameX="-78" frameY="-66" frameWidth="258" frameHeight="300" />
+<SubTexture name="idle0003" x="444" y="0" width="144" height="222" frameX="-66" frameY="-66" frameWidth="258" frameHeight="300" />
+<SubTexture name="idle0004" x="444" y="0" width="144" height="222" frameX="-66" frameY="-66" frameWidth="258" frameHeight="300" />
+<SubTexture name="idle0005" x="444" y="0" width="144" height="222" frameX="-66" frameY="-66" frameWidth="258" frameHeight="300" />
+<SubTexture name="left0000" x="0" y="222" width="186" height="210" frameX="-24" frameY="-78" frameWidth="258" frameHeight="300" />
+<SubTexture name="left0001" x="186" y="222" width="156" height="216" frameX="-60" frameY="-72" frameWidth="258" frameHeight="300" />
+<SubTexture name="up0000" x="342" y="222" width="132" height="228" frameX="-72" frameY="-60" frameWidth="258" frameHeight="300" />
+<SubTexture name="up0001" x="474" y="222" width="132" height="222" frameX="-72" frameY="-66" frameWidth="258" frameHeight="300" />
+<SubTexture name="right0000" x="0" y="450" width="162" height="222" frameX="-84" frameY="-66" frameWidth="258" frameHeight="300" />
+<SubTexture name="right0001" x="162" y="450" width="144" height="222" frameX="-84" frameY="-66" frameWidth="258" frameHeight="300" />
+<SubTexture name="down0000" x="306" y="450" width="168" height="174" frameX="-66" frameY="-120" frameWidth="258" frameHeight="300" />
+<SubTexture name="down0001" x="474" y="450" width="150" height="174" frameX="-78" frameY="-114" frameWidth="258" frameHeight="300" />
+</TextureAtlas>

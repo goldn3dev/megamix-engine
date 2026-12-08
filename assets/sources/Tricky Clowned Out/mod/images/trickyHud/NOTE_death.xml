@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="deathNotes.png">
+	<!-- Created using the Spritesheet and XML generator -->
+	<!-- https://uncertainprod.github.io/FNF-Spritesheet-XML-generator-Web -->
+	<SubTexture name="blue0000" x="0" y="178" width="230" height="173"/>
+	<SubTexture name="green0000" x="230" y="178" width="230" height="173"/>
+	<SubTexture name="purple0000" x="0" y="0" width="231" height="178"/>
+	<SubTexture name="red0000" x="231" y="0" width="230" height="177"/>
+</TextureAtlas>

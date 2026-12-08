@@ -1,0 +1,45 @@
+{
+	"songs": [
+		[
+			"halfpipe",
+			"matt",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"pompom",
+			"matt",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"routine",
+			"matt",
+			[
+				146,
+				113,
+				253
+			]
+		]
+	],
+	"hiddenUntilUnlocked": false,
+	"hideFreeplay": false,
+	"weekBackground": "",
+	"difficulties": "Hard",
+	"weekCharacters": [
+		"dad",
+		"bf",
+		"gf"
+	],
+	"storyName": "",
+	"weekName": "Wii Funkin' - VS Matt",
+	"hideStoryMode": true,
+	"weekBefore": "",
+	"startUnlocked": true
+}

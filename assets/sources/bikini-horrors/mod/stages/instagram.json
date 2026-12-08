@@ -1,0 +1,324 @@
+{
+	"objects": [
+		{
+			"animations": null,
+			"image": "stages/instagram/fondo",
+			"x": -1095,
+			"y": -955,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "fondo",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/instagram/pilar4",
+			"x": -1000,
+			"y": -700,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.85,
+				0.85
+			],
+			"antialiasing": true,
+			"name": "pilar4",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/instagram/pilar3",
+			"x": -929,
+			"y": -942,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.88,
+				0.88
+			],
+			"antialiasing": true,
+			"name": "pilar3",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/instagram/pilar2",
+			"x": -991,
+			"y": -945,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.9,
+				0.9
+			],
+			"antialiasing": true,
+			"name": "pilar2",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/instagram/pilar1",
+			"x": -1074,
+			"y": -997,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				0.95
+			],
+			"antialiasing": true,
+			"name": "pilar1",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/instagram/comments1",
+			"x": -836.75,
+			"y": -523.75,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.9,
+				1
+			],
+			"antialiasing": true,
+			"name": "comments1",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				0.5,
+				0.5
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/instagram/comments4",
+			"x": 726.625,
+			"y": -651.15,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.9,
+				1
+			],
+			"antialiasing": true,
+			"name": "comments4",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				0.35,
+				0.35
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/instagram/comments2",
+			"x": -523.75,
+			"y": -307.75,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.95,
+				1
+			],
+			"antialiasing": true,
+			"name": "comments2",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				0.5,
+				0.5
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/instagram/comments3",
+			"x": 343,
+			"y": -347.5,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.95,
+				1
+			],
+			"antialiasing": true,
+			"name": "comments3",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				0.5,
+				0.5
+			]
+		},
+		{
+			"type": "gf"
+		},
+		{
+			"animations": null,
+			"image": "stages/instagram/pilarR",
+			"x": 67,
+			"y": 76,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "pilarR",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/instagram/pilarL",
+			"x": -354,
+			"y": 76,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "pilarL",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"type": "dad"
+		},
+		{
+			"type": "boyfriend"
+		},
+		{
+			"x": -3267,
+			"y": -1400,
+			"filters": 3,
+			"alpha": 1.0,
+			"angle": 0,
+			"scroll": [
+				0.0,
+				0.0
+			],
+			"name": "blackOverlay",
+			"color": "000000",
+			"type": "square",
+			"scale": [
+				6000,
+				6000
+			]
+		}
+	],
+	"camera_opponent": [
+		0,
+		0
+	],
+	"girlfriend": [
+		-155,
+		-527
+	],
+	"camera_girlfriend": [
+		0,
+		0
+	],
+	"boyfriend": [
+		119,
+		-76
+	],
+	"opponent": [
+		-290,
+		-78
+	],
+	"hide_girlfriend": false,
+	"directory": "",
+	"camera_speed": 1,
+	"defaultZoom": 1.05,
+	"stageUI": "normal",
+	"camera_boyfriend": [
+		0,
+		0
+	]
+}

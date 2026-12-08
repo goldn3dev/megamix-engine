@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				-120,
+				-222
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "idle",
+			"loop": true,
+			"name": "idle"
+		},
+		{
+			"offsets": [
+				-120,
+				-222
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWN",
+			"loop": true,
+			"name": "idle"
+		},
+		{
+			"offsets": [
+				-120,
+				-222
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFT",
+			"loop": true,
+			"name": "idle"
+		},
+		{
+			"offsets": [
+				-120,
+				-222
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHT",
+			"loop": true,
+			"name": "idle"
+		},
+		{
+			"offsets": [
+				-120,
+				-222
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singUP",
+			"loop": true,
+			"name": "idle"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": true,
+	"image": "characters/pojapija/cuerda",
+	"position": [
+		0,
+		0
+	],
+	"healthicon": "icon-lastbf",
+	"flip_x": true,
+	"healthbar_colors": [
+		255,
+		255,
+		255
+	],
+	"camera_position": [
+		977,
+		-52
+	],
+	"sing_duration": 6.1,
+	"scale": 1.2
+}

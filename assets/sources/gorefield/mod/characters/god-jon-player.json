@@ -1,0 +1,156 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				-5,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "idle",
+			"loop": false,
+			"name": "JON IDLE"
+		},
+		{
+			"offsets": [
+				-18,
+				-9
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHT",
+			"loop": false,
+			"name": "JON RIGHT"
+		},
+		{
+			"offsets": [
+				30,
+				-81
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWN",
+			"loop": false,
+			"name": "JON DOWN"
+		},
+		{
+			"offsets": [
+				9,
+				55
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singUP",
+			"loop": false,
+			"name": "JON UP"
+		},
+		{
+			"offsets": [
+				60,
+				-22
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFT",
+			"loop": false,
+			"name": "JON LEFT"
+		},
+		{
+			"offsets": [
+				45,
+				-120
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWNmiss",
+			"loop": false,
+			"name": "JON MISS DOWN"
+		},
+		{
+			"offsets": [
+				13,
+				-8
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singUPmiss",
+			"loop": false,
+			"name": "JON MISS UP"
+		},
+		{
+			"offsets": [
+				43,
+				66
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "firstDeath",
+			"loop": false,
+			"name": "JON DEATH"
+		},
+		{
+			"offsets": [
+				-36,
+				19
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "deathLoop",
+			"loop": true,
+			"name": "JON RETRY LOOP"
+		},
+		{
+			"offsets": [
+				90,
+				37
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "deathConfirm",
+			"loop": false,
+			"name": "JON RETRY CONFIRM"
+		},
+		{
+			"offsets": [
+				80,
+				-60
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFTmiss",
+			"loop": false,
+			"name": "JON MISS LEFT"
+		},
+		{
+			"offsets": [
+				-49,
+				-58
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHTmiss",
+			"loop": false,
+			"name": "JON MISS RIGHT"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/JON_GOD",
+	"position": [
+		0,
+		350
+	],
+	"healthicon": "godfield_jon",
+	"flip_x": true,
+	"healthbar_colors": [
+		52,
+		103,
+		86
+	],
+	"camera_position": [
+		-200,
+		630
+	],
+	"sing_duration": 4,
+	"scale": 1
+}

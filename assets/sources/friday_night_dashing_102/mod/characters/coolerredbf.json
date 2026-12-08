@@ -1,0 +1,210 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "idle",
+			"indices": [],
+			"name": "altidle"
+		},
+		{
+			"offsets": [
+				71,
+				-17
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT",
+			"indices": [],
+			"name": "altleft"
+		},
+		{
+			"offsets": [
+				38,
+				-17
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN",
+			"indices": [],
+			"name": "altdown"
+		},
+		{
+			"offsets": [
+				23,
+				34
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP",
+			"indices": [],
+			"name": "altup"
+		},
+		{
+			"offsets": [
+				-12,
+				18
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT",
+			"indices": [],
+			"name": "altright"
+		},
+		{
+			"offsets": [
+				71,
+				33
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFTmiss",
+			"indices": [],
+			"name": "altmissleft"
+		},
+		{
+			"offsets": [
+				71,
+				33
+			],
+			"loop": true,
+			"fps": 24,
+			"anim": "singLEFTmiss-loop",
+			"indices": [
+				10,
+				11,
+				12,
+				13
+			],
+			"name": "altmissleft"
+		},
+		{
+			"offsets": [
+				38,
+				-6
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWNmiss",
+			"indices": [],
+			"name": "altmissdown"
+		},
+		{
+			"offsets": [
+				38,
+				-6
+			],
+			"loop": true,
+			"fps": 24,
+			"anim": "singDOWNmiss-loop",
+			"indices": [
+				10,
+				11,
+				12,
+				13
+			],
+			"name": "altmissdown"
+		},
+		{
+			"offsets": [
+				27,
+				23
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUPmiss",
+			"indices": [],
+			"name": "altmissup"
+		},
+		{
+			"offsets": [
+				27,
+				23
+			],
+			"loop": true,
+			"fps": 24,
+			"anim": "singUPmiss-loop",
+			"indices": [
+				10,
+				11,
+				12,
+				13
+			],
+			"name": "altmissup"
+		},
+		{
+			"offsets": [
+				-2,
+				18
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHTmiss",
+			"indices": [],
+			"name": "altmissright"
+		},
+		{
+			"offsets": [
+				-2,
+				18
+			],
+			"loop": true,
+			"fps": 24,
+			"anim": "singRIGHTmiss-loop",
+			"indices": [
+				10,
+				11,
+				12,
+				13
+			],
+			"name": "altmissright"
+		},
+		{
+			"offsets": [
+				27,
+				-13
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "hey",
+			"indices": [],
+			"name": "altyeah"
+		},
+		{
+			"offsets": [
+				50,
+				-66
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "dodge",
+			"indices": [],
+			"name": "dodge"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/bfUnofficial",
+	"position": [
+		50,
+		346
+	],
+	"healthicon": "bf",
+	"flip_x": true,
+	"healthbar_colors": [
+		58,
+		205,
+		241
+	],
+	"camera_position": [
+		140,
+		20
+	],
+	"sing_duration": 5.99999999999999,
+	"scale": 0.7,
+	"_editor_isPlayer": true
+}

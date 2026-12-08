@@ -1,0 +1,90 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "idle",
+			"loop": true,
+			"name": "idle"
+		},
+		{
+			"offsets": [
+				-29,
+				45
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singUP",
+			"loop": false,
+			"name": "up"
+		},
+		{
+			"offsets": [
+				-12,
+				-39
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFT",
+			"loop": false,
+			"name": "left"
+		},
+		{
+			"offsets": [
+				-91,
+				1
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHT",
+			"loop": false,
+			"name": "right"
+		},
+		{
+			"offsets": [
+				3,
+				1
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWN",
+			"loop": false,
+			"name": "down"
+		},
+		{
+			"offsets": [
+				-2205,
+				-2335
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "lanzar",
+			"loop": false,
+			"name": "lanzar"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/rumbeling/fase4/daimago",
+	"position": [
+		-2760,
+		-1860
+	],
+	"healthicon": "icon-daimago",
+	"flip_x": true,
+	"healthbar_colors": [
+		172,
+		143,
+		16
+	],
+	"camera_position": [
+		-540,
+		740
+	],
+	"sing_duration": 6.1,
+	"scale": 1
+}

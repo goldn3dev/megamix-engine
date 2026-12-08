@@ -1,0 +1,1826 @@
+{
+	"events": [
+		{
+			"params": [
+				0,
+				"notlooking",
+				true
+			],
+			"time": 0,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				true,
+				1,
+				4
+			],
+			"time": 0,
+			"name": "Screen Vignette"
+		},
+		{
+			"params": [
+				true,
+				1.2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 0
+		},
+		{
+			"params": [
+				0,
+				"void",
+				true
+			],
+			"time": 16646.3414634146,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				true,
+				-16777216,
+				19,
+				"camHUD"
+			],
+			"time": 28993.9024390244,
+			"name": "Camera Flash"
+		},
+		{
+			"params": [
+				true,
+				9,
+				18,
+				"linear",
+				"In"
+			],
+			"time": 28993.9024390244,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				9,
+				18,
+				"linear",
+				"In"
+			],
+			"time": 28993.9024390244,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				-65536,
+				4,
+				"camHUD"
+			],
+			"time": 30731.7073170732,
+			"name": "Camera Flash"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 30731.7073170732,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				1,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 30731.7073170732,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				0.25,
+				2,
+				"quad",
+				"In"
+			],
+			"time": 35853.6585365854,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				1,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 36585.3658536585,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				5,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 36585.3658536585,
+			"name": "Bloom Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 36768.2926829268,
+			"name": "Bloom Effect"
+		},
+		{
+			"params": [
+				0.8,
+				"camGame"
+			],
+			"time": 54146.3414634146,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				true,
+				0.3,
+				4,
+				"back",
+				"Out",
+				"camHUD"
+			],
+			"time": 54146.3414634146,
+			"name": "Cinematic Bars"
+		},
+		{
+			"params": [
+				true,
+				3,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 54146.3414634146,
+			"name": "Bloom Effect"
+		},
+		{
+			"params": [
+				false,
+				-1,
+				4,
+				"camHUD"
+			],
+			"time": 54512.1951219512,
+			"name": "Camera Flash"
+		},
+		{
+			"params": [
+				-0.6,
+				"camGame"
+			],
+			"time": 54512.1951219512,
+			"name": "Add Camera Zoom"
+		},
+		{
+			"params": [
+				0.45,
+				"camGame"
+			],
+			"time": 54512.1951219512,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				false,
+				3,
+				0.25,
+				"linear",
+				"In"
+			],
+			"time": 54512.1951219512,
+			"name": "Bloom Effect"
+		},
+		{
+			"params": [
+				true,
+				1.2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 54695.1219512195,
+			"name": "Bloom Effect"
+		},
+		{
+			"params": [
+				0.1,
+				"camGame"
+			],
+			"time": 58536.5853658537,
+			"name": "Add Camera Zoom"
+		},
+		{
+			"params": [
+				true,
+				1.5,
+				0.25,
+				"linear",
+				"In"
+			],
+			"time": 58536.5853658537,
+			"name": "Bloom Effect"
+		},
+		{
+			"params": [
+				false,
+				-9043968,
+				4,
+				"camHUD"
+			],
+			"time": 58536.5853658537,
+			"name": "Camera Flash"
+		},
+		{
+			"params": [
+				false,
+				0.5,
+				0.25
+			],
+			"time": 58536.5853658537,
+			"name": "Screen Vignette"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 58536.5853658537,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				0.1,
+				"camGame"
+			],
+			"name": "Add Camera Zoom",
+			"time": 58902.4390243902
+		},
+		{
+			"params": [
+				true,
+				1.7,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 58902.4390243902,
+			"name": "Bloom Effect"
+		},
+		{
+			"params": [
+				false,
+				-9043968,
+				4,
+				"camHUD"
+			],
+			"time": 58902.4390243902,
+			"name": "Camera Flash"
+		},
+		{
+			"params": [
+				false,
+				0.8,
+				0.25
+			],
+			"time": 58902.4390243902,
+			"name": "Screen Vignette"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 58902.4390243902,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				-0.1,
+				"camGame"
+			],
+			"time": 59268.2926829268,
+			"name": "Add Camera Zoom"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				2,
+				"linear",
+				"In"
+			],
+			"time": 59268.2926829268,
+			"name": "Bloom Effect"
+		},
+		{
+			"params": [
+				false,
+				-3670016,
+				4,
+				"camHUD"
+			],
+			"time": 59268.2926829268,
+			"name": "Camera Flash"
+		},
+		{
+			"params": [
+				false,
+				1,
+				0.25
+			],
+			"time": 59268.2926829268,
+			"name": "Screen Vignette"
+		},
+		{
+			"params": [
+				false,
+				2.5,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 59268.2926829268,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				0.05,
+				"camGame"
+			],
+			"name": "Add Camera Zoom",
+			"time": 59634.1463414634
+		},
+		{
+			"params": [
+				true,
+				1.6,
+				10,
+				"linear",
+				"In"
+			],
+			"time": 59634.1463414634,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				10,
+				"linear",
+				"In"
+			],
+			"time": 59634.1463414634,
+			"name": "Bloom Effect"
+		},
+		{
+			"params": [
+				0.55,
+				"camGame"
+			],
+			"time": 59634.1463414634,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				true,
+				0,
+				4,
+				"linear",
+				"In",
+				"camHUD"
+			],
+			"time": 65853.6585365854,
+			"name": "Cinematic Bars"
+		},
+		{
+			"params": [
+				170
+			],
+			"time": 77560.9756097561,
+			"name": "BPM Change"
+		},
+		{
+			"params": [
+				0,
+				"BOBDOLL"
+			],
+			"time": 77560.9756097561,
+			"name": "Change Character"
+		},
+		{
+			"params": [
+				false,
+				-1,
+				6,
+				"camHUD"
+			],
+			"time": 77560.9756097561,
+			"name": "Camera Flash"
+		},
+		{
+			"params": [
+				0.6,
+				"camGame"
+			],
+			"time": 77560.9756097561,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 77560.9756097561,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				0.6,
+				4
+			],
+			"time": 77560.9756097561,
+			"name": "Screen Vignette"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 77560.9756097561
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 83208.0344332855
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 88855.0932568149
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 94502.1520803443
+		},
+		{
+			"params": [
+				2
+			],
+			"name": "Camera Movement",
+			"time": 100149.210903874
+		},
+		{
+			"params": [
+				0.5,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 100149.210903874
+		},
+		{
+			"params": [
+				true,
+				1,
+				4
+			],
+			"time": 105090.387374462,
+			"name": "Screen Vignette"
+		},
+		{
+			"params": [
+				true,
+				1.5,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 105090.387374462,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				0.2,
+				4,
+				"linear",
+				"In",
+				"camHUD"
+			],
+			"time": 105090.387374462,
+			"name": "Cinematic Bars"
+		},
+		{
+			"params": [
+				164
+			],
+			"time": 105796.269727403,
+			"name": "BPM Change"
+		},
+		{
+			"params": [
+				"Add Text",
+				"OH,",
+				-16384000,
+				false
+			],
+			"time": 105796.269727403,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				3,
+				1
+			],
+			"name": "Camera Modulo Change",
+			"time": 105796.269727403
+		},
+		{
+			"params": [
+				"Add Text",
+				"CAN YOU FEEL THE LIGHT EMBRACE",
+				-1,
+				false
+			],
+			"time": 106893.830703013,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"YOUR FEARS",
+				-24159,
+				false
+			],
+			"time": 108723.098995696,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"IS IT",
+				-43948,
+				false
+			],
+			"time": 109454.806312769,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"ME WHO",
+				-515807,
+				false
+			],
+			"time": 110186.513629842,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"YOU",
+				-54742,
+				false
+			],
+			"time": 111284.074605452,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"SOUGHT OUT TO",
+				-1833209,
+				false
+			],
+			"time": 112015.781922525,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"SEAL?",
+				-169203,
+				false
+			],
+			"time": 113479.196556671,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"ONE, TWO AND THREE...",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 114576.757532281
+		},
+		{
+			"params": [
+				"Add Text",
+				"PLAY HIDE",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 116406.025824964
+		},
+		{
+			"params": [
+				"Add Text",
+				"AND SEEK",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 117503.586800574
+		},
+		{
+			"params": [
+				"Add Text",
+				"WHY FLEE FROM YOUR NEW",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 118601.147776184
+		},
+		{
+			"params": [
+				"Add Text",
+				"BEST FRIEND?",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 120796.269727403
+		},
+		{
+			"params": [
+				"Add Text",
+				"(SAY WITH ME)",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 122259.684361549
+		},
+		{
+			"params": [
+				"Add Text",
+				"ONE, TWO AND THREE...",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 123357.245337159
+		},
+		{
+			"params": [
+				"Add Text",
+				"THE SUN",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 125186.513629842
+		},
+		{
+			"params": [
+				"Add Text",
+				"IS SHINING ON ME",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 126284.074605452
+		},
+		{
+			"params": [
+				"Add Text",
+				"IT MAKES ME",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 128113.342898135
+		},
+		{
+			"params": [
+				"Add Text",
+				"FEEL FREE",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 129576.757532281
+		},
+		{
+			"params": [
+				"Add Text",
+				"(DON'T YOU SEE)",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 131040.172166427
+		},
+		{
+			"params": [
+				true,
+				1,
+				10,
+				"linear",
+				"In"
+			],
+			"time": 131040.172166427,
+			"name": "Bloom Effect"
+		},
+		{
+			"params": [
+				false,
+				0.01,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 131040.172166427,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				false,
+				5,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 131040.172166427,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				1,
+				"camGame"
+			],
+			"time": 131040.172166427,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				"Add Text",
+				"ONE, TWO AND THREE...",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 132137.733142037
+		},
+		{
+			"params": [
+				false,
+				-65536,
+				4,
+				"camHUD"
+			],
+			"time": 132137.733142037,
+			"name": "Camera Flash"
+		},
+		{
+			"params": [
+				false,
+				1.5,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 132137.733142037,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				0.7,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 132137.733142037,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				0.55,
+				"camGame"
+			],
+			"time": 132137.733142037,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 132137.733142037,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				"Add Text",
+				"SO GO",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 133967.00143472
+		},
+		{
+			"params": [
+				"Add Text",
+				"TO SLEEP",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 135064.56241033
+		},
+		{
+			"params": [
+				"Add Text",
+				"BE MY NEW TOY,",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 136162.12338594
+		},
+		{
+			"params": [
+				"Add Text",
+				"JUST FOR ME",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 137625.538020086
+		},
+		{
+			"params": [
+				"Add Text",
+				"(JUST FOR ME)",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 139820.659971305
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 139820.659971305,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				"Add Text",
+				"ONE, TWO AND THREE...",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 140918.220946915
+		},
+		{
+			"params": [
+				"Add Text",
+				"IT MAKES",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 142747.489239598
+		},
+		{
+			"params": [
+				"Add Text",
+				"ME WANT TO SURVIVE,",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 143845.050215208
+		},
+		{
+			"params": [
+				"Add Text",
+				"MAKES ME FEEL",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 145674.318507891
+		},
+		{
+			"params": [
+				"Add Text",
+				"ALIVE",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 147137.733142037
+		},
+		{
+			"params": [
+				"Set Color",
+				"",
+				-65536,
+				false
+			],
+			"time": 147137.733142037,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				2
+			],
+			"time": 147137.733142037,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				"Add Text",
+				"(FEEL ALIVE)",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 148601.147776184
+		},
+		{
+			"params": [
+				"Force remove all text",
+				"",
+				-1,
+				false
+			],
+			"time": 149698.708751793,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				true,
+				0,
+				4,
+				"linear",
+				"In",
+				"camHUD"
+			],
+			"name": "Cinematic Bars",
+			"time": 149698.708751793
+		},
+		{
+			"params": [
+				0.6,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 150796.269727403
+		},
+		{
+			"params": [
+				0.7,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 152991.391678623
+		},
+		{
+			"params": [
+				false,
+				-14013910,
+				4,
+				"camHUD"
+			],
+			"name": "Camera Flash",
+			"time": 155186.513629842
+		},
+		{
+			"params": [
+				0.8,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 155186.513629842
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 157381.635581062
+		},
+		{
+			"params": [
+				0.7,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 157381.635581062
+		},
+		{
+			"params": [
+				"3"
+			],
+			"name": "CameraSpeed",
+			"time": 157381.635581062
+		},
+		{
+			"params": [
+				1,
+				"sakuraisad"
+			],
+			"name": "Change Character",
+			"time": 157381.635581062
+		},
+		{
+			"params": [
+				"0.05"
+			],
+			"name": "CameraSpeed",
+			"time": 158479.196556671
+		},
+		{
+			"params": [
+				false,
+				-1,
+				4,
+				"camHUD"
+			],
+			"time": 174942.611190818,
+			"name": "Camera Flash"
+		},
+		{
+			"params": [
+				1,
+				"sakuraismas"
+			],
+			"name": "Change Character",
+			"time": 174942.611190818
+		},
+		{
+			"params": [
+				0.6,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 174942.611190818
+		},
+		{
+			"params": [
+				false,
+				3,
+				10,
+				"linear",
+				"In"
+			],
+			"name": "Bloom Effect",
+			"time": 174942.611190818
+		},
+		{
+			"params": [
+				"0.05"
+			],
+			"name": "CameraSpeed",
+			"time": 174942.611190818
+		},
+		{
+			"params": [
+				2
+			],
+			"name": "Camera Movement",
+			"time": 174942.611190818
+		},
+		{
+			"params": [
+				true,
+				1.5,
+				20,
+				"linear",
+				"In"
+			],
+			"name": "Bloom Effect",
+			"time": 175034.074605452
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 176040.172166428
+		},
+		{
+			"params": [
+				4,
+				1
+			],
+			"name": "Camera Modulo Change",
+			"time": 176040.172166428
+		},
+		{
+			"params": [
+				true,
+				1.2,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 176040.172166428
+		},
+		{
+			"params": [
+				true,
+				1.5,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 176040.172166428,
+			"name": "Bloom Effect"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 187747.489239598
+		},
+		{
+			"params": [
+				true,
+				0.01,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 197625.538020086,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				2
+			],
+			"name": "Camera Movement",
+			"time": 197991.391678623
+		},
+		{
+			"params": [
+				true,
+				-16777216,
+				10,
+				"camHUD"
+			],
+			"time": 198723.098995696,
+			"name": "Camera Flash"
+		},
+		{
+			"params": [
+				170
+			],
+			"time": 199454.803193896,
+			"name": "BPM Change"
+		},
+		{
+			"params": [
+				"Add Text",
+				"KNOCK KNOCK,",
+				-1,
+				false
+			],
+			"time": 199454.803193896,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Set Color",
+				"",
+				-1,
+				false
+			],
+			"time": 199454.803193896,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"puppet"
+			],
+			"name": "VideoSprite",
+			"time": 199454.803193896
+		},
+		{
+			"params": [
+				false,
+				0,
+				4
+			],
+			"name": "Screen Vignette",
+			"time": 199454.803193896
+		},
+		{
+			"params": [
+				false,
+				0,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Change HUD Alpha",
+			"time": 199454.803193896
+		},
+		{
+			"params": [
+				"Add Text",
+				"IT IS",
+				-1,
+				false
+			],
+			"time": 200160.685546837,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"ME,",
+				-1,
+				false
+			],
+			"time": 200513.626723308,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"THE TORTURED",
+				-1,
+				false
+			],
+			"time": 201043.038488014,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Set Color",
+				"",
+				-1,
+				false
+			],
+			"time": 201043.038488014,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"GIRL...",
+				-1,
+				false
+			],
+			"time": 201572.45025272,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"SEE ME",
+				-1,
+				false
+			],
+			"time": 201925.39142919,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"KNOCK KNOCK,",
+				-1,
+				false
+			],
+			"time": 202278.332605661,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Set Color",
+				"",
+				-1,
+				false
+			],
+			"time": 202278.332605661,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"IT IS",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 202984.214958602
+		},
+		{
+			"params": [
+				"Add Text",
+				"ME,",
+				-1,
+				false
+			],
+			"time": 203337.156135073,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"NOW I'M FINALLY FREE TO",
+				-1,
+				false
+			],
+			"time": 203866.567899778,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Set Color",
+				"",
+				-1,
+				false
+			],
+			"time": 203866.567899778,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"KNOCK KNOCK",
+				-1,
+				false
+			],
+			"time": 205101.862017425,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"IT IS",
+				-1,
+				false
+			],
+			"time": 205807.744370367,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"ME,",
+				-1,
+				false
+			],
+			"time": 206160.685546837,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"LOOK DIRECTLY AT",
+				-1,
+				false
+			],
+			"time": 206513.626723308,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Set Color",
+				"",
+				-1,
+				false
+			],
+			"time": 206513.626723308,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"MY FACE",
+				-1,
+				false
+			],
+			"time": 207572.45025272,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"AND",
+				-1,
+				false
+			],
+			"time": 207925.39142919,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Set Color",
+				"",
+				-263173,
+				false
+			],
+			"time": 207925.39142919,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"GIVE ME BACK",
+				-1,
+				false
+			],
+			"time": 208278.332605661,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"ALL",
+				-1,
+				false
+			],
+			"time": 208984.214958602,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"HER",
+				-1,
+				false
+			],
+			"time": 209337.156135073,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Set Color",
+				"",
+				-3145477,
+				false
+			],
+			"time": 209337.156135073,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"PURITY.",
+				-1800,
+				false
+			],
+			"time": 209513.626723308,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Set Color",
+				"",
+				-263173,
+				false
+			],
+			"time": 209513.626723308,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"I CAN'T WAIT",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 210748.92384975
+		},
+		{
+			"params": [
+				"Add Text",
+				"ANYMORE",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 212160.688555632
+		},
+		{
+			"params": [
+				"Add Text",
+				"TO THREAD YOUR FLESH",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 213572.453261515
+		},
+		{
+			"params": [
+				"Add Text",
+				"WITH YOUR BONES.",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 214984.217967397
+		},
+		{
+			"params": [
+				"Add Text",
+				"STRING YOUR VEINS TO THE STAGE",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 216395.982673279
+		},
+		{
+			"params": [
+				"Add Text",
+				"SO YOU'LL SEE THE PUPPET'S SEWN",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 217454.806202691
+		},
+		{
+			"params": [
+				"Add Text",
+				"THEN YOUR SOUL AS MINE WILL JUST BE FORCED TO TAKE",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 218866.570908574
+		},
+		{
+			"params": [
+				"Add Text",
+				"THE MERE ROLE OF A DOLL",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 221160.688555632
+		},
+		{
+			"params": [
+				"Force remove all text",
+				"",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 222219.512085044
+		},
+		{
+			"params": [
+				false,
+				1,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 222395.982673279,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				1,
+				"charge",
+				true
+			],
+			"name": "Play Animation",
+			"time": 224160.688555632
+		},
+		{
+			"params": [
+				true,
+				-16777216,
+				4,
+				"camHUD"
+			],
+			"time": 224513.629732103,
+			"name": "Camera Flash"
+		},
+		{
+			"params": [
+				false,
+				3,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Contrast Effect",
+			"time": 224866.570908574
+		},
+		{
+			"params": [
+				false,
+				4,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Bloom Effect",
+			"time": 224866.570908574
+		},
+		{
+			"params": [
+				"0.002"
+			],
+			"name": "CameraSpeed",
+			"time": 224866.570908574
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 224866.570908574
+		},
+		{
+			"params": [
+				0.8,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 224866.570908574
+		},
+		{
+			"params": [
+				false,
+				-1,
+				4,
+				"camHUD"
+			],
+			"time": 224866.570908574,
+			"name": "Camera Flash"
+		},
+		{
+			"params": [
+				false,
+				1,
+				4
+			],
+			"time": 224866.570908574,
+			"name": "Screen Vignette"
+		},
+		{
+			"params": [
+				true,
+				1.5,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 225043.041496809,
+			"name": "Bloom Effect"
+		},
+		{
+			"params": [
+				true,
+				3,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 225043.041496809,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				true,
+				0.5,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 225043.041496809,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				"Add Text",
+				"IT IS ME,",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 333748.920840955
+		},
+		{
+			"params": [
+				"Add Text",
+				"IT IS ME,",
+				-1,
+				false
+			],
+			"time": 333748.920840955,
+			"name": "Lyrics"
+		}
+	],
+	"name": "ups-me-caigo",
+	"lines": [
+		{
+			"position": "dad",
+			"slot": "dad",
+			"type": 0,
+			"strumPos": [
+				0,
+				50
+			],
+			"strumLinePos": 0.25,
+			"strumScale": 1,
+			"visible": false,
+			"characters": [
+				"babidi"
+			]
+		},
+		{
+			"position": "boyfriend",
+			"slot": "bf",
+			"type": 1,
+			"strumPos": [
+				0,
+				50
+			],
+			"strumLinePos": 0.75,
+			"strumScale": 1,
+			"visible": false,
+			"characters": [
+				"SAKURAI"
+			]
+		},
+		{
+			"position": "girlfriend",
+			"slot": "gf",
+			"type": 2,
+			"strumPos": [
+				0,
+				50
+			],
+			"strumLinePos": 0.25,
+			"strumScale": 1,
+			"visible": false,
+			"characters": [
+				"head_l"
+			]
+		}
+	]
+}

@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "idle",
+			"loop": true,
+			"name": "sandy_idle"
+		},
+		{
+			"offsets": [
+				3,
+				46
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singUP",
+			"loop": false,
+			"name": "sandy_up"
+		},
+		{
+			"offsets": [
+				231,
+				-77
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFT",
+			"loop": false,
+			"name": "sandy_left"
+		},
+		{
+			"offsets": [
+				-63,
+				16
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHT",
+			"loop": false,
+			"name": "sandi_right"
+		},
+		{
+			"offsets": [
+				-6,
+				-90
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWN",
+			"loop": false,
+			"name": "sandy_down"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/trytrong/sandy_try",
+	"position": [
+		250,
+		0
+	],
+	"healthicon": "icon-sandy",
+	"flip_x": true,
+	"healthbar_colors": [
+		126,
+		140,
+		150
+	],
+	"camera_position": [
+		40,
+		0
+	],
+	"sing_duration": 4,
+	"scale": 1
+}

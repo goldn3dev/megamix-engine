@@ -1,0 +1,35 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "idle",
+			"loop": true,
+			"name": "idle"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/fysd/fysd_phase_3",
+	"position": [
+		-50,
+		-1070
+	],
+	"healthicon": "icon-fysd",
+	"flip_x": true,
+	"healthbar_colors": [
+		255,
+		255,
+		255
+	],
+	"camera_position": [
+		450,
+		-230
+	],
+	"sing_duration": 6.1,
+	"scale": 1
+}

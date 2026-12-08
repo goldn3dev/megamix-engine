@@ -128,6 +128,47 @@ class ModInstaller
 		return false;
 	}
 
+	/**
+	 * Makes a mod from its makers' download. `recipe` has files.txt, with where each file comes from and goes to,
+	 * and mod, with the files that aren't in the download.
+	**/
+	public static function rebuild(archive:String, name:String, recipe:String)
+	{
+		deleteFolder(TEMP);
+		deleteFolder(BUILDING);
+		try
+		{
+			var files:Array<Array<String>> = [for (line in File.getContent('$recipe/files.txt').trim().split('\n')) line.trim().split('\t')];
+			var root:String = folderWith(extract(fullPath(archive), _ -> {}), files[0][0], 3);
+			for (file in files)
+			{
+				if(root == null || !FileSystem.exists('$root/${file[0]}')) throw new haxe.Exception('its makers changed the download: ${file[0]} is missing');
+				addItem('$root/${file[0]}', '$BUILDING/${file[1]}');
+			}
+			if(isDir('$recipe/mod')) addItem('$recipe/mod', BUILDING);
+			FileSystem.rename(BUILDING, Paths.mods(name));
+		}
+		catch(e:haxe.Exception)
+		{
+			deleteFolder(TEMP);
+			deleteFolder(BUILDING);
+			throw e;
+		}
+		deleteFolder(TEMP);
+	}
+
+	static function folderWith(dir:String, file:String, depth:Int):String
+	{
+		if(FileSystem.exists('$dir/$file')) return dir;
+		if(depth > 0)
+			for (sub in subfolders(dir))
+			{
+				var found:String = folderWith('$dir/$sub', file, depth - 1);
+				if(found != null) return found;
+			}
+		return null;
+	}
+
 	static function extract(archive:String, log:String->Void):String
 	{
 		log('Extracting ${Path.withoutDirectory(archive)}...');

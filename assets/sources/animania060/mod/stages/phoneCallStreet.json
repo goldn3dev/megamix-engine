@@ -1,0 +1,486 @@
+{
+	"objects": [
+		{
+			"type": "gf"
+		},
+		{
+			"animations": null,
+			"image": "stages/phoneCallStreet/far building",
+			"x": 1268.55,
+			"y": 348.7,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.6,
+				0.8
+			],
+			"antialiasing": true,
+			"name": "object2",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/phoneCallStreet/far city",
+			"x": 190.3,
+			"y": 111.9,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.8,
+				0.9
+			],
+			"antialiasing": true,
+			"name": "object3",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/phoneCallStreet/far-wall",
+			"x": 1203.45,
+			"y": 724.6,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.8,
+				0.9
+			],
+			"antialiasing": true,
+			"name": "object4",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/phoneCallStreet/house",
+			"x": -1552.5,
+			"y": -97.6,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.77,
+				0.9
+			],
+			"antialiasing": true,
+			"name": "house",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/phoneCallStreet/bg trees",
+			"x": -1467.8,
+			"y": -32.6,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.8,
+				0.9
+			],
+			"antialiasing": true,
+			"name": "object6",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/phoneCallStreet/back",
+			"x": -2000,
+			"y": 325,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.9,
+				0.95
+			],
+			"antialiasing": true,
+			"name": "back",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/phoneCallStreet/pillar",
+			"x": 50,
+			"y": -125,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				0.75
+			],
+			"antialiasing": true,
+			"name": "backPillar",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"type": "dad"
+		},
+		{
+			"type": "boyfriend"
+		},
+		{
+			"animations": null,
+			"image": "stages/phoneCallStreet/road mirror",
+			"x": 898.65,
+			"y": 335,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.9,
+				0.95
+			],
+			"antialiasing": true,
+			"name": "road",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/phoneCallStreet/standUP/houses far",
+			"x": 450,
+			"y": -75,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				0.8,
+				0.8
+			],
+			"antialiasing": true,
+			"name": "object12",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.25,
+				1.25
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/phoneCallStreet/house",
+			"x": -750,
+			"y": -75,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				0.85,
+				0.85
+			],
+			"antialiasing": true,
+			"name": "object13",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				0.55,
+				0.55
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/phoneCallStreet/bg trees",
+			"x": -750,
+			"y": -50,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				0.9,
+				0.9
+			],
+			"antialiasing": true,
+			"name": "object14",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				0.55,
+				0.55
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/phoneCallStreet/standUP/backwall",
+			"x": -800,
+			"y": -265,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				0.95,
+				0.95
+			],
+			"antialiasing": true,
+			"name": "object15",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				0.81,
+				0.81
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/phoneCallStreet/standUP/road_mirror_2",
+			"x": 50,
+			"y": 95,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				0.945,
+				0.945
+			],
+			"antialiasing": true,
+			"name": "object16",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				0.81,
+				0.81
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/phoneCallStreet/bushes right",
+			"x": 600,
+			"y": 175,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				1.05,
+				1.05
+			],
+			"antialiasing": true,
+			"name": "object17",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.1,
+				1.1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/phoneCallStreet/bushes right",
+			"x": 1251.95,
+			"y": 450.75,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.7,
+				0.9
+			],
+			"antialiasing": true,
+			"name": "object18",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/phoneCallStreet/light",
+			"x": -1695.65,
+			"y": -622.85,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0,
+				0.5
+			],
+			"antialiasing": true,
+			"name": "lightShade",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/phoneCallStreet/light",
+			"x": 0,
+			"y": 0,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0.01,
+			"angle": 0,
+			"scroll": [
+				0,
+				0
+			],
+			"antialiasing": true,
+			"name": "object20",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1280,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "loop",
+					"loop": true,
+					"name": "intro text"
+				}
+			],
+			"image": "stages/phoneCallStreet/intro",
+			"x": 0,
+			"y": 0,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				0,
+				0
+			],
+			"antialiasing": true,
+			"name": "introText",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "loop",
+			"scale": [
+				1,
+				1
+			]
+		}
+	],
+	"camera_opponent": [
+		-450,
+		-50
+	],
+	"girlfriend": [
+		-16.5,
+		578
+	],
+	"camera_girlfriend": [
+		425,
+		-150
+	],
+	"boyfriend": [
+		-419.5,
+		450
+	],
+	"opponent": [
+		765,
+		530
+	],
+	"hide_girlfriend": false,
+	"directory": "",
+	"camera_speed": 1,
+	"defaultZoom": 0.65,
+	"stageUI": "normal",
+	"camera_boyfriend": [
+		20,
+		-50
+	]
+}

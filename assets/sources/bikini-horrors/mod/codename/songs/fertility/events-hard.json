@@ -1,0 +1,1252 @@
+{
+	"events": [
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 0,
+			"name": "Contrast Effect"
+		},
+		{
+			"params": [
+				false,
+				2.5,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 0,
+			"name": "Bloom Effect"
+		},
+		{
+			"params": [
+				false,
+				0.01,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 4000,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 4250
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 4500
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 8000,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0.7,
+				"camGame"
+			],
+			"time": 10000,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				false,
+				-1,
+				2,
+				"camGame"
+			],
+			"time": 10000,
+			"name": "Camera Flash"
+		},
+		{
+			"params": [
+				0.75,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 10500
+		},
+		{
+			"params": [
+				false,
+				-1,
+				2,
+				"camGame"
+			],
+			"name": "Camera Flash",
+			"time": 10500
+		},
+		{
+			"params": [
+				0.8,
+				"camGame"
+			],
+			"time": 10875,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				false,
+				-1,
+				2,
+				"camGame"
+			],
+			"time": 10875,
+			"name": "Camera Flash"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 12000
+		},
+		{
+			"params": [
+				0.65,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 12000
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 16000,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				"Add Text",
+				"FATAL BOB had a child!",
+				-1,
+				false
+			],
+			"time": 16000,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"0.15"
+			],
+			"name": "CameraSpeed",
+			"time": 16000
+		},
+		{
+			"params": [
+				1,
+				1.5
+			],
+			"name": "Camera Modulo Change",
+			"time": 16000
+		},
+		{
+			"params": [
+				"Force remove all text",
+				"",
+				-1,
+				false
+			],
+			"time": 18000,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 24000
+		},
+		{
+			"params": [
+				2,
+				1
+			],
+			"name": "Camera Modulo Change",
+			"time": 32000
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 32000
+		},
+		{
+			"params": [
+				0.75,
+				"camGame"
+			],
+			"time": 32000,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				true,
+				0.01,
+				2,
+				"linear",
+				"In"
+			],
+			"time": 32000,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"linear",
+				"In"
+			],
+			"time": 33000,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				0.6,
+				"camGame"
+			],
+			"time": 33000,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				2,
+				1
+			],
+			"time": 39000,
+			"name": "Camera Modulo Change"
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 39000,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0.75,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 39000
+		},
+		{
+			"params": [
+				true,
+				0.01,
+				2,
+				"linear",
+				"In"
+			],
+			"name": "Saturation Effect",
+			"time": 39000
+		},
+		{
+			"params": [
+				"Add Text",
+				"FATAL BOB had a child!",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 39500
+		},
+		{
+			"params": [
+				"0.1"
+			],
+			"time": 39500,
+			"name": "CameraSpeed"
+		},
+		{
+			"params": [
+				1,
+				1.4
+			],
+			"time": 39500,
+			"name": "Camera Modulo Change"
+		},
+		{
+			"params": [
+				true,
+				1,
+				2,
+				"linear",
+				"In"
+			],
+			"name": "Saturation Effect",
+			"time": 40000
+		},
+		{
+			"params": [
+				0.65,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 40000
+		},
+		{
+			"params": [
+				1,
+				1.4
+			],
+			"time": 40000,
+			"name": "Camera Modulo Change"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 40000
+		},
+		{
+			"params": [
+				"Force remove all text",
+				"",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 41000
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 48000,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1,
+				1.7
+			],
+			"time": 48000,
+			"name": "Camera Modulo Change"
+		},
+		{
+			"params": [
+				0.7,
+				"camGame"
+			],
+			"time": 52000,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				false,
+				-1,
+				2,
+				"camGame"
+			],
+			"time": 52000,
+			"name": "Camera Flash"
+		},
+		{
+			"params": [
+				0.75,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 52375
+		},
+		{
+			"params": [
+				false,
+				-1,
+				2,
+				"camGame"
+			],
+			"time": 52375,
+			"name": "Camera Flash"
+		},
+		{
+			"params": [
+				0.6,
+				"camGame"
+			],
+			"time": 52750,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				false,
+				-1,
+				2,
+				"camGame"
+			],
+			"time": 52750,
+			"name": "Camera Flash"
+		},
+		{
+			"params": [
+				0.65,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 54000
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 56000
+		},
+		{
+			"params": [
+				0.7,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 60000
+		},
+		{
+			"params": [
+				false,
+				-1,
+				2,
+				"camGame"
+			],
+			"name": "Camera Flash",
+			"time": 60000
+		},
+		{
+			"params": [
+				0.75,
+				"camGame"
+			],
+			"time": 60375,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				false,
+				-1,
+				2,
+				"camGame"
+			],
+			"name": "Camera Flash",
+			"time": 60375
+		},
+		{
+			"params": [
+				0.6,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 60750
+		},
+		{
+			"params": [
+				false,
+				-1,
+				2,
+				"camGame"
+			],
+			"name": "Camera Flash",
+			"time": 60750
+		},
+		{
+			"params": [
+				0.65,
+				"camGame"
+			],
+			"time": 62000,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				false,
+				0.01,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 62000,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 64000,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				true,
+				0.2,
+				8,
+				"quad",
+				"In",
+				"camHUD"
+			],
+			"time": 64000,
+			"name": "Cinematic Bars"
+		},
+		{
+			"params": [
+				true,
+				0.5,
+				8,
+				"quad",
+				"Out"
+			],
+			"time": 64000,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				4,
+				1
+			],
+			"time": 64000,
+			"name": "Camera Modulo Change"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 65500
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 67000,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 68500
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 70000,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 71500
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 73000,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 74500
+		},
+		{
+			"params": [
+				false,
+				0.01,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 74500,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 76000,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				false,
+				-1,
+				2,
+				"camGame"
+			],
+			"time": 76000,
+			"name": "Camera Flash"
+		},
+		{
+			"params": [
+				0.55,
+				"camGame"
+			],
+			"time": 76000,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				false,
+				0.7,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 76000,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				1,
+				1.7
+			],
+			"time": 76000,
+			"name": "Camera Modulo Change"
+		},
+		{
+			"params": [
+				"Add Text",
+				"FATAL BOB had a child!",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 76000
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 77000,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				"Force remove all text",
+				"",
+				-1,
+				false
+			],
+			"time": 77500,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 79000
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 82000
+		},
+		{
+			"params": [
+				0.6,
+				"camGame"
+			],
+			"time": 86500,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				false,
+				0.01,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 86500,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				0.65,
+				"camGame"
+			],
+			"time": 87250,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				"Add Text",
+				"FATAL BOB had a child!",
+				-1,
+				false
+			],
+			"time": 88000,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 88000,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				false,
+				-1,
+				2,
+				"camGame"
+			],
+			"time": 88500,
+			"name": "Camera Flash"
+		},
+		{
+			"params": [
+				false,
+				0.7,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 88500,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				0.55,
+				"camGame"
+			],
+			"time": 88500,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				"Force remove all text",
+				"",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 89500
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 89500,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 91000
+		},
+		{
+			"params": [
+				0.6,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 92500
+		},
+		{
+			"params": [
+				false,
+				0.01,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Saturation Effect",
+			"time": 92500
+		},
+		{
+			"params": [
+				0.65,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 93250
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 94000
+		},
+		{
+			"params": [
+				false,
+				-1,
+				2,
+				"camGame"
+			],
+			"name": "Camera Flash",
+			"time": 94000
+		},
+		{
+			"params": [
+				false,
+				0.7,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Saturation Effect",
+			"time": 94000
+		},
+		{
+			"params": [
+				0.55,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 94000
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 95500,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 97000
+		},
+		{
+			"params": [
+				0.7,
+				"camGame"
+			],
+			"time": 98500,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				false,
+				2,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 98500,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 100000
+		},
+		{
+			"params": [
+				"Add Text",
+				"FATAL BOB had a child!",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 100000
+		},
+		{
+			"params": [
+				"0.15"
+			],
+			"time": 100000,
+			"name": "CameraSpeed"
+		},
+		{
+			"params": [
+				1,
+				1.5
+			],
+			"time": 100000,
+			"name": "Camera Modulo Change"
+		},
+		{
+			"params": [
+				true,
+				0,
+				4,
+				"quad",
+				"Out",
+				"camGame"
+			],
+			"time": 100000,
+			"name": "Cinematic Bars"
+		},
+		{
+			"params": [
+				true,
+				1,
+				4,
+				"quad",
+				"Out"
+			],
+			"time": 100000,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				0.65,
+				"camGame"
+			],
+			"time": 100000,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				"Force remove all text",
+				"",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 101500
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 108000
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 116000,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				"Add Text",
+				"FATAL BOB had a child!",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 116000
+		},
+		{
+			"params": [
+				"Force remove all text",
+				"",
+				-1,
+				false
+			],
+			"time": 117500,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 124000
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 132000,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				"Add Text",
+				"FATAL BOB had a child!",
+				-1,
+				false
+			],
+			"time": 132000,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Force remove all text",
+				"",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 133000
+		},
+		{
+			"params": [
+				"Add Text",
+				"FATAL BOB had a child!",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 134000
+		},
+		{
+			"params": [
+				"Force remove all text",
+				"",
+				-1,
+				false
+			],
+			"time": 135000,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"FATAL BOB had a child!",
+				-1,
+				false
+			],
+			"time": 136000,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Force remove all text",
+				"",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 137000
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 139000
+		},
+		{
+			"params": [
+				0.75,
+				"camGame"
+			],
+			"time": 139000,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				"Add Text",
+				"MEI had a child!",
+				-1024,
+				false
+			],
+			"time": 139000,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				true,
+				0.2,
+				2,
+				"quad",
+				"Out",
+				"camHUD"
+			],
+			"time": 139000,
+			"name": "Cinematic Bars"
+		},
+		{
+			"params": [
+				0.5,
+				"camGame"
+			],
+			"time": 140000,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				true,
+				0,
+				4,
+				"quad",
+				"Out",
+				"camHUD"
+			],
+			"time": 140000,
+			"name": "Cinematic Bars"
+		},
+		{
+			"params": [
+				"Force remove all text",
+				"",
+				-1,
+				false
+			],
+			"time": 140500,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				0.55,
+				"camGame"
+			],
+			"time": 144000,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				false,
+				-1,
+				2,
+				"camGame"
+			],
+			"time": 144000,
+			"name": "Camera Flash"
+		},
+		{
+			"params": [
+				0.6,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 144375
+		},
+		{
+			"params": [
+				false,
+				-1,
+				2,
+				"camGame"
+			],
+			"name": "Camera Flash",
+			"time": 144375
+		},
+		{
+			"params": [
+				0.65,
+				"camGame"
+			],
+			"time": 144750,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				false,
+				-1,
+				2,
+				"camGame"
+			],
+			"time": 144750,
+			"name": "Camera Flash"
+		},
+		{
+			"params": [
+				0.5,
+				"camGame"
+			],
+			"time": 146000,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				true,
+				-1,
+				1,
+				3,
+				"quad",
+				"In",
+				"camGame",
+				"front"
+			],
+			"time": 148000,
+			"name": "Screen Coverer"
+		},
+		{
+			"params": [
+				true,
+				1,
+				3,
+				"cube",
+				"In",
+				"camGame"
+			],
+			"time": 148000,
+			"name": "Cinematic Bars"
+		},
+		{
+			"params": [
+				true,
+				-16777216,
+				1,
+				1,
+				"linear",
+				"In",
+				"camHUD",
+				"front"
+			],
+			"time": 148250,
+			"name": "Screen Coverer"
+		}
+	],
+	"name": "Fertility",
+	"lines": [
+		{
+			"position": "dad",
+			"slot": "dad",
+			"type": 0,
+			"strumPos": [
+				0,
+				50
+			],
+			"strumLinePos": 0.25,
+			"strumScale": 1,
+			"visible": true,
+			"characters": [
+				"fatalbob"
+			]
+		},
+		{
+			"position": "boyfriend",
+			"slot": "bf",
+			"type": 1,
+			"strumPos": [
+				0,
+				50
+			],
+			"strumLinePos": 0.75,
+			"strumScale": 1,
+			"visible": true,
+			"characters": [
+				"mei"
+			]
+		}
+	]
+}

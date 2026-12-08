@@ -305,7 +305,7 @@ class PlayState extends MusicBeatState
 
 	static var windowResized:Bool = false;
 	// Songs may move, resize or rename the window, but not for the rest of the game
-	var windowBefore:{x:Int, y:Int, width:Int, height:Int, title:String, borderless:Bool, opacity:Float, scaleMode:flixel.system.scaleModes.BaseScaleMode};
+	var windowBefore:{x:Int, y:Int, width:Int, height:Int, title:String, borderless:Bool, opacity:Float, fullscreen:Bool, maximized:Bool, scaleMode:flixel.system.scaleModes.BaseScaleMode};
 	function restoreWindow()
 	{
 		if(windowBefore == null) return;
@@ -319,8 +319,13 @@ class PlayState extends MusicBeatState
 		if(windowResized)
 		{
 			windowResized = false;
-			window.resize(windowBefore.width, windowBefore.height);
-			window.move(windowBefore.x, windowBefore.y);
+			if(windowBefore.fullscreen) FlxG.fullscreen = true;
+			else if(windowBefore.maximized) window.maximized = true;
+			else
+			{
+				window.resize(windowBefore.width, windowBefore.height);
+				window.move(windowBefore.x, windowBefore.y);
+			}
 		}
 	}
 	public var healthBar:Bar;
@@ -555,7 +560,7 @@ class PlayState extends MusicBeatState
 		camVideo = camHUD;
 		stage = this;
 		var window = FlxG.stage.window;
-		windowBefore = {x: window.x, y: window.y, width: window.width, height: window.height, title: window.title, borderless: window.borderless, opacity: window.opacity, scaleMode: FlxG.scaleMode};
+		windowBefore = {x: window.x, y: window.y, width: window.width, height: window.height, title: window.title, borderless: window.borderless, opacity: window.opacity, fullscreen: FlxG.fullscreen, maximized: window.maximized, scaleMode: FlxG.scaleMode};
 
 		#if (LUA_ALLOWED || HSCRIPT_ALLOWED)
 		luaDebugGroup = new FlxTypedGroup<psychlua.DebugLuaText>();

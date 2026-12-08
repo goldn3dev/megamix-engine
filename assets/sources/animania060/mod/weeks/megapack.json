@@ -1,0 +1,81 @@
+{
+	"songs": [
+		[
+			"bopeebo",
+			"dad-amtake",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"cocoa",
+			"parents-amtake",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"dadbattle",
+			"dad-amtake",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"eggnog",
+			"parents-amtake",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"fresh",
+			"dad-amtake",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"phone call",
+			"komi",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"winter horrorland",
+			"extra/monster-boss",
+			[
+				146,
+				113,
+				253
+			]
+		]
+	],
+	"hiddenUntilUnlocked": false,
+	"hideFreeplay": false,
+	"weekBackground": "",
+	"difficulties": "Easy, Normal, Hard, Standart",
+	"weekCharacters": [
+		"dad",
+		"bf",
+		"gf"
+	],
+	"storyName": "",
+	"weekName": "",
+	"hideStoryMode": true,
+	"weekBefore": "",
+	"startUnlocked": true
+}

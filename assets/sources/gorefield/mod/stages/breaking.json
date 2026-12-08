@@ -1,0 +1,264 @@
+{
+	"objects": [
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": "BG"
+				}
+			],
+			"image": "stages/breaking/BG_WALTER",
+			"x": 80,
+			"y": 140,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "walterBG",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": "WALTER"
+				}
+			],
+			"image": "stages/breaking/PATAS_WALTER",
+			"x": 70,
+			"y": 160,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "walterLegs",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": "casas"
+				}
+			],
+			"image": "stages/breaking/BG_JESSEE",
+			"x": 520,
+			"y": 50,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "jesseBG",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": "BG"
+				}
+			],
+			"image": "stages/breaking/BG_JESSEE_2",
+			"x": 520,
+			"y": 180,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "jesseBG2",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"type": "gf"
+		},
+		{
+			"type": "boyfriend"
+		},
+		{
+			"type": "dad"
+		},
+		{
+			"animations": null,
+			"image": "stages/breaking/MENU_BREAKING",
+			"x": 1,
+			"y": 0,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "breakingHUD",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": "DANGER"
+				}
+			],
+			"image": "stages/breaking/DANGER",
+			"x": 316,
+			"y": 80,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "danger",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"x": -700,
+			"y": -500,
+			"filters": 3,
+			"alpha": 1.0,
+			"angle": 0,
+			"scroll": [
+				0.0,
+				0.0
+			],
+			"name": "black",
+			"color": "000000",
+			"type": "square",
+			"scale": [
+				3000,
+				2000
+			]
+		}
+	],
+	"camera_opponent": [
+		0,
+		0
+	],
+	"girlfriend": [
+		755,
+		285
+	],
+	"camera_girlfriend": [
+		210,
+		100
+	],
+	"boyfriend": [
+		730,
+		-240
+	],
+	"opponent": [
+		230,
+		220
+	],
+	"hide_girlfriend": true,
+	"directory": "",
+	"camera_speed": 1,
+	"defaultZoom": 1,
+	"stageUI": "normal",
+	"camera_boyfriend": [
+		0,
+		0
+	]
+}

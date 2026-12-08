@@ -1,0 +1,336 @@
+{
+	"objects": [
+		{
+			"animations": null,
+			"image": "stages/2024/0",
+			"x": -1077.6,
+			"y": -807.8,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.7,
+				0.7
+			],
+			"antialiasing": true,
+			"name": "cielo",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.4,
+				1.4
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": ""
+				}
+			],
+			"image": "stages/2024/final/0",
+			"x": -1451.85,
+			"y": -1049.65,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				0.6,
+				0.6
+			],
+			"antialiasing": true,
+			"name": "fondoFinal",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				1.9,
+				1.9
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/2024/1",
+			"x": -1277.6,
+			"y": -857.8,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0.8,
+				0.8
+			],
+			"antialiasing": true,
+			"name": "atras",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.4,
+				1.4
+			]
+		},
+		{
+			"type": "dad"
+		},
+		{
+			"animations": null,
+			"image": "stages/2024/2",
+			"x": -1277.6,
+			"y": -857.8,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": false,
+			"name": "fondo",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.4,
+				1.4
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/2024/final/1",
+			"x": -490,
+			"y": -383,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				0.8,
+				0.8
+			],
+			"antialiasing": true,
+			"name": "montanaOne",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				2,
+				2
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/2024/final/2",
+			"x": -1654,
+			"y": -462,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				0.9,
+				0.9
+			],
+			"antialiasing": true,
+			"name": "montanaTwo",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				2,
+				2
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/2024/final/3",
+			"x": -1760.5,
+			"y": -1377.5,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "calle",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				2,
+				2
+			]
+		},
+		{
+			"type": "boyfriend"
+		},
+		{
+			"animations": null,
+			"image": "stages/2024/niebla",
+			"x": -1303.55,
+			"y": -1028.75,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1.3,
+				1.3
+			],
+			"antialiasing": false,
+			"name": "niebla",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				3.1,
+				3.1
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/2024/3",
+			"x": -916,
+			"y": -544,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": false,
+			"name": "luz",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.4,
+				1.4
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/2024/4",
+			"x": -1277.6,
+			"y": -887.8,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1.2,
+				1.2
+			],
+			"antialiasing": false,
+			"name": "front",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.4,
+				1.4
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/2024/final/4",
+			"x": -2158.5,
+			"y": -1431.5,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 0,
+			"angle": 0,
+			"scroll": [
+				1.2,
+				1.2
+			],
+			"antialiasing": true,
+			"name": "edificio",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				2,
+				2
+			]
+		},
+		{
+			"type": "gf"
+		},
+		{
+			"x": 0,
+			"y": 0,
+			"filters": 3,
+			"alpha": 1.0,
+			"angle": 0,
+			"scroll": [
+				0.0,
+				0.0
+			],
+			"name": "darkLights",
+			"color": "f0e6ff",
+			"type": "square",
+			"scale": [
+				1280,
+				720
+			]
+		}
+	],
+	"camera_opponent": [
+		-200,
+		-400
+	],
+	"girlfriend": [
+		400,
+		130
+	],
+	"camera_girlfriend": [
+		0,
+		0
+	],
+	"boyfriend": [
+		600,
+		-190
+	],
+	"opponent": [
+		-650,
+		60
+	],
+	"hide_girlfriend": true,
+	"directory": "",
+	"camera_speed": 1,
+	"defaultZoom": 0.68,
+	"stageUI": "normal",
+	"camera_boyfriend": [
+		-180,
+		100
+	]
+}

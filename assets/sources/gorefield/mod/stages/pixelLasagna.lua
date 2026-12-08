@@ -1,0 +1,11 @@
+function onCreatePost()
+	setProperty("camGame.minScrollX", -604)
+	setProperty("camGame.maxScrollX", 988)
+	setProperty("camGame.minScrollY", 140)
+	setProperty("camGame.maxScrollY", 982)
+	setProperty("lasagnaCat.visible", false)
+	setProperty("nonblack.scrollFactor.x", 0)
+	setProperty("nonblack.scrollFactor.y", 0)
+	setProperty("nonblack.active", false)
+	setProperty("nonblack.visible", false)
+end

@@ -1,0 +1,46 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				104,
+				98
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "idle",
+			"loop": true,
+			"name": "idle"
+		},
+		{
+			"offsets": [
+				178,
+				183
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "jaja",
+			"loop": false,
+			"name": "jaja"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/aloha/miniphaneslaugh",
+	"position": [
+		100,
+		250
+	],
+	"healthicon": "icon-miniphanes",
+	"flip_x": true,
+	"healthbar_colors": [
+		146,
+		113,
+		253
+	],
+	"camera_position": [
+		60,
+		-24
+	],
+	"sing_duration": 4,
+	"scale": 0.6
+}

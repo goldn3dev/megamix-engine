@@ -1,0 +1,10 @@
+function onCreatePost()
+	setProperty("sansFieldHUD.active", false)
+	setProperty("sansFieldHUD.visible", false)
+	setProperty("sansFieldBones.active", false)
+	setProperty("sansFieldBones.visible", false)
+	setProperty("black.scrollFactor.x", 0)
+	setProperty("black.scrollFactor.y", 0)
+	setProperty("black.active", false)
+	setProperty("black.visible", false)
+end

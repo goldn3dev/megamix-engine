@@ -105,6 +105,13 @@ class FreeplayState extends MusicBeatState
 			return;
 		}
 
+		var icons:Dynamic = haxe.Json.parse(Paths.getTextFromFile('data/freeplayIcons.json', true));
+		function iconFor(mod:String, song:String, icon:String):String // some mods have no icons, as their own Freeplay shows none
+		{
+			var other:String = icon != null && icon.toLowerCase() == 'nothing' && Reflect.hasField(icons, mod) ? Reflect.field(Reflect.field(icons, mod), Paths.formatToSongPath(song)) : null;
+			return other == null ? icon : other;
+		}
+
 		for (i in 0...WeekData.weeksList.length)
 		{
 			var leWeek:WeekData = WeekData.weeksLoaded.get(WeekData.weeksList[i]);
@@ -118,7 +125,7 @@ class FreeplayState extends MusicBeatState
 				{
 					colors = [146, 113, 253];
 				}
-				addSong(song[0], i, song[1], FlxColor.fromRGB(colors[0], colors[1], colors[2]));
+				addSong(song[0], i, iconFor(leWeek.folder, song[0], song[1]), FlxColor.fromRGB(colors[0], colors[1], colors[2]));
 			}
 		}
 		#if CODENAME_ALLOWED
@@ -128,7 +135,7 @@ class FreeplayState extends MusicBeatState
 			Mods.currentModDirectory = mod;
 			for (song in ModRuntime.codenameSongs(mod))
 			{
-				var meta:SongMetadata = new SongMetadata(song.name, 0, song.icon, song.color);
+				var meta:SongMetadata = new SongMetadata(song.name, 0, iconFor(mod, song.id, song.icon), song.color);
 				meta.codename = song;
 				allSongs.push(meta);
 			}
@@ -142,7 +149,7 @@ class FreeplayState extends MusicBeatState
 			var entry:FreeplayModEntry = Lambda.find(mods, m -> m.folder == root);
 			if(entry == null)
 			{
-				entry = {folder: root, name: modName(song.folder), songs: 0, icon: song.songCharacter};
+				entry = {folder: root, name: modName(song.folder), songs: 0, icon: song.songCharacter, codename: song.codename != null};
 				mods.push(entry);
 			}
 			entry.songs++;
@@ -364,7 +371,7 @@ class FreeplayState extends MusicBeatState
 			{
 				card.index = index;
 				var song:SongMetadata = songs[index];
-				card.show(song.songName, song.songCharacter, song.folder, modName(song.folder));
+				card.show(song.songName, song.songCharacter, song.folder, modName(song.folder), song.codename != null);
 			}
 			card.place(SONG_X, TOP + 4 + index * SONG_ROW - songScroll);
 			card.highlight(index == curSelected);
@@ -849,7 +856,7 @@ class FreeplayState extends MusicBeatState
 	}
 }
 
-typedef FreeplayModEntry = {folder:String, name:String, songs:Int, icon:String};
+typedef FreeplayModEntry = {folder:String, name:String, songs:Int, icon:String, ?codename:Bool};
 
 // One mod in the left column: its pack.png (or its first song's icon), name and song count
 class FreeplayModRow extends FlxSpriteGroup
@@ -870,6 +877,11 @@ class FreeplayModRow extends FlxSpriteGroup
 		add(name);
 		var count:FlxText = ModDownloaderState.label(62, 31, 248, 13, 0xFFBBBBBB);
 		count.text = entry.songs + (entry.songs == 1 ? ' song' : ' songs');
+		if(entry.codename)
+		{
+			count.text += ' - Codename Engine';
+			count.color = ModRuntime.CODENAME_COLOR;
+		}
 		add(count);
 		highlight(false);
 	}
@@ -939,10 +951,11 @@ class FreeplaySongCard extends FlxSpriteGroup
 		add(from);
 	}
 
-	public function show(song:String, character:String, folder:String, modName:String)
+	public function show(song:String, character:String, folder:String, modName:String, codename:Bool)
 	{
 		title.text = song;
-		from.text = modName;
+		from.text = codename ? '$modName - Codename Engine' : modName;
+		from.color = codename ? ModRuntime.CODENAME_COLOR : 0xFFBBBBBB;
 		Mods.currentModDirectory = folder; // the icon comes from the song's mod
 		@:privateAccess icon.char = ''; // two mods can have different icons under one name
 		icon.changeIcon(character);

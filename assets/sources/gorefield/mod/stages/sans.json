@@ -1,0 +1,144 @@
+{
+	"objects": [
+		{
+			"type": "dad"
+		},
+		{
+			"type": "boyfriend"
+		},
+		{
+			"type": "gf"
+		},
+		{
+			"animations": null,
+			"image": "stages/patella/marco_UNDERTALE_1",
+			"x": 0,
+			"y": 0,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "sansFieldHUD",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"animations": [
+				{
+					"offsets": [
+						0,
+						0
+					],
+					"indices": [],
+					"fps": 24,
+					"anim": "idle",
+					"loop": true,
+					"name": "bones"
+				}
+			],
+			"image": "stages/patella/bones",
+			"x": 70,
+			"y": -900,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "sansFieldBones",
+			"color": "FFFFFF",
+			"type": "animatedSprite",
+			"firstAnimation": "idle",
+			"scale": [
+				1,
+				1
+			]
+		},
+		{
+			"x": -1000,
+			"y": -1000,
+			"filters": 3,
+			"alpha": 1.0,
+			"angle": 0,
+			"scroll": [
+				0.0,
+				0.0
+			],
+			"name": "white",
+			"color": "FFFFFF",
+			"type": "square",
+			"scale": [
+				3000,
+				3000
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/patella/pure_vignette",
+			"x": 0,
+			"y": 0,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0,
+				0
+			],
+			"antialiasing": true,
+			"name": "overlay",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		}
+	],
+	"camera_opponent": [
+		186,
+		0
+	],
+	"girlfriend": [
+		100,
+		140
+	],
+	"camera_girlfriend": [
+		180,
+		-100
+	],
+	"boyfriend": [
+		830,
+		-130
+	],
+	"opponent": [
+		440,
+		-520
+	],
+	"hide_girlfriend": false,
+	"directory": "",
+	"camera_speed": 1,
+	"defaultZoom": 0.6,
+	"stageUI": "normal",
+	"camera_boyfriend": [
+		-70,
+		-60
+	]
+}

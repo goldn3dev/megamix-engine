@@ -1,0 +1,1909 @@
+{
+	"events": [
+		{
+			"params": [
+				1
+			],
+			"time": 0,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 2033.89830508475
+		},
+		{
+			"params": [
+				0,
+				"talk",
+				true
+			],
+			"name": "Play Animation",
+			"time": 2796.61016949153
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 4067.79661016949,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 8135.59322033898
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 11186.4406779661
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 13983.0508474576
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 17796.6101694915,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 22118.6440677966
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 22118.6440677966,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 24152.5423728814
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 26440.6779661017,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 28474.5762711864
+		},
+		{
+			"params": [
+				true,
+				-16777216,
+				1,
+				16,
+				"quad",
+				"Out",
+				"camHUD",
+				"back"
+			],
+			"time": 28474.5762711864,
+			"name": "Screen Coverer"
+		},
+		{
+			"params": [
+				true,
+				0,
+				16,
+				"quad",
+				"Out"
+			],
+			"name": "Change HUD Alpha",
+			"time": 28474.5762711864
+		},
+		{
+			"params": [
+				"Add Text",
+				"Do you want to play an undergauter game with me?",
+				-1,
+				false
+			],
+			"time": 33050.8474576271,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Set Color",
+				"",
+				-3997441,
+				false
+			],
+			"time": 33050.8474576271,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Set Size",
+				"40",
+				-1,
+				false
+			],
+			"time": 33050.8474576271,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				true,
+				18,
+				12,
+				"quad",
+				"In"
+			],
+			"time": 33050.8474576271,
+			"name": "Bloom Effect"
+		},
+		{
+			"params": [
+				"bermuda-triangle"
+			],
+			"time": 35593.2203389831,
+			"name": "ChangeStage"
+		},
+		{
+			"params": [
+				false,
+				-16777216,
+				1,
+				4,
+				"linear",
+				"In",
+				"camHUD",
+				"front"
+			],
+			"time": 35593.2203389831,
+			"name": "Screen Coverer"
+		},
+		{
+			"params": [
+				"Force remove all text",
+				"",
+				-1,
+				false
+			],
+			"time": 35593.2203389831,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				0,
+				"spongephanes"
+			],
+			"time": 35593.2203389831,
+			"name": "Change Character"
+		},
+		{
+			"params": [
+				1,
+				"spongewarrior"
+			],
+			"time": 35593.2203389831,
+			"name": "Change Character"
+		},
+		{
+			"params": [
+				160
+			],
+			"time": 36355.9322033898,
+			"name": "BPM Change"
+		},
+		{
+			"params": [
+				false,
+				-1,
+				0,
+				4,
+				"linear",
+				"In",
+				"camHUD",
+				"front"
+			],
+			"name": "Screen Coverer",
+			"time": 36355.9322033898
+		},
+		{
+			"params": [
+				false,
+				1,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 36355.9322033898,
+			"name": "Bloom Effect"
+		},
+		{
+			"params": [
+				false,
+				2.9,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 36449.6822033898,
+			"name": "Scroll Speed Change"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 42449.6822033899
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 45449.6822033898,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"name": "Play Animation",
+			"time": 47043.4322033898
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"time": 47137.1822033898,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"name": "Play Animation",
+			"time": 47230.9322033898
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"time": 47324.6822033898,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"time": 47418.4322033898,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"name": "Play Animation",
+			"time": 47512.1822033898
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"time": 47605.9322033898,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"name": "Play Animation",
+			"time": 47699.6822033898
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"name": "Play Animation",
+			"time": 47793.4322033898
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"time": 47887.1822033898,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"name": "Play Animation",
+			"time": 47980.9322033898
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"name": "Play Animation",
+			"time": 48074.6822033898
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"time": 48168.4322033898,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"name": "Play Animation",
+			"time": 48262.1822033898
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"time": 48355.9322033898,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				true,
+				1,
+				4,
+				"quad",
+				"Out"
+			],
+			"name": "Change HUD Alpha",
+			"time": 48449.6822033898
+		},
+		{
+			"params": [
+				"0.1"
+			],
+			"time": 48449.6822033898,
+			"name": "CameraSpeed"
+		},
+		{
+			"params": [
+				true,
+				0.005,
+				0.4
+			],
+			"time": 48449.6822033898,
+			"name": "HealthDrain"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 51449.6822033898
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 54449.6822033898,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 57449.6822033898
+		},
+		{
+			"params": [
+				true,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 60355.9322033898,
+			"name": "Scroll Speed Change"
+		},
+		{
+			"params": [
+				true,
+				0.01,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 60355.9322033898,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				0.6,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 60355.9322033898
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 60449.6822033898,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				true,
+				2.9,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Scroll Speed Change",
+			"time": 60730.9322033898
+		},
+		{
+			"params": [
+				false,
+				3,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 60730.9322033898,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				0.4,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 60730.9322033898
+		},
+		{
+			"params": [
+				true,
+				1,
+				3,
+				"quad",
+				"Out"
+			],
+			"time": 60824.6822033898,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 62324.6822033898
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 63074.6822033898,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 65324.6822033898,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 66449.6822033898,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 68324.6822033898
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 69449.6822033898,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 71324.6822033898
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 72355.9322033898
+		},
+		{
+			"params": [
+				165
+			],
+			"time": 72355.9322033898,
+			"name": "BPM Change"
+		},
+		{
+			"params": [
+				true,
+				0.2,
+				6,
+				"quad",
+				"Out",
+				"camGame"
+			],
+			"time": 72355.9322033898,
+			"name": "Cinematic Bars"
+		},
+		{
+			"params": [
+				"0.05"
+			],
+			"time": 72355.9322033898,
+			"name": "CameraSpeed"
+		},
+		{
+			"params": [
+				1
+			],
+			"name": "Camera Movement",
+			"time": 78174.1140215716
+		},
+		{
+			"params": [
+				0,
+				"scary",
+				true
+			],
+			"name": "Play Animation",
+			"time": 82901.3867488444
+		},
+		{
+			"params": [
+				true
+			],
+			"time": 83265.0231124807,
+			"name": "JumpscarePhanes"
+		},
+		{
+			"params": [
+				false
+			],
+			"name": "JumpscarePhanes",
+			"time": 83992.2958397535
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 83992.2958397535,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 89537.750385208,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				true,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Scroll Speed Change",
+			"time": 95628.6594761171
+		},
+		{
+			"params": [
+				true,
+				0.01,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 95628.6594761171
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 95628.6594761171
+		},
+		{
+			"params": [
+				170
+			],
+			"time": 95628.6594761171,
+			"name": "BPM Change"
+		},
+		{
+			"params": [
+				"0.1"
+			],
+			"time": 95628.6594761171,
+			"name": "CameraSpeed"
+		},
+		{
+			"params": [
+				0.6,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 95628.6594761171
+		},
+		{
+			"params": [
+				true,
+				3.2,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 95981.6006525877,
+			"name": "Scroll Speed Change"
+		},
+		{
+			"params": [
+				false,
+				3,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Saturation Effect",
+			"time": 95981.6006525877
+		},
+		{
+			"params": [
+				true,
+				0,
+				4,
+				"quad",
+				"Out",
+				"camGame"
+			],
+			"time": 95981.6006525877,
+			"name": "Cinematic Bars"
+		},
+		{
+			"params": [
+				0.4,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 95981.6006525877
+		},
+		{
+			"params": [
+				true,
+				1,
+				3,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 96069.8359467053
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 101275.718299647,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 106922.777123176
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 112569.835946705,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				true,
+				1,
+				4,
+				"quad",
+				"Out",
+				"camGame"
+			],
+			"name": "Cinematic Bars",
+			"time": 117863.953593764
+		},
+		{
+			"params": [
+				160
+			],
+			"time": 118216.894770235,
+			"name": "BPM Change"
+		},
+		{
+			"params": [
+				"0.05"
+			],
+			"time": 118310.644770235,
+			"name": "CameraSpeed"
+		},
+		{
+			"params": [
+				0,
+				"faker"
+			],
+			"time": 118685.644770235,
+			"name": "Change Character"
+		},
+		{
+			"params": [
+				1,
+				"BoyFriend_Assets"
+			],
+			"time": 118685.644770235,
+			"name": "Change Character"
+		},
+		{
+			"params": [
+				"water_house"
+			],
+			"time": 118685.644770235,
+			"name": "ChangeStage"
+		},
+		{
+			"params": [
+				true,
+				0,
+				12,
+				"quad",
+				"Out",
+				"camGame"
+			],
+			"time": 119435.644770235,
+			"name": "Cinematic Bars"
+		},
+		{
+			"params": [
+				false,
+				0.01,
+				0.4
+			],
+			"name": "HealthDrain",
+			"time": 119623.144770235
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 119716.894770235
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 121216.894770235,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 122716.894770235
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 125716.894770235,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 131716.894770235
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 137716.894770235,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 143716.894770235
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 149716.894770235,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 155716.894770235
+		},
+		{
+			"params": [
+				0,
+				"die",
+				true
+			],
+			"time": 161623.144770235,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				true,
+				0.005,
+				0.4
+			],
+			"time": 164060.644770235,
+			"name": "HealthDrain"
+		},
+		{
+			"params": [
+				true,
+				1,
+				4,
+				"quad",
+				"Out",
+				"camGame"
+			],
+			"time": 164341.894770235,
+			"name": "Cinematic Bars"
+		},
+		{
+			"params": [
+				"haxeflixelesbasura"
+			],
+			"name": "ChangeStage",
+			"time": 164716.894770235
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 164716.894770235
+		},
+		{
+			"params": [
+				false,
+				-1,
+				4,
+				"camHUD"
+			],
+			"name": "Camera Flash",
+			"time": 164716.894770235
+		},
+		{
+			"params": [
+				true,
+				0,
+				4,
+				"quad",
+				"Out",
+				"camGame"
+			],
+			"name": "Cinematic Bars",
+			"time": 164716.894770235
+		},
+		{
+			"params": [
+				0,
+				"spongephanes"
+			],
+			"name": "Change Character",
+			"time": 164716.894770235
+		},
+		{
+			"params": [
+				1,
+				"windings_gaster"
+			],
+			"name": "Change Character",
+			"time": 164716.894770235
+		},
+		{
+			"params": [
+				"0.01"
+			],
+			"name": "CameraSpeed",
+			"time": 164716.894770235
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 170716.894770235,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 177091.894770235
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 178591.894770235,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 180091.894770235
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 181404.394770235,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 188716.894770235
+		},
+		{
+			"params": [
+				true,
+				0.2,
+				8,
+				"quad",
+				"Out",
+				"camGame"
+			],
+			"name": "Cinematic Bars",
+			"time": 188716.894770235
+		},
+		{
+			"params": [
+				0.55,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 188716.894770235
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 194716.894770235,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 200716.894770235
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 206716.894770235,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0.4,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 206716.894770235
+		},
+		{
+			"params": [
+				"0.05"
+			],
+			"time": 206716.894770235,
+			"name": "CameraSpeed"
+		},
+		{
+			"params": [
+				true,
+				0,
+				12,
+				"quad",
+				"Out"
+			],
+			"time": 206716.894770235,
+			"name": "Change HUD Alpha"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 207935.644770235
+		},
+		{
+			"params": [
+				"Add Text",
+				"I AM AN UNDERGUATER GOD!",
+				-1,
+				false
+			],
+			"time": 208310.644770235,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				"Add Text",
+				"*myselfer laughing*",
+				-1,
+				false
+			],
+			"name": "Lyrics",
+			"time": 210748.144770235
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"time": 210841.894770235,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				true,
+				1,
+				4,
+				"quad",
+				"Out"
+			],
+			"time": 210841.894770235,
+			"name": "Change HUD Alpha"
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"name": "Play Animation",
+			"time": 210935.644770235
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"time": 211029.394770235,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"name": "Play Animation",
+			"time": 211123.144770235
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"name": "Play Animation",
+			"time": 211216.894770235
+		},
+		{
+			"params": [
+				170
+			],
+			"time": 211216.894770235,
+			"name": "BPM Change"
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 211216.894770235,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				"0.1"
+			],
+			"name": "CameraSpeed",
+			"time": 211305.130064352
+		},
+		{
+			"params": [
+				0.7,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 211305.130064352
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"time": 211305.130064352,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"name": "Play Animation",
+			"time": 211393.36535847
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"name": "Play Animation",
+			"time": 211393.36535847
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"time": 211481.600652588,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"name": "Play Animation",
+			"time": 211569.835946705
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"time": 211658.071240823,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"time": 211746.306534941,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"name": "Play Animation",
+			"time": 211834.541829058
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"time": 211922.777123176,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"time": 211922.777123176,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"name": "Play Animation",
+			"time": 212011.012417294
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"time": 212099.247711411,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"name": "Play Animation",
+			"time": 212187.483005529
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"name": "Play Animation",
+			"time": 212275.718299646
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"time": 212363.953593764,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"name": "Play Animation",
+			"time": 212452.188887882
+		},
+		{
+			"params": [
+				"Force remove all text",
+				"",
+				-1,
+				false
+			],
+			"time": 212540.424181999,
+			"name": "Lyrics"
+		},
+		{
+			"params": [
+				180
+			],
+			"name": "BPM Change",
+			"time": 212628.659476117
+		},
+		{
+			"params": [
+				0
+			],
+			"time": 212628.659476117,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				true,
+				0.01,
+				0.1
+			],
+			"time": 212628.659476117,
+			"name": "HealthDrain"
+		},
+		{
+			"params": [
+				true,
+				0,
+				4,
+				"quad",
+				"Out",
+				"camGame"
+			],
+			"name": "Cinematic Bars",
+			"time": 212628.659476117
+		},
+		{
+			"params": [
+				0.4,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 212628.659476117
+		},
+		{
+			"params": [
+				1,
+				1
+			],
+			"name": "Camera Modulo Change",
+			"time": 212628.659476117
+		},
+		{
+			"params": [
+				0,
+				"spongephanes"
+			],
+			"time": 212628.659476117,
+			"name": "Change Character"
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 217961.99280945,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				true,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Scroll Speed Change",
+			"time": 223295.326142784
+		},
+		{
+			"params": [
+				true,
+				0.01,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 223295.326142784
+		},
+		{
+			"params": [
+				0.6,
+				"camGame"
+			],
+			"time": 223295.326142784,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 223295.326142784
+		},
+		{
+			"params": [
+				185
+			],
+			"time": 223295.326142784,
+			"name": "BPM Change"
+		},
+		{
+			"params": [
+				true,
+				2.9,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 223619.650467108,
+			"name": "Scroll Speed Change"
+		},
+		{
+			"params": [
+				false,
+				3,
+				4,
+				"linear",
+				"In"
+			],
+			"name": "Saturation Effect",
+			"time": 223619.650467108
+		},
+		{
+			"params": [
+				0.4,
+				"camGame"
+			],
+			"time": 223619.650467108,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				true,
+				1,
+				3,
+				"quad",
+				"Out"
+			],
+			"name": "Saturation Effect",
+			"time": 223700.731548189
+		},
+		{
+			"params": [
+				true,
+				1.5,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 228484.515331973,
+			"name": "Scroll Speed Change"
+		},
+		{
+			"params": [
+				true,
+				0.01,
+				2,
+				"quad",
+				"Out"
+			],
+			"time": 228484.515331973,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				0.6,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 228484.515331973
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 228484.515331973,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				true,
+				2.9,
+				2,
+				"quad",
+				"Out"
+			],
+			"name": "Scroll Speed Change",
+			"time": 228808.839656297
+		},
+		{
+			"params": [
+				false,
+				3,
+				4,
+				"linear",
+				"In"
+			],
+			"time": 228808.839656297,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				0.4,
+				"camGame"
+			],
+			"name": "Set Default Cam Zoom",
+			"time": 228808.839656297
+		},
+		{
+			"params": [
+				true,
+				1,
+				3,
+				"quad",
+				"Out"
+			],
+			"time": 228889.920737378,
+			"name": "Saturation Effect"
+		},
+		{
+			"params": [
+				180
+			],
+			"name": "BPM Change",
+			"time": 233673.704521162
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 233673.704521162
+		},
+		{
+			"params": [
+				4,
+				1
+			],
+			"time": 233673.704521162,
+			"name": "Camera Modulo Change"
+		},
+		{
+			"params": [
+				true,
+				0.2,
+				4,
+				"quad",
+				"In",
+				"camGame"
+			],
+			"time": 233673.704521162,
+			"name": "Cinematic Bars"
+		},
+		{
+			"params": [
+				0.6,
+				"camGame"
+			],
+			"time": 233673.704521162,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 236340.371187829,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 239007.037854495
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 241007.037854495,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 244340.371187829
+		},
+		{
+			"params": [
+				190
+			],
+			"time": 248340.371187829,
+			"name": "BPM Change"
+		},
+		{
+			"params": [
+				0.7,
+				"camGame"
+			],
+			"time": 248340.371187829,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"time": 248735.108029934,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"name": "Play Animation",
+			"time": 248814.055398355
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"name": "Play Animation",
+			"time": 248893.002766776
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"time": 249050.897503618,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"time": 249208.79224046,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"name": "Play Animation",
+			"time": 249366.686977303
+		},
+		{
+			"params": [
+				0,
+				"singRIGHT",
+				true
+			],
+			"time": 249524.581714145,
+			"name": "Play Animation"
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 249603.529082566,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				false,
+				-1,
+				4,
+				"camGame"
+			],
+			"time": 249603.529082566,
+			"name": "Camera Flash"
+		},
+		{
+			"params": [
+				0.4,
+				"camGame"
+			],
+			"time": 249603.529082566,
+			"name": "Set Default Cam Zoom"
+		},
+		{
+			"params": [
+				true,
+				0,
+				4,
+				"quad",
+				"Out",
+				"camGame"
+			],
+			"time": 249603.529082566,
+			"name": "Cinematic Bars"
+		},
+		{
+			"params": [
+				2,
+				1.5
+			],
+			"time": 249603.529082566,
+			"name": "Camera Modulo Change"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 254656.160661513
+		},
+		{
+			"params": [
+				195
+			],
+			"name": "BPM Change",
+			"time": 259708.79224046
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 259708.79224046,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 264631.869163537
+		},
+		{
+			"params": [
+				1
+			],
+			"time": 269554.946086614,
+			"name": "Camera Movement"
+		},
+		{
+			"params": [
+				0
+			],
+			"name": "Camera Movement",
+			"time": 270785.715317383
+		},
+		{
+			"params": [
+				4,
+				0.1
+			],
+			"time": 272016.484548153,
+			"name": "Camera Modulo Change"
+		},
+		{
+			"params": [
+				true,
+				-10612618,
+				1,
+				12,
+				"quad",
+				"In",
+				"camHUD",
+				"front"
+			],
+			"time": 272016.484548153,
+			"name": "Screen Coverer"
+		},
+		{
+			"params": [
+				true,
+				-16777216,
+				1,
+				12,
+				"quad",
+				"In",
+				"camHUD",
+				"front"
+			],
+			"name": "Screen Coverer",
+			"time": 274785.715317383
+		}
+	],
+	"name": "guater-game",
+	"lines": [
+		{
+			"position": "dad",
+			"slot": "dad",
+			"type": 0,
+			"strumPos": [
+				0,
+				50
+			],
+			"strumLinePos": 0.25,
+			"strumScale": 1,
+			"visible": true,
+			"characters": [
+				"faker"
+			]
+		},
+		{
+			"position": "boyfriend",
+			"slot": "bf",
+			"type": 1,
+			"strumPos": [
+				0,
+				50
+			],
+			"strumLinePos": 0.75,
+			"strumScale": 1,
+			"visible": true,
+			"characters": [
+				"BoyFriend_Assets"
+			]
+		}
+	]
+}

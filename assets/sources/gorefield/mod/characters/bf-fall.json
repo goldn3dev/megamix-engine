@@ -1,0 +1,192 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				-5,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "idle",
+			"loop": true,
+			"name": "BF 2 IDLE"
+		},
+		{
+			"offsets": [
+				-19,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHT",
+			"loop": false,
+			"name": "BF 2 RIGHT"
+		},
+		{
+			"offsets": [
+				-13,
+				1
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWN",
+			"loop": false,
+			"name": "BF 2 DOWN"
+		},
+		{
+			"offsets": [
+				-12,
+				1
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singUP",
+			"loop": false,
+			"name": "BF 2 UP"
+		},
+		{
+			"offsets": [
+				10,
+				1
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFT",
+			"loop": false,
+			"name": "BF 2 LEFT"
+		},
+		{
+			"offsets": [
+				-25,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHTmiss",
+			"loop": false,
+			"name": "BF 2 MISS RIGHT"
+		},
+		{
+			"offsets": [
+				-10,
+				1
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singUPmiss",
+			"loop": false,
+			"name": "BF 2 MISS UP"
+		},
+		{
+			"offsets": [
+				-14,
+				1
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWNmiss",
+			"loop": false,
+			"name": "BF 2 MISS  DOWN"
+		},
+		{
+			"offsets": [
+				21,
+				2
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFTmiss",
+			"loop": false,
+			"name": "BF 2 MISS LEFT"
+		},
+		{
+			"offsets": [
+				213,
+				131
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "firstDeath",
+			"loop": false,
+			"name": "BF DEATH0"
+		},
+		{
+			"offsets": [
+				164,
+				-71
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "deathLoop",
+			"loop": true,
+			"name": "BF DEATH LOOP"
+		},
+		{
+			"offsets": [
+				340,
+				-48
+			],
+			"indices": [
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12,
+				13,
+				14
+			],
+			"fps": 24,
+			"anim": "deathConfirm",
+			"loop": false,
+			"name": "BF DEATH CONFIRM0"
+		},
+		{
+			"offsets": [
+				14,
+				3
+			],
+			"indices": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9
+			],
+			"fps": 24,
+			"anim": "fall",
+			"loop": false,
+			"name": "BF FALL"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/BF_fall",
+	"position": [
+		-15,
+		350
+	],
+	"healthicon": "bf-outside",
+	"flip_x": true,
+	"healthbar_colors": [
+		90,
+		80,
+		211
+	],
+	"camera_position": [
+		-310,
+		80
+	],
+	"sing_duration": 4,
+	"scale": 1
+}

@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "idle",
+			"loop": true,
+			"name": "horror_idle"
+		},
+		{
+			"offsets": [
+				-34,
+				214
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singUP",
+			"loop": false,
+			"name": "horror_up"
+		},
+		{
+			"offsets": [
+				39,
+				2
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHT",
+			"loop": false,
+			"name": "horror_right"
+		},
+		{
+			"offsets": [
+				34,
+				46
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFT",
+			"loop": false,
+			"name": "horror_left"
+		},
+		{
+			"offsets": [
+				142,
+				-28
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWN",
+			"loop": false,
+			"name": "horror_down"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/horror_corrupt",
+	"position": [
+		120,
+		80
+	],
+	"healthicon": "icon-horror-evil",
+	"flip_x": true,
+	"healthbar_colors": [
+		0,
+		0,
+		0
+	],
+	"camera_position": [
+		250,
+		-150
+	],
+	"sing_duration": 6.1,
+	"scale": 1
+}

@@ -1,0 +1,35 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "transition",
+			"loop": false,
+			"name": "NERMALL CRUCIFICCION"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/NERMALL_CRUCIFICCION",
+	"position": [
+		-415,
+		-1400
+	],
+	"healthicon": "NERMAL_GODFIELD",
+	"flip_x": true,
+	"healthbar_colors": [
+		153,
+		153,
+		153
+	],
+	"camera_position": [
+		-190,
+		100
+	],
+	"sing_duration": 3.1,
+	"scale": 1
+}

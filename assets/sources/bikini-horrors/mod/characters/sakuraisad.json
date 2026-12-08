@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				-90,
+				-69
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "idle",
+			"loop": true,
+			"name": "idle"
+		},
+		{
+			"offsets": [
+				-122,
+				13
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singUP",
+			"loop": false,
+			"name": "up"
+		},
+		{
+			"offsets": [
+				31,
+				-86
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFT",
+			"loop": false,
+			"name": "left"
+		},
+		{
+			"offsets": [
+				-122,
+				-102
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHT",
+			"loop": false,
+			"name": "right"
+		},
+		{
+			"offsets": [
+				-117,
+				-315
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWN",
+			"loop": false,
+			"name": "down"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": true,
+	"image": "characters/sakuraisad",
+	"position": [
+		0,
+		0
+	],
+	"healthicon": "icon-sakurai",
+	"flip_x": true,
+	"healthbar_colors": [
+		162,
+		54,
+		71
+	],
+	"camera_position": [
+		-115,
+		-100
+	],
+	"sing_duration": 6.1,
+	"scale": 1.5
+}

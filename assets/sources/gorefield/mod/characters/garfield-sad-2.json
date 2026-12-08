@@ -1,0 +1,123 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "idle",
+			"loop": true,
+			"name": "garfield infidelidoso idle"
+		},
+		{
+			"offsets": [
+				113,
+				1
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFT",
+			"loop": false,
+			"name": "garfield infidelidoso left0"
+		},
+		{
+			"offsets": [
+				8,
+				-28
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWN",
+			"loop": false,
+			"name": "garfield infidelidoso down0"
+		},
+		{
+			"offsets": [
+				-8,
+				103
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singUP",
+			"loop": false,
+			"name": "garfield infidelidoso up0"
+		},
+		{
+			"offsets": [
+				-40,
+				1
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHT",
+			"loop": false,
+			"name": "garfield infidelidoso right0"
+		},
+		{
+			"offsets": [
+				115,
+				24
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFTmiss",
+			"loop": false,
+			"name": "garfield infidelidoso left miss"
+		},
+		{
+			"offsets": [
+				-5,
+				1
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWNmiss",
+			"loop": false,
+			"name": "garfield infidelidoso down miss"
+		},
+		{
+			"offsets": [
+				-18,
+				115
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singUPmiss",
+			"loop": false,
+			"name": "garfield infidelidoso up miss"
+		},
+		{
+			"offsets": [
+				-34,
+				50
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHTmiss",
+			"loop": false,
+			"name": "garfield infidelidoso right miss"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/garfield_infidelidad",
+	"position": [
+		-100,
+		100
+	],
+	"healthicon": "icon-garsad",
+	"flip_x": true,
+	"healthbar_colors": [
+		212,
+		77,
+		41
+	],
+	"camera_position": [
+		300,
+		280
+	],
+	"sing_duration": 1.5,
+	"scale": 1
+}

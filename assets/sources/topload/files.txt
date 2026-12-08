@@ -1,0 +1,214 @@
+characters/bfnes.json	characters/bfnes.json
+characters/bfnes3.json	characters/bfnes3.json
+characters/neseggman.json	characters/neseggman.json
+characters/nesgf.json	characters/nesgf.json
+characters/nesglitch.json	characters/nesglitch.json
+characters/ness.json	characters/ness.json
+characters/no.json	characters/no.json
+characters/readme.txt	characters/readme.txt
+custom_events/BBG.lua	custom_events/BBG.lua
+custom_events/WBG.txt	custom_events/BBG.txt
+custom_events/BF Fade.lua	custom_events/BF Fade.lua
+custom_events/BF Fade.txt	custom_events/BF Fade.txt
+custom_events/BLACKOUT.lua	custom_events/BLACKOUT.lua
+custom_events/BLACKOUT.txt	custom_events/BLACKOUT.txt
+custom_events/BackDarker.lua	custom_events/BackDarker.lua
+custom_events/BackDarker.txt	custom_events/BackDarker.txt
+custom_events/Better Cinematics.lua	custom_events/Better Cinematics.lua
+custom_events/Better Cinematics.txt	custom_events/Better Cinematics.txt
+custom_events/BlackFlash.lua	custom_events/BlackFlash.lua
+custom_events/WhiteFlash.txt	custom_events/BlackFlash.txt
+custom_events/BlueFlash.lua	custom_events/BlueFlash.lua
+custom_events/WhiteFlash.txt	custom_events/BlueFlash.txt
+custom_events/Bopping HUD.lua	custom_events/Bopping HUD.lua
+custom_events/More Bopping HUD.txt	custom_events/Bopping HUD.txt
+custom_events/Cam Boom Speed.lua	custom_events/Cam Boom Speed.lua
+custom_events/Cam Boom Speed.txt	custom_events/Cam Boom Speed.txt
+custom_events/CamaraFunctions.lua	custom_events/CamaraFunctions.lua
+custom_events/CamaraFunctions.txt	custom_events/CamaraFunctions.txt
+custom_events/CamaraZoom.lua	custom_events/CamaraZoom.lua
+custom_events/CamaraZoom.txt	custom_events/CamaraZoom.txt
+custom_events/Camera_Tween_Zoom.lua	custom_events/Camera_Tween_Zoom.lua
+custom_events/Camera_Tween_Zoom.txt	custom_events/Camera_Tween_Zoom.txt
+custom_events/Change The Stage.txt	custom_events/Change The Stage.txt
+custom_events/Cinematics (Still Strum).lua	custom_events/Cinematics (Still Strum).lua
+custom_events/Cinematics (Still Strum).txt	custom_events/Cinematics (Still Strum).txt
+custom_events/Cinematics.lua	custom_events/Cinematics.lua
+custom_events/Cinematics.txt	custom_events/Cinematics.txt
+custom_events/DodgeEvent.lua	custom_events/DodgeEvent.lua
+custom_events/DodgeEvent.txt	custom_events/DodgeEvent.txt
+custom_events/Fade UI.lua	custom_events/Fade UI.lua
+custom_events/Fade UI.txt	custom_events/Fade UI.txt
+custom_events/Flash Camera Black.lua	custom_events/Flash Camera Black.lua
+custom_events/Flash Camera Black.txt	custom_events/Flash Camera Black.txt
+custom_events/Flash Camera.lua	custom_events/Flash Camera.lua
+custom_events/Red Flash Camera.txt	custom_events/Flash Camera.txt
+custom_events/Flash.lua	custom_events/Flash.lua
+custom_events/GF Fade.lua	custom_events/GF Fade.lua
+custom_events/GF Fade.txt	custom_events/GF Fade.txt
+custom_events/Goodbye Hud.lua	custom_events/Goodbye Hud.lua
+custom_events/Goodbye Hud.txt	custom_events/Goodbye Hud.txt
+custom_events/Hide HealthBar.lua	custom_events/Hide HealthBar.lua
+custom_events/Hide HealthBar.txt	custom_events/Hide HealthBar.txt
+custom_events/HudFade.lua	custom_events/HudFade.lua
+custom_events/HudFade.txt	custom_events/HudFade.txt
+custom_events/Lyrics Bf Side.lua	custom_events/Lyrics Bf Side.lua
+custom_events/Lyrics Bf Side.txt	custom_events/Lyrics Bf Side.txt
+custom_events/Lyrics Opp Side.lua	custom_events/Lyrics Opp Side.lua
+custom_events/Lyrics Opp Side.txt	custom_events/Lyrics Opp Side.txt
+custom_events/Lyrics.lua	custom_events/Lyrics.lua
+custom_events/Lyrics.txt	custom_events/Lyrics.txt
+custom_events/More Bopping HUD.lua	custom_events/More Bopping HUD.lua
+custom_events/More Bopping HUD.txt	custom_events/More Bopping HUD.txt
+custom_events/Opponent Fade.lua	custom_events/Opponent Fade.lua
+custom_events/Opponent Fade.txt	custom_events/Opponent Fade.txt
+custom_events/Red Flash Camera.lua	custom_events/Red Flash Camera.lua
+custom_events/Red Flash Camera.txt	custom_events/Red Flash Camera.txt
+custom_events/RedFlash.lua	custom_events/RedFlash.lua
+custom_events/WhiteFlash.txt	custom_events/RedFlash.txt
+custom_events/RedVG.lua	custom_events/RedVG.lua
+custom_events/RedVG.txt	custom_events/RedVG.txt
+custom_events/Remove black bg.lua	custom_events/Remove black bg.lua
+custom_events/Remove black bg.txt	custom_events/Remove black bg.txt
+custom_events/Replace stage layer.lua	custom_events/Replace stage layer.lua
+custom_events/Replace stage layer.txt	custom_events/Replace stage layer.txt
+custom_events/Set Cam Zoom.lua	custom_events/Set Cam Zoom.lua
+custom_events/Set Cam Zoom.txt	custom_events/Set Cam Zoom.txt
+custom_events/Smooth cam zoom.lua	custom_events/Smooth cam zoom.lua
+custom_events/Smooth cam zoom.txt	custom_events/Smooth cam zoom.txt
+custom_events/ToPhilly.lua	custom_events/ToPhilly.lua
+custom_events/ToPhilly.txt	custom_events/ToPhilly.txt
+custom_events/Toggle Trail GF.lua	custom_events/Toggle Trail GF.lua
+custom_events/Toggle Trail GF.txt	custom_events/Toggle Trail GF.txt
+custom_events/Toggle Trail.lua	custom_events/Toggle Trail.lua
+custom_events/Toggle Trail.txt	custom_events/Toggle Trail.txt
+custom_events/WBG.lua	custom_events/WBG.lua
+custom_events/WBG.txt	custom_events/WBG.txt
+custom_events/WhiteFlash.lua	custom_events/WhiteFlash.lua
+custom_events/WhiteFlash.txt	custom_events/WhiteFlash.txt
+custom_events/Zoom Camera.lua	custom_events/Zoom Camera.lua
+custom_events/Zoom Camera.txt	custom_events/Zoom Camera.txt
+custom_events/badapplelol.lua	custom_events/badapplelol.lua
+custom_events/badapplelol.txt	custom_events/badapplelol.txt
+custom_events/bg on off.lua	custom_events/bg on off.lua
+custom_events/bg on off.txt	custom_events/bg on off.txt
+custom_events/camera_target.lua	custom_events/camera_target.lua
+custom_events/camera_target.txt	custom_events/camera_target.txt
+custom_events/chromToggle.lua	custom_events/chromToggle.lua
+custom_events/chromToggle.txt	custom_events/chromToggle.txt
+custom_events/hide hud with event.lua	custom_events/hide hud with event.lua
+custom_events/imageflash.txt	custom_events/hide hud with event.txt
+custom_events/hud on beat shit.txt	custom_events/hud on beat shit.txt
+custom_events/imageflash.lua	custom_events/imageflash.lua
+custom_events/imageflash.txt	custom_events/imageflash.txt
+custom_events/midtxtevent.lua	custom_events/midtxtevent.lua
+custom_events/txtevent.txt	custom_events/midtxtevent.txt
+custom_events/readme.txt	custom_events/readme.txt
+custom_events/redOverlay.lua	custom_events/redOverlay.lua
+custom_events/redOverlay.txt	custom_events/redOverlay.txt
+custom_events/stage test.lua	custom_events/stage test.lua
+custom_events/stage test.txt	custom_events/stage test.txt
+custom_events/transition.lua	custom_events/transition.lua
+custom_events/transition.txt	custom_events/transition.txt
+custom_events/txtevent.lua	custom_events/txtevent.lua
+custom_events/txtevent.txt	custom_events/txtevent.txt
+custom_notetypes/readme.txt	custom_notetypes/readme.txt
+data/freeplay/freeplay.json	data/freeplay/freeplay.json
+data/freeplay/freeplay.lua	data/freeplay/freeplay.lua
+data/freeplay/noCountdown.lua	data/freeplay/noCountdown.lua
+data/readme.txt	data/readme.txt
+data/top-loader/thing.lua	data/top-loader/thing.lua
+fonts/knuckles-chaotix-nova.ttf	fonts/knuckles-chaotix-nova.ttf
+fonts/readme.txt	fonts/readme.txt
+images/bgs/neshill/SMMStatic.png	images/bgs/neshill/SMMStatic.png
+images/bgs/neshill/SMMStatic.xml	images/bgs/neshill/SMMStatic.xml
+images/neshill/border.png	images/bgs/neshill/border.png
+images/bgs/neshill/daSTAT.png	images/bgs/neshill/daSTAT.png
+images/bgs/neshill/daSTAT.xml	images/bgs/neshill/daSTAT.xml
+images/bgs/neshill/menuSTATIC.png	images/bgs/neshill/menuSTATIC.png
+images/bgs/neshill/menuSTATIC.xml	images/bgs/neshill/menuSTATIC.xml
+images/neshill/scanlines.png	images/bgs/neshill/scanlines.png
+images/neshill/scanlines1.png	images/bgs/neshill/scanlines1.png
+images/neshill/scanlines3.png	images/bgs/neshill/scanlines3.png
+images/bgs/neshill/sky.png	images/bgs/neshill/sky.png
+images/bgs/neshill/tlbg2.png	images/bgs/neshill/tlbg2.png
+images/bgs/neshill/tlbg2.xml	images/bgs/neshill/tlbg2.xml
+images/characters/NADA.png	images/characters/NADA.png
+images/characters/NADA.xml	images/characters/NADA.xml
+images/characters/nes/eggman.png	images/characters/nes/eggman.png
+images/characters/nes/eggman.xml	images/characters/nes/eggman.xml
+images/characters/nes/full_glitch.png	images/characters/nes/full_glitch.png
+images/characters/nes/full_glitch.xml	images/characters/nes/full_glitch.xml
+images/characters/nes/tiny-bf.png	images/characters/nes/tiny-bf.png
+images/characters/nes/tiny-bf.xml	images/characters/nes/tiny-bf.xml
+images/characters/nes/tlbf.png	images/characters/nes/tlbf.png
+images/characters/nes/tlbf.xml	images/characters/nes/tlbf.xml
+images/characters/nes/tlsonic glitch.png	images/characters/nes/tlsonic glitch.png
+images/characters/nes/tlsonic glitch.xml	images/characters/nes/tlsonic glitch.xml
+images/characters/nes/tlsonic.png	images/characters/nes/tlsonic.png
+images/characters/nes/tlsonic.xml	images/characters/nes/tlsonic.xml
+images/dialogue/readme.txt	images/dialogue/readme.txt
+images/freeplay/3d/black/top-loaderFreeplay3DBlack.png	images/freeplay/3d/black/top-loaderFreeplay3DBlack.png
+images/freeplay/3d/black/top-loaderFreeplay3DBlack.xml	images/freeplay/3d/black/top-loaderFreeplay3DBlack.xml
+images/freeplay/3d/top-loaderFreeplay3D.png	images/freeplay/3d/top-loaderFreeplay3D.png
+images/freeplay/3d/top-loaderFreeplay3D.xml	images/freeplay/3d/top-loaderFreeplay3D.xml
+images/freeplay/arrow.png	images/freeplay/arrow.png
+images/freeplay/arrowD.png	images/freeplay/arrowD.png
+images/freeplay/art/top-loader.png	images/freeplay/art/top-loader.png
+images/freeplay/border_silverer.png	images/freeplay/border_silverer.png
+images/freeplay/difficulty_bar2.png	images/freeplay/difficulty_bar2.png
+images/freeplay/divider.png	images/freeplay/divider.png
+images/freeplay/grad.png	images/freeplay/grad.png
+images/freeplay/sonicsonic.png	images/freeplay/sonicsonic.png
+images/freeplay/sonicsonic_shadow.png	images/freeplay/sonicsonic_shadow.png
+images/freeplay/squares.png	images/freeplay/squares.png
+images/icons/readme.txt	images/icons/readme.txt
+images/icons/top_bf_icons.png	images/icons/top_bf_icons.png
+images/icons/top_egg_icons.png	images/icons/top_egg_icons.png
+images/icons/top_sonic_icons.png	images/icons/top_sonic_icons.png
+images/menubackgrounds/readme.txt	images/menubackgrounds/readme.txt
+images/menucharacters/readme.txt	images/menucharacters/readme.txt
+images/nes.png	images/nes.png
+images/neshill/border.png	images/neshill/border.png
+images/neshill/scanlines.png	images/neshill/scanlines.png
+images/neshill/scanlines1.png	images/neshill/scanlines1.png
+images/neshill/scanlines3.png	images/neshill/scanlines3.png
+images/storymenu/readme.txt	images/storymenu/readme.txt
+images/transition.png	images/transition.png
+music/FPmenu.ogg	music/FPmenu.ogg
+music/readme.txt	music/readme.txt
+scripts/VideoSpriteHandler.hx	scripts/VideoSpriteHandler.hx
+scripts/readme.txt	scripts/readme.txt
+shaders/ChromaticAbberation.frag	shaders/ChromaticAbberation.frag
+shaders/Fisheye.frag	shaders/Fisheye.frag
+shaders/crt.frag	shaders/crt.frag
+shaders/cyclesd.frag	shaders/cyclesd.frag
+shaders/quad.frag	shaders/dx.frag
+shaders/file.frag	shaders/file.frag
+shaders/glitch.frag	shaders/glitch.frag
+shaders/glitch.lua	shaders/glitch.lua
+shaders/glitch2.frag	shaders/glitch2.frag
+shaders/hotlineVHS.frag	shaders/hotlineVHS.frag
+shaders/individualGlitches.frag	shaders/individualGlitches Missingno.frag
+shaders/individualGlitches.frag	shaders/individualGlitches.frag
+shaders/lightsrgb.frag	shaders/lightsrgb.frag
+shaders/mirror.frag	shaders/mirror.frag
+shaders/old_tv.frag	shaders/old_tv.frag
+shaders/quad.frag	shaders/quad.frag
+shaders/readme.txt	shaders/readme.txt
+shaders/snowfall.frag	shaders/snowfall.frag
+shaders/static.frag	shaders/static.frag
+shaders/vcr.frag	shaders/vcr.frag
+shaders/vcrshader.frag	shaders/vcrshader.frag
+shaders/vhs.frag	shaders/vhs.frag
+songs/readme.txt	songs/readme.txt
+songs/top-loader/Inst.ogg	songs/top-loader/Inst.ogg
+songs/top-loader/Voices.ogg	songs/top-loader/Voices.ogg
+songs/top-loader/isnfrntt.ogg	songs/top-loader/isnfrntt.ogg
+sounds/readme.txt	sounds/readme.txt
+stages/nes.json	stages/nes.json
+stages/readme.txt	stages/readme.txt
+videos/readme.txt	videos/readme.txt
+videos/topp.mp4	videos/topp.mp4
+videos/vinny.mp4	videos/vinny.mp4
+weeks/readme.txt	weeks/readme.txt

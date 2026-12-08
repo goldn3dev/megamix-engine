@@ -2,6 +2,7 @@ package states;
 
 #if sys
 import backend.MegaUpdater;
+import backend.ModRuntime;
 import flixel.group.FlxSpriteGroup;
 import flixel.graphics.FlxGraphic;
 import flixel.util.FlxSpriteUtil;
@@ -22,7 +23,7 @@ class ModDownloaderState extends MusicBeatState
 
 	#if (windows && CODENAME_ALLOWED)
 	// Mods that the list only has as ports to Psych Engine, and where their makers have the originals
-	static final ORIGINALS:Map<String, {url:String, size:Float}> = [
+	public static final ORIGINALS:Map<String, {url:String, size:Float}> = [
 		'bikini-horrors' => {url: 'https://drive.usercontent.google.com/download?id=1tTSgo9ZBqrg5fjFUVGX0L2cQKBgXcUkx&export=download&confirm=t', size: 3021019661.0},
 		'gorefield' => {url: 'https://drive.usercontent.google.com/download?id=1ucAICcQ8VAZZIImKGcQB1FXM72gf94C_&export=download&confirm=t', size: 1502409138},
 		'MCM' => {url: 'https://drive.usercontent.google.com/download?id=16guQgAGUUU5xnK3uX8fztAAuU1VdMj0p&export=download&confirm=t', size: 901875054},
@@ -46,6 +47,7 @@ class ModDownloaderState extends MusicBeatState
 
 	var queue:Array<ModCard> = [];
 	var busy:Bool = false;
+	var failure:String;
 	var installedCount:Int = 0;
 	var leaving:Bool = false;
 	var loadFailed:Bool = false;
@@ -138,6 +140,11 @@ class ModDownloaderState extends MusicBeatState
 			var mods:Array<Dynamic> = catalog.mods;
 			if(catalog.extra != null) mods = mods.concat(catalog.extra); // ones not on our GitHub, which older versions can't download
 			for (mod in MORE) if(!Lambda.exists(mods, m -> m.folder == mod.folder)) mods.push(mod);
+			for (mod in mods)
+			{
+				var source = MegaUpdater.source(mod.folder);
+				if(source != null) mod.download = source.size;
+			}
 			for (mod in mods.copy()) // one card for a mod that comes in two folders
 			{
 				mod.title = Mods.withoutPort(mod.title);
@@ -263,7 +270,9 @@ class ModDownloaderState extends MusicBeatState
 		FlxG.sound.play(Paths.sound('confirmMenu'));
 		card.setState(QUEUED);
 		queue.push(card);
-		if(!busy) next();
+		if(busy) return;
+		failure = null;
+		next();
 	}
 
 	function uninstall(card:ModCard)
@@ -307,7 +316,7 @@ class ModDownloaderState extends MusicBeatState
 		if(queue.length == 0)
 		{
 			busy = false;
-			status.text = installedCount > 0 ? 'Done! ${installedCount == 1 ? '1 mod' : '$installedCount mods'} installed.' : '';
+			status.text = failure != null ? failure : installedCount > 0 ? 'Done! ${installedCount == 1 ? '1 mod' : '$installedCount mods'} installed.' : '';
 			refreshHint();
 			return;
 		}
@@ -329,7 +338,7 @@ class ModDownloaderState extends MusicBeatState
 			{
 				card.setState(FAILED);
 				FlxG.sound.play(Paths.sound('cancelMenu'));
-				status.text = '${card.mod.title} could not be installed: $error';
+				failure = '${card.mod.title} could not be installed: $error';
 			}
 			else
 			{
@@ -388,6 +397,8 @@ class ModCard extends FlxSpriteGroup
 	var cover:FlxSprite;
 	var badge:FlxSprite;
 	var badgeText:FlxText;
+	var engine:FlxSprite;
+	var engineText:FlxText;
 	var info:FlxText;
 	var barBack:FlxSprite;
 	var bar:FlxSprite;
@@ -437,6 +448,13 @@ class ModCard extends FlxSpriteGroup
 		badgeText.text = 'Installed';
 		add(badgeText);
 
+		engine = ModDownloaderState.box(142, 28, 8, 0xFF5B3A8C, FlxColor.WHITE);
+		engine.setPosition(PAD + 6, PAD + COVER_H - 36);
+		add(engine);
+		engineText = ModDownloaderState.label(engine.x - x, engine.y - y + 7, 142, 13, FlxColor.WHITE);
+		engineText.alignment = CENTER;
+		add(engineText);
+
 		barBack = new FlxSprite(PAD + 4, H - 16).makeGraphic(W - 90, 6, 0xFF000000);
 		add(barBack);
 		bar = new FlxSprite(PAD + 4, H - 16).makeGraphic(W - 90, 6, 0xFF66FF33);
@@ -482,6 +500,12 @@ class ModCard extends FlxSpriteGroup
 		state = s;
 		var installed:Bool = s == INSTALLED;
 		badge.visible = badgeText.visible = installed;
+		#if (windows && CODENAME_ALLOWED)
+		engineText.text = installed ? 'Codename' : 'Psych or Codename';
+		engine.visible = engineText.visible = installed ? ModRuntime.of(mod.folder) == CODENAME : ModDownloaderState.ORIGINALS.exists(mod.folder);
+		#else
+		engine.visible = engineText.visible = false;
+		#end
 		button.visible = canDownload();
 		trash.visible = installed;
 		barBack.visible = bar.visible = s == DOWNLOADING || s == QUEUED;

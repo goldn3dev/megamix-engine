@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "idle",
+			"loop": true,
+			"name": "jj_idle"
+		},
+		{
+			"offsets": [
+				-44,
+				119
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singUP",
+			"loop": false,
+			"name": "jj_up"
+		},
+		{
+			"offsets": [
+				54,
+				12
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHT",
+			"loop": false,
+			"name": "jj_right"
+		},
+		{
+			"offsets": [
+				4,
+				11
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFT",
+			"loop": false,
+			"name": "jj_left"
+		},
+		{
+			"offsets": [
+				-38,
+				-78
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWN",
+			"loop": false,
+			"name": "jj_down"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/jj_corrupted",
+	"position": [
+		400,
+		240
+	],
+	"healthicon": "icon-josejuan-evil",
+	"flip_x": true,
+	"healthbar_colors": [
+		0,
+		0,
+		0
+	],
+	"camera_position": [
+		250,
+		-100
+	],
+	"sing_duration": 6.1,
+	"scale": 1
+}

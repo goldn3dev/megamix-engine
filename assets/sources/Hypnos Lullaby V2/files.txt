@@ -1,0 +1,1228 @@
+WordUnknow/Brimstone.txt	WordUnknow/Brimstone.txt
+WordUnknow/Hard.txt	WordUnknow/Hard.txt
+WordUnknow/Hell.txt	WordUnknow/Hell.txt
+WordUnknow/Impossible.txt	WordUnknow/Impossible.txt
+WordUnknow/Missingno.txt	WordUnknow/Missingno.txt
+WordUnknow/Normal.txt	WordUnknow/Normal.txt
+WordUnknow/Rare.txt	WordUnknow/Rare.txt
+characters/Abomination_Hypno.json	characters/Abomination_Hypno.json
+characters/Alexis.json	characters/Alexis.json
+characters/ApparitionGF.json	characters/ApparitionGF.json
+characters/BF-Isotope.json	characters/BF-Isotope.json
+characters/Beelze.json	characters/Beelze.json
+characters/Buryman.json	characters/Buryman.json
+characters/Cold_Gold.json	characters/Cold_Gold.json
+characters/Disabled.json	characters/Disabled.json
+characters/DissensionDeath.json	characters/DissensionDeath.json
+characters/Feralisleep.json	characters/Feralisleep.json
+characters/Freakachu_entrance.json	characters/Freakachu_entrance.json
+characters/GF-gameboy.json	characters/GF-gameboy.json
+characters/Gengar.json	characters/Gengar.json
+characters/Glitchy-Red-Mad.json	characters/Glitchy-Red-Mad.json
+characters/Glitchy-Red.json	characters/Glitchy-Red.json
+characters/Gold-Head.json	characters/Gold-Head.json
+characters/Gold.json	characters/Gold.json
+characters/Grey_Shitno.json	characters/Grey_Shitno.json
+characters/HellBell.json	characters/HellBell.json
+characters/Hypno.json	characters/Hypno.json
+characters/Hypno.lua	characters/Hypno.lua
+characters/HypnoF1.json	characters/HypnoF1.json
+characters/HypnoF2.json	characters/HypnoF2.json
+characters/Hypno_Bygone.json	characters/Hypno_Bygone.json
+characters/Jiggly-front.json	characters/Jiggly-front.json
+characters/Jigglypuff.json	characters/Jigglypuff.json
+characters/Last-StandGF.json	characters/Last-StandGF.json
+characters/Leanmonster.json	characters/Leanmonster.json
+characters/LordX.json	characters/LordX.json
+characters/LostCauseGO.json	characters/LostCauseGO.json
+characters/LullabyGF.json	characters/LullabyGF.json
+characters/MX.json	characters/MX.json
+characters/MX.lua	characters/MX.lua
+characters/MikeFp.json	characters/MikeFp.json
+characters/Mike_Bed.json	characters/Mike_Bed.json
+characters/Missingno.json	characters/Missingno.json
+characters/PicoPurin.json	characters/PicoPurin.json
+characters/Ponyta.json	characters/Ponyta.json
+characters/Ponyta_Perspective.json	characters/Ponyta_Perspective.json
+characters/Red_Dead.json	characters/Red_Dead.json
+characters/Red_Normal.json	characters/Red_Normal.json
+characters/Shinto.json	characters/Shinto.json
+characters/Shitno.json	characters/Shitno.json
+characters/Silver.json	characters/Silver.json
+characters/Steven.json	characters/Steven.json
+characters/StevenFp.json	characters/StevenFp.json
+characters/StevenP2.json	characters/StevenP2.json
+characters/StevenStart.json	characters/StevenStart.json
+characters/Wiggles_glitchy.json	characters/Wiggles_glitchy.json
+characters/ba_BF.json	characters/ba_BF.json
+characters/ba_Missingno.json	characters/ba_Missingno.json
+characters/bf-Missingno-dead.json	characters/bf-Missingno-dead.json
+characters/bfDT.json	characters/bfDT.json
+characters/dawn.json	characters/dawn.json
+characters/readme.txt	characters/readme.txt
+custom_events/AlexisPass.lua	custom_events/AlexisPass.lua
+custom_events/AlexisPass.txt	custom_events/AlexisPass.txt
+custom_events/Amusia Background Change.lua	custom_events/Amusia Background Change.lua
+custom_events/AlexisPass.txt	custom_events/Amusia Background Change.txt
+custom_events/Amusia Music Box.lua	custom_events/Amusia Music Box.lua
+custom_events/AlexisPass.txt	custom_events/Amusia Music Box.txt
+custom_events/AlexisPass.txt	custom_events/Amusia Run Away.txt
+custom_events/Beelze_Walk.lua	custom_events/Beelze_Walk.lua
+custom_events/AlexisPass.txt	custom_events/Beelze_Walk.txt
+custom_events/Better Character Change.lua	custom_events/Better Character Change.lua
+custom_events/Better Character Change.txt	custom_events/Better Character Change.txt
+custom_events/BongHellBell.txt	custom_events/BongHellBell.txt
+custom_events/BygonePicture.lua	custom_events/BygonePicture.lua
+custom_events/AlexisPass.txt	custom_events/BygonePicture.txt
+custom_events/Camera Bop Speed.lua	custom_events/Camera Bop Speed.lua
+custom_events/Camera Bop Speed.txt	custom_events/Camera Bop Speed.txt
+custom_events/Celebi.lua	custom_events/Celebi.lua
+custom_events/AlexisPass.txt	custom_events/Celebi.txt
+custom_events/ChangeAnim.lua	custom_events/ChangeAnim.lua
+custom_events/AlexisPass.txt	custom_events/ChangeAnim.txt
+custom_events/ChangeSingCharacter.txt	custom_events/ChangeSingCharacter.txt
+custom_events/AlexisPass.txt	custom_events/ChangeToTerror.txt
+custom_events/Chomatic Riser.lua	custom_events/Chomatic Riser.lua
+custom_events/Chomatic Riser.txt	custom_events/Chomatic Riser.txt
+custom_events/AlexisPass.txt	custom_events/Contract_Advance.txt
+custom_events/End_Frostbite.lua	custom_events/End_Frostbite.lua
+custom_events/End_Frostbite.txt	custom_events/End_Frostbite.txt
+custom_events/Fade In Intro.lua	custom_events/Fade In Intro.lua
+custom_events/AlexisPass.txt	custom_events/Fade In Intro.txt
+custom_events/Filtrer.lua	custom_events/Filtrer.lua
+custom_events/Filtrer.txt	custom_events/Filtrer.txt
+custom_events/Force dialouge end.lua	custom_events/Force dialouge end.lua
+custom_events/AlexisPass.txt	custom_events/Force dialouge end.txt
+custom_events/GF Turn.lua	custom_events/GF Turn.lua
+custom_events/AlexisPass.txt	custom_events/GF Turn.txt
+custom_events/AlexisPass.txt	custom_events/Glitchy Red Speech.txt
+custom_events/Grey Turn.lua	custom_events/Grey Turn.lua
+custom_events/AlexisPass.txt	custom_events/Grey Turn.txt
+custom_events/HB Camera Flash.lua	custom_events/HB Camera Flash.lua
+custom_events/AlexisPass.txt	custom_events/HB Camera Flash.txt
+custom_events/HB_Ending.txt	custom_events/HB_Ending.txt
+custom_events/HideFog.lua	custom_events/HideFog.lua
+custom_events/AlexisPass.txt	custom_events/HideFog.txt
+custom_events/Hud Fade.lua	custom_events/Hud Fade.lua
+custom_events/Hud Fade.txt	custom_events/Hud Fade.txt
+custom_events/AlexisPass.txt	custom_events/IsotopeNo.txt
+custom_events/Jumpscare Amusia.lua	custom_events/Jumpscare Amusia.lua
+custom_events/Jumpscare Amusia.txt	custom_events/Jumpscare Amusia.txt
+custom_events/Jumpscare Monochrome.lua	custom_events/Jumpscare Monochrome.lua
+custom_events/AlexisPass.txt	custom_events/Jumpscare Monochrome.txt
+custom_events/AlexisPass.txt	custom_events/Jumpscare.txt
+custom_events/Leave.lua	custom_events/Leave.lua
+custom_events/AlexisPass.txt	custom_events/Leave.txt
+custom_events/Mike Change Scene.lua	custom_events/Mike Change Scene.lua
+custom_events/AlexisPass.txt	custom_events/Mike Change Scene.txt
+custom_events/Mike Strangle Scene.lua	custom_events/Mike Strangle Scene.lua
+custom_events/AlexisPass.txt	custom_events/Mike Strangle Scene.txt
+custom_events/Mike Strangled Death.lua	custom_events/Mike Strangled Death.lua
+custom_events/AlexisPass.txt	custom_events/Mike Strangled Death.txt
+custom_events/Missingno Tempo Change.lua	custom_events/Missingno Tempo Change.lua
+custom_events/AlexisPass.txt	custom_events/Missingno Tempo Change.txt
+custom_events/Missingno.lua	custom_events/Missingno.lua
+custom_events/AlexisPass.txt	custom_events/Missingno.txt
+custom_events/MissingnoGlitchHell.lua	custom_events/MissingnoGlitchHell.lua
+custom_events/MissingnoGlitchHell.txt	custom_events/MissingnoGlitchHell.txt
+custom_events/MissingnoIntro.lua	custom_events/MissingnoIntro.lua
+custom_events/AlexisPass.txt	custom_events/MissingnoIntro.txt
+custom_events/MissingnoPlayRandom.lua	custom_events/MissingnoPlayRandom.lua
+custom_events/AlexisPass.txt	custom_events/MissingnoPlayRandom.txt
+custom_events/MissingnoZoomIn.lua	custom_events/MissingnoZoomIn.lua
+custom_events/AlexisPass.txt	custom_events/MissingnoZoomIn.txt
+custom_events/Modified_Liner.lua	custom_events/Modified_Liner.lua
+custom_events/Modified_Liner.txt	custom_events/Modified_Liner.txt
+custom_events/Monochrome No More.lua	custom_events/Monochrome No More.lua
+custom_events/AlexisPass.txt	custom_events/Monochrome No More.txt
+custom_events/Morph.lua	custom_events/Morph.lua
+custom_events/AlexisPass.txt	custom_events/Morph.txt
+custom_events/P3 Ending.lua	custom_events/P3 Ending.lua
+custom_events/P3 Ending.txt	custom_events/P3 Ending.txt
+custom_events/Pasta_Camera.txt	custom_events/Pasta_Camera.txt
+custom_events/Pico Turn.lua	custom_events/Pico Turn.lua
+custom_events/AlexisPass.txt	custom_events/Pico Turn.txt
+custom_events/Pow.lua	custom_events/Pow.lua
+custom_events/AlexisPass.txt	custom_events/Pow.txt
+custom_events/Progress Dialouge.lua	custom_events/Progress Dialouge.lua
+custom_events/Progress Dialouge.txt	custom_events/Progress Dialouge.txt
+custom_events/Purin Turn.lua	custom_events/Purin Turn.lua
+custom_events/AlexisPass.txt	custom_events/Purin Turn.txt
+custom_events/Red Aberration.lua	custom_events/Red Aberration.lua
+custom_events/Red Aberration.txt	custom_events/Red Aberration.txt
+custom_events/AlexisPass.txt	custom_events/Shinto End.txt
+custom_events/AlexisPass.txt	custom_events/Shitno Laugh.txt
+custom_events/SnowFall_amount.txt	custom_events/SnowFall_amount.txt
+custom_events/SnowFall_intensity.txt	custom_events/SnowFall_intensity.txt
+custom_events/Spawn.lua	custom_events/Spawn.lua
+custom_events/Spawn.txt	custom_events/Spawn.txt
+custom_events/Start Fade.lua	custom_events/Start Fade.lua
+custom_events/AlexisPass.txt	custom_events/Start Fade.txt
+custom_events/AlexisPass.txt	custom_events/StartFreeze.txt
+custom_events/Steven Goodbye.lua	custom_events/Steven Goodbye.lua
+custom_events/AlexisPass.txt	custom_events/Steven Goodbye.txt
+custom_events/Summon_Alexis.lua	custom_events/Summon_Alexis.lua
+custom_events/AlexisPass.txt	custom_events/Summon_Alexis.txt
+custom_events/AlexisPass.txt	custom_events/Toggle_Lava.txt
+custom_events/AlexisPass.txt	custom_events/Toggle_Lava_Fast.txt
+custom_events/Transition Amusia.lua	custom_events/Transition Amusia.lua
+custom_events/AlexisPass.txt	custom_events/Transition Amusia.txt
+custom_events/Trasition Bygone.lua	custom_events/Trasition Bygone.lua
+custom_events/AlexisPass.txt	custom_events/Trasition Bygone.txt
+custom_events/AlexisPass.txt	custom_events/Tylosion_Cry.txt
+custom_events/Uknowns.lua	custom_events/Uknowns.lua
+custom_events/Uknowns.txt	custom_events/Uknowns.txt
+custom_events/Vignette Fade.lua	custom_events/Vignette Fade.lua
+custom_events/Hud Fade.txt	custom_events/Vignette Fade.txt
+custom_events/brimstone Intro.txt	custom_events/brimstone Intro.txt
+custom_events/change Scroll Speed.lua	custom_events/change Scroll Speed.lua
+custom_events/change Scroll Speed.txt	custom_events/change Scroll Speed.txt
+custom_events/readme.txt	custom_events/readme.txt
+custom_events/subtitle.lua	custom_events/subtitle.lua
+custom_events/subtitle.txt	custom_events/subtitle.txt
+custom_events/summonFreakachu.lua	custom_events/summonFreakachu.lua
+custom_events/AlexisPass.txt	custom_events/summonFreakachu.txt
+custom_notetypes/DisabledNotes.lua	custom_notetypes/DisabledNotes.lua
+custom_notetypes/ReverseNotes.lua	custom_notetypes/ReverseNotes.lua
+custom_notetypes/SpaceNote.lua	custom_notetypes/SpaceNote.lua
+custom_notetypes/gega.lua	custom_notetypes/gega.lua
+custom_notetypes/readme.txt	custom_notetypes/readme.txt
+data/amusia/amusia.json	data/amusia/amusia.json
+data/brimstone/brimstone.json	data/brimstone/brimstone.json
+data/bygone-purpose/bygone-purpose.json	data/bygone-purpose/bygone-purpose.json
+data/cartridgeguy/Cartridgeguy.lua	data/cartridgeguy/Cartridgeguy.lua
+data/cartridgeguy/cartridgeguy.json	data/cartridgeguy/cartridgeguy.json
+data/credits/Credits.lua	data/credits/Credits.lua
+data/credits/credits.json	data/credits/credits.json
+data/death-toll/death-toll.json	data/death-toll/death-toll.json
+data/dissension/dissension.json	data/dissension/dissension.json
+data/freeplay/Shop&Freeplay.lua	data/freeplay/Shop&Freeplay.lua
+data/freeplay/Shop.lua	data/freeplay/Shop.lua
+data/freeplay/freeplay.json	data/freeplay/freeplay.json
+data/frostbite/frostbite.json	data/frostbite/frostbite.json
+data/hypnos-lullaby-v2-port/Menu.lua	data/hypnos-lullaby-v2-port/Menu.lua
+data/hypnos-lullaby-v2-port/hypnos-lullaby-v2-port.json	data/hypnos-lullaby-v2-port/hypnos-lullaby-v2-port.json
+data/insomnia/events.json	data/insomnia/events.json
+data/insomnia/insomnia.json	data/insomnia/insomnia.json
+data/isotope/isotope.json	data/isotope/isotope.json
+data/left-unchecked/left-unchecked.json	data/left-unchecked/left-unchecked.json
+data/lost-cause/lost-cause.json	data/lost-cause/lost-cause.json
+data/missingno/missingno.json	data/missingno/missingno.json
+data/monochrome/monochrome.json	data/monochrome/monochrome.json
+data/options/OptionsState.lua	data/options/OptionsState.lua
+data/options/options.json	data/options/options.json
+data/overworld/GeneralOverworld.lua	data/overworld/GeneralOverworld.lua
+data/overworld/overworld.json	data/overworld/overworld.json
+data/pasta-night/pasta-night-Real.json	data/pasta-night/pasta-night-Real.json
+data/pasta-night/pasta-night.json	data/pasta-night/pasta-night.json
+data/pokedex/Pokedex.lua	data/pokedex/Pokedex.lua
+data/pokedex/pokedex.json	data/pokedex/pokedex.json
+data/purin/purin.json	data/purin/purin.json
+data/readme.txt	data/readme.txt
+data/safety-lullaby/dialogue.json	data/safety-lullaby/dialogue.json
+data/safety-lullaby/safety-lullaby.json	data/safety-lullaby/safety-lullaby.json
+data/shinto/shinto.json	data/shinto/shinto.json
+data/shitno/shitno.json	data/shitno/shitno.json
+data/story/StoryMenu.lua	data/story/StoryMenu.lua
+data/story/story.json	data/story/story.json
+data/testing-menu/TestingMenu.lua	data/testing-menu/TestingMenu.lua
+data/testing-menu/testing-menu.json	data/testing-menu/testing-menu.json
+fonts/metro.otf	fonts/metro.otf
+fonts/pixel.otf	fonts/pixel.otf
+fonts/poke.ttf	fonts/poke.ttf
+fonts/poketext.ttf	fonts/poketext.ttf
+fonts/readme.txt	fonts/readme.txt
+fonts/vcr.ttf	fonts/vcr.ttf
+images/GameOver/claw.png	images/GameOver/claw.png
+images/GameOver/claw.xml	images/GameOver/claw.xml
+images/GameOver/gameover.png	images/GameOver/gameover.png
+images/GameOver/gameover.xml	images/GameOver/gameover.xml
+images/GameOver/gf.png	images/GameOver/gf.png
+images/GameOver/gf.xml	images/GameOver/gf.xml
+images/GameOver/gf_gameover.png	images/GameOver/gf_gameover.png
+images/GameOver/gf_gameover.xml	images/GameOver/gf_gameover.xml
+images/GameOver/sky.png	images/GameOver/sky.png
+images/GameOver/trees.png	images/GameOver/trees.png
+images/GameOver/trunk.png	images/GameOver/trunk.png
+images/Mechanics/Celebi_Assets.png	images/Mechanics/Celebi_Assets.png
+images/Mechanics/Celebi_Assets.xml	images/Mechanics/Celebi_Assets.xml
+images/Mechanics/Extras.png	images/Mechanics/Extras.png
+images/Mechanics/Extras.xml	images/Mechanics/Extras.xml
+images/Mechanics/Note_asset.png	images/Mechanics/Note_asset.png
+images/Mechanics/Note_asset.xml	images/Mechanics/Note_asset.xml
+images/Mechanics/Pendelum.png	images/Mechanics/Pendelum.png
+images/Mechanics/Pendelum.xml	images/Mechanics/Pendelum.xml
+images/Mechanics/Pendelum_Phase2.png	images/Mechanics/Pendelum_Phase2.png
+images/Mechanics/Pendelum_Phase2.xml	images/Mechanics/Pendelum_Phase2.xml
+images/Mechanics/Psyshock.png	images/Mechanics/Psyshock.png
+images/Mechanics/Psyshock.xml	images/Mechanics/Psyshock.xml
+images/Mechanics/StaticHypno.png	images/Mechanics/StaticHypno.png
+images/Mechanics/StaticHypno.xml	images/Mechanics/StaticHypno.xml
+images/Mechanics/StaticHypno_highopacity.png	images/Mechanics/StaticHypno_highopacity.png
+images/Mechanics/StaticHypno_highopacity.xml	images/Mechanics/StaticHypno_highopacity.xml
+images/Mechanics/Thermometer.png	images/Mechanics/Thermometer.png
+images/Mechanics/Thermometer.xml	images/Mechanics/Thermometer.xml
+images/Mechanics/TyphlosionVit.png	images/Mechanics/TyphlosionVit.png
+images/Mechanics/TyphlosionVit.xml	images/Mechanics/TyphlosionVit.xml
+images/Mechanics/Unown_Alphabet.png	images/Mechanics/Unown_Alphabet.png
+images/Mechanics/Unown_Alphabet.xml	images/Mechanics/Unown_Alphabet.xml
+images/Mechanics/line.png	images/Mechanics/line.png
+images/Mechanics/muksludge.png	images/Mechanics/muksludge.png
+images/Mechanics/muksludge.xml	images/Mechanics/muksludge.xml
+images/NOTES_buried.png	images/NOTES_buried.png
+images/NOTES_buried.xml	images/NOTES_buried.xml
+images/Overworld/bf.png	images/Overworld/bf.png
+images/Overworld/cinnabar-collision.png	images/Overworld/cinnabar-collision.png
+images/Overworld/cinnabar.png	images/Overworld/cinnabar.png
+images/Overworld/gameboy_graphic.png	images/Overworld/gameboy_graphic.png
+images/Overworld/ocean.png	images/Overworld/ocean.png
+images/Overworld/pokemon_tower-collision.png	images/Overworld/pokemon_tower-collision.png
+images/Overworld/pokemon_tower.png	images/Overworld/pokemon_tower.png
+images/ShadersImage.png	images/ShadersImage.png
+images/Shinto_assets.png	images/Shinto_assets.png
+images/Shinto_assets.xml	images/Shinto_assets.xml
+images/UI/normal/Bronzong_Gong_mechanic.png	images/UI/normal/Bronzong_Gong_mechanic.png
+images/UI/normal/Bronzong_Gong_mechanic.xml	images/UI/normal/Bronzong_Gong_mechanic.xml
+images/UI/normal/combo.png	images/UI/normal/combo.png
+images/UI/normal/judgements.png	images/UI/normal/judgements.png
+images/UI/normal/moneybag.png	images/UI/normal/moneybag.png
+images/UI/normal/moneybag.xml	images/UI/normal/moneybag.xml
+images/UI/normal/noteSplashes.png	images/UI/normal/noteSplashes.png
+images/UI/pixel/brimstone-judgements.png	images/UI/pixel/brimstone-judgements.png
+images/UI/pixel/brimstone_healthbar.png	images/UI/pixel/brimstone_healthbar.png
+images/UI/pixel/buried_center.png	images/UI/pixel/buried_center.png
+images/UI/pixel/buried_hud.png	images/UI/pixel/buried_hud.png
+images/UI/pixel/combo.png	images/UI/pixel/combo.png
+images/UI/pixel/judgements.png	images/UI/pixel/judgements.png
+images/UI/pixel/splash-brimstone.png	images/UI/pixel/splash-brimstone.png
+images/UI/pixel/splash-pixel.png	images/UI/pixel/splash-pixel.png
+images/characters/Alexis/GGirl Alexis Full Spritesheet.png	images/characters/Alexis/GGirl Alexis Full Spritesheet.png
+images/characters/Alexis/GGirl Alexis Full Spritesheet.xml	images/characters/Alexis/GGirl Alexis Full Spritesheet.xml
+images/characters/BF/BFDeath-toll.png	images/characters/BF/BFDeath-toll.png
+images/characters/BF/BFDeath-toll.xml	images/characters/BF/BFDeath-toll.xml
+images/characters/BF/Boyfriend_Isotope.png	images/characters/BF/Boyfriend_Isotope.png
+images/characters/BF/Boyfriend_Isotope.xml	images/characters/BF/Boyfriend_Isotope.xml
+images/characters/BF/ba_BF_assets.png	images/characters/BF/ba_BF_assets.png
+images/characters/BF/ba_BF_assets.xml	images/characters/BF/ba_BF_assets.xml
+images/characters/Beelze/ContractBF.png	images/characters/Beelze/ContractBF.png
+images/characters/Beelze/ContractBF.xml	images/characters/Beelze/ContractBF.xml
+images/characters/Beelze/HellBell.png	images/characters/Beelze/HellBell.png
+images/characters/Beelze/HellBell.xml	images/characters/Beelze/HellBell.xml
+images/characters/Beelze/beelze.png	images/characters/Beelze/beelze.png
+images/characters/Beelze/beelze.xml	images/characters/Beelze/beelze.xml
+images/characters/Buryman/WA_assets.png	images/characters/Buryman/WA_assets.png
+images/characters/Buryman/WA_assets.xml	images/characters/Buryman/WA_assets.xml
+images/characters/Buryman/buryman_assets.png	images/characters/Buryman/buryman_assets.png
+images/characters/Buryman/buryman_assets.xml	images/characters/Buryman/buryman_assets.xml
+images/characters/Buryman/enter_gengar.png	images/characters/Buryman/enter_gengar.png
+images/characters/Buryman/enter_gengar.xml	images/characters/Buryman/enter_gengar.xml
+images/characters/Buryman/gengar_assets.png	images/characters/Buryman/gengar_assets.png
+images/characters/Buryman/gengar_assets.xml	images/characters/Buryman/gengar_assets.xml
+images/characters/Buryman/leanmonster.png	images/characters/Buryman/leanmonster.png
+images/characters/Buryman/leanmonster.xml	images/characters/Buryman/leanmonster.xml
+images/characters/Dawn/Dawn.png	images/characters/Dawn/Dawn.png
+images/characters/Dawn/Dawn.xml	images/characters/Dawn/Dawn.xml
+images/characters/Death/BA_DeathRetry.png	images/characters/Death/BA_DeathRetry.png
+images/characters/Death/BA_DeathRetry.xml	images/characters/Death/BA_DeathRetry.xml
+images/characters/Death/BF_Death_Missingno.png	images/characters/Death/BF_Death_Missingno.png
+images/characters/Death/BF_Death_Missingno.xml	images/characters/Death/BF_Death_Missingno.xml
+images/characters/Death/Confirm.png	images/characters/Death/Confirm.png
+images/characters/Death/Confirm.xml	images/characters/Death/Confirm.xml
+images/characters/Death/GGirl_Poof.png	images/characters/Death/GGirl_Poof.png
+images/characters/Death/GGirl_Poof.xml	images/characters/Death/GGirl_Poof.xml
+images/characters/Death/IsotopeGameover.png	images/characters/Death/IsotopeGameover.png
+images/characters/Death/IsotopeGameover.xml	images/characters/Death/IsotopeGameover.xml
+images/characters/Death/Red_Game_Over_Assets_culosfortnite.png	images/characters/Death/Red_Game_Over_Assets_culosfortnite.png
+images/characters/Death/Red_Game_Over_Assets_culosfortnite.xml	images/characters/Death/Red_Game_Over_Assets_culosfortnite.xml
+images/characters/Death/Retry.png	images/characters/Death/Retry.png
+images/characters/Death/Retry.xml	images/characters/Death/Retry.xml
+images/characters/Death/hellbellDeath.png	images/characters/Death/hellbellDeath.png
+images/characters/Death/hellbellDeath.xml	images/characters/Death/hellbellDeath.xml
+images/characters/Death/phase_3_death.png	images/characters/Death/phase_3_death.png
+images/characters/Death/phase_3_death.xml	images/characters/Death/phase_3_death.xml
+images/characters/Death/vignetteFlicker.png	images/characters/Death/vignetteFlicker.png
+images/characters/GF/Hypno Girlfriend.png	images/characters/GF/Hypno Girlfriend.png
+images/characters/GF/Hypno Girlfriend.xml	images/characters/GF/Hypno Girlfriend.xml
+images/characters/GF/apparitiongf_assets.png	images/characters/GF/apparitiongf_assets.png
+images/characters/GF/apparitiongf_assets.xml	images/characters/GF/apparitiongf_assets.xml
+images/characters/GF/gf-gameboy.png	images/characters/GF/gf-gameboy.png
+images/characters/GF/gf-gameboy.xml	images/characters/GF/gf-gameboy.xml
+images/characters/GF/last_stand.png	images/characters/GF/last_stand.png
+images/characters/GF/last_stand.xml	images/characters/GF/last_stand.xml
+images/characters/Gold/Cold_Gold.png	images/characters/Gold/Cold_Gold.png
+images/characters/Gold/Cold_Gold.xml	images/characters/Gold/Cold_Gold.xml
+images/characters/Gold/GOLD_HEAD_RIPPING_OFF.png	images/characters/Gold/GOLD_HEAD_RIPPING_OFF.png
+images/characters/Gold/GOLD_HEAD_RIPPING_OFF.xml	images/characters/Gold/GOLD_HEAD_RIPPING_OFF.xml
+images/characters/Gold/GOLD_NO_MORE.png	images/characters/Gold/GOLD_NO_MORE.png
+images/characters/Gold/GOLD_NO_MORE.xml	images/characters/Gold/GOLD_NO_MORE.xml
+images/characters/Gold/GoldHead Sheet.png	images/characters/Gold/GoldHead Sheet.png
+images/characters/Gold/GoldHead Sheet.xml	images/characters/Gold/GoldHead Sheet.xml
+images/characters/Gold/Lost Silver Assets Gold.png	images/characters/Gold/Lost Silver Assets Gold.png
+images/characters/Gold/Lost Silver Assets Gold.xml	images/characters/Gold/Lost Silver Assets Gold.xml
+images/characters/Gold/TYPHLOSION_MECHANIC.png	images/characters/Gold/TYPHLOSION_MECHANIC.png
+images/characters/Gold/TYPHLOSION_MECHANIC.xml	images/characters/Gold/TYPHLOSION_MECHANIC.xml
+images/characters/Grey/Grey_Assets.png	images/characters/Grey/Grey_Assets.png
+images/characters/Grey/Grey_Assets.xml	images/characters/Grey/Grey_Assets.xml
+images/characters/Grey/shitno_pokeball.png	images/characters/Grey/shitno_pokeball.png
+images/characters/Grey/shitno_pokeball.xml	images/characters/Grey/shitno_pokeball.xml
+images/characters/Hypno/ABOMINATION_HYPNO.png	images/characters/Hypno/ABOMINATION_HYPNO.png
+images/characters/Hypno/ABOMINATION_HYPNO.xml	images/characters/Hypno/ABOMINATION_HYPNO.xml
+images/characters/Hypno/ABOMINATION_HYPNO_ENTRANCE.png	images/characters/Hypno/ABOMINATION_HYPNO_ENTRANCE.png
+images/characters/Hypno/ABOMINATION_HYPNO_ENTRANCE.xml	images/characters/Hypno/ABOMINATION_HYPNO_ENTRANCE.xml
+images/characters/Hypno/Hypno Phase 1 Sheet.png	images/characters/Hypno/Hypno Phase 1 Sheet.png
+images/characters/Hypno/Hypno Phase 1 Sheet.xml	images/characters/Hypno/Hypno Phase 1 Sheet.xml
+images/characters/Hypno/Hypno Phase 2 Sheet.png	images/characters/Hypno/Hypno Phase 2 Sheet.png
+images/characters/Hypno/Hypno Phase 2 Sheet.xml	images/characters/Hypno/Hypno Phase 2 Sheet.xml
+images/characters/Hypno/PASTA_HYPNO.png	images/characters/Hypno/PASTA_HYPNO.png
+images/characters/Hypno/PASTA_HYPNO.xml	images/characters/Hypno/PASTA_HYPNO.xml
+images/characters/Hypno/Smol_Hypno_Sprites.png	images/characters/Hypno/Smol_Hypno_Sprites.png
+images/characters/Hypno/Smol_Hypno_Sprites.xml	images/characters/Hypno/Smol_Hypno_Sprites.xml
+images/characters/Hypno/hypno_ending_sequence.png	images/characters/Hypno/hypno_ending_sequence.png
+images/characters/Hypno/hypno_ending_sequence.xml	images/characters/Hypno/hypno_ending_sequence.xml
+images/characters/Jigglypuff/Purin_Recolored.png	images/characters/Jigglypuff/Purin_Recolored.png
+images/characters/Jigglypuff/Purin_Recolored.xml	images/characters/Jigglypuff/Purin_Recolored.xml
+images/characters/Jigglypuff/jigglyassets.png	images/characters/Jigglypuff/jigglyassets.png
+images/characters/Jigglypuff/jigglyassets.xml	images/characters/Jigglypuff/jigglyassets.xml
+images/characters/MX&LordX/GAMBLE_X.png	images/characters/MX&LordX/GAMBLE_X.png
+images/characters/MX&LordX/GAMBLE_X.xml	images/characters/MX&LordX/GAMBLE_X.xml
+images/characters/MX&LordX/TOAD_WITH_A_TRUMPET.png	images/characters/MX&LordX/TOAD_WITH_A_TRUMPET.png
+images/characters/MX&LordX/TOAD_WITH_A_TRUMPET.xml	images/characters/MX&LordX/TOAD_WITH_A_TRUMPET.xml
+images/characters/MX&LordX/mxback.png	images/characters/MX&LordX/mxback.png
+images/characters/MX&LordX/mxback.xml	images/characters/MX&LordX/mxback.xml
+images/characters/MX&LordX/mxfront.png	images/characters/MX&LordX/mxfront.png
+images/characters/MX&LordX/mxfront.xml	images/characters/MX&LordX/mxfront.xml
+images/characters/Mike/BRO_DEAD.png	images/characters/Mike/BRO_DEAD.png
+images/characters/Mike/BRO_DEAD.xml	images/characters/Mike/BRO_DEAD.xml
+images/characters/Mike/Mike_Bed.png	images/characters/Mike/Mike_Bed.png
+images/characters/Mike/Mike_Bed.xml	images/characters/Mike/Mike_Bed.xml
+images/characters/Missingno/Missingno.png	images/characters/Missingno/Missingno.png
+images/characters/Missingno/Missingno.xml	images/characters/Missingno/Missingno.xml
+images/characters/Missingno/ba_missingno_assets.png	images/characters/Missingno/ba_missingno_assets.png
+images/characters/Missingno/ba_missingno_assets.xml	images/characters/Missingno/ba_missingno_assets.xml
+images/characters/Missingno/missingnopokeball_assets.png	images/characters/Missingno/missingnopokeball_assets.png
+images/characters/Missingno/missingnopokeball_assets.xml	images/characters/Missingno/missingnopokeball_assets.xml
+images/characters/Pico/Full_pico_purin.png	images/characters/Pico/Full_pico_purin.png
+images/characters/Pico/Full_pico_purin.xml	images/characters/Pico/Full_pico_purin.xml
+images/characters/Ponyta/PONYTA.png	images/characters/Ponyta/PONYTA.png
+images/characters/Ponyta/PONYTA.xml	images/characters/Ponyta/PONYTA.xml
+images/characters/Ponyta/ponyta_perspective.png	images/characters/Ponyta/ponyta_perspective.png
+images/characters/Ponyta/ponyta_perspective.xml	images/characters/Ponyta/ponyta_perspective.xml
+images/characters/Red/Freakachu.png	images/characters/Red/Freakachu.png
+images/characters/Red/Freakachu.xml	images/characters/Red/Freakachu.xml
+images/characters/Red/Glitchy_Red_Assets_angrybitch.png	images/characters/Red/Glitchy_Red_Assets_angrybitch.png
+images/characters/Red/Glitchy_Red_Assets_angrybitch.xml	images/characters/Red/Glitchy_Red_Assets_angrybitch.xml
+images/characters/Red/Glitchy_Red_Assets_elpepe.png	images/characters/Red/Glitchy_Red_Assets_elpepe.png
+images/characters/Red/Glitchy_Red_Assets_elpepe.xml	images/characters/Red/Glitchy_Red_Assets_elpepe.xml
+images/characters/Red/freakachu_entrance.png	images/characters/Red/freakachu_entrance.png
+images/characters/Red/freakachu_entrance.xml	images/characters/Red/freakachu_entrance.xml
+images/characters/Red/mt_silver_red_dead.png	images/characters/Red/mt_silver_red_dead.png
+images/characters/Red/mt_silver_red_dead.xml	images/characters/Red/mt_silver_red_dead.xml
+images/characters/Red/mt_silver_red_norm.png	images/characters/Red/mt_silver_red_norm.png
+images/characters/Red/mt_silver_red_norm.xml	images/characters/Red/mt_silver_red_norm.xml
+images/characters/Shinto/shitno.png	images/characters/Shinto/shitno.png
+images/characters/Shinto/shitno.xml	images/characters/Shinto/shitno.xml
+images/characters/Shinto/shitno_assets.png	images/characters/Shinto/shitno_assets.png
+images/characters/Shinto/shitno_assets.xml	images/characters/Shinto/shitno_assets.xml
+images/characters/Silver/Feralisleep.png	images/characters/Silver/Feralisleep.png
+images/characters/Silver/Feralisleep.xml	images/characters/Silver/Feralisleep.xml
+images/characters/Silver/Silver_Spritesheet.png	images/characters/Silver/Silver_Spritesheet.png
+images/characters/Silver/Silver_Spritesheet.xml	images/characters/Silver/Silver_Spritesheet.xml
+images/characters/Steven/alt_steven_pov.png	images/characters/Steven/alt_steven_pov.png
+images/characters/Steven/alt_steven_pov.xml	images/characters/Steven/alt_steven_pov.xml
+images/characters/Steven/steve.png	images/characters/Steven/steve.png
+images/characters/Steven/steve.xml	images/characters/Steven/steve.xml
+images/characters/Steven/steven_phase_1.png	images/characters/Steven/steven_phase_1.png
+images/characters/Steven/steven_phase_1.xml	images/characters/Steven/steven_phase_1.xml
+images/characters/Steven/steven_phase_2.png	images/characters/Steven/steven_phase_2.png
+images/characters/Steven/steven_phase_2.xml	images/characters/Steven/steven_phase_2.xml
+images/characters/Wigglypuff/Disabled.png	images/characters/Wigglypuff/Disabled.png
+images/characters/Wigglypuff/Disabled.xml	images/characters/Wigglypuff/Disabled.xml
+images/characters/Wigglypuff/wiggles_glitchy.png	images/characters/Wigglypuff/wiggles_glitchy.png
+images/characters/Wigglypuff/wiggles_glitchy.xml	images/characters/Wigglypuff/wiggles_glitchy.xml
+images/characters/readme.txt	images/characters/readme.txt
+images/dialogue/Dialogue GF.png	images/dialogue/Dialogue GF.png
+images/dialogue/Dialogue GF.xml	images/dialogue/Dialogue GF.xml
+images/dialogue/Dialogue Hypno.png	images/dialogue/Dialogue Hypno.png
+images/dialogue/Dialogue Hypno.xml	images/dialogue/Dialogue Hypno.xml
+images/dialogue/DialogueGFLullaby.json	images/dialogue/DialogueGFLullaby.json
+images/dialogue/DialogueHypno.json	images/dialogue/DialogueHypno.json
+images/dialogue/readme.txt	images/dialogue/readme.txt
+images/gega.png	images/gega.png
+images/gega.xml	images/gega.xml
+images/icons/Gold Health Icon.png	images/icons/Gold Health Icon.png
+images/icons/Gold Health Icon.xml	images/icons/Gold Health Icon.xml
+images/icons/Hypno2 Health Icon.png	images/icons/Hypno2 Health Icon.png
+images/icons/Hypno2 Health Icon.xml	images/icons/Hypno2 Health Icon.xml
+images/icons/MissingnoIcons.png	images/icons/MissingnoIcons.png
+images/icons/MissingnoIcons.xml	images/icons/MissingnoIcons.xml
+images/icons/NEW_ABOMINATION_HYPNO_ICON.png	images/icons/NEW_ABOMINATION_HYPNO_ICON.png
+images/icons/NEW_ABOMINATION_HYPNO_ICON.xml	images/icons/NEW_ABOMINATION_HYPNO_ICON.xml
+images/icons/SmallHypnoIcons.png	images/icons/SmallHypnoIcons.png
+images/icons/SmallHypnoIcons.xml	images/icons/SmallHypnoIcons.xml
+images/icons/icon-alexis.png	images/icons/icon-alexis.png
+images/icons/icon-beelze.png	images/icons/icon-beelze.png
+images/icons/icon-bf-pixel.png	images/icons/icon-bf-pixel.png
+images/icons/icon-bfhypno.png	images/icons/icon-bfhypno.png
+images/icons/icon-buried.png	images/icons/icon-buried.png
+images/icons/icon-cold-gold.png	images/icons/icon-cold-gold.png
+images/icons/icon-dawn.png	images/icons/icon-dawn.png
+images/icons/icon-feraligatr.png	images/icons/icon-feraligatr.png
+images/icons/icon-gf.png	images/icons/icon-gf.png
+images/icons/icon-glitchy-red-mad.png	images/icons/icon-glitchy-red-mad.png
+images/icons/icon-glitchy-red.png	images/icons/icon-glitchy-red.png
+images/icons/icon-grey.png	images/icons/icon-grey.png
+images/icons/icon-hypno-cards.png	images/icons/icon-hypno-cards.png
+images/icons/icon-hypno.png	images/icons/icon-hypno.png
+images/icons/icon-jigglypuff.png	images/icons/icon-jigglypuff.png
+images/icons/icon-lord-x.png	images/icons/icon-lord-x.png
+images/icons/icon-mike.png	images/icons/icon-mike.png
+images/icons/icon-mx.png	images/icons/icon-mx.png
+images/icons/icon-pico.png	images/icons/icon-pico.png
+images/icons/icon-ponyta.png	images/icons/icon-ponyta.png
+images/icons/icon-red-dead.png	images/icons/icon-red-dead.png
+images/icons/icon-red.png	images/icons/icon-red.png
+images/icons/icon-shinto.png	images/icons/icon-shinto.png
+images/icons/icon-shitno.png	images/icons/icon-shitno.png
+images/icons/icon-silver.png	images/icons/icon-silver.png
+images/icons/icon-steven-evil.png	images/icons/icon-steven-evil.png
+images/icons/icon-wigglytuff.png	images/icons/icon-wigglytuff.png
+images/icons/readme.txt	images/icons/readme.txt
+images/menu/CartridgeGuy/CartridgeGuy_Cutscene.png	images/menu/CartridgeGuy/CartridgeGuy_Cutscene.png
+images/menu/CartridgeGuy/CartridgeGuy_Cutscene.xml	images/menu/CartridgeGuy/CartridgeGuy_Cutscene.xml
+images/menu/CartridgeGuy/textBox.png	images/menu/CartridgeGuy/textBox.png
+images/menu/Credits/CREDITS_TV.png	images/menu/Credits/CREDITS_TV.png
+images/menu/Credits/CREDITS_TV.xml	images/menu/Credits/CREDITS_TV.xml
+images/menu/Credits/box.png	images/menu/Credits/box.png
+images/menu/Credits/icon/Adam_McHummus.png	images/menu/Credits/icon/Adam_McHummus.png
+images/menu/Credits/icon/Adam_McHummus.txt	images/menu/Credits/icon/Adam_McHummus.txt
+images/menu/Credits/icon/Adrix.png	images/menu/Credits/icon/Adrix.png
+images/menu/Credits/icon/Adrix.txt	images/menu/Credits/icon/Adrix.txt
+images/menu/Credits/icon/BAnims.png	images/menu/Credits/icon/BAnims.png
+images/menu/Credits/icon/BAnims.txt	images/menu/Credits/icon/BAnims.txt
+images/menu/Credits/icon/Banbuds.png	images/menu/Credits/icon/Banbuds.png
+images/menu/Credits/icon/Banbuds.txt	images/menu/Credits/icon/Banbuds.txt
+images/menu/Credits/icon/Garbo.png	images/menu/Credits/icon/Garbo.png
+images/menu/Credits/icon/Garbo.txt	images/menu/Credits/icon/Garbo.txt
+images/menu/Credits/icon/Gibz679.png	images/menu/Credits/icon/Gibz679.png
+images/menu/Credits/icon/Gibz679.txt	images/menu/Credits/icon/Gibz679.txt
+images/menu/Credits/icon/HenryRA.png	images/menu/Credits/icon/HenryRA.png
+images/menu/Credits/icon/HenryRA.txt	images/menu/Credits/icon/HenryRA.txt
+images/menu/Credits/icon/Innuendo.png	images/menu/Credits/icon/Innuendo.png
+images/menu/Credits/icon/Innuendo.txt	images/menu/Credits/icon/Innuendo.txt
+images/menu/Credits/icon/Jacaris.png	images/menu/Credits/icon/Jacaris.png
+images/menu/Credits/icon/Jacaris.txt	images/menu/Credits/icon/Jacaris.txt
+images/menu/Credits/icon/JoeDoughBoi.png	images/menu/Credits/icon/JoeDoughBoi.png
+images/menu/Credits/icon/JoeDoughBoi.txt	images/menu/Credits/icon/JoeDoughBoi.txt
+images/menu/Credits/icon/KadeDeveloper.png	images/menu/Credits/icon/KadeDeveloper.png
+images/menu/Credits/icon/Adrix.txt	images/menu/Credits/icon/KadeDeveloper.txt
+images/menu/Credits/icon/Kyoto.png	images/menu/Credits/icon/Kyoto.png
+images/menu/Credits/icon/Kyoto.txt	images/menu/Credits/icon/Kyoto.txt
+images/menu/Credits/icon/Marco_Antonio.png	images/menu/Credits/icon/Marco_Antonio.png
+images/menu/Credits/icon/Marco_Antonio.txt	images/menu/Credits/icon/Marco_Antonio.txt
+images/menu/Credits/icon/Marco_Antonio_Cat.png	images/menu/Credits/icon/Marco_Antonio_Cat.png
+images/menu/Credits/icon/Mr_Nol.png	images/menu/Credits/icon/Mr_Nol.png
+images/menu/Credits/icon/Mr_Nol.txt	images/menu/Credits/icon/Mr_Nol.txt
+images/menu/Credits/icon/Popcorn_Colonel.png	images/menu/Credits/icon/Popcorn_Colonel.png
+images/menu/Credits/icon/Popcorn_Colonel.txt	images/menu/Credits/icon/Popcorn_Colonel.txt
+images/menu/Credits/icon/Punkett.png	images/menu/Credits/icon/Punkett.png
+images/menu/Credits/icon/Punkett.txt	images/menu/Credits/icon/Punkett.txt
+images/menu/Credits/icon/Razencro.png	images/menu/Credits/icon/Razencro.png
+images/menu/Credits/icon/Razencro.txt	images/menu/Credits/icon/Razencro.txt
+images/menu/Credits/icon/Rea.png	images/menu/Credits/icon/Rea.png
+images/menu/Credits/icon/Rea.txt	images/menu/Credits/icon/Rea.txt
+images/menu/Credits/icon/River.png	images/menu/Credits/icon/River.png
+images/menu/Credits/icon/River.txt	images/menu/Credits/icon/River.txt
+images/menu/Credits/icon/Saster.png	images/menu/Credits/icon/Saster.png
+images/menu/Credits/icon/Saster.txt	images/menu/Credits/icon/Saster.txt
+images/menu/Credits/icon/ScorchVx.png	images/menu/Credits/icon/ScorchVx.png
+images/menu/Credits/icon/ScorchVx.txt	images/menu/Credits/icon/ScorchVx.txt
+images/menu/Credits/icon/Sector.png	images/menu/Credits/icon/Sector.png
+images/menu/Credits/icon/Sector.txt	images/menu/Credits/icon/Sector.txt
+images/menu/Credits/icon/SimplyCrispy.png	images/menu/Credits/icon/SimplyCrispy.png
+images/menu/Credits/icon/SimplyCrispy.txt	images/menu/Credits/icon/SimplyCrispy.txt
+images/menu/Credits/icon/Typic.png	images/menu/Credits/icon/Typic.png
+images/menu/Credits/icon/Typic.txt	images/menu/Credits/icon/Typic.txt
+images/menu/Credits/icon/Uncle_Jeol.png	images/menu/Credits/icon/Uncle_Jeol.png
+images/menu/Credits/icon/Uncle_Jeol.txt	images/menu/Credits/icon/Uncle_Jeol.txt
+images/menu/Credits/icon/Xooplord.png	images/menu/Credits/icon/Xooplord.png
+images/menu/Credits/icon/Xooplord.txt	images/menu/Credits/icon/Xooplord.txt
+images/menu/Credits/icon/Yoshubs.png	images/menu/Credits/icon/Yoshubs.png
+images/menu/Credits/icon/Yoshubs.txt	images/menu/Credits/icon/Yoshubs.txt
+images/menu/Credits/icon/Zekuta.png	images/menu/Credits/icon/Zekuta.png
+images/menu/Credits/icon/Zekuta.txt	images/menu/Credits/icon/Zekuta.txt
+images/menu/Credits/icon/niffirg.png	images/menu/Credits/icon/niffirg.png
+images/menu/Credits/icon/niffirg.txt	images/menu/Credits/icon/niffirg.txt
+images/menu/Credits/icon/placeholder.png	images/menu/Credits/icon/placeholder.png
+images/menu/Credits/icon/placeholderInfo.txt	images/menu/Credits/icon/placeholderInfo.txt
+images/menu/Credits/icon/vachildish.png	images/menu/Credits/icon/vachildish.png
+images/menu/Credits/icon/Adrix.txt	images/menu/Credits/icon/vachildish.txt
+images/menu/Credits/icon/wooked.png	images/menu/Credits/icon/wooked.png
+images/menu/Credits/icon/wooked.txt	images/menu/Credits/icon/wooked.txt
+images/menu/Credits/iconorder.txt	images/menu/Credits/iconorder.txt
+images/menu/Options/S Unown.png	images/menu/Options/S Unown.png
+images/menu/Options/S Unown.xml	images/menu/Options/S Unown.xml
+images/menu/Options/U Unown.png	images/menu/Options/U Unown.png
+images/menu/Options/U Unown.xml	images/menu/Options/U Unown.xml
+images/menu/Pause/9slicetextbox-gold.png	images/menu/Pause/9slicetextbox-gold.png
+images/menu/Pause/9slicetextbox-shinto.png	images/menu/Pause/9slicetextbox-shinto.png
+images/menu/Pause/9slicetextbox.png	images/menu/Pause/9slicetextbox.png
+images/menu/Pokedex/BG.png	images/menu/Pokedex/BG.png
+images/menu/Pokedex/Characters/Burried Alive (+ Co)/char.png	images/menu/Pokedex/Characters/Burried Alive (+ Co)/char.png
+images/menu/Pokedex/Characters/Burried Alive (+ Co)/seperateArt1.png	images/menu/Pokedex/Characters/Burried Alive (+ Co)/seperateArt1.png
+images/menu/Pokedex/Characters/Burried Alive (+ Co)/seperateArt2.png	images/menu/Pokedex/Characters/Burried Alive (+ Co)/seperateArt2.png
+images/menu/Pokedex/Characters/Burried Alive (+ Co)/seperateArt3.png	images/menu/Pokedex/Characters/Burried Alive (+ Co)/seperateArt3.png
+images/menu/Pokedex/Characters/DISABLED/char.png	images/menu/Pokedex/Characters/DISABLED/char.png
+images/menu/Pokedex/Characters/Feraligatr/char.png	images/menu/Pokedex/Characters/Feraligatr/char.png
+images/menu/Pokedex/Characters/Glitchy Red/char.png	images/menu/Pokedex/Characters/Glitchy Red/char.png
+images/menu/Pokedex/Characters/Gold (Frostbite)/char.png	images/menu/Pokedex/Characters/Gold (Frostbite)/char.png
+images/menu/Pokedex/Characters/Gold (Monochrome)/char.png	images/menu/Pokedex/Characters/Gold (Monochrome)/char.png
+images/menu/Pokedex/Characters/Grey/char.png	images/menu/Pokedex/Characters/Grey/char.png
+images/menu/Pokedex/Characters/Hell Bell (+ Old Man)/char.png	images/menu/Pokedex/Characters/Hell Bell (+ Old Man)/char.png
+images/menu/Pokedex/Characters/Hell Bell (+ Old Man)/seperateArt1.png	images/menu/Pokedex/Characters/Hell Bell (+ Old Man)/seperateArt1.png
+images/menu/Pokedex/Characters/Hell Bell (+ Old Man)/seperateArt2.png	images/menu/Pokedex/Characters/Hell Bell (+ Old Man)/seperateArt2.png
+images/menu/Pokedex/Characters/Hypno (Left Unchecked)/char.png	images/menu/Pokedex/Characters/Hypno (Left Unchecked)/char.png
+images/menu/Pokedex/Characters/Hypno (Lost Cause)/char.png	images/menu/Pokedex/Characters/Hypno (Lost Cause)/char.png
+images/menu/Pokedex/Characters/Hypno (Pasta Night)/char.png	images/menu/Pokedex/Characters/Hypno (Pasta Night)/char.png
+images/menu/Pokedex/Characters/Hypno (Safety Lullaby)/char.png	images/menu/Pokedex/Characters/Hypno (Safety Lullaby)/char.png
+images/menu/Pokedex/Characters/Lord X/char.png	images/menu/Pokedex/Characters/Lord X/char.png
+images/menu/Pokedex/Characters/MX/char.png	images/menu/Pokedex/Characters/MX/char.png
+images/menu/Pokedex/Characters/Mike/char.png	images/menu/Pokedex/Characters/Mike/char.png
+images/menu/Pokedex/Characters/MissingNo/char.png	images/menu/Pokedex/Characters/MissingNo/char.png
+images/menu/Pokedex/Characters/Nurse Joy (+ Co)/char.png	images/menu/Pokedex/Characters/Nurse Joy (+ Co)/char.png
+images/menu/Pokedex/Characters/Pikachu (Freakachu)/char.png	images/menu/Pokedex/Characters/Pikachu (Freakachu)/char.png
+images/menu/Pokedex/Characters/Ponyta/char.png	images/menu/Pokedex/Characters/Ponyta/char.png
+images/menu/Pokedex/Characters/Purin/char.png	images/menu/Pokedex/Characters/Purin/char.png
+images/menu/Pokedex/Characters/Red (Dead Red)/char.png	images/menu/Pokedex/Characters/Red (Dead Red)/char.png
+images/menu/Pokedex/Characters/S!3V3N/char.png	images/menu/Pokedex/Characters/S!3V3N/char.png
+images/menu/Pokedex/Characters/Shinto/char.png	images/menu/Pokedex/Characters/Shinto/char.png
+images/menu/Pokedex/Characters/Shitno/char.png	images/menu/Pokedex/Characters/Shitno/char.png
+images/menu/Pokedex/Characters/Silver/char.png	images/menu/Pokedex/Characters/Silver/char.png
+images/menu/Pokedex/altBG.png	images/menu/Pokedex/altBG.png
+images/menu/Pokedex/arrow.png	images/menu/Pokedex/arrow.png
+images/menu/Pokedex/arrowPressed.png	images/menu/Pokedex/arrowPressed.png
+images/menu/Pokedex/back.png	images/menu/Pokedex/back.png
+images/menu/Pokedex/backpress.png	images/menu/Pokedex/backpress.png
+images/menu/Pokedex/boxes.png	images/menu/Pokedex/boxes.png
+images/menu/Pokedex/name.png	images/menu/Pokedex/name.png
+images/menu/ShopFreeplay/CGIntro_assets.png	images/menu/ShopFreeplay/CGIntro_assets.png
+images/menu/ShopFreeplay/CGIntro_assets.xml	images/menu/ShopFreeplay/CGIntro_assets.xml
+images/menu/ShopFreeplay/CGShopSign_assets.png	images/menu/ShopFreeplay/CGShopSign_assets.png
+images/menu/ShopFreeplay/CGShopSign_assets.xml	images/menu/ShopFreeplay/CGShopSign_assets.xml
+images/menu/ShopFreeplay/CGShop_assets.png	images/menu/ShopFreeplay/CGShop_assets.png
+images/menu/ShopFreeplay/CGShop_assets.xml	images/menu/ShopFreeplay/CGShop_assets.xml
+images/menu/ShopFreeplay/CandleLight.png	images/menu/ShopFreeplay/CandleLight.png
+images/menu/ShopFreeplay/Freeplay/amusia.png	images/menu/ShopFreeplay/Freeplay/amusia.png
+images/menu/ShopFreeplay/Freeplay/amusia.xml	images/menu/ShopFreeplay/Freeplay/amusia.xml
+images/menu/ShopFreeplay/Freeplay/blank.png	images/menu/ShopFreeplay/Freeplay/blank.png
+images/menu/ShopFreeplay/Freeplay/blank.xml	images/menu/ShopFreeplay/Freeplay/blank.xml
+images/menu/ShopFreeplay/Freeplay/brimstone.png	images/menu/ShopFreeplay/Freeplay/brimstone.png
+images/menu/ShopFreeplay/Freeplay/brimstone.xml	images/menu/ShopFreeplay/Freeplay/brimstone.xml
+images/menu/ShopFreeplay/Freeplay/bygone-purpose.png	images/menu/ShopFreeplay/Freeplay/bygone-purpose.png
+images/menu/ShopFreeplay/Freeplay/bygone-purpose.xml	images/menu/ShopFreeplay/Freeplay/bygone-purpose.xml
+images/menu/ShopFreeplay/Freeplay/death-toll.png	images/menu/ShopFreeplay/Freeplay/death-toll.png
+images/menu/ShopFreeplay/Freeplay/death-toll.xml	images/menu/ShopFreeplay/Freeplay/death-toll.xml
+images/menu/ShopFreeplay/Freeplay/dissension.png	images/menu/ShopFreeplay/Freeplay/dissension.png
+images/menu/ShopFreeplay/Freeplay/dissension.xml	images/menu/ShopFreeplay/Freeplay/dissension.xml
+images/menu/ShopFreeplay/Freeplay/frostbite.png	images/menu/ShopFreeplay/Freeplay/frostbite.png
+images/menu/ShopFreeplay/Freeplay/frostbite.xml	images/menu/ShopFreeplay/Freeplay/frostbite.xml
+images/menu/ShopFreeplay/Freeplay/insomnia.png	images/menu/ShopFreeplay/Freeplay/insomnia.png
+images/menu/ShopFreeplay/Freeplay/insomnia.xml	images/menu/ShopFreeplay/Freeplay/insomnia.xml
+images/menu/ShopFreeplay/Freeplay/isotope.png	images/menu/ShopFreeplay/Freeplay/isotope.png
+images/menu/ShopFreeplay/Freeplay/isotope.xml	images/menu/ShopFreeplay/Freeplay/isotope.xml
+images/menu/ShopFreeplay/Freeplay/left-unchecked.png	images/menu/ShopFreeplay/Freeplay/left-unchecked.png
+images/menu/ShopFreeplay/Freeplay/left-unchecked.xml	images/menu/ShopFreeplay/Freeplay/left-unchecked.xml
+images/menu/ShopFreeplay/Freeplay/lost-cause.png	images/menu/ShopFreeplay/Freeplay/lost-cause.png
+images/menu/ShopFreeplay/Freeplay/lost-cause.xml	images/menu/ShopFreeplay/Freeplay/lost-cause.xml
+images/menu/ShopFreeplay/Freeplay/missingno.png	images/menu/ShopFreeplay/Freeplay/missingno.png
+images/menu/ShopFreeplay/Freeplay/missingno.xml	images/menu/ShopFreeplay/Freeplay/missingno.xml
+images/menu/ShopFreeplay/Freeplay/monochrome.png	images/menu/ShopFreeplay/Freeplay/monochrome.png
+images/menu/ShopFreeplay/Freeplay/monochrome.xml	images/menu/ShopFreeplay/Freeplay/monochrome.xml
+images/menu/ShopFreeplay/Freeplay/pasta-night.png	images/menu/ShopFreeplay/Freeplay/pasta-night.png
+images/menu/ShopFreeplay/Freeplay/pasta-night.xml	images/menu/ShopFreeplay/Freeplay/pasta-night.xml
+images/menu/ShopFreeplay/Freeplay/purin.png	images/menu/ShopFreeplay/Freeplay/purin.png
+images/menu/ShopFreeplay/Freeplay/purin.xml	images/menu/ShopFreeplay/Freeplay/purin.xml
+images/menu/ShopFreeplay/Freeplay/safety-lullaby.png	images/menu/ShopFreeplay/Freeplay/safety-lullaby.png
+images/menu/ShopFreeplay/Freeplay/safety-lullaby.xml	images/menu/ShopFreeplay/Freeplay/safety-lullaby.xml
+images/menu/ShopFreeplay/Freeplay/shinto.png	images/menu/ShopFreeplay/Freeplay/shinto.png
+images/menu/ShopFreeplay/Freeplay/shinto.xml	images/menu/ShopFreeplay/Freeplay/shinto.xml
+images/menu/ShopFreeplay/Freeplay/shitno.png	images/menu/ShopFreeplay/Freeplay/shitno.png
+images/menu/ShopFreeplay/Freeplay/shitno.xml	images/menu/ShopFreeplay/Freeplay/shitno.xml
+images/menu/ShopFreeplay/Freeplay/unknown.png	images/menu/ShopFreeplay/Freeplay/unknown.png
+images/menu/ShopFreeplay/Freeplay/unknown.xml	images/menu/ShopFreeplay/Freeplay/unknown.xml
+images/menu/ShopFreeplay/PokeDollarSign.png	images/menu/ShopFreeplay/PokeDollarSign.png
+images/menu/ShopFreeplay/PokeDollarSign.xml	images/menu/ShopFreeplay/PokeDollarSign.xml
+images/menu/ShopFreeplay/ShopCursor.png	images/menu/ShopFreeplay/ShopCursor.png
+images/menu/ShopFreeplay/ShopCursor.xml	images/menu/ShopFreeplay/ShopCursor.xml
+images/menu/ShopFreeplay/ShopItems/1Pokemon Silver/data.txt	images/menu/ShopFreeplay/ShopItems/1Pokemon Silver/data.txt
+images/menu/ShopFreeplay/ShopItems/1Pokemon Silver/item.png	images/menu/ShopFreeplay/ShopItems/1Pokemon Silver/item.png
+images/menu/ShopFreeplay/ShopItems/1Pokemon Silver/item.xml	images/menu/ShopFreeplay/ShopItems/1Pokemon Silver/item.xml
+images/menu/ShopFreeplay/ShopItems/2GameBoy Advanced SP/data.txt	images/menu/ShopFreeplay/ShopItems/2GameBoy Advanced SP/data.txt
+images/menu/ShopFreeplay/ShopItems/2GameBoy Advanced SP/item.png	images/menu/ShopFreeplay/ShopItems/2GameBoy Advanced SP/item.png
+images/menu/ShopFreeplay/ShopItems/2GameBoy Advanced SP/item.xml	images/menu/ShopFreeplay/ShopItems/2GameBoy Advanced SP/item.xml
+images/menu/ShopFreeplay/ShopItems/3Pokemon Red/data.txt	images/menu/ShopFreeplay/ShopItems/3Pokemon Red/data.txt
+images/menu/ShopFreeplay/ShopItems/3Pokemon Red/item.png	images/menu/ShopFreeplay/ShopItems/3Pokemon Red/item.png
+images/menu/ShopFreeplay/ShopItems/3Pokemon Red/item.xml	images/menu/ShopFreeplay/ShopItems/3Pokemon Red/item.xml
+images/menu/ShopFreeplay/ShopItems/4Lit Candle/data.txt	images/menu/ShopFreeplay/ShopItems/4Lit Candle/data.txt
+images/menu/ShopFreeplay/ShopItems/4Lit Candle/item.png	images/menu/ShopFreeplay/ShopItems/4Lit Candle/item.png
+images/menu/ShopFreeplay/ShopItems/4Lit Candle/item.xml	images/menu/ShopFreeplay/ShopItems/4Lit Candle/item.xml
+images/menu/ShopFreeplay/ShopItems/5Mysterious Letter/data.txt	images/menu/ShopFreeplay/ShopItems/5Mysterious Letter/data.txt
+images/menu/ShopFreeplay/ShopItems/5Mysterious Letter/item.png	images/menu/ShopFreeplay/ShopItems/5Mysterious Letter/item.png
+images/menu/ShopFreeplay/ShopItems/5Mysterious Letter/item.xml	images/menu/ShopFreeplay/ShopItems/5Mysterious Letter/item.xml
+images/menu/ShopFreeplay/ShopItems/6Broken Note/data.txt	images/menu/ShopFreeplay/ShopItems/6Broken Note/data.txt
+images/menu/ShopFreeplay/ShopItems/6Broken Note/item.png	images/menu/ShopFreeplay/ShopItems/6Broken Note/item.png
+images/menu/ShopFreeplay/ShopItems/6Broken Note/item.xml	images/menu/ShopFreeplay/ShopItems/6Broken Note/item.xml
+images/menu/ShopFreeplay/ShopItems/7Pasta Night Mushroom/data.txt	images/menu/ShopFreeplay/ShopItems/7Pasta Night Mushroom/data.txt
+images/menu/ShopFreeplay/ShopItems/7Pasta Night Mushroom/item.png	images/menu/ShopFreeplay/ShopItems/7Pasta Night Mushroom/item.png
+images/menu/ShopFreeplay/ShopItems/7Pasta Night Mushroom/item.xml	images/menu/ShopFreeplay/ShopItems/7Pasta Night Mushroom/item.xml
+images/menu/ShopFreeplay/ShopItems/8Trainer Bow/data.txt	images/menu/ShopFreeplay/ShopItems/8Trainer Bow/data.txt
+images/menu/ShopFreeplay/ShopItems/8Trainer Bow/item.png	images/menu/ShopFreeplay/ShopItems/8Trainer Bow/item.png
+images/menu/ShopFreeplay/ShopItems/8Trainer Bow/item.xml	images/menu/ShopFreeplay/ShopItems/8Trainer Bow/item.xml
+images/menu/ShopFreeplay/ShopItems/9Broken Vinyl/data.txt	images/menu/ShopFreeplay/ShopItems/9Broken Vinyl/data.txt
+images/menu/ShopFreeplay/ShopItems/9Broken Vinyl/item.png	images/menu/ShopFreeplay/ShopItems/9Broken Vinyl/item.png
+images/menu/ShopFreeplay/ShopItems/9Broken Vinyl/item.xml	images/menu/ShopFreeplay/ShopItems/9Broken Vinyl/item.xml
+images/menu/ShopFreeplay/placeholderGameboy.png	images/menu/ShopFreeplay/placeholderGameboy.png
+images/menu/ShopFreeplay/selectionBox.png	images/menu/ShopFreeplay/selectionBox.png
+images/menu/ShopFreeplay/static.png	images/menu/ShopFreeplay/static.png
+images/menu/ShopFreeplay/static.xml	images/menu/ShopFreeplay/static.xml
+images/menu/Story/CampaignBoy.png	images/menu/Story/CampaignBoy.png
+images/menu/Story/CampaignBoy.xml	images/menu/Story/CampaignBoy.xml
+images/menu/Story/Difficulty.png	images/menu/Story/Difficulty.png
+images/menu/Story/Difficulty.xml	images/menu/Story/Difficulty.xml
+images/menu/Story/GlitchWeek.png	images/menu/Story/GlitchWeek.png
+images/menu/Story/GlitchWeek.xml	images/menu/Story/GlitchWeek.xml
+images/menu/Story/HypnoWeek.png	images/menu/Story/HypnoWeek.png
+images/menu/Story/HypnoWeek.xml	images/menu/Story/HypnoWeek.xml
+images/menu/Story/LostSilverWeek.png	images/menu/Story/LostSilverWeek.png
+images/menu/Story/LostSilverWeek.xml	images/menu/Story/LostSilverWeek.xml
+images/menu/campaign_menu_UI_assets.png	images/menu/campaign_menu_UI_assets.png
+images/menu/campaign_menu_UI_assets.xml	images/menu/campaign_menu_UI_assets.xml
+images/menu/charcter menu/alexis_menu.png	images/menu/charcter menu/alexis_menu.png
+images/menu/charcter menu/alexis_menu.xml	images/menu/charcter menu/alexis_menu.xml
+images/menu/charcter menu/apparition_gf_menu.png	images/menu/charcter menu/apparition_gf_menu.png
+images/menu/charcter menu/apparition_gf_menu.xml	images/menu/charcter menu/apparition_gf_menu.xml
+images/menu/charcter menu/beelzebub_menu.png	images/menu/charcter menu/beelzebub_menu.png
+images/menu/charcter menu/beelzebub_menu.xml	images/menu/charcter menu/beelzebub_menu.xml
+images/menu/charcter menu/bf_menu.png	images/menu/charcter menu/bf_menu.png
+images/menu/charcter menu/bf_menu.xml	images/menu/charcter menu/bf_menu.xml
+images/menu/charcter menu/buried_alive_menu.png	images/menu/charcter menu/buried_alive_menu.png
+images/menu/charcter menu/buried_alive_menu.xml	images/menu/charcter menu/buried_alive_menu.xml
+images/menu/charcter menu/cold_gold_menu.png	images/menu/charcter menu/cold_gold_menu.png
+images/menu/charcter menu/cold_gold_menu.xml	images/menu/charcter menu/cold_gold_menu.xml
+images/menu/charcter menu/dawn_menu.png	images/menu/charcter menu/dawn_menu.png
+images/menu/charcter menu/dawn_menu.xml	images/menu/charcter menu/dawn_menu.xml
+images/menu/charcter menu/feraligatr_menu.png	images/menu/charcter menu/feraligatr_menu.png
+images/menu/charcter menu/feraligatr_menu.xml	images/menu/charcter menu/feraligatr_menu.xml
+images/menu/charcter menu/gengar_menu.png	images/menu/charcter menu/gengar_menu.png
+images/menu/charcter menu/gengar_menu.xml	images/menu/charcter menu/gengar_menu.xml
+images/menu/charcter menu/gf_menu.png	images/menu/charcter menu/gf_menu.png
+images/menu/charcter menu/gf_menu.xml	images/menu/charcter menu/gf_menu.xml
+images/menu/charcter menu/gold_menu.png	images/menu/charcter menu/gold_menu.png
+images/menu/charcter menu/gold_menu.xml	images/menu/charcter menu/gold_menu.xml
+images/menu/charcter menu/hell_bell_menu.png	images/menu/charcter menu/hell_bell_menu.png
+images/menu/charcter menu/hell_bell_menu.xml	images/menu/charcter menu/hell_bell_menu.xml
+images/menu/charcter menu/hypno_menu.png	images/menu/charcter menu/hypno_menu.png
+images/menu/charcter menu/hypno_menu.xml	images/menu/charcter menu/hypno_menu.xml
+images/menu/charcter menu/jigglypuff_menu.png	images/menu/charcter menu/jigglypuff_menu.png
+images/menu/charcter menu/jigglypuff_menu.xml	images/menu/charcter menu/jigglypuff_menu.xml
+images/menu/charcter menu/lord_x_menu.png	images/menu/charcter menu/lord_x_menu.png
+images/menu/charcter menu/lord_x_menu.xml	images/menu/charcter menu/lord_x_menu.xml
+images/menu/charcter menu/missingno_menu.png	images/menu/charcter menu/missingno_menu.png
+images/menu/charcter menu/missingno_menu.xml	images/menu/charcter menu/missingno_menu.xml
+images/menu/charcter menu/muk_menu.png	images/menu/charcter menu/muk_menu.png
+images/menu/charcter menu/muk_menu.xml	images/menu/charcter menu/muk_menu.xml
+images/menu/charcter menu/mx_menu.png	images/menu/charcter menu/mx_menu.png
+images/menu/charcter menu/mx_menu.xml	images/menu/charcter menu/mx_menu.xml
+images/menu/charcter menu/nurse_joy_menu.png	images/menu/charcter menu/nurse_joy_menu.png
+images/menu/charcter menu/nurse_joy_menu.xml	images/menu/charcter menu/nurse_joy_menu.xml
+images/menu/charcter menu/pasta_night_hypno_menu.png	images/menu/charcter menu/pasta_night_hypno_menu.png
+images/menu/charcter menu/pasta_night_hypno_menu.xml	images/menu/charcter menu/pasta_night_hypno_menu.xml
+images/menu/charcter menu/pico_menu.png	images/menu/charcter menu/pico_menu.png
+images/menu/charcter menu/pico_menu.xml	images/menu/charcter menu/pico_menu.xml
+images/menu/charcter menu/pikachu_menu.png	images/menu/charcter menu/pikachu_menu.png
+images/menu/charcter menu/pikachu_menu.xml	images/menu/charcter menu/pikachu_menu.xml
+images/menu/charcter menu/ponyta_menu.png	images/menu/charcter menu/ponyta_menu.png
+images/menu/charcter menu/ponyta_menu.xml	images/menu/charcter menu/ponyta_menu.xml
+images/menu/charcter menu/red_menu.png	images/menu/charcter menu/red_menu.png
+images/menu/charcter menu/red_menu.xml	images/menu/charcter menu/red_menu.xml
+images/menu/charcter menu/shinto_menu.png	images/menu/charcter menu/shinto_menu.png
+images/menu/charcter menu/shinto_menu.xml	images/menu/charcter menu/shinto_menu.xml
+images/menu/charcter menu/shitno_menu.png	images/menu/charcter menu/shitno_menu.png
+images/menu/charcter menu/shitno_menu.xml	images/menu/charcter menu/shitno_menu.xml
+images/menu/charcter menu/silver_menu.png	images/menu/charcter menu/silver_menu.png
+images/menu/charcter menu/silver_menu.xml	images/menu/charcter menu/silver_menu.xml
+images/menu/charcter menu/small_hypno_menu.png	images/menu/charcter menu/small_hypno_menu.png
+images/menu/charcter menu/small_hypno_menu.xml	images/menu/charcter menu/small_hypno_menu.xml
+images/menu/charcter menu/steven_menu.png	images/menu/charcter menu/steven_menu.png
+images/menu/charcter menu/steven_menu.xml	images/menu/charcter menu/steven_menu.xml
+images/menu/charcter menu/typhlosion_menu.png	images/menu/charcter menu/typhlosion_menu.png
+images/menu/charcter menu/typhlosion_menu.xml	images/menu/charcter menu/typhlosion_menu.xml
+images/menu/charcter menu/wigglytuff_menu.png	images/menu/charcter menu/wigglytuff_menu.png
+images/menu/charcter menu/wigglytuff_menu.xml	images/menu/charcter menu/wigglytuff_menu.xml
+images/menu/darkunlocked.png	images/menu/darkunlocked.png
+images/menu/darkunlocked.xml	images/menu/darkunlocked.xml
+images/menu/hellmode.png	images/menu/hellmode.png
+images/menu/pokemon_yellow_noise.png	images/menu/pokemon_yellow_noise.png
+images/menu/selector.png	images/menu/selector.png
+images/menu/unlocked.png	images/menu/unlocked.png
+images/menu/darkunlocked.xml	images/menu/unlocked.xml
+images/menubackgrounds/readme.txt	images/menubackgrounds/readme.txt
+images/menucharacters/readme.txt	images/menucharacters/readme.txt
+images/pasta/PN_GameOver.png	images/pasta/PN_GameOver.png
+images/pasta/PN_GameOver.xml	images/pasta/PN_GameOver.xml
+images/pasta/PN_LoseSprites.png	images/pasta/PN_LoseSprites.png
+images/pasta/PN_LoseSprites.xml	images/pasta/PN_LoseSprites.xml
+images/pasta/PastaSelect_Arrow.png	images/pasta/PastaSelect_Arrow.png
+images/pasta/PastaSelect_BG.png	images/pasta/PastaSelect_BG.png
+images/pasta/PastaSelect_Hypno_01.png	images/pasta/PastaSelect_Hypno_01.png
+images/pasta/PastaSelect_Hypno_02.png	images/pasta/PastaSelect_Hypno_02.png
+images/pasta/PastaSelect_Hypno_03.png	images/pasta/PastaSelect_Hypno_03.png
+images/pasta/PastaSelect_LordX_01.png	images/pasta/PastaSelect_LordX_01.png
+images/pasta/PastaSelect_LordX_02.png	images/pasta/PastaSelect_LordX_02.png
+images/pasta/PastaSelect_LordX_03.png	images/pasta/PastaSelect_LordX_03.png
+images/pasta/PastaSelect_MX_01.png	images/pasta/PastaSelect_MX_01.png
+images/pasta/PastaSelect_MX_02.png	images/pasta/PastaSelect_MX_02.png
+images/pasta/PastaSelect_MX_03.png	images/pasta/PastaSelect_MX_03.png
+images/pause/amusia/left.png	images/pause/amusia/left.png
+images/pause/amusia/right.png	images/pause/amusia/right.png
+images/pause/brimstone/left-missingno.png	images/pause/brimstone/left-missingno.png
+images/pause/brimstone/left.png	images/pause/brimstone/left.png
+images/pause/brimstone/right-gengar.png	images/pause/brimstone/right-gengar.png
+images/pause/brimstone/right-gf.png	images/pause/brimstone/right-gf.png
+images/pause/brimstone/right-muk.png	images/pause/brimstone/right-muk.png
+images/pause/brimstone/right.png	images/pause/brimstone/right.png
+images/pause/bygone-purpose/right.png	images/pause/bygone-purpose/right.png
+images/pause/death-toll/left.png	images/pause/death-toll/left.png
+images/pause/death-toll/right.png	images/pause/death-toll/right.png
+images/pause/dissension/left.png	images/pause/dissension/left.png
+images/pause/dissension/right.png	images/pause/dissension/right.png
+images/pause/insomnia/left.png	images/pause/insomnia/left.png
+images/pause/insomnia/right.png	images/pause/insomnia/right.png
+images/pause/isotope/left.png	images/pause/isotope/left.png
+images/pause/isotope/right.png	images/pause/isotope/right.png
+images/pause/left-unchecked/left.png	images/pause/left-unchecked/left.png
+images/pause/left-unchecked/right.png	images/pause/left-unchecked/right.png
+images/pause/lost-cause/left.png	images/pause/lost-cause/left.png
+images/pause/lost-cause/right.png	images/pause/lost-cause/right.png
+images/pause/brimstone/left-missingno.png	images/pause/missingno/left.png
+images/pause/missingno/right.png	images/pause/missingno/right.png
+images/pause/monochrome/left-nomore.png	images/pause/monochrome/left-nomore.png
+images/pause/monochrome/left.png	images/pause/monochrome/left.png
+images/pause/monochrome/right-nomore.png	images/pause/monochrome/right-nomore.png
+images/pause/monochrome/right.png	images/pause/monochrome/right.png
+images/pause/purin/left.png	images/pause/purin/left.png
+images/pause/purin/right.png	images/pause/purin/right.png
+images/pause/safety-lullaby/left.png	images/pause/safety-lullaby/left.png
+images/pause/safety-lullaby/right.png	images/pause/safety-lullaby/right.png
+images/pause/shinto/left.png	images/pause/shinto/left.png
+images/pause/shinto/right.png	images/pause/shinto/right.png
+images/pause/shinto/left.png	images/pause/shitno/left.png
+images/pause/shitno/right.png	images/pause/shitno/right.png
+images/pixelUI/NOTES_buried.png	images/pixelUI/NOTES_buried.png
+images/pixelUI/NOTES_buriedENDS.png	images/pixelUI/NOTES_buriedENDS.png
+images/pixelUI/Shinto_assets.png	images/pixelUI/Shinto_assets.png
+images/pixelUI/Shinto_assetsENDS.png	images/pixelUI/Shinto_assetsENDS.png
+images/pixelUI/gega.png	images/pixelUI/gega.png
+images/stage/Alley/BACKGROUND.png	images/stage/Alley/BACKGROUND.png
+images/stage/Alley/Behind the Fence.png	images/stage/Alley/Behind the Fence.png
+images/stage/Alley/Behind the clouds and fence.png	images/stage/Alley/Behind the clouds and fence.png
+images/stage/Alley/FOREGROUND TREE.png	images/stage/Alley/FOREGROUND TREE.png
+images/stage/Alley/MIDGROUND BLOOD.png	images/stage/Alley/MIDGROUND BLOOD.png
+images/stage/Alley/MIDGROUND.png	images/stage/Alley/MIDGROUND.png
+images/stage/Alley/White_Hand.png	images/stage/Alley/White_Hand.png
+images/stage/Alley/White_Hand.xml	images/stage/Alley/White_Hand.xml
+images/stage/Bar/Ben_Drowned_BG.png	images/stage/Bar/Ben_Drowned_BG.png
+images/stage/Bar/Ben_Drowned_BG.xml	images/stage/Bar/Ben_Drowned_BG.xml
+images/stage/Bar/Buds_Slender_Effects.png	images/stage/Bar/Buds_Slender_Effects.png
+images/stage/Bar/Buds_Slender_Effects.xml	images/stage/Bar/Buds_Slender_Effects.xml
+images/stage/Bar/CHAIRS.png	images/stage/Bar/CHAIRS.png
+images/stage/Bar/CoronationPeach.png	images/stage/Bar/CoronationPeach.png
+images/stage/Bar/CoronationPeach.xml	images/stage/Bar/CoronationPeach.xml
+images/stage/Bar/GB_PastaNight_Assets.png	images/stage/Bar/GB_PastaNight_Assets.png
+images/stage/Bar/GB_PastaNight_Assets.xml	images/stage/Bar/GB_PastaNight_Assets.xml
+images/stage/Bar/GOLD_PASTA_NIGHT.png	images/stage/Bar/GOLD_PASTA_NIGHT.png
+images/stage/Bar/GOLD_PASTA_NIGHT.xml	images/stage/Bar/GOLD_PASTA_NIGHT.xml
+images/stage/Bar/Jack.png	images/stage/Bar/Jack.png
+images/stage/Bar/Jack.xml	images/stage/Bar/Jack.xml
+images/stage/Bar/Jeff.png	images/stage/Bar/Jeff.png
+images/stage/Bar/Jeff.xml	images/stage/Bar/Jeff.xml
+images/stage/Bar/JeffArm.png	images/stage/Bar/JeffArm.png
+images/stage/Bar/JeffArm.xml	images/stage/Bar/JeffArm.xml
+images/stage/Bar/Mousetable.png	images/stage/Bar/Mousetable.png
+images/stage/Bar/Mousetable.xml	images/stage/Bar/Mousetable.xml
+images/stage/Bar/MrWidemouth.png	images/stage/Bar/MrWidemouth.png
+images/stage/Bar/MrWidemouth.xml	images/stage/Bar/MrWidemouth.xml
+images/ShadersImage.png	images/stage/Bar/Nothing.png
+images/stage/Bar/SFingers.png	images/stage/Bar/SFingers.png
+images/stage/Bar/SFingers.xml	images/stage/Bar/SFingers.xml
+images/stage/Bar/SKY.png	images/stage/Bar/SKY.png
+images/stage/Bar/ShintoPastaNight.png	images/stage/Bar/ShintoPastaNight.png
+images/stage/Bar/ShintoPastaNight.xml	images/stage/Bar/ShintoPastaNight.xml
+images/stage/Bar/Squirtward.png	images/stage/Bar/Squirtward.png
+images/stage/Bar/Squirtward.xml	images/stage/Bar/Squirtward.xml
+images/stage/Bar/TABLE.png	images/stage/Bar/TABLE.png
+images/stage/Bar/TableMisc.png	images/stage/Bar/TableMisc.png
+images/stage/Bar/bar.png	images/stage/Bar/bar.png
+images/stage/Bar/brian_idle.png	images/stage/Bar/brian_idle.png
+images/stage/Bar/brian_idle.xml	images/stage/Bar/brian_idle.xml
+images/stage/Bar/chair.png	images/stage/Bar/chair.png
+images/stage/Bar/golw_ADD.png	images/stage/Bar/golw_ADD.png
+images/stage/Bar/holder.png	images/stage/Bar/holder.png
+images/stage/Bar/lamp.png	images/stage/Bar/lamp.png
+images/stage/Bar/lamp_light_ADD.png	images/stage/Bar/lamp_light_ADD.png
+images/stage/Bar/machine.png	images/stage/Bar/machine.png
+images/stage/Bar/mxblock.png	images/stage/Bar/mxblock.png
+images/stage/Bar/mxblock.xml	images/stage/Bar/mxblock.xml
+images/stage/Bar/shine.png	images/stage/Bar/shine.png
+images/stage/Buried/brimstoneBack.png	images/stage/Buried/brimstoneBack.png
+images/stage/Buried/floor.png	images/stage/Buried/floor.png
+images/stage/Buried/graves.png	images/stage/Buried/graves.png
+images/stage/Buried/shadow.png	images/stage/Buried/shadow.png
+images/stage/Bygone/AlexisTransition.png	images/stage/Bygone/AlexisTransition.png
+images/stage/Bygone/BG1 Buildings.png	images/stage/Bygone/BG1 Buildings.png
+images/stage/Bygone/BG1 Clouds.png	images/stage/Bygone/BG1 Clouds.png
+images/stage/Bygone/BG1 Moon.png	images/stage/Bygone/BG1 Moon.png
+images/stage/Bygone/BG2 Buildings.png	images/stage/Bygone/BG2 Buildings.png
+images/stage/Bygone/BG2 Sky.png	images/stage/Bygone/BG2 Sky.png
+images/stage/Bygone/BigHypno.png	images/stage/Bygone/BigHypno.png
+images/stage/Bygone/Bridge.png	images/stage/Bygone/Bridge.png
+images/stage/Bygone/Bridge2.png	images/stage/Bygone/Bridge2.png
+images/stage/Bygone/BridgeRope.png	images/stage/Bygone/BridgeRope.png
+images/stage/Bygone/BridgeRope2.png	images/stage/Bygone/BridgeRope2.png
+images/stage/Bygone/GGirl Alexis Passing Spritesheet.png	images/stage/Bygone/GGirl Alexis Passing Spritesheet.png
+images/stage/Bygone/GGirl Alexis Passing Spritesheet.xml	images/stage/Bygone/GGirl Alexis Passing Spritesheet.xml
+images/stage/Bygone/Heavens Gate.png	images/stage/Bygone/Heavens Gate.png
+images/stage/Bygone/Heavens Gate.xml	images/stage/Bygone/Heavens Gate.xml
+images/stage/Cave/cave.png	images/stage/Cave/cave.png
+images/stage/Cave/dead_ass_bitch_LMAOOOO.png	images/stage/Cave/dead_ass_bitch_LMAOOOO.png
+images/stage/Disabled/Givemeyoursing.png	images/stage/Disabled/Givemeyoursing.png
+images/stage/Disabled/Givemeyoursing.xml	images/stage/Disabled/Givemeyoursing.xml
+images/stage/Disabled/Purple_place.png	images/stage/Disabled/Purple_place.png
+images/stage/Disabled/Wigglytuff_jumpscare.png	images/stage/Disabled/Wigglytuff_jumpscare.png
+images/stage/Disabled/background.png	images/stage/Disabled/background.png
+images/stage/Disabled/background2.png	images/stage/Disabled/background2.png
+images/stage/Disabled/questionare.png	images/stage/Disabled/questionare.png
+images/stage/Disabled/questionareAnswerBox.png	images/stage/Disabled/questionareAnswerBox.png
+images/stage/Disabled/questionareTextBox.png	images/stage/Disabled/questionareTextBox.png
+images/menu/selector.png	images/stage/Disabled/selector.png
+images/stage/Disabled/static-overlay.png	images/stage/Disabled/static-overlay.png
+images/stage/Disabled/static-overlay.xml	images/stage/Disabled/static-overlay.xml
+images/menu/ShopFreeplay/static.png	images/stage/Disabled/static.png
+images/menu/ShopFreeplay/static.xml	images/stage/Disabled/static.xml
+images/stage/Disabled/wiggles_questionare.png	images/stage/Disabled/wiggles_questionare.png
+images/stage/Disabled/wiggles_questionare.xml	images/stage/Disabled/wiggles_questionare.xml
+images/stage/Feralisleep/Feraligatr Ending Animation.png	images/stage/Feralisleep/Feraligatr Ending Animation.png
+images/stage/Feralisleep/Feraligatr Ending Animation.xml	images/stage/Feralisleep/Feraligatr Ending Animation.xml
+images/stage/Feralisleep/Lost_silver_back.png	images/stage/Feralisleep/Lost_silver_back.png
+images/stage/Feralisleep/Lost_silver_fog.png	images/stage/Feralisleep/Lost_silver_fog.png
+images/stage/Feralisleep/Lost_silver_ground.png	images/stage/Feralisleep/Lost_silver_ground.png
+images/stage/Feralisleep/Lost_silver_lake.png	images/stage/Feralisleep/Lost_silver_lake.png
+images/stage/Feralisleep/Lost_silver_tree.png	images/stage/Feralisleep/Lost_silver_tree.png
+images/stage/Feralisleep/Silver Ending Animation.png	images/stage/Feralisleep/Silver Ending Animation.png
+images/stage/Feralisleep/Silver Ending Animation.xml	images/stage/Feralisleep/Silver Ending Animation.xml
+images/stage/Feralisleep/ZZZ Ending Animation.png	images/stage/Feralisleep/ZZZ Ending Animation.png
+images/stage/Feralisleep/ZZZ Ending Animation.xml	images/stage/Feralisleep/ZZZ Ending Animation.xml
+images/stage/Glitchy/RedSpeak.png	images/stage/Glitchy/RedSpeak.png
+images/stage/Glitchy/RedSpeak.xml	images/stage/Glitchy/RedSpeak.xml
+images/stage/Glitchy/glitch_City.png	images/stage/Glitchy/glitch_City.png
+images/stage/Glitchy/haze.png	images/stage/Glitchy/haze.png
+images/stage/Glitchy/tiles.png	images/stage/Glitchy/tiles.png
+images/stage/Hell/bimbembo.png	images/stage/Hell/bimbembo.png
+images/stage/Hell/bimbembo.xml	images/stage/Hell/bimbembo.xml
+images/stage/Hell/ds_01.png	images/stage/Hell/ds_01.png
+images/stage/Hell/ds_03.png	images/stage/Hell/ds_03.png
+images/stage/Hell/dsgradient.png	images/stage/Hell/dsgradient.png
+images/stage/Hell/floor.png	images/stage/Hell/floor.png
+images/stage/Hell/floorbot.png	images/stage/Hell/floorbot.png
+images/stage/Hell/glowleft.png	images/stage/Hell/glowleft.png
+images/stage/Hell/glowleft.xml	images/stage/Hell/glowleft.xml
+images/stage/Hell/glowright.png	images/stage/Hell/glowright.png
+images/stage/Hell/glowright.xml	images/stage/Hell/glowright.xml
+images/stage/Hell/lavabottom.png	images/stage/Hell/lavabottom.png
+images/stage/Hell/lavabottom.xml	images/stage/Hell/lavabottom.xml
+images/stage/Hell/lavatop.png	images/stage/Hell/lavatop.png
+images/stage/Hell/lavatop.xml	images/stage/Hell/lavatop.xml
+images/stage/Hell/pil.png	images/stage/Hell/pil.png
+images/stage/Hell/pilfor.png	images/stage/Hell/pilfor.png
+images/stage/Hell/rocks.png	images/stage/Hell/rocks.png
+images/stage/Hell/roof.png	images/stage/Hell/roof.png
+images/stage/Hell/wall.png	images/stage/Hell/wall.png
+images/stage/MikeBedroom/back.png	images/stage/MikeBedroom/back.png
+images/stage/MikeBedroom/bed.png	images/stage/MikeBedroom/bed.png
+images/stage/MikeBedroom/pillow.png	images/stage/MikeBedroom/pillow.png
+images/stage/MikeBedroom/portrait.png	images/stage/MikeBedroom/portrait.png
+images/stage/MikeBedroom/redoverlay.png	images/stage/MikeBedroom/redoverlay.png
+images/stage/Missingno/BG_Assets.png	images/stage/Missingno/BG_Assets.png
+images/stage/Missingno/BG_Assets.xml	images/stage/Missingno/BG_Assets.xml
+images/stage/Missingno/bg.png	images/stage/Missingno/bg.png
+images/stage/Missingno/bg.xml	images/stage/Missingno/bg.xml
+images/stage/Missingno/ground.png	images/stage/Missingno/ground.png
+images/stage/Missingno/ground.xml	images/stage/Missingno/ground.xml
+images/stage/Missingno/noshadow.png	images/stage/Missingno/noshadow.png
+images/stage/Missingno/BG_Assets.xml	images/stage/Missingno/noshadow.xml
+images/stage/Mountain/Blastoise.png	images/stage/Mountain/Blastoise.png
+images/stage/Mountain/Charizard.png	images/stage/Mountain/Charizard.png
+images/stage/Mountain/Pikachu-variant.png	images/stage/Mountain/Pikachu-variant.png
+images/stage/Mountain/Pikachu.png	images/stage/Mountain/Pikachu.png
+images/stage/Mountain/Pokemons.png	images/stage/Mountain/Pokemons.png
+images/stage/Mountain/bg.png	images/stage/Mountain/bg.png
+images/stage/Mountain/fog.png	images/stage/Mountain/fog.png
+images/stage/None/Gold.png	images/stage/None/Gold.png
+images/stage/None/GoldAlt.png	images/stage/None/GoldAlt.png
+images/stage/PokeCenter/1darknessoverlay.png	images/stage/PokeCenter/1darknessoverlay.png
+images/stage/PokeCenter/2painting.png	images/stage/PokeCenter/2painting.png
+images/stage/PokeCenter/3window.png	images/stage/PokeCenter/3window.png
+images/stage/PokeCenter/4toplayer.png	images/stage/PokeCenter/4toplayer.png
+images/stage/PokeCenter/5table.png	images/stage/PokeCenter/5table.png
+images/stage/PokeCenter/6nursejoy.png	images/stage/PokeCenter/6nursejoy.png
+images/stage/PokeCenter/7backlayer.png	images/stage/PokeCenter/7backlayer.png
+images/stage/PokeCenter/8floor.png	images/stage/PokeCenter/8floor.png
+images/stage/PokeCenter/Characters/Audinos ALT.png	images/stage/PokeCenter/Characters/Audinos ALT.png
+images/stage/PokeCenter/Characters/Audinos ALT.xml	images/stage/PokeCenter/Characters/Audinos ALT.xml
+images/stage/PokeCenter/Characters/CUBONE ALT.png	images/stage/PokeCenter/Characters/CUBONE ALT.png
+images/stage/PokeCenter/Characters/CUBONE ALT.xml	images/stage/PokeCenter/Characters/CUBONE ALT.xml
+images/stage/PokeCenter/Characters/Chansey.png	images/stage/PokeCenter/Characters/Chansey.png
+images/stage/PokeCenter/Characters/Chansey.xml	images/stage/PokeCenter/Characters/Chansey.xml
+images/stage/PokeCenter/Characters/Charmander.png	images/stage/PokeCenter/Characters/Charmander.png
+images/stage/PokeCenter/Characters/Charmander.xml	images/stage/PokeCenter/Characters/Charmander.xml
+images/stage/PokeCenter/Characters/DustskullBackground.png	images/stage/PokeCenter/Characters/DustskullBackground.png
+images/stage/PokeCenter/Characters/DustskullBackground.xml	images/stage/PokeCenter/Characters/DustskullBackground.xml
+images/stage/PokeCenter/Characters/Misdreavous.png	images/stage/PokeCenter/Characters/Misdreavous.png
+images/stage/PokeCenter/Characters/Misdreavous.xml	images/stage/PokeCenter/Characters/Misdreavous.xml
+images/stage/PokeCenter/Characters/Purinsoulstare.png	images/stage/PokeCenter/Characters/Purinsoulstare.png
+images/stage/PokeCenter/Characters/Purinsoulstare.xml	images/stage/PokeCenter/Characters/Purinsoulstare.xml
+images/stage/Shinto_Shitno/BG_shitno.png	images/stage/Shinto_Shitno/BG_shitno.png
+images/stage/Shinto_Shitno/BG_shitno.xml	images/stage/Shinto_Shitno/BG_shitno.xml
+images/stage/Shinto_Shitno/Shitno.png	images/stage/Shinto_Shitno/Shitno.png
+images/stage/Shinto_Shitno/floor.png	images/stage/Shinto_Shitno/floor.png
+images/storymenu/readme.txt	images/storymenu/readme.txt
+images/window_icon/default/icon16.png	images/window_icon/default/icon16.png
+images/window_icon/default/icon32.png	images/window_icon/default/icon32.png
+images/window_icon/default/icon64.png	images/window_icon/default/icon64.png
+images/window_icon/default/iconOG.png	images/window_icon/default/iconOG.png
+images/window_icon/hypnos/icon128.png	images/window_icon/hypnos/icon128.png
+images/window_icon/hypnos/icon256.png	images/window_icon/hypnos/icon256.png
+images/window_icon/hypnos/icon32.png	images/window_icon/hypnos/icon32.png
+images/window_icon/hypnos/icon512.png	images/window_icon/hypnos/icon512.png
+images/window_icon/hypnos/icon64.png	images/window_icon/hypnos/icon64.png
+images/window_icon/hypnos/iconOG.png	images/window_icon/hypnos/iconOG.png
+music/BurymanDeath.ogg	music/BurymanDeath.ogg
+music/CinnabarOverworld.ogg	music/CinnabarOverworld.ogg
+music/DeathTollDeathAmbience.ogg	music/DeathTollDeathAmbience.ogg
+music/FreeplayMenu.ogg	music/FreeplayMenu.ogg
+music/HYPNO_MENU.ogg	music/HYPNO_MENU.ogg
+music/LostCauseEnd.ogg	music/LostCauseEnd.ogg
+music/LostCauseLoop.ogg	music/LostCauseLoop.ogg
+music/MissingnoDeath.ogg	music/MissingnoDeath.ogg
+music/MissingnoDone.ogg	music/MissingnoDone.ogg
+music/PastaNightSelect.ogg	music/PastaNightSelect.ogg
+music/PokedexTheme.ogg	music/PokedexTheme.ogg
+music/PokemonTowerOveworld.ogg	music/PokemonTowerOveworld.ogg
+music/bygonedeathmusic.ogg	music/bygonedeathmusic.ogg
+music/creditsTheme.ogg	music/creditsTheme.ogg
+music/readme.txt	music/readme.txt
+pack.json	pack.json
+pack.png	pack.png
+pokedex/Burried Alive (+ Co).txt	pokedex/Burried Alive (+ Co).txt
+pokedex/DISABLED.txt	pokedex/DISABLED.txt
+pokedex/Feraligatr.txt	pokedex/Feraligatr.txt
+pokedex/Glitchy Red.txt	pokedex/Glitchy Red.txt
+pokedex/Gold (Frostbite).txt	pokedex/Gold (Frostbite).txt
+pokedex/Gold (Monochrome).txt	pokedex/Gold (Monochrome).txt
+pokedex/Grey.txt	pokedex/Grey.txt
+pokedex/Hell Bell (+ Old Man).txt	pokedex/Hell Bell (+ Old Man).txt
+pokedex/Hypno (Left Unchecked).txt	pokedex/Hypno (Left Unchecked).txt
+pokedex/Hypno (Lost Cause).txt	pokedex/Hypno (Lost Cause).txt
+pokedex/Hypno (Pasta Night).txt	pokedex/Hypno (Pasta Night).txt
+pokedex/Hypno (Safety Lullaby).txt	pokedex/Hypno (Safety Lullaby).txt
+pokedex/Lord X.txt	pokedex/Lord X.txt
+pokedex/MX.txt	pokedex/MX.txt
+pokedex/Mike.txt	pokedex/Mike.txt
+pokedex/Missingno.txt	pokedex/Missingno.txt
+pokedex/Nurse Joy (+ Co).txt	pokedex/Nurse Joy (+ Co).txt
+pokedex/Pikachu (Freakachu).txt	pokedex/Pikachu (Freakachu).txt
+pokedex/PokedexExample.txt	pokedex/PokedexExample.txt
+pokedex/Ponyta.txt	pokedex/Ponyta.txt
+pokedex/Purin.txt	pokedex/Purin.txt
+pokedex/Red (Dead Red).txt	pokedex/Red (Dead Red).txt
+pokedex/S!3V3N.txt	pokedex/S!3V3N.txt
+pokedex/Shinto.txt	pokedex/Shinto.txt
+pokedex/Shitno.txt	pokedex/Shitno.txt
+pokedex/Silver.txt	pokedex/Silver.txt
+readme.txt	readme.txt
+scripts/GeneralCallbacks.lua	scripts/GeneralCallbacks.lua
+scripts/Mechanics/AmusiaStrum.lua	scripts/Mechanics/AmusiaStrum.lua
+scripts/Mechanics/Pendelum.lua	scripts/Mechanics/Pendelum.lua
+scripts/Mechanics/ShitnoHell.lua	scripts/Mechanics/ShitnoHell.lua
+scripts/Mechanics/Thermometer.lua	scripts/Mechanics/Thermometer.lua
+scripts/Overworld/BrimstoneOverworld.lua	scripts/Overworld/BrimstoneOverworld.lua
+scripts/Overworld/MissingnoOverworld.lua	scripts/Overworld/MissingnoOverworld.lua
+scripts/Stuff/BrimstoneHUB.lua	scripts/Stuff/BrimstoneHUB.lua
+scripts/Stuff/CameraMove.lua	scripts/Stuff/CameraMove.lua
+scripts/Stuff/ForeverHud.lua	scripts/Stuff/ForeverHud.lua
+scripts/Stuff/GeneralMenuStuff.lua	scripts/Stuff/GeneralMenuStuff.lua
+scripts/Stuff/HypnosPauseState.lua	scripts/Stuff/HypnosPauseState.lua
+scripts/Stuff/LuaHypnosRating.lua	scripts/Stuff/LuaHypnosRating.lua
+scripts/Stuff/NoteSplashes.lua	scripts/Stuff/NoteSplashes.lua
+scripts/readme.txt	scripts/readme.txt
+shaders/aberration.frag	shaders/aberration.frag
+shaders/brimstoneCamEffects.frag	shaders/brimstoneCamEffects.frag
+shaders/camEffects.frag	shaders/camEffects.frag
+shaders/crt.frag	shaders/crt.frag
+shaders/desaturation.frag	shaders/desaturation.frag
+shaders/gaussian.frag	shaders/gaussian.frag
+shaders/glitch.frag	shaders/glitch.frag
+shaders/high.frag	shaders/high.frag
+shaders/individualGlitches Missingno.frag	shaders/individualGlitches Missingno.frag
+shaders/individualGlitches Missingno.frag	shaders/individualGlitches.frag
+shaders/monitor.frag	shaders/monitor.frag
+shaders/old.frag	shaders/old.frag
+shaders/pincushion.frag	shaders/pincushion.frag
+shaders/readme.txt	shaders/readme.txt
+shaders/redAberration.frag	shaders/redAberration.frag
+shaders/shopShader.frag	shaders/shopShader.frag
+shaders/snowfall.frag	shaders/snowfall.frag
+shaders/vignetteApparition.frag	shaders/vignetteApparition.frag
+shaders/vignetteGlitch.frag	shaders/vignetteGlitch.frag
+songs/amusia/Inst.ogg	songs/amusia/Inst.ogg
+songs/amusia/Voices.ogg	songs/amusia/Voices.ogg
+songs/brimstone/Inst.ogg	songs/brimstone/Inst.ogg
+songs/brimstone/Voices.ogg	songs/brimstone/Voices.ogg
+songs/bygone-purpose/Inst.ogg	songs/bygone-purpose/Inst.ogg
+songs/bygone-purpose/Voices.ogg	songs/bygone-purpose/Voices.ogg
+songs/death-toll/Inst.ogg	songs/death-toll/Inst.ogg
+songs/death-toll/Voices.ogg	songs/death-toll/Voices.ogg
+songs/dissension/Inst.ogg	songs/dissension/Inst.ogg
+songs/dissension/Voices.ogg	songs/dissension/Voices.ogg
+songs/frostbite/Inst.ogg	songs/frostbite/Inst.ogg
+songs/frostbite/Voices.ogg	songs/frostbite/Voices.ogg
+songs/insomnia/Inst.ogg	songs/insomnia/Inst.ogg
+songs/insomnia/Voices.ogg	songs/insomnia/Voices.ogg
+songs/isotope/Inst.ogg	songs/isotope/Inst.ogg
+songs/isotope/Voices.ogg	songs/isotope/Voices.ogg
+songs/left-unchecked/Inst.ogg	songs/left-unchecked/Inst.ogg
+songs/left-unchecked/Voices.ogg	songs/left-unchecked/Voices.ogg
+songs/lost-cause/Inst.ogg	songs/lost-cause/Inst.ogg
+songs/lost-cause/Voices.ogg	songs/lost-cause/Voices.ogg
+songs/missingno/Inst.ogg	songs/missingno/Inst.ogg
+songs/missingno/Voices.ogg	songs/missingno/Voices.ogg
+songs/monochrome/Inst.ogg	songs/monochrome/Inst.ogg
+songs/monochrome/Voices.ogg	songs/monochrome/Voices.ogg
+songs/pasta-night/Inst.ogg	songs/pasta-night/Inst.ogg
+songs/pasta-night/Voices.ogg	songs/pasta-night/Voices.ogg
+songs/purin/Inst.ogg	songs/purin/Inst.ogg
+songs/purin/Voices.ogg	songs/purin/Voices.ogg
+songs/readme.txt	songs/readme.txt
+songs/safety-lullaby/Inst.ogg	songs/safety-lullaby/Inst.ogg
+songs/safety-lullaby/Voices.ogg	songs/safety-lullaby/Voices.ogg
+songs/shinto/Inst.ogg	songs/shinto/Inst.ogg
+songs/shinto/Voices.ogg	songs/shinto/Voices.ogg
+songs/shitno/Inst.ogg	songs/shitno/Inst.ogg
+songs/shitno/Voices.ogg	songs/shitno/Voices.ogg
+sounds/BA0.ogg	sounds/BA0.ogg
+sounds/BA1.ogg	sounds/BA1.ogg
+sounds/BA2.ogg	sounds/BA2.ogg
+sounds/BA3.ogg	sounds/BA3.ogg
+sounds/DT_Loss_SFX.ogg	sounds/DT_Loss_SFX.ogg
+sounds/DissensionDeath.ogg	sounds/DissensionDeath.ogg
+sounds/Electric_miss1.ogg	sounds/Electric_miss1.ogg
+sounds/Electric_miss2.ogg	sounds/Electric_miss2.ogg
+sounds/Electric_miss3.ogg	sounds/Electric_miss3.ogg
+sounds/Electric_miss4.ogg	sounds/Electric_miss4.ogg
+sounds/Electric_miss5.ogg	sounds/Electric_miss5.ogg
+sounds/Frostbite_bite.ogg	sounds/Frostbite_bite.ogg
+sounds/Frostbite_ending.ogg	sounds/Frostbite_ending.ogg
+sounds/GF_dies.ogg	sounds/GF_dies.ogg
+sounds/GameboyStartup.ogg	sounds/GameboyStartup.ogg
+sounds/GengarNoteSFX.ogg	sounds/GengarNoteSFX.ogg
+sounds/HandUp.ogg	sounds/HandUp.ogg
+sounds/ImDead1.ogg	sounds/ImDead1.ogg
+sounds/ImDead2.ogg	sounds/ImDead2.ogg
+sounds/ImDead3.ogg	sounds/ImDead3.ogg
+sounds/ImDead4.ogg	sounds/ImDead4.ogg
+sounds/ImDead5.ogg	sounds/ImDead5.ogg
+sounds/ImDead6.ogg	sounds/ImDead6.ogg
+sounds/ImDead7.ogg	sounds/ImDead7.ogg
+sounds/InsomniaEnd.ogg	sounds/InsomniaEnd.ogg
+sounds/LullabyPause.ogg	sounds/LullabyPause.ogg
+sounds/MoneyBagGet.ogg	sounds/MoneyBagGet.ogg
+sounds/MtSilverEnd.ogg	sounds/MtSilverEnd.ogg
+sounds/MtSilverLoop.ogg	sounds/MtSilverLoop.ogg
+sounds/MtSilverStart.ogg	sounds/MtSilverStart.ogg
+sounds/MukCums.ogg	sounds/MukCums.ogg
+sounds/POW.ogg	sounds/POW.ogg
+sounds/PS_Death.ogg	sounds/PS_Death.ogg
+sounds/Psyshock.ogg	sounds/Psyshock.ogg
+sounds/ShintoRetry.ogg	sounds/ShintoRetry.ogg
+sounds/Shitno-Death.ogg	sounds/Shitno-Death.ogg
+sounds/StartupBroke.ogg	sounds/StartupBroke.ogg
+sounds/TranceStatic.ogg	sounds/TranceStatic.ogg
+sounds/TyphlosionDeath.ogg	sounds/TyphlosionDeath.ogg
+sounds/TyphlosionUse.ogg	sounds/TyphlosionUse.ogg
+sounds/WigglyTuffJumpscare.ogg	sounds/WigglyTuffJumpscare.ogg
+sounds/bimbembo.ogg	sounds/bimbembo.ogg
+sounds/bimbembooff.ogg	sounds/bimbembooff.ogg
+sounds/buriedDeath.ogg	sounds/buriedDeath.ogg
+sounds/buriedThud.ogg	sounds/buriedThud.ogg
+sounds/bygoneConfirm.ogg	sounds/bygoneConfirm.ogg
+sounds/bygonedeathNoise.ogg	sounds/bygonedeathNoise.ogg
+sounds/cartridgeGuy.ogg	sounds/cartridgeGuy.ogg
+sounds/cartridgeNo.ogg	sounds/cartridgeNo.ogg
+sounds/cartridgeYes.ogg	sounds/cartridgeYes.ogg
+sounds/confirmText.ogg	sounds/confirmText.ogg
+sounds/errorMenu.ogg	sounds/errorMenu.ogg
+sounds/feraligatrWakes.ogg	sounds/feraligatrWakes.ogg
+sounds/fnf_loss_sfx-pixel.ogg	sounds/fnf_loss_sfx-pixel.ogg
+sounds/gameBoyAnim.ogg	sounds/gameBoyAnim.ogg
+sounds/gameOverEnd.ogg	sounds/gameOverEnd.ogg
+sounds/intro1.ogg	sounds/intro1.ogg
+sounds/intro2.ogg	sounds/intro2.ogg
+sounds/intro3.ogg	sounds/intro3.ogg
+sounds/introGo.ogg	sounds/introGo.ogg
+sounds/missingnospawn.ogg	sounds/missingnospawn.ogg
+sounds/readme.txt	sounds/readme.txt
+sounds/scrollMenu.ogg	sounds/scrollMenu.ogg
+sounds/shinto_throw.ogg	sounds/shinto_throw.ogg
+sounds/transitionSplatter.ogg	sounds/transitionSplatter.ogg
+stages/Alley.json	stages/Alley.json
+stages/Bar.json	stages/Bar.json
+stages/Bar.lua	stages/Bar.lua
+stages/Cave.json	stages/Cave.json
+stages/Cave.lua	stages/Cave.lua
+stages/Disabled.json	stages/Disabled.json
+stages/Disabled.lua	stages/Disabled.lua
+stages/Glitchy.json	stages/Glitchy.json
+stages/Glitchy.lua	stages/Glitchy.lua
+stages/Hell.json	stages/Hell.json
+stages/Hell.lua	stages/Hell.lua
+stages/Mike-Bedroom.json	stages/Mike-Bedroom.json
+stages/Missingno.json	stages/Missingno.json
+stages/Missingno.lua	stages/Missingno.lua
+stages/None.json	stages/None.json
+stages/None.lua	stages/None.lua
+stages/PokeCenter.json	stages/PokeCenter.json
+stages/PokeCenter.lua	stages/PokeCenter.lua
+stages/Shinto_Shitno.json	stages/Shinto_Shitno.json
+stages/Shinto_Shitno.lua	stages/Shinto_Shitno.lua
+stages/buried.json	stages/buried.json
+stages/buried.lua	stages/buried.lua
+stages/bygone.json	stages/bygone.json
+stages/bygone.lua	stages/bygone.lua
+stages/feralisleep.json	stages/feralisleep.json
+stages/feralisleep.lua	stages/feralisleep.lua
+stages/mountain.json	stages/mountain.json
+stages/readme.txt	stages/readme.txt
+videos/feraligatr.mp4	videos/feraligatr.mp4
+videos/frostbite.mp4	videos/frostbite.mp4
+videos/leftunchecked.mp4	videos/leftunchecked.mp4
+videos/monochrome_cutscene.mp4	videos/monochrome_cutscene.mp4
+videos/readme.txt	videos/readme.txt
+videos/shinto.mp4	videos/shinto.mp4
+weeks/FreeplayList.txt	weeks/FreeplayList.txt
+weeks/GlitchWeek.txt	weeks/GlitchWeek.txt
+weeks/HypnoWeek.txt	weeks/HypnoWeek.txt
+weeks/Hypnos Week.json	weeks/Hypnos Week.json
+weeks/Lost Silver Week.json	weeks/Lost Silver Week.json
+weeks/LostSilverWeek.txt	weeks/LostSilverWeek.txt
+weeks/TestingMenu.json	weeks/TestingMenu.json
+weeks/readme.txt	weeks/readme.txt
+weeks/shintoWeek.txt	weeks/shintoWeek.txt

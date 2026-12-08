@@ -1,0 +1,224 @@
+fonts/Graffiti City.otf	fonts/Graffiti City.otf
+fonts/Restaurant.otf	fonts/Restaurant.otf
+fonts/Russian Angel.ttf	fonts/Russian Angel.ttf
+shared/images/characters/bf-genocide.png	images/characters/bf-genocide.png
+shared/images/characters/bf-genocide.xml	images/characters/bf-genocide.xml
+shared/images/characters/gf-tabi-genocide.png	images/characters/gf-tabi-genocide.png
+shared/images/characters/gf-tabi-genocide.xml	images/characters/gf-tabi-genocide.xml
+shared/images/characters/gf-tabi.png	images/characters/gf-tabi.png
+shared/images/characters/gf-tabi.xml	images/characters/gf-tabi.xml
+shared/images/characters/tabi-genocide.png	images/characters/tabi-genocide.png
+shared/images/characters/tabi-genocide.xml	images/characters/tabi-genocide.xml
+shared/images/characters/tabi.png	images/characters/tabi.png
+shared/images/characters/tabi.xml	images/characters/tabi.xml
+images/combo.png	images/combo.png
+images/dialogue/box.png	images/dialogue/box.png
+images/dialogue/characters/bf/angry-hurt.png	images/dialogue/characters/bf/angry-hurt.png
+images/dialogue/characters/bf/dumbass.png	images/dialogue/characters/bf/dumbass.png
+images/dialogue/characters/bf/grin.png	images/dialogue/characters/bf/grin.png
+images/dialogue/characters/bf/happy.png	images/dialogue/characters/bf/happy.png
+images/dialogue/characters/bf/idle-hurt.png	images/dialogue/characters/bf/idle-hurt.png
+images/dialogue/characters/bf/idle.png	images/dialogue/characters/bf/idle.png
+images/dialogue/characters/bf/shocked-hurt.png	images/dialogue/characters/bf/shocked-hurt.png
+images/dialogue/characters/gf/happy-blush.png	images/dialogue/characters/gf/happy-blush.png
+images/dialogue/characters/gf/happy.png	images/dialogue/characters/gf/happy.png
+images/dialogue/characters/gf/huh.png	images/dialogue/characters/gf/huh.png
+images/dialogue/characters/gf/hurt-cry.png	images/dialogue/characters/gf/hurt-cry.png
+images/dialogue/characters/gf/hurt-mad.png	images/dialogue/characters/gf/hurt-mad.png
+images/dialogue/characters/gf/hurt.png	images/dialogue/characters/gf/hurt.png
+images/dialogue/characters/gf/idle.png	images/dialogue/characters/gf/idle.png
+images/dialogue/characters/tabi/angry-2.png	images/dialogue/characters/tabi/angry-2.png
+images/dialogue/characters/tabi/angry.png	images/dialogue/characters/tabi/angry.png
+images/dialogue/characters/tabi/black.png	images/dialogue/characters/tabi/black.png
+images/dialogue/characters/tabi/cry-2.png	images/dialogue/characters/tabi/cry-2.png
+images/dialogue/characters/tabi/cry.png	images/dialogue/characters/tabi/cry.png
+images/dialogue/characters/tabi/hurt.png	images/dialogue/characters/tabi/hurt.png
+images/dialogue/characters/tabi/idle.png	images/dialogue/characters/tabi/idle.png
+images/dialogue/characters/tabi/mic-gold.png	images/dialogue/characters/tabi/mic-gold.png
+images/dialogue/characters/tabi/mic.png	images/dialogue/characters/tabi/mic.png
+images/dialogue/characters/tabi/scream.png	images/dialogue/characters/tabi/scream.png
+images/dialogue/panels/Phone_talk_1.png	images/dialogue/panels/Phone_talk_1.png
+images/dialogue/panels/Phone_talk_2.png	images/dialogue/panels/Phone_talk_2.png
+images/dialogue/panels/Phone_talk_3.png	images/dialogue/panels/Phone_talk_3.png
+images/dialogue/panels/Phone_talk_6.png	images/dialogue/panels/Phone_talk_6.png
+images/dialogue/panels/Phone_talk_7.png	images/dialogue/panels/Phone_talk_7.png
+images/dialogue/panels/gf-looks-back.png	images/dialogue/panels/gf-looks-back.png
+images/dialogue/panels/phone_talk_4.png	images/dialogue/panels/phone_talk_4.png
+images/dialogue/panels/phone_talk_5.png	images/dialogue/panels/phone_talk_5.png
+images/freeplay/album/Last goat.png	images/freeplay/album/Last goat.png
+images/freeplay/album/Last goat.xml	images/freeplay/album/Last goat.xml
+images/freeplay/album/idk man.png	images/freeplay/album/idk man.png
+images/freeplay/album/idk man.xml	images/freeplay/album/idk man.xml
+images/freeplay/album/my battle.png	images/freeplay/album/my battle.png
+images/freeplay/album/my battle.xml	images/freeplay/album/my battle.xml
+images/freeplay/album/tabi-album.png	images/freeplay/album/tabi-album.png
+images/freeplay/album/tabi-genocide-album.png	images/freeplay/album/tabi-genocide-album.png
+images/freeplay/icons/tabi-gpixel.png	images/freeplay/icons/tabi-gpixel.png
+images/freeplay/icons/tabi-gpixel.png	images/freeplay/icons/tabipixel.png
+images/icons/icon-tabi-genocide.png	images/icons/icon-tabi-genocide.png
+images/icons/icon-tabi.png	images/icons/icon-tabi.png
+images/menus/freeplay/book.png	images/menus/freeplay/book.png
+images/menus/freeplay/vignette.png	images/menus/freeplay/vignette.png
+images/menus/freeplay/writings/genocide.png	images/menus/freeplay/writings/genocide.png
+images/menus/freeplay/writings/last-chance.png	images/menus/freeplay/writings/last-chance.png
+images/menus/freeplay/writings/my-battle.png	images/menus/freeplay/writings/my-battle.png
+images/menus/main/- ref.png	images/menus/main/- ref.png
+images/menus/main/bg.png	images/menus/main/bg.png
+images/menus/main/credits.png	images/menus/main/credits.png
+images/menus/main/freeplay.png	images/menus/main/freeplay.png
+images/menus/main/gf.png	images/menus/main/gf.png
+images/menus/main/glove.png	images/menus/main/glove.png
+images/menus/main/light.png	images/menus/main/light.png
+images/menus/main/notebook.png	images/menus/main/notebook.png
+images/menus/main/options.png	images/menus/main/options.png
+images/menus/main/story.png	images/menus/main/story.png
+images/menus/main/thread.png	images/menus/main/thread.png
+images/menus/title/logo-old.png	images/menus/title/logo-old.png
+images/menus/title/logo.png	images/menus/title/logo.png
+images/menus/title/press-enter.png	images/menus/title/press-enter.png
+images/numbers.png	images/numbers.png
+images/pause/arts/tabi-fire.png	images/pause/arts/tabi-fire.png
+images/pause/arts/tabi.png	images/pause/arts/tabi.png
+images/pause/bg-overlay.png	images/pause/bg-overlay.png
+images/pause/bg.png	images/pause/bg.png
+images/pause/coder-note.txt	images/pause/coder-note.txt
+images/pause/exit.png	images/pause/exit.png
+images/pause/names/genocide.png	images/pause/names/genocide.png
+images/pause/names/last-chance.png	images/pause/names/last-chance.png
+images/pause/names/my-battle.png	images/pause/names/my-battle.png
+images/pause/options.png	images/pause/options.png
+images/pause/resume.png	images/pause/resume.png
+images/pause/retry.png	images/pause/retry.png
+images/stages/restaurant/bg.png	images/stages/restaurant/bg.png
+images/stages/restaurant/chandelier.png	images/stages/restaurant/chandelier.png
+images/stages/restaurant/fg.png	images/stages/restaurant/fg.png
+images/stages/restaurant/fire/backmost flames.png	images/stages/restaurant/fire/backmost flames.png
+images/stages/restaurant/fire/backmost flames.xml	images/stages/restaurant/fire/backmost flames.xml
+images/stages/restaurant/fire/bg.png	images/stages/restaurant/fire/bg.png
+images/stages/restaurant/fire/front flame left.png	images/stages/restaurant/fire/front flame left.png
+images/stages/restaurant/fire/front flame left.xml	images/stages/restaurant/fire/front flame left.xml
+images/stages/restaurant/fire/front flame right.png	images/stages/restaurant/fire/front flame right.png
+images/stages/restaurant/fire/front flame right.xml	images/stages/restaurant/fire/front flame right.xml
+images/stages/restaurant/fire/glow.png	images/stages/restaurant/fire/glow.png
+images/stages/restaurant/fire/low graddie.png	images/stages/restaurant/fire/low graddie.png
+images/stages/restaurant/fire/stairs.png	images/stages/restaurant/fire/stairs.png
+images/stages/restaurant/fire/tables.png	images/stages/restaurant/fire/tables.png
+images/stages/restaurant/lighting.png	images/stages/restaurant/lighting.png
+images/storymenu/props/gf-tabi.png	images/storymenu/props/gf-tabi.png
+images/storymenu/props/gf-tabi.xml	images/storymenu/props/gf-tabi.xml
+images/storymenu/props/tabi.png	images/storymenu/props/tabi.png
+images/storymenu/props/tabi.xml	images/storymenu/props/tabi.xml
+images/storymenu/titles/tabi.png	images/storymenu/titles/tabi.png
+images/storymenu/titles/weekend1.png	images/storymenu/titles/weekend1.png
+images/vignette.png	images/vignette.png
+music/breakfast.ogg	music/breakfast.ogg
+music/cutscenes/phone-call.ogg	music/cutscenes/phone-call.ogg
+music/cutscenes/pre-genocide.ogg	music/cutscenes/pre-genocide.ogg
+music/cutscenes/ringtone.ogg	music/cutscenes/ringtone.ogg
+music/cutscenes/tabi-theme.ogg	music/cutscenes/tabi-theme.ogg
+music/menu-tabi/menu-tabi.ogg	music/freakyMenu-tabi.ogg
+shared/music/freakyMenu.ini	music/freakyMenu.ini
+music/freeplay/freeplay.ogg	music/freeplay.ogg
+music/tabi game over loop.ogg	music/tabi game over loop.ogg
+shaders/bloom.frag	shaders/bloom.frag
+shaders/fire.frag	shaders/fire.frag
+shaders/overlay-old.frag	shaders/overlay.frag
+shaders/perspective-tabi.frag	shaders/perspective-tabi.frag
+shaders/wavy.frag	shaders/wavy.frag
+songs/genocide/Inst.ogg	songs/genocide/Inst.ogg
+songs/genocide/Voices-.ogg	songs/genocide/Voices-Player.ogg
+songs/last-chance/Inst.ogg	songs/last-chance/Inst.ogg
+songs/last-chance/Voices-tabi.ogg	songs/last-chance/Voices-Opponent.ogg
+songs/last-chance/Voices-bf.ogg	songs/last-chance/Voices-Player.ogg
+songs/my-battle/Inst.ogg	songs/my-battle/Inst.ogg
+songs/my-battle/Voices-tabi.ogg	songs/my-battle/Voices-Opponent.ogg
+songs/my-battle/Voices-bf.ogg	songs/my-battle/Voices-Player.ogg
+sounds/crash.ogg	sounds/crash.ogg
+sounds/dialogue/bf1.ogg	sounds/dialogue/bf1.ogg
+sounds/dialogue/bf2.ogg	sounds/dialogue/bf2.ogg
+sounds/dialogue/bf3.ogg	sounds/dialogue/bf3.ogg
+sounds/dialogue/bf4.ogg	sounds/dialogue/bf4.ogg
+sounds/dialogue/bf5.ogg	sounds/dialogue/bf5.ogg
+sounds/dialogue/bf6.ogg	sounds/dialogue/bf6.ogg
+sounds/dialogue/bf7.ogg	sounds/dialogue/bf7.ogg
+sounds/dialogue/dialogue fucking clicking sound.ogg	sounds/dialogue/dialogue fucking clicking sound.ogg
+sounds/dialogue/genocide-post/bf 8.ogg	sounds/dialogue/genocide-post/bf 8.ogg
+sounds/dialogue/genocide-post/gf 11.ogg	sounds/dialogue/genocide-post/gf 11.ogg
+sounds/dialogue/genocide-post/gf 12.ogg	sounds/dialogue/genocide-post/gf 12.ogg
+sounds/dialogue/genocide-post/tabi 12.ogg	sounds/dialogue/genocide-post/tabi 12.ogg
+sounds/dialogue/genocide-post/tabi 13.ogg	sounds/dialogue/genocide-post/tabi 13.ogg
+sounds/dialogue/genocide-post/tabi 14.ogg	sounds/dialogue/genocide-post/tabi 14.ogg
+sounds/dialogue/genocide-post/tabi 15.ogg	sounds/dialogue/genocide-post/tabi 15.ogg
+sounds/dialogue/genocide-post/tabi 16.ogg	sounds/dialogue/genocide-post/tabi 16.ogg
+sounds/dialogue/genocide/1.ogg	sounds/dialogue/genocide/1.ogg
+sounds/dialogue/genocide/10.ogg	sounds/dialogue/genocide/10.ogg
+sounds/dialogue/genocide/11.ogg	sounds/dialogue/genocide/11.ogg
+sounds/dialogue/genocide/12.ogg	sounds/dialogue/genocide/12.ogg
+sounds/dialogue/genocide/13.ogg	sounds/dialogue/genocide/13.ogg
+sounds/dialogue/genocide/14.ogg	sounds/dialogue/genocide/14.ogg
+sounds/dialogue/genocide/19.ogg	sounds/dialogue/genocide/19.ogg
+sounds/dialogue/genocide/2.ogg	sounds/dialogue/genocide/2.ogg
+sounds/dialogue/genocide/3.ogg	sounds/dialogue/genocide/3.ogg
+sounds/dialogue/genocide/4.ogg	sounds/dialogue/genocide/4.ogg
+sounds/dialogue/genocide/5.ogg	sounds/dialogue/genocide/5.ogg
+sounds/dialogue/genocide/6.ogg	sounds/dialogue/genocide/6.ogg
+sounds/dialogue/genocide/7.ogg	sounds/dialogue/genocide/7.ogg
+sounds/dialogue/genocide/8.ogg	sounds/dialogue/genocide/8.ogg
+sounds/dialogue/genocide/9.ogg	sounds/dialogue/genocide/9.ogg
+sounds/dialogue/genocide/GF missing line.ogg	sounds/dialogue/genocide/GF missing line.ogg
+sounds/dialogue/genocide/TABIGENOCHOP1.ogg	sounds/dialogue/genocide/TABIGENOCHOP1.ogg
+sounds/dialogue/genocide/TABIGENOCHOP2.ogg	sounds/dialogue/genocide/TABIGENOCHOP2.ogg
+sounds/dialogue/genocide/TABIGENOCHOP3.ogg	sounds/dialogue/genocide/TABIGENOCHOP3.ogg
+sounds/dialogue/genocide/TABIGENOCHOP4.ogg	sounds/dialogue/genocide/TABIGENOCHOP4.ogg
+sounds/dialogue/genocide/TABIGENOCHOP5.ogg	sounds/dialogue/genocide/TABIGENOCHOP5.ogg
+sounds/dialogue/genocide/TABIGENOCHOP6.ogg	sounds/dialogue/genocide/TABIGENOCHOP6.ogg
+sounds/dialogue/genocide/TABIGENOCHOP7.ogg	sounds/dialogue/genocide/TABIGENOCHOP7.ogg
+sounds/dialogue/genocide/aaa.ogg	sounds/dialogue/genocide/aaa.ogg
+sounds/dialogue/genocide/bbb.ogg	sounds/dialogue/genocide/bbb.ogg
+sounds/dialogue/bf6.ogg	sounds/dialogue/genocide/bf6.ogg
+sounds/dialogue/genocide/gf11.ogg	sounds/dialogue/genocide/gf11.ogg
+sounds/dialogue/gf 6.ogg	sounds/dialogue/gf 6.ogg
+sounds/dialogue/last-chance/3.ogg	sounds/dialogue/last-chance/3.ogg
+sounds/dialogue/last-chance/4.ogg	sounds/dialogue/last-chance/4.ogg
+sounds/dialogue/last-chance/GF 9.ogg	sounds/dialogue/last-chance/GF 9.ogg
+sounds/dialogue/last-chance/Tabi CHop 7.ogg	sounds/dialogue/last-chance/Tabi CHop 7.ogg
+sounds/dialogue/last-chance/Tabi Chop 1.ogg	sounds/dialogue/last-chance/Tabi Chop 1.ogg
+sounds/dialogue/last-chance/Tabi Chop 2.ogg	sounds/dialogue/last-chance/Tabi Chop 2.ogg
+sounds/dialogue/last-chance/Tabi Chop 3.ogg	sounds/dialogue/last-chance/Tabi Chop 3.ogg
+sounds/dialogue/last-chance/Tabi Chop 4.ogg	sounds/dialogue/last-chance/Tabi Chop 4.ogg
+sounds/dialogue/last-chance/Tabi Chop 5.ogg	sounds/dialogue/last-chance/Tabi Chop 5.ogg
+sounds/dialogue/last-chance/Tabi Chop 6.ogg	sounds/dialogue/last-chance/Tabi Chop 6.ogg
+sounds/dialogue/last-chance/Tabi Chop 9.ogg	sounds/dialogue/last-chance/Tabi Chop 9.ogg
+sounds/dialogue/last-chance/Tabi Chop8.ogg	sounds/dialogue/last-chance/Tabi Chop8.ogg
+sounds/dialogue/my-battle/1.ogg	sounds/dialogue/my-battle/1.ogg
+sounds/dialogue/my-battle/10.ogg	sounds/dialogue/my-battle/10.ogg
+sounds/dialogue/my-battle/14.ogg	sounds/dialogue/my-battle/14.ogg
+sounds/dialogue/my-battle/17.ogg	sounds/dialogue/my-battle/17.ogg
+sounds/dialogue/my-battle/2.ogg	sounds/dialogue/my-battle/2.ogg
+sounds/dialogue/my-battle/4.ogg	sounds/dialogue/my-battle/4.ogg
+sounds/dialogue/my-battle/6.ogg	sounds/dialogue/my-battle/6.ogg
+sounds/dialogue/my-battle/GF 1.ogg	sounds/dialogue/my-battle/GF 1.ogg
+sounds/dialogue/my-battle/GF 2.ogg	sounds/dialogue/my-battle/GF 2.ogg
+sounds/dialogue/my-battle/GF 3.ogg	sounds/dialogue/my-battle/GF 3.ogg
+sounds/dialogue/my-battle/GF 4.ogg	sounds/dialogue/my-battle/GF 4.ogg
+sounds/dialogue/my-battle/GF 5.ogg	sounds/dialogue/my-battle/GF 5.ogg
+sounds/dialogue/my-battle/GF 6.ogg	sounds/dialogue/my-battle/GF 6.ogg
+sounds/dialogue/my-battle/GF 7.ogg	sounds/dialogue/my-battle/GF 7.ogg
+sounds/dialogue/my-battle/GF 8.ogg	sounds/dialogue/my-battle/GF 8.ogg
+sounds/dialogue/my-battle/mic.ogg	sounds/dialogue/my-battle/mic.ogg
+sounds/dialogue/my-battle/pickup sfx.ogg	sounds/dialogue/my-battle/pickup sfx.ogg
+sounds/dialogue/my-battle/tabichopagaian3.ogg	sounds/dialogue/my-battle/tabichopagaian3.ogg
+sounds/dialogue/my-battle/tabichopagain1.ogg	sounds/dialogue/my-battle/tabichopagain1.ogg
+sounds/dialogue/my-battle/tabichopagain2.ogg	sounds/dialogue/my-battle/tabichopagain2.ogg
+sounds/dialogue/my-battle/tabichopagain4.ogg	sounds/dialogue/my-battle/tabichopagain4.ogg
+sounds/dialogue/my-battle/tabichopagain5.ogg	sounds/dialogue/my-battle/tabichopagain5.ogg
+sounds/dialogue/my-battle/tabichopagain6.ogg	sounds/dialogue/my-battle/tabichopagain6.ogg
+sounds/fnf_loss_sfx-tabi.ogg	sounds/fnf_loss_sfx-tabi.ogg
+sounds/menu/cancel.ogg	sounds/menu/cancel.ogg
+sounds/menu/confirm.ogg	sounds/menu/confirm.ogg
+sounds/menu/scroll.ogg	sounds/menu/scroll.ogg
+sounds/menu/volume.ogg	sounds/menu/volume.ogg
+videos/videos/credits.mkv	videos/credits.mkv
+videos/videos/end-cutscene.mp4	videos/end-cutscene.mp4
+videos/videos/intro.mp4	videos/intro.mp4
+videos/videos/end-cutscene.mp4	videos/videos/end-cutscene.mp4

@@ -1,0 +1,14 @@
+<!DOCTYPE codename-engine-stage>
+<stage folder="tennaStage/" name="TVTime" zoom="0.5">
+	<girlfriend/>
+	<combo x="1770.5" y="649.75"/>
+	<sprite antialiasing="false" x="-696" sprite="backstageBack" y="-1196" type="none" name="BACKbg"/>
+	<sprite antialiasing="false" x="599" sprite="bstage" y="-222" type="none" name="dabackstage"/>
+	<sprite antialiasing="false" x="1228" sprite="THEHIGHFRAMEDAUDIENCE" y="102" name="audienceAnim"/>
+	<sprite antialiasing="false" x="-723" sprite="floor" y="423" type="none" name="flooooooor"/>
+	<sprite antialiasing="false" x="-697" sprite="wall_2" y="-2087" type="none" name="thefuckingwall"/>
+	<sprite antialiasing="false" x="-755" sprite="tv" y="-626" type="none" name="tvScreen"/>
+	<sprite antialiasing="false" x="1145.33799299522" sprite="curtain" y="-630.012093067292" type="none" scalex="1.20768846717396" scaley="1.21119843596907" name="curtaiinres"/>
+	<dad x="756.00811245378" y="-181.454995893396"/>
+	<boyfriend x="180.375248096709" y="67.1439061764451"/>
+</stage>

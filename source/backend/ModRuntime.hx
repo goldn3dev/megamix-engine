@@ -17,6 +17,8 @@ typedef CodenameSong = {id:String, name:String, icon:String, color:FlxColor, dif
 /** Which engine a mod is for. **/
 class ModRuntime
 {
+	public static inline var CODENAME_COLOR:FlxColor = 0xFFC9A0FF; // of the labels in the menus
+
 	/** The engine to play a mod with: the one picked by hand, or else the one it looks like it's for. **/
 	public static function of(folder:String):Runtime
 	{
@@ -99,7 +101,10 @@ class ModRuntime
 		for (list in ['data/config/freeplaySonglist.txt', 'data/freeplaySonglist.txt'])
 			if(ids == null && FileSystem.exists(Paths.mods('$folder/$list')))
 				ids = [for (line in CoolUtil.coolTextFile(Paths.mods('$folder/$list'))) if(line.length > 0 && !line.startsWith('#')) line];
-		if(ids == null) ids = folders(dir);
+		if(ids == null) ids = [];
+		var listed:Array<String> = [for (id in ids) id.toLowerCase()];
+		for (id in folders(dir)) // some mods leave songs out of their list, to find them another way
+			if(!listed.contains(id.toLowerCase()) && isDir('$dir/$id/charts')) ids.push(id);
 
 		var songs:Array<CodenameSong> = [];
 		for (id in ids)

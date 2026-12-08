@@ -1,0 +1,132 @@
+{
+	"objects": [
+		{
+			"animations": null,
+			"image": "stages/stage/bg_gorefield_1",
+			"x": -564,
+			"y": -405,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "BG",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.3,
+				1.3
+			]
+		},
+		{
+			"type": "gf"
+		},
+		{
+			"type": "dad"
+		},
+		{
+			"type": "boyfriend"
+		},
+		{
+			"animations": null,
+			"image": "stages/stage/curious_light",
+			"x": -633,
+			"y": -392,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				1,
+				1
+			],
+			"antialiasing": true,
+			"name": "light",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1.3,
+				1.3
+			]
+		},
+		{
+			"x": -700,
+			"y": -500,
+			"filters": 3,
+			"alpha": 1.0,
+			"angle": 0,
+			"scroll": [
+				0.0,
+				0.0
+			],
+			"name": "black",
+			"color": "000000",
+			"type": "square",
+			"scale": [
+				3000,
+				2000
+			]
+		},
+		{
+			"animations": null,
+			"image": "stages/stage/black_vignette",
+			"x": 0,
+			"y": 0,
+			"flipX": false,
+			"flipY": false,
+			"filters": 3,
+			"alpha": 1,
+			"angle": 0,
+			"scroll": [
+				0,
+				0
+			],
+			"antialiasing": true,
+			"name": "black_overlay",
+			"color": "FFFFFF",
+			"type": "sprite",
+			"firstAnimation": null,
+			"scale": [
+				1,
+				1
+			]
+		}
+	],
+	"camera_opponent": [
+		210,
+		0
+	],
+	"girlfriend": [
+		755,
+		285
+	],
+	"camera_girlfriend": [
+		210,
+		100
+	],
+	"boyfriend": [
+		1170,
+		220
+	],
+	"opponent": [
+		-300,
+		320
+	],
+	"hide_girlfriend": false,
+	"directory": "",
+	"camera_speed": 1,
+	"defaultZoom": 0.8,
+	"stageUI": "normal",
+	"camera_boyfriend": [
+		-160,
+		-110
+	]
+}
