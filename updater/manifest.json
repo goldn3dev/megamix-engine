@@ -1,8 +1,8 @@
 {
 "FNFMegaPack.exe": [
-39104000,
-1796684045168281700,
-"942baf55d8d03cbee705811917104b0116235219"
+39114240,
+1796688501878492400,
+"edf65648e5e30e0dbedb4590184adccb8564d438"
 ],
 "assets/fonts/fonts-go-here.txt": [
 0,
@@ -7873,6 +7873,11 @@
 0,
 1796601133491079600,
 "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+],
+"mods/CHARA/scripts/window.lua": [
+542,
+1796688863364806200,
+"96e3478f7ace24d937f8311688b2b14841681e32"
 ],
 "mods/CHARA/shaders/glitch.frag": [
 4041,
@@ -89430,9 +89435,9 @@
 "8ea21785b76532c31f0391724371e5688a5bb289"
 ],
 "mods/Vs Sonic/packs/STORY MODE/data/triple-trouble/ringstrum.lua": [
-7423,
-1796615750449472100,
-"911faf61a23c393f172ea3b080d25c321ea66361"
+7120,
+1796687750012639400,
+"0712c12f59b35051761abb1b04a3423c4b0c381c"
 ],
 "mods/Vs Sonic/packs/STORY MODE/data/triple-trouble/shaders.lua": [
 2154,
@@ -89480,9 +89485,9 @@
 "1d98570d5cf9c484f0753654cfa22fcc187476ec"
 ],
 "mods/Vs Sonic/packs/STORY MODE/data/you-cant-run/video.lua": [
-960,
-1796615750458330900,
-"9fb7f2640ed55a6c4551ab6165052f154aee52aa"
+888,
+1796687088071605500,
+"baf452cbfda4c4ca7b40ffe54b424afb893ffeca"
 ],
 "mods/Vs Sonic/packs/STORY MODE/data/you-cant-run/you-cant-run.json": [
 59962,
@@ -89620,9 +89625,9 @@
 "9c6d3d5bddecd9e3366b25f34a38e5eb1f554f26"
 ],
 "mods/Vs Sonic/packs/STORY MODE/images/characters/atlasxeno/Animation.json": [
-605044,
-1796615750494858900,
-"33fbfd3e04d931ec5626986dd6c237c11e3c18b0"
+604116,
+1796687087894060100,
+"4bfd59945f579f596c8b5ea474ec14b0e23c63be"
 ],
 "mods/Vs Sonic/packs/STORY MODE/images/characters/atlasxeno/bounds.json": [
 7514,
@@ -89630,14 +89635,14 @@
 "c70cf1f1cc0d58b2e101741dabb9e2ab05830a3a"
 ],
 "mods/Vs Sonic/packs/STORY MODE/images/characters/atlasxeno/spritemap1.json": [
-20207,
-1796615750503187500,
-"696ff7bb09c4a203fa2a753859ed49ab4692685f"
+20358,
+1796687087958868000,
+"159c9747a28f0da05d67faf4c9bb50c2186c59ec"
 ],
 "mods/Vs Sonic/packs/STORY MODE/images/characters/atlasxeno/spritemap1.png": [
-3394705,
-1796615770543710200,
-"18a3a2adca662381f3fd94f534f81721c86ecc6c"
+3286480,
+1796687088015979600,
+"57de7cc026b0e46974d96d8e1fae84f807bc9f21"
 ],
 "mods/Vs Sonic/packs/STORY MODE/images/characters/bf lol/Animation.json": [
 52245,
@@ -92035,9 +92040,9 @@
 "2013c2dd64a9a3115573279ccecc7443060c7114"
 ],
 "mods/Vs Sonic/packs/STORY MODE/stages/triple-trouble.hx": [
-18910,
-1796615750754136600,
-"6492f58f791658501535bec660d1abf330fe7f0d"
+19108,
+1796687634508009800,
+"25a416ae991c88114bd1f41691c9b7e3068bac9e"
 ],
 "mods/Vs Sonic/packs/STORY MODE/stages/triple-trouble.json": [
 140,
@@ -92060,9 +92065,9 @@
 "6f9500823038e0edc87bce43bc7705f872a99e2e"
 ],
 "mods/Vs Sonic/packs/STORY MODE/stages/yourself.lua": [
-14941,
-1796615750759812300,
-"9d9dc94e2721d56868cc0291b49d16c07363ad31"
+14662,
+1796687314075098500,
+"aba724ab03580d66a3faf8cf265a41d853ada37f"
 ],
 "mods/Vs Sonic/packs/STORY MODE/videos/EYE FOR EYE.mp4": [
 393060,
@@ -93485,9 +93490,9 @@
 "536cd60dd7ab0f69fa5aea55caea2155f0cdf83b"
 ],
 "mods/Vs Sonic/scripts/customHealthBar.lua": [
-13316,
-1796615749969219700,
-"5cea0ff89aeaef64c00523d7d5db53161bd0d7ea"
+13469,
+1796687634506478800,
+"763db5d0141dda909130046182efea9b60c147fd"
 ],
 "mods/Vs Sonic/scripts/noteSplashGlobal.lua": [
 20636,

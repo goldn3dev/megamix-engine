@@ -1,7 +1,16 @@
 FNFMegaPack.exe
+mods/CHARA/scripts/window.lua
 mods/Hypnos Lullaby/shaders/glitch.frag
 mods/MCM (DEMO) Psych Engine Port/data/Dehydrated/HUD_MCM.lua
 mods/MCM (DEMO) Psych Engine Port/data/paradise/HUD_PARADISE.lua
+mods/Vs Sonic/packs/STORY MODE/data/triple-trouble/ringstrum.lua
+mods/Vs Sonic/packs/STORY MODE/data/you-cant-run/video.lua
+mods/Vs Sonic/packs/STORY MODE/images/characters/atlasxeno/Animation.json
+mods/Vs Sonic/packs/STORY MODE/images/characters/atlasxeno/spritemap1.json
+mods/Vs Sonic/packs/STORY MODE/images/characters/atlasxeno/spritemap1.png
+mods/Vs Sonic/packs/STORY MODE/stages/triple-trouble.hx
+mods/Vs Sonic/packs/STORY MODE/stages/yourself.lua
+mods/Vs Sonic/scripts/customHealthBar.lua
 mods/bikini-horrors/characters/antena3.json
 mods/bikini-horrors/characters/aura_monster.json
 mods/bikini-horrors/characters/bubblemangrandoote.json

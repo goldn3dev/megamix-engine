@@ -1,5 +1,5 @@
 {
- "game": "v1.3.2",
+ "game": "v1.3.3",
  "mods": [
   {
    "folder": "animania060",
@@ -61,13 +61,13 @@
    "folder": "CHARA",
    "title": "Vs Chara",
    "by": "SnowTheFox and team",
-   "size": 67688713,
-   "hash": "c255e59966c50e6e6f9c9480e23c72230560859b",
+   "size": 67689255,
+   "hash": "420e2b38f02ccb2aba97c4bab937999369015fcc",
    "cover": "CHARA.cover.jpg",
    "parts": [
     "CHARA.1.zip"
    ],
-   "download": 66749942
+   "download": 66750396
   },
   {
    "folder": "DELTATUNE",
@@ -245,8 +245,8 @@
    "folder": "Vs Sonic",
    "title": "Vs Sonic.exe",
    "by": "RightBurstUltra, Treno and team",
-   "size": 3751158979,
-   "hash": "4063251333c287cdf08d7bab3af5548d031788da",
+   "size": 3751049674,
+   "hash": "b0b1323d6106281a815aeef8839729abdfa14bc8",
    "cover": "Vs-Sonic.cover.jpg",
    "parts": [
     "Vs-Sonic.1.zip",
@@ -260,7 +260,7 @@
     "Vs-Sonic.9.zip",
     "Vs-Sonic.10.zip"
    ],
-   "download": 3465978171
+   "download": 3465869632
   },
   {
    "folder": "Vs Tabi Revival V-Slice Port",
