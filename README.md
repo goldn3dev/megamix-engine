@@ -36,7 +36,7 @@ None of these mods are ours. All songs, art, charts and code belong to the peopl
 | Topload ([Top-Loader Fanmade](https://gamebanana.com/mods/485944)) | btoad (code), sire_kirbz (charts); music by NayuKhrome, Joey Animations and Checkty; mid-song animation by Floombo; assets from the Vs Sonic.EXE RERUN team |
 | [Vs Chara](https://gamebanana.com/mods/506807) | SnowTheFox (director) and team; original VS CHARA by s0kudo |
 | Tricky: Clowned Out | Marc Cea (director, music, art), Rozebud and JADS (music), ChubbyGamer464 (charts) and team; our Psych port, without its menus and cutscenes |
-| [Vs Sonic.exe (unofficial)](https://gamebanana.com/mods/504520) | RightBurstUltra (creator), Treno (lead director), MeDicenKay, Kiv.FLP, ComGamingNZ, Saster and team |
+| [Vs Sonic.exe (unofficial)](https://gamebanana.com/mods/504520), with songs from [the 2022 version](https://gamebanana.com/mods/316022) | RightBurstUltra (creator), Treno (lead director), MeDicenKay, Kiv.FLP, ComGamingNZ, Saster and team |
 | [Vs Tabi Revival (V-Slice port)](https://gamebanana.com/mods/587524) | The Vs Tabi team; port by SangMareZG |
 | [Voiid Chronicles](https://gamebanana.com/mods/372018) | LordVoiid (owner), RhysRJJ (co-director) and team |
 | [VS Zardy](https://gamebanana.com/mods/44366) | SwankyBox (lead), Rozebud, StarnyArt and KadeDev; from Zardy's Maze |
