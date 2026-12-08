@@ -200,5 +200,8 @@ class MainState extends FlxState {
 
 			FlxG.switchState(cast Type.createInstance(startState, []));
 		}
+
+		// the game itself started long ago, though not for this mod
+		if (song == null) funkin.backend.scripting.GlobalScript.call("postGameStart");
 	}
 }
