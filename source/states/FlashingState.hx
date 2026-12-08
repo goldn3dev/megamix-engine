@@ -9,7 +9,7 @@ class FlashingState extends MusicBeatState
 {
 	public static var leftState:Bool = false;
 
-	var isYes:Bool = true;
+	var isYes:Bool = ClientPrefs.data.flashing;
 	var texts:FlxTypedSpriteGroup<FlxText>;
 	var bg:FlxSprite;
 
@@ -55,7 +55,7 @@ class FlashingState extends MusicBeatState
 	function showIntro()
 	{
 		introText = new FlxText(80, 0, FlxG.width - 160,
-			"Thank you for downloading this modpack! Do NOT expect everything to work perfectly, as most of these songs have gone untested "
+			"Thank you for downloading MegaMix Engine! Do NOT expect everything to work perfectly, as most of these songs have gone untested "
 			+ "due to how many there are and how lazy I am, not wanting to play them all start to finish.
 
 "
@@ -101,11 +101,12 @@ class FlashingState extends MusicBeatState
 		}
 		if (controls.ACCEPT || back) {
 			leftState = true;
+			if(!back) ClientPrefs.data.flashing = isYes;
+			FlxG.save.data.setupDone = true;
+			ClientPrefs.saveSettings();
 			FlxTransitionableState.skipNextTransIn = true;
 			FlxTransitionableState.skipNextTransOut = true;
 			if(!back) {
-				ClientPrefs.data.flashing = isYes;
-				ClientPrefs.saveSettings();
 				FlxG.sound.play(Paths.sound('confirmMenu'));
 				final button = texts.members[isYes ? 1 : 2];
 				FlxFlicker.flicker(button, 1, 0.1, false, true, function(flk:FlxFlicker) {

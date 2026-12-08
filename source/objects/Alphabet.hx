@@ -1,5 +1,6 @@
 package objects;
 
+import flixel.graphics.frames.FlxAtlasFrames;
 import haxe.Json;
 import openfl.utils.Assets;
 
@@ -408,12 +409,25 @@ class AlphaCharacter extends FlxSprite
 			|| (ascii >= 248 && ascii <= 255);
 	}
 
+	// Some mods' letters are from older versions of Psych, where they had other names: the base game's, rather than all the same
+	static function getLetters(name:String):FlxAtlasFrames
+	{
+		var letters:FlxAtlasFrames = Paths.getSparrowAtlas(name);
+		if(name != 'alphabet' || (letters != null && Lambda.exists(letters.frames, frame -> frame.name.startsWith('a bold')))) return letters;
+
+		var mod:String = Mods.currentModDirectory;
+		Mods.currentModDirectory = '';
+		letters = Paths.getSparrowAtlas(name);
+		Mods.currentModDirectory = mod;
+		return letters;
+	}
+
 	private function set_image(name:String)
 	{
 		if(frames == null) //first setup
 		{
 			image = name;
-			frames = Paths.getSparrowAtlas(name);
+			frames = getLetters(name);
 			return name;
 		}
 
@@ -423,7 +437,7 @@ class AlphaCharacter extends FlxSprite
 			lastAnim = animation.name;
 		}
 		image = name;
-		frames = Paths.getSparrowAtlas(name);
+		frames = getLetters(name);
 		this.scale.x = parent.scaleX;
 		this.scale.y = parent.scaleY;
 		alignOffset = 0;

@@ -119,6 +119,18 @@ class SmokeTest
 		FlxG.sound.muted = true;
 		elapsed += FlxG.elapsed;
 		#if CODENAME_ALLOWED
+		if(Sys.getEnv('SMOKE_SETUP') != null) // with --first-boot: these keys one after another, a screenshot before each
+		{
+			while(codenameKeys.length > 0) @:privateAccess FlxG.keys.getKey(codenameKeys.pop()).release();
+			var keys:Array<String> = Sys.getEnv('SMOKE_SETUP').split(',');
+			if(elapsed < 2) return;
+			elapsed = 0;
+			save('setup_' + StringTools.lpad('$shot', '0', 2));
+			write('$out/smoke.log', 'SETUP	${Type.getClassName(Type.getClass(FlxG.state))}	${FlxG.state.subState == null ? null : Type.getClassName(Type.getClass(FlxG.state.subState))}');
+			if(shot < keys.length) { if(keys[shot] != 'WAIT') pressKey(flixel.input.keyboard.FlxKey.fromString(keys[shot])); shot++; return; }
+			write('$out/smoke.log', 'SETTINGS	' + haxe.Json.stringify(backend.SettingsImport.current()));
+			Sys.exit(0);
+		}
 		if(Sys.getEnv('SMOKE_UI') != null) // mods/<mod> or freeplay/<search>: that menu, ENTER, then F10
 		{
 			while(codenameKeys.length > 0) @:privateAccess FlxG.keys.getKey(codenameKeys.pop()).release();

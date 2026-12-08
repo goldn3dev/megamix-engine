@@ -1,0 +1,40 @@
+diff --git a/hxdiscord_rpc/Types.hx b/hxdiscord_rpc/Types.hx
+index c06e5bf..4d13909 100644
+--- a/hxdiscord_rpc/Types.hx
++++ b/hxdiscord_rpc/Types.hx
+@@ -210,6 +210,11 @@ extern class DiscordRichPresence
+ 	 */
+ 	var type:DiscordActivityType;
+ 
++	/**
++	 * Shown in place of the application's name (max 128 bytes).
++	 */
++	var name:cpp.ConstCharStar;
++
+ 	/**
+ 	 * State of the rich presence (max 128 bytes).
+ 	 */
+diff --git a/project/discord-rpc/include/discord_rpc.hpp b/project/discord-rpc/include/discord_rpc.hpp
+index 11bfe17..037747b 100644
+--- a/project/discord-rpc/include/discord_rpc.hpp
++++ b/project/discord-rpc/include/discord_rpc.hpp
+@@ -43,6 +43,7 @@ typedef struct DiscordButton
+ typedef struct DiscordRichPresence
+ {
+ 	DiscordActivityType type;
++	const char *name;
+ 	const char *state;
+ 	const char *details;
+ 	int64_t startTimestamp;
+diff --git a/project/discord-rpc/src/serialization.cpp b/project/discord-rpc/src/serialization.cpp
+index 28e85c4..0dc6fae 100644
+--- a/project/discord-rpc/src/serialization.cpp
++++ b/project/discord-rpc/src/serialization.cpp
+@@ -112,6 +112,7 @@ size_t JsonWriteRichPresenceObj(char *dest, size_t maxLen, int nonce, int pid, c
+ 				WriteKey(writer, "type");
+ 				writer.Int(presence->type);
+ 
++				WriteOptionalString(writer, "name", presence->name);
+ 				WriteOptionalString(writer, "state", presence->state);
+ 				WriteOptionalString(writer, "details", presence->details);
+ 

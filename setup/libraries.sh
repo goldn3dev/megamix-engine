@@ -38,7 +38,7 @@ haxelib git grig.audio https://gitlab.com/haxe-grig/grig.audio.git cbf91e2180fd2
 
 for patch in "$patches"/*.patch; do
 	library=$(path "$(basename "$patch" .patch)")
-	root=$(git -C "$library" rev-parse --show-toplevel)
+	root=$(git -C "$library" rev-parse --show-toplevel 2>/dev/null || echo "$library") # those that "get" gets are not repositories
 	git -C "$root" apply --ignore-whitespace --reverse --check "$patch" 2>/dev/null || git -C "$root" apply --ignore-whitespace "$patch"
 done
 

@@ -305,14 +305,15 @@ class Paths
 		#end
 	}
 
-	inline static public function font(key:String)
+	static public function font(key:String):String
 	{
 		var folderKey:String = Language.getFileTranslation('fonts/$key');
 		#if MODS_ALLOWED
 		var file:String = modFolders(folderKey);
 		if(FileSystem.exists(file)) return file;
 		#end
-		return 'assets/$folderKey';
+		var ours:String = 'assets/$folderKey';
+		return OpenFlAssets.exists(ours, FONT) || FileSystem.exists(ours) ? ours : 'assets/fonts/vcr.ttf'; // a mod that doesn't come with its font
 	}
 
 	public static function fileExists(key:String, type:AssetType, ?ignoreMods:Bool = false, ?parentFolder:String = null)
