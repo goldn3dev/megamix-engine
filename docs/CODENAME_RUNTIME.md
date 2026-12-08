@@ -43,7 +43,7 @@ There is no interface that both implement. With two engines, one of which is the
 
 **Errors.** Codename reports mistakes in scripts and files in the log and goes on. Those that it doesn't catch used to end the game; they now go back to Psych with a message (`CodenameRuntime.failed`).
 
-**Saves and settings.** Codename's saves are in `ShadowMario/MegaMixEngine-Codename`, apart from Psych's and from any Codename Engine installed on its own. Psych's settings and keys are copied over every time Codename starts (`syncSettings`); what is changed in Codename's options is not copied back.
+**Saves and settings.** Every save is a section of one file, `ShadowMario/MegaMixEngine/save.json` (`SaveFile`), apart from any Codename Engine installed on its own. While a Codename mod runs, all that it opens goes to its own sections (`FlxSave.room`), so it can't see, change or erase another mod's or Psych's. Psych's settings and keys are copied over every time Codename starts (`syncSettings`); what is changed in Codename's options is not copied back.
 
 **Detection** goes by what is in the mod's folder:
 

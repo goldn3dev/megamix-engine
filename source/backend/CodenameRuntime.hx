@@ -8,6 +8,7 @@ import flixel.util.FlxSave;
 import funkin.backend.assets.ModsFolder;
 import funkin.backend.system.MainState;
 import funkin.options.Options;
+import funkin.savedata.FunkinSave;
 import lime.app.Application;
 
 /**
@@ -27,6 +28,8 @@ class CodenameRuntime
 
 	/** Leaves Codename from anywhere, for mods whose menus have no way out. **/
 	public static inline final EXIT_KEY:FlxKey = F10;
+
+	static inline final SAVE_PATH:String = 'ShadowMario/MegaMixEngine-Codename';
 
 	static var undo:Array<Void->Void> = [];
 	static var back:Void->FlxState;
@@ -90,7 +93,7 @@ class CodenameRuntime
 		try
 		{
 			Options.save();
-			funkin.savedata.FunkinSave.flush();
+			FunkinSave.flush();
 		}
 		catch(e:haxe.Exception) trace('Codename\'s saves: ${e.message}');
 
@@ -158,20 +161,31 @@ ${e.details()}', 'Codename Engine mod');
 	}
 
 	/** Remembers everything that Codename changes about the game. **/
+	/** Every Codename mod has a part of the save file for itself. Codename's settings, which are opened before, are for all of them. **/
+	public static function openSave(mod:String)
+	{
+		FlxG.save.flush();
+		if(FunkinSave.save != null) FunkinSave.flush();
+		FunkinSave.highscores.clear();
+		FlxSave.room = 'mods/$mod';
+		FlxG.save.bind('mods', SAVE_PATH);
+	}
+
 	static function keep()
 	{
 		clearCaches();
 		ClientPrefs.saveSettings();
 
-		// Codename's save is another file, under the name that mods know it by
+		// Codename's save is another one, under the name that mods know it by
 		var save:FlxSave = FlxG.save;
 		save.flush();
 		FlxG.save = new FlxSave();
-		FlxG.save.bind('mods', 'ShadowMario/MegaMixEngine-Codename');
+		FlxG.save.bind('mods', SAVE_PATH);
 		undo.push(() ->
 		{
 			FlxG.save.flush();
 			FlxG.save = save;
+			FlxSave.room = null;
 		});
 
 		// everything that was listened to: whatever either Codename or a mod's script adds goes away again

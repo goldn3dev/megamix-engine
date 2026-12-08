@@ -135,6 +135,7 @@ class MainState extends FlxState {
 
 		Flags.reset();
 		Flags.load();
+		backend.CodenameRuntime.openSave(ModsFolder.currentModFolder);
 		funkin.savedata.FunkinSave.init();
 
 		Framerate.fontName = Framerate.defaultFontName;

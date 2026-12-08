@@ -76,6 +76,7 @@ class SmokeTest
 		var args:Array<String> = Sys.args();
 		if(args[0] != '--smoke') return;
 		psychlua.ModCompat.ModManager.selfTest();
+		if(Sys.getEnv('SMOKE_SAVES') != null) { backend.SaveFile.selfTest(Sys.getEnv('SMOKE_SAVES')); write('$out/smoke.log', 'SAVES OK'); }
 		if(args[1] != null) index = Std.parseInt(args[1]);
 		only = args[2];
 		if(Sys.getEnv('SMOKE_HIDE') != null) FlxG.stage.window.x = -4000;

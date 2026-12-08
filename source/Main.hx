@@ -90,6 +90,7 @@ class Main extends Sprite
 		#end
 		Mods.loadTopMod();
 
+		backend.SaveFile.init(Path.normalize('${lime.system.System.applicationStorageDirectory}/../../../${CoolUtil.getSavePath()}'));
 		FlxG.save.bind('funkin', CoolUtil.getSavePath());
 		Highscore.load();
 
