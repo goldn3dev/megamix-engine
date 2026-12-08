@@ -1,22 +1,14 @@
-# FNF Mega Mix Psych
+# MegaMix Engine
 
-A Psych Engine fork that plays dozens of Friday Night Funkin' mods (Psych, Codename, V-Slice, Leather and standalone ones) from one game.
+Psych Engine 1.0.4 and [Codename Engine](https://github.com/CodenameCrew/CodenameEngine) 1.1 in one Friday Night Funkin' game. Psych is the main engine; mods made for Codename 1.0.1 and 1.1 play in Codename, as they are. It grew out of [FNF Mega Mix Psych](https://github.com/goldn3dev/fnf-mega-mix-psych).
 
-**Download:** [FNF-Mega-Mix-Psych.zip](https://github.com/goldn3dev/fnf-mega-mix-psych/releases/latest/download/FNF-Mega-Mix-Psych.zip) (the game, about 400 MB). Unzip it anywhere and run `FNFMegaPack.exe`.
+**This is an alpha, for Windows only.** Get it from [Releases](../../releases): unzip it anywhere and run `MegaMixEngine.exe`.
 
-**Already have it?** Let the game update itself when it asks on the main menu, and your mods stay. A newly unzipped game has no mods: copy the `mods` folder over from your old one.
+- **Mods:** the first launch asks which ones you want and downloads only those. Get more from **Download Mods** on the main menu, or drag a mod (or the whole game it came with) onto the window.
+- **Codename mods:** start them from the Mods menu, or play their songs from Freeplay; **F10** comes back.
+- **Saves** are its own, apart from FNF Mega Pack's.
 
-**Linux and Mac:** [Linux zip](https://github.com/goldn3dev/fnf-mega-mix-psych/releases/latest/download/FNF-Mega-Mix-Psych-Linux.zip) (needs VLC installed for videos, e.g. `sudo apt install vlc`) and [Mac zip](https://github.com/goldn3dev/fnf-mega-mix-psych/releases/latest/download/FNF-Mega-Mix-Psych-Mac.zip) (the app isn't signed: right-click it and choose Open the first time). These are built by GitHub a while after each release and don't update themselves: download the new zip to update, and copy your old `mods` folder into it (on Mac it is inside the app, in `Contents/Resources`). They are untested, and a mod that names its files with the wrong capitals can miss files on Linux.
-
-On first launch it asks which mods you want and downloads only those. Get more any time from **Download Mods** on the main menu. Every mod comes with the pack's fixes, and the game checks this repo for updates and installs them from the main menu.
-
-Mods you add yourself (drag a mod folder onto the game window) have a high chance of not working unless they are Psych Engine ports. Ports made for old Psych versions (0.4 to 0.7) get a compatibility layer for the things those versions did differently.
-
-## MegaMix Engine
-
-MegaMix Engine is this game with [Codename Engine](https://github.com/CodenameCrew/CodenameEngine) 1.1 built in next to Psych Engine, so mods made for Codename 1.0.1 and 1.1 play as they are (on Windows). It is not released yet: the downloads above are the version without it.
-
-Drag a Codename mod, or the whole game it came with, onto the window to install it. Start it from the Mods menu, or play its songs from Freeplay; **F10** comes back. It keeps its own saves, apart from FNF Mega Pack's. See [how it works](docs/CODENAME_RUNTIME.md) and [what works](docs/CODENAME_COMPATIBILITY.md).
+See [how the two engines fit together](docs/CODENAME_RUNTIME.md), [what works](docs/CODENAME_COMPATIBILITY.md) and [how to build it](docs/BUILDING.md).
 
 Codename Engine is by the [Codename Crew](https://github.com/CodenameCrew/CodenameEngine/graphs/contributors), under the [Apache 2.0 licence](codename/LICENSE-CodenameEngine).
 
