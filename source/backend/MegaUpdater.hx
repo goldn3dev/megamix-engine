@@ -114,6 +114,63 @@ class MegaUpdater
 		next(0);
 	}
 
+	#if (windows && CODENAME_ALLOWED)
+	/** Downloads the original of a Codename mod from its makers, and installs it as if it was dropped on the window. **/
+	public static function downloadOriginal(folder:String, url:String, progress:Float->Void, done:String->Void)
+	{
+		var error:String = null;
+		if(modInstalled(folder)) error = 'it is already installed';
+		else if(FileSystem.exists('${dir()}/mods/$folder')) error = uninstallMod(folder); // the rest of a download that stopped partway
+		if(error != null) return done(error);
+
+		// to a file, with Windows' own curl: these are bigger than what fits in Bytes
+		var file:String = '${dir()}/original-download.zip';
+		var part:Float = 0;
+		var finished:Bool = false;
+		sys.thread.Thread.create(function()
+		{
+			try
+			{
+				var curl = new sys.io.Process(Sys.getEnv('SystemRoot') + '/System32/curl.exe', ['-fL#', '-o', file, url]);
+				var number:String = '';
+				try while(true) // it draws a bar that ends in how many percent it has
+				{
+					var char:String = String.fromCharCode(curl.stderr.readByte());
+					if('0123456789.'.contains(char)) number += char;
+					else
+					{
+						if(char == '%') part = Std.parseFloat(number) / 100;
+						number = '';
+					}
+				}
+				catch(e:haxe.io.Eof) {}
+				var failed:Bool = curl.exitCode() != 0;
+				curl.close();
+				if(failed) error = 'the download failed';
+				else
+				{
+					part = 1;
+					var last:String = '';
+					var names:Array<String> = ModInstaller.install(file, line -> last = line);
+					if(names.length < 1) error = last;
+					else if(!names.contains(folder)) error = 'it was installed as ${names.join(", ")}';
+				}
+			}
+			catch(e:haxe.Exception) error = e.message;
+			try FileSystem.deleteFile(file) catch(e:haxe.Exception) {}
+			finished = true;
+		});
+
+		var timer:haxe.Timer = new haxe.Timer(200);
+		timer.run = function()
+		{
+			if(!finished) return progress(part);
+			timer.stop();
+			done(error);
+		};
+	}
+	#end
+
 	static function safeFolder(folder:String):Bool
 		return folder != null && folder.trim().length > 0 && folder != '.' && !folder.contains('/') && !folder.contains('\\') && safe('mods/$folder');
 

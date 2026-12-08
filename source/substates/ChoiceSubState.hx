@@ -1,26 +1,26 @@
 package substates;
 
-// Shown when a song exists in more than one mod: asks which mod's version to play
-class SongVersionSubState extends MusicBeatSubstate
+// Asks to pick one of a few things, such as which mod's version of a song to play
+class ChoiceSubState extends MusicBeatSubstate
 {
 	var options:Array<FlxText> = [];
 	var curSelected:Int = 0;
 	var onPick:Int->Void;
 
-	public function new(songName:String, folders:Array<String>, onPick:Int->Void)
+	public function new(title:String, question:String, choices:Array<String>, onPick:Int->Void)
 	{
 		super();
 		this.onPick = onPick;
 
 		var bg:FlxSprite = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, FlxColor.BLACK);
-		bg.alpha = 0.8;
+		bg.alpha = 0.9;
 		bg.scrollFactor.set();
 		add(bg);
 
-		addLine(120, '"$songName" is in ${folders.length} mods', 40);
-		addLine(175, 'Which version do you want to play?', 28);
-		for (i => folder in folders)
-			options.push(addLine(260 + i * 50, folder.length > 0 ? folder : "Friday Night Funkin' (base game)", 32));
+		addLine(120, title, 40);
+		addLine(175, question, 28);
+		for (i => choice in choices)
+			options.push(addLine(260 + i * 50, choice, 32));
 		changeSelection();
 	}
 
@@ -39,12 +39,20 @@ class SongVersionSubState extends MusicBeatSubstate
 		if(controls.UI_UP_P) changeSelection(-1);
 		if(controls.UI_DOWN_P) changeSelection(1);
 
+		var clicked:Bool = false;
+		for (i => option in options)
+		{
+			if(!FlxG.mouse.overlaps(option)) continue;
+			if((FlxG.mouse.justMoved || FlxG.mouse.justPressed) && i != curSelected) changeSelection(i - curSelected);
+			clicked = FlxG.mouse.justPressed;
+		}
+
 		if(controls.BACK)
 		{
 			FlxG.sound.play(Paths.sound('cancelMenu'));
 			close();
 		}
-		else if(controls.ACCEPT)
+		else if(controls.ACCEPT || clicked)
 		{
 			close();
 			onPick(curSelected);

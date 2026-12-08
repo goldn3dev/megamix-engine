@@ -20,6 +20,16 @@ class ModDownloaderState extends MusicBeatState
 	static inline var BOTTOM:Int = 676; // where the footer starts
 	static inline var BAR:FlxColor = 0xFF15102A; // header and footer: FNF menus put black bars over the art
 
+	#if (windows && CODENAME_ALLOWED)
+	// Mods that the list only has as ports to Psych Engine, and where their makers have the originals
+	static final ORIGINALS:Map<String, {url:String, size:Float}> = [
+		'bikini-horrors' => {url: 'https://drive.usercontent.google.com/download?id=1tTSgo9ZBqrg5fjFUVGX0L2cQKBgXcUkx&export=download&confirm=t', size: 3021019661.0},
+		'gorefield' => {url: 'https://drive.usercontent.google.com/download?id=1ucAICcQ8VAZZIImKGcQB1FXM72gf94C_&export=download&confirm=t', size: 1502409138},
+		'MCM' => {url: 'https://drive.usercontent.google.com/download?id=16guQgAGUUU5xnK3uX8fztAAuU1VdMj0p&export=download&confirm=t', size: 901875054},
+		'TENNATUNES' => {url: 'https://gamebanana.com/dl/1494621', size: 121091626}
+	];
+	#end
+
 	var firstBoot:Bool;
 	var catalog:Dynamic;
 	var cards:Array<ModCard> = [];
@@ -221,6 +231,19 @@ class ModDownloaderState extends MusicBeatState
 	function request(card:ModCard)
 	{
 		if(!card.canDownload()) return;
+		#if (windows && CODENAME_ALLOWED)
+		var original = ORIGINALS.get(card.mod.folder);
+		if(original != null)
+			return openSubState(new substates.ChoiceSubState(card.mod.title, 'Which version do you want?',
+				['Psych Engine port, ${ModCard.gb(card.mod.download)}', 'Original Codename Engine version, ${ModCard.gb(original.size)} (experimental)'],
+				picked -> enqueue(card, picked == 1 ? original.url : null)));
+		#end
+		enqueue(card);
+	}
+
+	function enqueue(card:ModCard, ?original:String)
+	{
+		card.original = original;
 		FlxG.sound.play(Paths.sound('confirmMenu'));
 		card.setState(QUEUED);
 		queue.push(card);
@@ -276,30 +299,33 @@ class ModDownloaderState extends MusicBeatState
 		var card:ModCard = queue.shift();
 		var left:Int = queue.length;
 		card.setState(DOWNLOADING);
-		MegaUpdater.downloadMod(card.mod,
-			function(p:Float)
+		function progress(p:Float)
+		{
+			if(leaving) return;
+			card.progress(p);
+			status.text = (p < 1 ? 'Downloading ${card.mod.title}... ${Math.floor(p * 100)}%' : 'Installing ${card.mod.title}...') + (left > 0 ? '   ($left more waiting)' : '');
+		}
+		function done(error:String)
+		{
+			if(leaving) return;
+			if(error != null)
 			{
-				if(leaving) return;
-				card.progress(p);
-				status.text = 'Downloading ${card.mod.title}... ${Math.floor(p * 100)}%' + (left > 0 ? '   ($left more waiting)' : '');
-			},
-			function(error:String)
+				card.setState(FAILED);
+				FlxG.sound.play(Paths.sound('cancelMenu'));
+				status.text = '${card.mod.title} could not be installed: $error';
+			}
+			else
 			{
-				if(leaving) return;
-				if(error != null)
-				{
-					card.setState(FAILED);
-					FlxG.sound.play(Paths.sound('cancelMenu'));
-					status.text = '${card.mod.title} could not be installed: $error';
-				}
-				else
-				{
-					card.setState(INSTALLED);
-					installedCount++;
-					Mods.updatedOnState = false; // new folders get added to the mod list
-				}
-				next();
-			});
+				card.setState(INSTALLED);
+				installedCount++;
+				Mods.updatedOnState = false; // new folders get added to the mod list
+			}
+			next();
+		}
+		#if (windows && CODENAME_ALLOWED)
+		if(card.original != null) return MegaUpdater.downloadOriginal(card.mod.folder, card.original, progress, done);
+		#end
+		MegaUpdater.downloadMod(card.mod, progress, done);
 	}
 
 	function leave()
@@ -330,6 +356,7 @@ class ModCard extends FlxSpriteGroup
 	static inline var COVER_H:Int = 141; // 16:9
 
 	public var mod:Dynamic;
+	public var original:String; // where to download the Codename version, if that was picked
 	public var bg:FlxSprite;
 	public var button:FlxSprite; // downloads, or uninstalls once it's installed
 	var trash:FlxSprite;
@@ -442,7 +469,7 @@ class ModCard extends FlxSpriteGroup
 		}
 	}
 
-	static function gb(bytes:Float):String
+	public static function gb(bytes:Float):String
 		return bytes >= 1e9 ? '${Math.round(bytes / 1e7) / 100} GB' : '${Math.max(1, Math.round(bytes / 1e6))} MB';
 }
 #end

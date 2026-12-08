@@ -596,7 +596,8 @@ class FreeplayState extends MusicBeatState
 			if(versions.length > 1)
 			{
 				persistentUpdate = false;
-				openSubState(new substates.SongVersionSubState(selected.songName, [for (v in versions) v.folder], num -> playSong(versions[num])));
+				openSubState(new substates.ChoiceSubState('"${selected.songName}" is in ${versions.length} mods', 'Which version do you want to play?',
+					[for (v in versions) v.folder.length > 0 ? v.folder : "Friday Night Funkin' (base game)"], num -> playSong(versions[num])));
 			}
 			else playSong(selected);
 		}

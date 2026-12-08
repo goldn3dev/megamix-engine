@@ -134,7 +134,7 @@ class ModInstaller
 		var target:String = '$TEMP/' + safeName(Path.withoutExtension(Path.withoutDirectory(archive)));
 		FileSystem.createDirectory(target);
 		// Windows' own tar.exe reads zip, rar and 7z, and refuses entries that point outside the target folder
-		if(Sys.command(Sys.getEnv('SystemRoot') + '\\System32\\tar.exe', ['-xf', archive, '-C', target]) != 0)
+		if(run(Sys.getEnv('SystemRoot') + '\\System32\\tar.exe', ['-xf', archive, '-C', target]) != 0)
 			throw new haxe.Exception('Could not extract that file. Extract it yourself and drop the folder instead.');
 		return target;
 	}
@@ -378,5 +378,14 @@ class ModInstaller
 
 	// Only ever given the two temporary folders above. rmdir because, unlike deleting by hand, it never follows a link out of the folder
 	static function deleteFolder(dir:String)
-		if(isDir(dir)) Sys.command('cmd.exe', ['/c', 'rmdir', '/s', '/q', dir]);
+		if(isDir(dir)) run('rmdir /s /q "$dir"');
+
+	// Sys.command would open a console window over the game
+	static function run(program:String, ?args:Array<String>):Int
+	{
+		var process = new sys.io.Process(program, args);
+		var code:Int = process.exitCode();
+		process.close();
+		return code;
+	}
 }

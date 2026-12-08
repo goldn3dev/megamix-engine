@@ -152,6 +152,14 @@ class SmokeTest
 				if(elapsed > 10 && shot == 0) { shot = 1; for (i => card in d.cards) if(card.installed()) { d.select(i); d.reveal(); d.uninstall(card); d.uninstall(card); break; } }
 				else if(elapsed > 12 && shot == 1) { shot = 2; save('uninstall'); write('$out/smoke.log', 'ASKED	${d.confirming == null ? null : d.confirming.mod.folder}'); if(d.confirming != null) d.uninstall(d.confirming); }
 			}
+			if(Sys.getEnv('SMOKE_DOWNLOADER') == 'original') @:privateAccess // picks the Codename version of TENNATUNES
+			{
+				var d = (cast FlxG.state:states.ModDownloaderState);
+				if(elapsed > 10 && shot == 0) { shot = 1; for (card in d.cards) if(card.mod.folder == 'TENNATUNES') d.request(card); }
+				else if(elapsed > 12 && shot == 1) { shot = 2; save('choice'); var ask = (cast d.subState:substates.ChoiceSubState); ask.close(); ask.onPick(1); }
+				if(shot < 2 || d.busy) return;
+				write('$out/smoke.log', 'DOWNLOADED	${d.status.text}');
+			}
 			if(elapsed > 15) { save('downloader'); Sys.exit(0); }
 			return;
 		}
