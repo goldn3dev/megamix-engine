@@ -14,6 +14,18 @@ function new() {
 	trace((FlxG.save.data.testLaunches > 0 ? "PASS" : "FAIL") + " save " + FlxG.save.data.testLaunches);
 }
 
+// commas left out, which 1.0.1's parser doesn't mind
+var loose:Map<Int, String> = [
+	1 => "one"
+	2 => "two"
+];
+
+// opens a menu, which isn't to come instead of a song from Psych's Freeplay
+function postGameStart() {
+	trace((loose.get(2) == "two" ? "PASS" : "FAIL") + " postGameStart");
+	FlxG.game._requestedState = new ModState("TestMenu");
+}
+
 // the way that most mods put their own menus in
 function preStateSwitch() {
 	if (FlxG.game._requestedState is TitleState) {

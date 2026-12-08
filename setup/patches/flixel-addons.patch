@@ -130,3 +130,28 @@ index b76b95e..9b0dcd6 100644
  	/**
  	 * Modify a bitmap data parameter of the shader.
  	 * @param name The name of the parameter to modify.
+diff --git a/flixel/addons/effects/FlxTrail.hx b/flixel/addons/effects/FlxTrail.hx
+index 33cfa27..d3b1dba 100644
+--- a/flixel/addons/effects/FlxTrail.hx
++++ b/flixel/addons/effects/FlxTrail.hx
+@@ -66,6 +66,10 @@ class FlxTrail extends #if (flixel < version("5.7.0")) FlxSpriteGroup #else FlxS
+ 	 */
+ 	public var framesEnabled:Bool = true;
+ 
++	/** megapack: Codename 1.0.1's, called around a new trailsprite being taken from the target. */
++	public var beforeCache:Void->Void;
++	public var afterCache:Void->Void;
++
+ 	/**
+ 	 * Counts the seconds passed.
+ 	 */
+@@ -171,7 +175,9 @@ class FlxTrail extends #if (flixel < version("5.7.0")) FlxSpriteGroup #else FlxS
+ 		if (_counter >= delay && _trailLength >= 1)
+ 		{
+ 			_counter = 0;
++			if (beforeCache != null) beforeCache();
+ 			addTrailFrame();
++			if (afterCache != null) afterCache();
+ 
+ 			// Now we need to update the all the Trailsprites' values
+ 			redrawTrailSprites();

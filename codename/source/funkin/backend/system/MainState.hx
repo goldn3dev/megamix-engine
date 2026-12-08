@@ -202,6 +202,8 @@ class MainState extends FlxState {
 		}
 
 		// the game itself started long ago, though not for this mod
-		if (song == null) funkin.backend.scripting.GlobalScript.call("postGameStart");
+		var next = @:privateAccess FlxG.game._nextState;
+		funkin.backend.scripting.GlobalScript.call("postGameStart");
+		if (song != null) @:privateAccess FlxG.game._nextState = next; // rather than the menu that it may have opened
 	}
 }

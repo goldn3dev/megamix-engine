@@ -1,0 +1,25 @@
+diff --git a/hscript/Parser.hx b/hscript/Parser.hx
+index 3a4bb02..a25014f 100644
+--- a/hscript/Parser.hx
++++ b/hscript/Parser.hx
+@@ -486,15 +486,11 @@ class Parser {
+ 			tk = token();
+ 			var first = true;
+ 			while( tk != TBkClose && (!resumeErrors || tk != TEof) ) {
+-				if (!first) {
+-					if (tk != TComma)
+-						unexpected(tk);
+-					else {
+-						tk = token();
+-						if (tk == TBkClose)
+-							break;
+-					}
+-						
++				// megapack: not necessarily there, as in Codename 1.0.1
++				if (!first && tk == TComma) {
++					tk = token();
++					if (tk == TBkClose)
++						break;
+ 				}
+ 				first = false;
+ 				push(tk);

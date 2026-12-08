@@ -1,13 +1,62 @@
+diff --git a/source/hxvlc/flixel/FlxInternalVideo.hx b/source/hxvlc/flixel/FlxInternalVideo.hx
+index 5641641..e746a32 100644
+--- a/source/hxvlc/flixel/FlxInternalVideo.hx
++++ b/source/hxvlc/flixel/FlxInternalVideo.hx
+@@ -13,6 +13,10 @@ class FlxInternalVideo extends hxvlc.openfl.Video
+ 	/** The volume adjustment. */
+ 	public var volumeAdjust(default, set):Float = 1.0;
+ 
++	/** megapack: hxvlc 2.0's: whether it pauses with the window, and has the game's volume. */
++	public var autoPause:Bool = true;
++	public var autoVolumeHandle:Bool = true;
++
+ 	@:noCompletion
+ 	private var resumeOnFocus:Bool = false;
+ 
+@@ -100,7 +104,7 @@ class FlxInternalVideo extends hxvlc.openfl.Video
+ 	private function onFocusGained():Void
+ 	{
+ 		#if !mobile
+-		if (!FlxG.autoPause)
++		if (!FlxG.autoPause || !autoPause)
+ 			return;
+ 		#end
+ 
+@@ -116,7 +120,7 @@ class FlxInternalVideo extends hxvlc.openfl.Video
+ 	private function onFocusLost():Void
+ 	{
+ 		#if !mobile
+-		if (!FlxG.autoPause)
++		if (!FlxG.autoPause || !autoPause)
+ 			return;
+ 		#end
+ 
+@@ -136,7 +140,7 @@ class FlxInternalVideo extends hxvlc.openfl.Video
+ 	@:noCompletion
+ 	private function onVolumeChange(vol:Float):Void
+ 	{
+-		volume = #if (FLX_SOUND_SYSTEM && flixel >= version("6.1.0")) FlxG.sound.applySoundCurve(vol * volumeAdjust) #else vol * volumeAdjust #end;
++		if (autoVolumeHandle) volume = #if (FLX_SOUND_SYSTEM && flixel >= version("6.1.0")) FlxG.sound.applySoundCurve(vol * volumeAdjust) #else vol * volumeAdjust #end;
+ 	}
+ 
+ 	@:noCompletion
 diff --git a/source/hxvlc/flixel/FlxVideoSprite.hx b/source/hxvlc/flixel/FlxVideoSprite.hx
-index e041219..3079222 100644
+index e041219..0795612 100644
 --- a/source/hxvlc/flixel/FlxVideoSprite.hx
 +++ b/source/hxvlc/flixel/FlxVideoSprite.hx
-@@ -34,6 +34,12 @@ import openfl.display.BitmapData;
+@@ -34,6 +34,19 @@ import openfl.display.BitmapData;
   */
  class FlxVideoSprite extends FlxSprite
  {
 +	/** megapack: hxvlc 2.0's, which is bitmap's now. */
 +	public var volumeAdjust(get, set):Float;
++	public var autoPause(get, set):Bool;
++	public var autoVolumeHandle(get, set):Bool;
++
++	function get_autoPause():Bool return bitmap == null || bitmap.autoPause;
++	function set_autoPause(value:Bool):Bool return bitmap != null ? bitmap.autoPause = value : value;
++	function get_autoVolumeHandle():Bool return bitmap == null || bitmap.autoVolumeHandle;
++	function set_autoVolumeHandle(value:Bool):Bool return bitmap != null ? bitmap.autoVolumeHandle = value : value;
 +
 +	function get_volumeAdjust():Float return bitmap != null ? bitmap.volumeAdjust : 1;
 +	function set_volumeAdjust(value:Float):Float return bitmap != null ? bitmap.volumeAdjust = value : value;
@@ -15,7 +64,7 @@ index e041219..3079222 100644
  	/** The video bitmap object. */
  	public var bitmap:Null<FlxInternalVideo>;
  
-@@ -44,9 +50,12 @@ class FlxVideoSprite extends FlxSprite
+@@ -44,9 +57,12 @@ class FlxVideoSprite extends FlxSprite
  	 * @param x The initial X position of the sprite.
  	 * @param y The initial Y position of the sprite.
  	 */
