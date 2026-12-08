@@ -35,6 +35,7 @@ None of these mods are ours. All songs, art, charts and code belong to the peopl
 | [TENNATUNES](https://gamebanana.com/mods/611554) (Deltarune: Shattered Harmony demo) | MiracleWeaver and Vibreee (directors) and team; DELTARUNE by Toby Fox |
 | Topload ([Top-Loader Fanmade](https://gamebanana.com/mods/485944)) | btoad (code), sire_kirbz (charts); music by NayuKhrome, Joey Animations and Checkty; mid-song animation by Floombo; assets from the Vs Sonic.EXE RERUN team |
 | [Vs Chara](https://gamebanana.com/mods/506807) | SnowTheFox (director) and team; original VS CHARA by s0kudo |
+| Tricky: Clowned Out | Marc Cea (director, music, art), Rozebud and JADS (music), ChubbyGamer464 (charts) and team; our Psych port, without its menus and cutscenes |
 | [Vs Sonic.exe (unofficial)](https://gamebanana.com/mods/504520) | RightBurstUltra (creator), Treno (lead director), MeDicenKay, Kiv.FLP, ComGamingNZ, Saster and team |
 | [Vs Tabi Revival (V-Slice port)](https://gamebanana.com/mods/587524) | The Vs Tabi team; port by SangMareZG |
 | [Voiid Chronicles](https://gamebanana.com/mods/372018) | LordVoiid (owner), RhysRJJ (co-director) and team |
