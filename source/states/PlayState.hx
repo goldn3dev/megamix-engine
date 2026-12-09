@@ -372,6 +372,7 @@ class PlayState extends MusicBeatState
 	public var guitarHeroSustains:Bool = false;
 	public var instakillOnMiss:Bool = false;
 	public var opponentPlay:Bool = false; // gameplay modifier: the opponent's notes are yours, on your strums
+	public var opponentSide:Bool = false; // and the opponent's strums are where yours would be
 	public var noModcharts:Bool = false; // gameplay modifier: strums stay where the song put them when it started
 	var strumHome:Array<Array<Float>> = null;
 	public inline function playerChar():Character return opponentPlay ? dad : boyfriend;
@@ -485,6 +486,7 @@ class PlayState extends MusicBeatState
 		practiceMode = ClientPrefs.getGameplaySetting('practice');
 		cpuControlled = ClientPrefs.getGameplaySetting('botplay');
 		opponentPlay = ClientPrefs.getGameplaySetting('opponentplay');
+		opponentSide = opponentPlay && !ClientPrefs.data.middleScroll && ClientPrefs.getGameplaySetting('opponentside') == true;
 		noModcharts = ClientPrefs.getGameplaySetting('nomodcharts');
 		guitarHeroSustains = ClientPrefs.data.guitarHeroSustains;
 
@@ -843,6 +845,8 @@ class PlayState extends MusicBeatState
 		cachePopUpScore();
 
 		if(eventNotes.length < 1) checkEventNote();
+		if(skipTarget >= 0) skipTime(skipTarget);
+		skipTarget = -1;
 	}
 
 	function set_songSpeed(value:Float):Float
@@ -1780,6 +1784,7 @@ class PlayState extends MusicBeatState
 
 			strumLineNotes.add(babyArrow);
 			babyArrow.playerPosition();
+			if(opponentSide) babyArrow.x += FlxG.width / 2 * (player == 1 ? -1 : 1);
 		}
 	}
 
@@ -1859,7 +1864,7 @@ class PlayState extends MusicBeatState
 
 	function resyncVocals():Void
 	{
-		if(finishTimer != null) return;
+		if(finishTimer != null || skip != null) return;
 
 		trace('resynced vocals at ' + Math.floor(Conductor.songPosition));
 
@@ -1886,6 +1891,25 @@ class PlayState extends MusicBeatState
 	var canPause:Bool = true;
 	var freezeCamera:Bool = false;
 	var allowDebugKeys:Bool = true;
+
+	public static var skipTarget:Float = -1; // where to skip to once the song has restarted
+	public var skip:backend.SongSkip = null;
+	public var timeSkipped:Bool = false; // so there's no score to save
+	public function skipTime(target:Float)
+	{
+		timeSkipped = changedDifficulty = true;
+		skip = new backend.SongSkip(this, target);
+	}
+
+	override function tryUpdate(elapsed:Float)
+	{
+		if(skip != null && skip.running()) skip.update();
+		else updateOnce(elapsed);
+	}
+
+	function updateOnce(elapsed:Float) super.tryUpdate(elapsed);
+
+	override function draw() if(skip == null || !skip.running()) super.draw();
 
 	override public function update(elapsed:Float)
 	{
@@ -1917,7 +1941,7 @@ class PlayState extends MusicBeatState
 			botplayTxt.alpha = 1 - Math.sin((Math.PI * botplaySine) / 180);
 		}
 
-		if (controls.PAUSE && startedCountdown && canPause)
+		if (controls.PAUSE && startedCountdown && canPause && skip == null)
 		{
 			var ret:Dynamic = callOnScripts('onPause', null, true);
 			if(ret != LuaUtils.Function_Stop) {
@@ -1942,7 +1966,7 @@ class PlayState extends MusicBeatState
 		if (startedCountdown && !paused)
 		{
 			Conductor.songPosition += elapsed * 1000 * playbackRate;
-			if (Conductor.songPosition >= Conductor.offset)
+			if (Conductor.songPosition >= Conductor.offset && skip == null)
 			{
 				Conductor.songPosition = FlxMath.lerp(FlxG.sound.music.time + Conductor.offset, Conductor.songPosition, Math.exp(-elapsed * 5));
 				var timeDiff:Float = Math.abs((FlxG.sound.music.time + Conductor.offset) - Conductor.songPosition);
@@ -2759,7 +2783,7 @@ class PlayState extends MusicBeatState
 			#if !switch
 			var percent:Float = ratingPercent;
 			if(Math.isNaN(percent)) percent = 0;
-			Highscore.saveScore(Song.loadedSongName, songScore, storyDifficulty, percent);
+			if(!timeSkipped) Highscore.saveScore(Song.loadedSongName, songScore, storyDifficulty, percent);
 			#end
 			playbackRate = 1;
 
@@ -3469,6 +3493,7 @@ class PlayState extends MusicBeatState
 	}
 
 	override function destroy() {
+		if(skip != null) skip.stop();
 		if (psychlua.CustomSubstate.instance != null)
 		{
 			closeSubState();

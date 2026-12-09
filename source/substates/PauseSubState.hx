@@ -3,6 +3,7 @@ package substates;
 import backend.WeekData;
 import backend.Highscore;
 import backend.Song;
+import backend.SongSkip;
 
 import flixel.util.FlxStringUtil;
 
@@ -46,8 +47,8 @@ class PauseSubState extends MusicBeatSubstate
 			menuItemsOG.insert(3 + num, 'End Song');
 			menuItemsOG.insert(4 + num, 'Toggle Practice Mode');
 			menuItemsOG.insert(5 + num, 'Toggle Botplay');
-		} else if(PlayState.instance.practiceMode && !PlayState.instance.startingSong)
-			menuItemsOG.insert(3, 'Skip Time');
+		} else if(!PlayState.instance.startingSong)
+			menuItemsOG.insert(2, 'Skip Time');
 		menuItems = menuItemsOG;
 
 		for (i in 0...Difficulty.list.length) {
@@ -279,7 +280,18 @@ class PauseSubState extends MusicBeatSubstate
 					restartSong();
 					PlayState.chartingMode = false;
 				case 'Skip Time':
-					if(curTime < Conductor.songPosition)
+					if(!PlayState.chartingMode) // the song is really played up to there
+					{
+						if(curTime < Conductor.songPosition)
+						{
+							SongSkip.show(PlayState.skipTarget = curTime);
+							restartSong(true);
+							return;
+						}
+						if(curTime > Conductor.songPosition) PlayState.instance.skipTime(curTime);
+						close();
+					}
+					else if(curTime < Conductor.songPosition)
 					{
 						PlayState.startOnTime = curTime;
 						restartSong(true);
@@ -360,6 +372,7 @@ class PauseSubState extends MusicBeatSubstate
 	override function closeSubState()
 	{
 		super.closeSubState();
+		if(asking) return restartSong();
 		grpMenuShit.visible = true;
 		if(modifiersBefore == null) return;
 		var before:Array<Dynamic> = modifiersBefore;
@@ -367,7 +380,8 @@ class PauseSubState extends MusicBeatSubstate
 		for (i => key in RESTART_MODIFIERS)
 			if(ClientPrefs.getGameplaySetting(key) != before[i])
 			{
-				restartSong();
+				if(key == 'opponentplay' && !before[i] && !ClientPrefs.data.middleScroll) askSide();
+				else restartSong();
 				return;
 			}
 
@@ -386,6 +400,23 @@ class PauseSubState extends MusicBeatSubstate
 		}
 		PlayState.changedDifficulty = true; // no score saved with changed modifiers
 	}
+
+	// Closing the question restarts the song, whatever the answer
+	function askSide()
+	{
+		ClientPrefs.data.gameplaySettings.set('opponentside', false);
+		var question:ChoiceSubState = new ChoiceSubState('Swap to the opponent\'s side?', 'Your notes will be on their side. This may break some songs.', ['No', 'Yes'],
+			function(num)
+			{
+				ClientPrefs.data.gameplaySettings.set('opponentside', num == 1);
+				ClientPrefs.saveSettings();
+			});
+		question.cameras = cameras;
+		grpMenuShit.visible = false;
+		asking = true;
+		openSubState(question);
+	}
+	var asking:Bool = false;
 
 	public static function restartSong(noTrans:Bool = false)
 	{

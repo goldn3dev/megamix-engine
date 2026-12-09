@@ -351,7 +351,12 @@ class FreeplayState extends MusicBeatState
 			}
 			list.push(song);
 		}
-		if(cat == null || cat == FAVORITES || q.length > 0) list.sort((a, b) -> Reflect.compare(a.songName.toLowerCase(), b.songName.toLowerCase()));
+		if(cat == FAVORITES && q.length < 1) // by mod, as the mods and their songs are listed
+		{
+			var modOf:Map<SongMetadata, Int> = [for (song in list) song => Lambda.findIndex(mods, m -> m.folder == Mods.group(song.folder))];
+			list.sort((a, b) -> modOf[a] != modOf[b] ? modOf[a] - modOf[b] : a.order - b.order);
+		}
+		else if(cat == null || q.length > 0) list.sort((a, b) -> Reflect.compare(a.songName.toLowerCase(), b.songName.toLowerCase()));
 		else list.sort((a, b) -> a.order - b.order);
 		return list;
 	}
@@ -449,12 +454,13 @@ class FreeplayState extends MusicBeatState
 		if(newList && songs.length > 0) changeSelection(0, false);
 	}
 
-	// Songs under their sections' names, in a mod that has them
+	// Songs under their sections' names, in a mod that has them; favorites under their mods'
 	function headingOf(index:Int):String
 	{
-		if(category == null || category == FAVORITES || search.text.trim().length > 0) return '';
-		var section:String = songs[index].section;
-		return index == 0 || songs[index - 1].section != section ? section : '';
+		if(category == null || search.text.trim().length > 0) return '';
+		function section(song:SongMetadata):String return category == FAVORITES ? modName(song.folder) : song.section;
+		var name:String = section(songs[index]);
+		return index == 0 || section(songs[index - 1]) != name ? name : '';
 	}
 
 	function layOut()

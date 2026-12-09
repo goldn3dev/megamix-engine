@@ -35,6 +35,7 @@ class SmokeTest
 	static var preShot:Int = 0; // SMOKE_PRE: a screenshot every second before the countdown
 	static var endingTime:Float = 0;
 	static var skipStep:Int = 0;
+	static var timeSkip:Float = 0;
 	static var ending:String = null; // SMOKE_END: pause after the last screenshot, then die
 	static var windowState:String;
 	static var resting:Bool = false;
@@ -310,6 +311,25 @@ class SmokeTest
 			{
 				save('pre${preShot}');
 				preShot++;
+			}
+			if(Sys.getEnv('SMOKE_TIMESKIP') != null && inSong > 3) // Skip Time to this second
+			{
+				if(timeSkip == 0)
+				{
+					timeSkip = Sys.time();
+					game.skipTime(Std.parseFloat(Sys.getEnv('SMOKE_TIMESKIP')) * 1000);
+				}
+				if(game.skip != null)
+				{
+					if(timeSkip > 0 && Sys.time() - timeSkip > 2) { save('skipping'); timeSkip = -timeSkip; }
+					return;
+				}
+				if(game.subState is substates.PauseSubState)
+				{
+					note('TIMESKIP ${Math.round(Conductor.songPosition)} ms after ${Sys.time() - Math.abs(timeSkip)} s, music ${FlxG.sound.music.time}');
+					save('skipped');
+					game.subState.close();
+				}
 			}
 			if(game.startedCountdown && !game.startingSong)
 			{
