@@ -528,7 +528,6 @@ data/the-end-v2/the-end-v2.json	data/the-end-v2/the-end-v2.json
 data/ultra/script.lua	data/ultra/script.lua
 data/ultra/ultra-hard.json	data/ultra/ultra-hard.json
 data/unbeatable/script.lua	data/unbeatable/script.lua
-data/unbeatable/show song name.lua	data/unbeatable/show song name.lua
 data/unbeatable/unbeatable-oldchart.json	data/unbeatable/unbeatable-oldchart.json
 data/unbeatable/unbeatable.json	data/unbeatable/unbeatable.json
 data/unbeatable-(Nova-Mix)/script.lua	data/unbeatable-(Nova-Mix)/script.lua
@@ -2038,12 +2037,9 @@ scripts/cutscene.lua	scripts/cutscene.lua
 scripts/global_functions.lua	scripts/global_functions.lua
 scripts/isWarp.lua	scripts/isWarp.lua
 scripts/luigiBotplay.lua	scripts/luigiBotplay.lua
-scripts/mario hud.lua	scripts/mario hud.lua
 scripts/mmv2 window.lua	scripts/mmv2 window.lua
 scripts/optimization.lua	scripts/optimization.lua
 scripts/readme.txt	scripts/readme.txt
-scripts/show song name.lua	scripts/show song name.lua
-scripts/sm64.lua	scripts/sm64.lua
 shaders/CRTShader.frag	shaders/CRTShader.frag
 shaders/ColorFillShader.frag	shaders/ColorFillShader.frag
 shaders/GhostStrumEffect.frag	shaders/GhostStrumEffect.frag
@@ -2424,5 +2420,3 @@ weeks/week-the-endV2.json	weeks/week-the-endV2.json
 weeks/week-world.json	weeks/week-world.json
 weeks/weekList.txt	weeks/weekList.txt
 weeks/xweek legacy.json	weeks/xweek legacy.json
-images/mario64/pauseBG.png	images/mario64/pause_bg.png
-images/mario64/downBtn.png	images/mario64/down_button.png
