@@ -277,6 +277,8 @@ class SkipTimePicker extends flixel.group.FlxGroup
 	var time:Float = Math.max(0, Conductor.songPosition);
 	var songLength:Float = FlxG.sound.music.length;
 	var text:FunkinText;
+	var chapters:Array<backend.SongChapters.SongChapter> = backend.SongChapters.codename();
+	var chapterText:FunkinText;
 	var cam:FlxCamera = new FlxCamera();
 	var held:Float = 0;
 	var pick:Float->Void;
@@ -290,7 +292,8 @@ class SkipTimePicker extends flixel.group.FlxGroup
 
 		addText(200, 48, "Skip Time");
 		text = addText(310, 64, "");
-		addText(450, 24, "LEFT / RIGHT: choose     ACCEPT: skip     BACK: cancel");
+		chapterText = addText(390, 32, "");
+		addText(470, 24, "LEFT / RIGHT: choose     " + (chapters.length > 0 ? "UP / DOWN: chapter     " : "") + "ACCEPT: skip     BACK: cancel");
 	}
 
 	function addText(y:Float, size:Int, label:String):FunkinText {
@@ -312,6 +315,16 @@ class SkipTimePicker extends flixel.group.FlxGroup
 		if (controls.LEFT || controls.RIGHT) {
 			if ((held += elapsed) > 0.5) time += 45000 * elapsed * (controls.LEFT ? -1 : 1);
 		}
+		if ((controls.UP_P || controls.DOWN_P) && chapters.length > 0) {
+			var at = -1;
+			for (i => chapter in chapters) if (chapter.time <= time + 1) at = i;
+			at += controls.DOWN_P ? 1 : (at >= 0 && time > chapters[at].time + 1 ? 0 : -1);
+			CoolUtil.playMenuSFX(SCROLL, 0.4);
+			time = chapters[FlxMath.wrap(at, 0, chapters.length - 1)].time;
+		}
+		var chapter = null;
+		for (other in chapters) if (other.time <= time + 1) chapter = other;
+		chapterText.text = chapter == null ? "" : chapter.name;
 		if (time < 0) time += songLength;
 		else if (time >= songLength) time -= songLength;
 		text.text = flixel.util.FlxStringUtil.formatTime(time / 1000) + " / " + flixel.util.FlxStringUtil.formatTime(songLength / 1000);

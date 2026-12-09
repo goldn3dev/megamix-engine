@@ -31,6 +31,7 @@ class SmokeTest
 	static var elapsed:Float = 0;
 	static var inSong:Float = 0;
 	static var notes:Array<String> = [];
+	static var lastFrame:Float = 0;
 	static var shot:Int = 0;
 	static var preShot:Int = 0; // SMOKE_PRE: a screenshot every second before the countdown
 	static var endingTime:Float = 0;
@@ -207,6 +208,32 @@ class SmokeTest
 			return;
 		}
 		#end
+		if(Sys.getEnv('SMOKE_FREEZE') != null) // Freeplay's slow frames: every song of every mod is selected, and with "listen" each mod's first one listened to
+		{
+			var now:Float = Sys.time();
+			var menu:FreeplayState = Std.downcast(FlxG.state, FreeplayState);
+			if(elapsed > 1 && !running) { running = true; lastFrame = now; MusicBeatState.switchState(new FreeplayState()); return; }
+			if(menu == null) return;
+			@:privateAccess
+			{
+				var song = menu.songs[FreeplayState.curSelected];
+				if(now - lastFrame > 0.1) write('$out/smoke.log', 'SLOW	${Math.round((now - lastFrame) * 1000)} ms	${song == null ? "" : song.folder + "/" + song.songName}	${menu.player.playingMusic ? "listening" : ""}');
+				lastFrame = now;
+				if(elapsed < 2.5) return;
+				elapsed = 2.45;
+				if(menu.player.playingMusic) { pressKey(ESCAPE); return; }
+				while(codenameKeys.length > 0) FlxG.keys.getKey(codenameKeys.pop()).release();
+				if(FreeplayState.curSelected + 1 < menu.songs.length) menu.changeSelection(1);
+				else if(shot + 1 < menu.mods.length)
+				{
+					menu.pickMod(++shot);
+					write('$out/smoke.log', 'MOD	${menu.mods[shot].name}	${menu.songs.length}');
+					if(Sys.getEnv('SMOKE_FREEZE') == 'listen' && shot > 1) pressKey(SPACE);
+				}
+				else { write('$out/smoke.log', 'DONE'); Sys.exit(0); }
+			}
+			return;
+		}
 		if(Sys.getEnv('SMOKE_FREEPLAY') != null) // screenshots of freeplay: every song, one mod, a search, its second song starred, the favorites
 		{
 			if(elapsed > 1 && !running) { running = true; MusicBeatState.switchState(new states.FreeplayState()); }

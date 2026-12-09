@@ -158,6 +158,7 @@ class PlayState extends MusicBeatState
 	public var notes:FlxTypedGroup<Note>;
 	public var unspawnNotes:Array<Note> = [];
 	public var eventNotes:Array<EventNote> = [];
+	public var allEvents:Array<EventNote> = []; // these too once they've happened
 
 	public var camFollow:FlxObject;
 	private static var prevCamFollow:FlxObject;
@@ -1741,6 +1742,7 @@ class PlayState extends MusicBeatState
 			value2: event[1][i][2]
 		};
 		eventNotes.push(subEvent);
+		allEvents.push(subEvent);
 		eventPushed(subEvent);
 		callOnScripts('onEventPushed', [subEvent.event, subEvent.value1 != null ? subEvent.value1 : '', subEvent.value2 != null ? subEvent.value2 : '', subEvent.strumTime]);
 	}

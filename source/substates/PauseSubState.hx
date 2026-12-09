@@ -19,6 +19,8 @@ class PauseSubState extends MusicBeatSubstate
 	var menuItems:Array<String> = [];
 	var menuItemsOG:Array<String> = ['Resume', 'Restart Song', 'Change Difficulty', 'Gameplay Modifiers', 'Options', 'Exit to menu'];
 	var difficultyChoices = [];
+	var chapters:Array<backend.SongChapters.SongChapter> = [];
+	var chapterChoices:Array<String> = [];
 	var curSelected:Int = 0;
 
 	var pauseMusic:FlxSound;
@@ -48,7 +50,13 @@ class PauseSubState extends MusicBeatSubstate
 			menuItemsOG.insert(4 + num, 'Toggle Practice Mode');
 			menuItemsOG.insert(5 + num, 'Toggle Botplay');
 		} else if(!PlayState.instance.startingSong)
+		{
 			menuItemsOG.insert(2, 'Skip Time');
+			chapters = backend.SongChapters.psych();
+			chapterChoices = [for (chapter in chapters) backend.SongChapters.label(chapter)];
+			if(chapters.length > 0) menuItemsOG.insert(3, 'Chapters');
+			chapterChoices.push('BACK');
+		}
 		menuItems = menuItemsOG;
 
 		for (i in 0...Difficulty.list.length) {
@@ -261,6 +269,13 @@ class PauseSubState extends MusicBeatSubstate
 				menuItems = menuItemsOG;
 				regenMenu();
 			}
+			else if (menuItems == chapterChoices)
+			{
+				if(curSelected < chapters.length) return skipTo(chapters[curSelected].time);
+				menuItems = menuItemsOG;
+				regenMenu();
+				return;
+			}
 
 			switch (daSelected)
 			{
@@ -268,6 +283,10 @@ class PauseSubState extends MusicBeatSubstate
 					close();
 				case 'Change Difficulty':
 					menuItems = difficultyChoices;
+					deleteSkipTimeText();
+					regenMenu();
+				case 'Chapters':
+					menuItems = chapterChoices;
 					deleteSkipTimeText();
 					regenMenu();
 				case 'Toggle Practice Mode':
@@ -280,17 +299,7 @@ class PauseSubState extends MusicBeatSubstate
 					restartSong();
 					PlayState.chartingMode = false;
 				case 'Skip Time':
-					if(!PlayState.chartingMode) // the song is really played up to there
-					{
-						if(curTime < Conductor.songPosition)
-						{
-							SongSkip.show(PlayState.skipTarget = curTime);
-							restartSong(true);
-							return;
-						}
-						if(curTime > Conductor.songPosition) PlayState.instance.skipTime(curTime);
-						close();
-					}
+					if(!PlayState.chartingMode) skipTo(curTime);
 					else if(curTime < Conductor.songPosition)
 					{
 						PlayState.startOnTime = curTime;
@@ -353,6 +362,18 @@ class PauseSubState extends MusicBeatSubstate
 					FlxG.camera.followLerp = 0;
 			}
 		}
+	}
+
+	// The song is really played up to there
+	function skipTo(time:Float)
+	{
+		if(time < Conductor.songPosition)
+		{
+			SongSkip.show(PlayState.skipTarget = time);
+			return restartSong(true);
+		}
+		if(time > Conductor.songPosition) PlayState.instance.skipTime(time);
+		close();
 	}
 
 	function deleteSkipTimeText()
