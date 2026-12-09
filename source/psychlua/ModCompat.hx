@@ -173,7 +173,7 @@ class ModCompat
 		// What a stage adds while loading belongs behind the characters
 		var loading:Bool = true;
 		script.set('add', function(object:FlxBasic) {
-			if(!loading) return game.add(object);
+			if(!loading) return object is PsychVideoSprite ? game.insert(game.members.indexOf(game.noteGroup), object) : game.add(object); // videos go behind the notes
 			var index:Int = game.members.length;
 			for (group in [game.gfGroup, game.dadGroup, game.boyfriendGroup])
 				if(game.members.contains(group)) index = Std.int(Math.min(index, game.members.indexOf(group)));
