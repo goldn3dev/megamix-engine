@@ -182,3 +182,10 @@ shared/sounds/tricky/skeleton/skeleRun.ogg	sounds/tricky/skeleton/skeleRun.ogg
 shared/sounds/tricky/skeletonIntro.ogg	sounds/tricky/skeletonIntro.ogg
 shared/sounds/tricky/staticSound.ogg	sounds/tricky/staticSound.ogg
 shared/sounds/tricky/warningTrumpet.ogg	sounds/tricky/warningTrumpet.ogg
+fonts/tahoma-bold.ttf	fonts/tahoma-bold.ttf
+shared/images/characters/tricky/trickyMclown/Animation.json	images/characters/tricky/trickyMclown/Animation.json
+shared/images/characters/tricky/trickyMclown/spritemap1.json	images/characters/tricky/trickyMclown/spritemap1.json
+shared/images/characters/tricky/trickyMclown/spritemap1.png	images/characters/tricky/trickyMclown/spritemap1.png
+shared/sounds/tricky/madness-ending.ogg	sounds/tricky/madness-ending.ogg
+shared/images/storymenu/titles/trickyWeek.png	images/storymenu/clowned-0.png
+videos/videos/madness_cutscene.mp4	videos/madness_cutscene.mp4

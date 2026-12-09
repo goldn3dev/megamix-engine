@@ -9,6 +9,7 @@ var nevada:Bool = StringTools.startsWith(stage, 'nevada'); // the songs with the
 var expurgation:Bool = stage == 'nevada-expurgation';
 var hellclown:Bool = stage == 'nevada-hellclown';
 var madness:Bool = stage == 'nevada-madness';
+var firstPlay:Bool = !PlayState.seenCutscene; // startCountdown marks it seen before asking scripts
 
 var trickyWords = ['SUFFER', 'INCORRECT', 'INCOMPLETE', 'INSUFFICIENT', 'INVALID', 'CORRECTION', 'MISTAKE', 'REDUCE', 'ERROR', 'ADJUSTING', 'IMPROBABLE', 'IMPLAUSIBLE', 'MISJUDGED', 'FATUOUS', 'INSIPID', 'MORE', 'COME ON', 'FREAK', 'SCUMBAG', 'OMFG'];
 var missWords = ['TERRIBLE', 'WASTE', 'MISS CALCULTED', 'PREDICTED', 'FAILURE', 'DISGUSTING', 'ABHORRENT', 'FORESEEN', 'CONTEMPTIBLE', 'PROGNOSTICATE', 'DISPICABLE', 'REPREHENSIBLE', 'UNSURPRISING', 'PREDETERMINED', 'CYAN RAT'];
@@ -325,6 +326,18 @@ function onCountdownStarted()
 var introDone:Bool = false;
 function onStartCountdown()
 {
+	// Story Mode only, as in the original: Improbable Outset's "SOMEWHERE IN NEVADA", Madness's video (scripts/songs/*.hxc)
+	if(PlayState.isStoryMode && firstPlay && !introDone && stage == 'nevada')
+	{
+		introDone = true;
+		nevadaIntro();
+		return Function_Stop;
+	}
+	if(PlayState.isStoryMode && firstPlay && !introDone && madness && game.startVideo('madness_cutscene') != null)
+	{
+		introDone = true;
+		return Function_Stop;
+	}
 	if(!expurgation || introDone) return Function_Continue;
 	introDone = true;
 	game.dad.visible = true;
@@ -332,6 +345,88 @@ function onStartCountdown()
 	game.dad.specialAnim = true;
 	FlxG.sound.play(Paths.sound('tricky/expurgation-intro'));
 	new FlxTimer().start(0.7, function(_) game.startCountdown());
+	return Function_Stop;
+}
+
+function nevadaIntro()
+{
+	var block = new FlxSprite().makeGraphic(1, 1, FlxColor.BLACK);
+	block.setGraphicSize(FlxG.width, FlxG.height);
+	block.updateHitbox();
+	block.cameras = [game.camOther];
+	game.add(block);
+	var txt = new FlxText(0, 0, 1280, '', 60);
+	txt.setFormat(Paths.font('tahoma-bold.ttf'), 60, 0xFFFF0000, 'center');
+	txt.cameras = [game.camOther];
+	game.add(txt);
+	var line:String = 'SOMEWHERE IN NEVADA';
+	function type()
+	{
+		if(txt.text.length >= line.length) return;
+		FlxG.sound.play(Paths.sound('tricky/menu/trickyType'), 0.7);
+		txt.text += line.charAt(txt.text.length);
+		txt.screenCenter();
+		new FlxTimer().start(line.charAt(txt.text.length) == ' ' ? 0.2 : 0.1, function(_) type());
+	}
+	new FlxTimer().start(1, function(_) type());
+	new FlxTimer().start(6, function(_)
+	{
+		FlxTween.tween(txt, {alpha: 0}, 1.3);
+		FlxTween.tween(block, {alpha: 0}, 1.3, {onComplete: function(_) game.startCountdown()});
+	});
+}
+
+// Madness's ending in Story Mode: Tricky turns into the clown (scripts/songs/madness.hx)
+var endingDone:Bool = false;
+var clown = null;
+var clownText = null;
+var endStatic = null;
+function onEndSong()
+{
+	if(!madness || !PlayState.isStoryMode || endingDone) return Function_Continue;
+	endingDone = true;
+	FlxG.sound.play(Paths.sound('tricky/madness-ending'));
+	clown = makeAtlas('mclown', 'characters/tricky/trickyMclown', game.dad.x - 300, game.dad.y - 1800,
+		[['start', 'clownStart', null, 24, true], ['cutscene', 'clown', null, 24, false], ['loop', 'clown-loop', null, 24, true]], null);
+	endStatic = new FlxSprite().loadGraphic(Paths.image('characters/tricky/trickyM/TrickyStatic'));
+	endStatic.scrollFactor.set();
+	endStatic.antialiasing = false;
+	endStatic.setGraphicSize(FlxG.width * 2, FlxG.height * 2);
+	endStatic.updateHitbox();
+	endStatic.screenCenter();
+	endStatic.visible = false;
+	game.add(endStatic);
+	var red = new FlxSprite().makeGraphic(1, 1, 0xFFFF0000);
+	red.setGraphicSize(FlxG.width * 4, FlxG.height * 4);
+	red.updateHitbox();
+	red.scrollFactor.set();
+	red.screenCenter();
+	red.alpha = 0;
+	game.add(red);
+	clownText = new FlxText(-2200, -800, 1280, 'YOU DONT KILL CLOWN', 32);
+	clownText.setFormat(Paths.font('tahoma-bold.ttf'), 32, 0xFFFF0000, 'center');
+	clownText.scale.set(3, 4);
+	clownText.updateHitbox();
+	clownText.visible = false;
+	game.add(clownText);
+
+	game.dad.alpha = 0.001;
+	game.moveCamera(true);
+	game.camFollow.x -= 150;
+	game.isCameraOnForcedPos = true;
+	FlxTween.tween(game.camHUD, {alpha: 0.001}, 1);
+	game.defaultCamZoom = 0.8;
+	FlxTween.tween(FlxG.camera, {zoom: 0.8}, 2, {ease: FlxEase.quartOut});
+	function staticFor(time)
+	{
+		FlxG.sound.play(Paths.sound('tricky/staticSound'));
+		endStatic.visible = true;
+		new FlxTimer().start(time, function(_) endStatic.visible = false);
+	}
+	new FlxTimer().start(6, function(_) { staticFor(1); clownText.visible = true; });
+	new FlxTimer().start(17, function(_) clown.anim.play('cutscene', true));
+	new FlxTimer().start(20, function(_) { staticFor(2); clownText.text = 'CLOWN KILLS YOU'; clownText.y += 500; });
+	new FlxTimer().start(22, function(_) FlxTween.tween(red, {alpha: 1}, 4, {ease: FlxEase.quartOut, onComplete: function(_) new FlxTimer().start(2, function(_) game.endSong())}));
 	return Function_Stop;
 }
 
@@ -466,6 +561,12 @@ function playGremlin(anim)
 
 function onUpdate(elapsed)
 {
+	if(clown != null)
+	{
+		clownText.angle = FlxG.random.float(-10, 10);
+		endStatic.y = FlxG.random.float(-400, -300);
+		if(clown.anim.finished && clown.anim.curSymbol != null && clown.visible) clown.anim.play('loop', true);
+	}
 	if(!dodging || dodged) return;
 	// Space, on the third red flash
 	if(FlxG.keys.justPressed.SPACE || (game.cpuControlled && game.curBeat >= dodgeBeat + 3))
