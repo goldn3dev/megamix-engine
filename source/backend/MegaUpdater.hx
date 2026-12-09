@@ -117,7 +117,7 @@ class MegaUpdater
 	{
 		#if windows
 		var from = source(folder);
-		if(from == null || !modInstalled(folder) || ModRuntime.of(folder) == CODENAME) return false; // the Codename original is another download
+		if(from == null || !modInstalled(folder)) return false; // runs before the save is loaded: nothing here may read it
 		var mod:String = '${dir()}/mods/$folder';
 		try
 		{
