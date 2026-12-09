@@ -281,6 +281,7 @@ class Character extends FlxSprite
 
 	override function update(elapsed:Float)
 	{
+		if(!isAnimateAtlas && frames != null && frames.frames == null) return; // a script freed its image while it's still on stage (Mario's Madness' All-Stars): animating it would crash
 		if(isAnimateAtlas) atlas.update(elapsed);
 
 		if(debugMode || (!isAnimateAtlas && animation.curAnim == null) || (isAnimateAtlas && (atlas.anim.curInstance == null || atlas.anim.curSymbol == null)))
