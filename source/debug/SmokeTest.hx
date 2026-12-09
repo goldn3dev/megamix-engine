@@ -166,6 +166,16 @@ class SmokeTest
 			shot++;
 			return;
 		}
+		if(Sys.getEnv('SMOKE_UI') == 'listen') // Freeplay: SPACE on the first Codename song, then what plays
+		{
+			var menu = Std.downcast(FlxG.state, states.FreeplayState);
+			if(elapsed > 1 && !running) { running = true; FlxG.sound.playMusic(Paths.music('freakyMenu'), 0); MusicBeatState.switchState(new states.FreeplayState()); }
+			if(menu == null || elapsed < 4) return;
+			@:privateAccess if(shot == 0) { shot = 1; for (i => song in menu.songs) if(song.codename != null) { menu.changeSelection(i - FreeplayState.curSelected, false); break; } }
+			else @:privateAccess if(shot == 1) { shot = 2; FlxG.keys.getKey(flixel.input.keyboard.FlxKey.SPACE).press(); }
+			else @:privateAccess if(elapsed > 8) { write('$out/smoke.log', 'LISTEN	${menu.songs[FreeplayState.curSelected].songName}	codename ${menu.isCodename()}	player ${menu.player.playingMusic}	music ${FlxG.sound.music.playing} ${Std.int(FlxG.sound.music.time)}/${Std.int(FlxG.sound.music.length)}	vocals ${FreeplayState.vocals != null}'); Sys.exit(0); }
+			return;
+		}
 		if(Sys.getEnv('SMOKE_UI') == 'outdated') // the main menu's outdated-mods notice, then ENTER: the downloader replacing them
 		{
 			if(elapsed > 1 && !running) { running = true; FlxG.sound.playMusic(Paths.music('freakyMenu'), 0); MusicBeatState.switchState(new states.MainMenuState()); }

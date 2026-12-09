@@ -685,7 +685,7 @@ class FreeplayState extends MusicBeatState
 			persistentUpdate = false;
 			openSubState(new GameplayChangersSubstate());
 		}
-		else if(isCodename() && (FlxG.keys.justPressed.SPACE || controls.RESET) && !player.playingMusic) {} // those are for Psych's charts and scores
+		else if(isCodename() && controls.RESET && !player.playingMusic) {} // for Psych's scores
 		else if(FlxG.keys.justPressed.SPACE)
 		{
 			if(instPlaying != curSelected && !player.playingMusic)
@@ -695,6 +695,8 @@ class FreeplayState extends MusicBeatState
 
 				Mods.currentModDirectory = songs[curSelected].folder;
 				backend.FreezeLog.note = 'Freeplay: listening to ${songs[curSelected].folder}/${songs[curSelected].songName}';
+				if(isCodename()) listenCodename(songs[curSelected]);
+				else {
 				var poop:String = Highscore.formatSong(songs[curSelected].songName.toLowerCase(), curDifficulty);
 				Song.loadFromJson(poop, songs[curSelected].songName.toLowerCase());
 				Paths.streamSounds = true;
@@ -751,6 +753,7 @@ class FreeplayState extends MusicBeatState
 
 				FlxG.sound.playMusic(Paths.inst(PlayState.SONG.song), 0.8);
 				Paths.streamSounds = false;
+				}
 				FlxG.sound.music.pause();
 				instPlaying = curSelected;
 
@@ -795,6 +798,30 @@ class FreeplayState extends MusicBeatState
 
 	function isCodename():Bool
 		return songs.length > 0 && songs[curSelected].codename != null;
+
+	/** A Codename song's audio is in songs/<id>/song/: Inst and Voices, maybe one per difficulty (Inst-hard.ogg). **/
+	function listenCodename(song:SongMetadata)
+	{
+		var dir:String = Paths.mods('${song.folder}/songs/${song.codename.id}/song/');
+		var diff:String = Difficulty.getString(curDifficulty, false).toLowerCase();
+		function file(name:String):String
+		{
+			for (path in ['$dir$name-$diff.ogg', '$dir$name.ogg']) if(FileSystem.exists(path)) return path;
+			return null;
+		}
+		var voices:String = file('Voices');
+		if(voices != null)
+		{
+			vocals = new FlxSound().loadEmbedded(openfl.media.Sound.fromAudioBuffer(lime.media.AudioBuffer.fromFile(voices, true)));
+			FlxG.sound.list.add(vocals);
+			vocals.persist = vocals.looped = true;
+			vocals.volume = 0.8;
+			vocals.play();
+			vocals.pause();
+		}
+		var inst:String = file('Inst');
+		if(inst != null) FlxG.sound.playMusic(openfl.media.Sound.fromAudioBuffer(lime.media.AudioBuffer.fromFile(inst, true)), 0.8);
+	}
 
 	var clickedPicked:Bool = false; // the picked song was clicked again: play it
 	function mouseControls()
