@@ -436,6 +436,8 @@ class Character extends FlxSprite
 		}
 		else
 		{
+			// a missing one changes nothing, as for a spritesheet: Vs Sonic's 'eat' on Fleetway named curAnim 'eat', and its script then skipped all his notes
+			@:privateAccess if(!atlas.anim.animsMap.exists(AnimName) && !atlas.anim.symbolDictionary.exists(AnimName) && AnimName != atlas.anim.metadata.name) return;
 			atlas.anim.play(AnimName, Force, Reversed, Frame);
 			atlas.update(0);
 			if(atlas.bounds != null && atlas.anim.curInstance != null) @:privateAccess animation._curAnim = new psychlua.SonicCompat.AtlasAnimation(this, AnimName);

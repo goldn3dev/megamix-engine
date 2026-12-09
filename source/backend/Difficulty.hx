@@ -65,6 +65,20 @@ class Difficulty
 		return canTranslate ? Language.getPhrase('difficulty_$diffName', diffName) : diffName;
 	}
 
+	// MegaMix: songs start on their hardest difficulty. Only names that mean "harder" count, so Legacy, Erect, Standart or 4K never beat Hard; -1 when none is known
+	static final ranks:Array<String> = ['easy', 'normal', 'hard', 'nightmare', 'hell'];
+	public static function hardest():Int
+	{
+		var best:Int = -1;
+		var bestRank:Int = -1;
+		for (i => name in list)
+		{
+			var rank:Int = ranks.indexOf(Paths.formatToSongPath(name));
+			if(rank > bestRank) { best = i; bestRank = rank; }
+		}
+		return best;
+	}
+
 	inline public static function getDefault():String
 	{
 		return defaultDifficulty;

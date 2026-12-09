@@ -451,7 +451,9 @@ class StoryMenuState extends MusicBeatState
 
 		var newPos:Int = Difficulty.list.indexOf(lastDifficultyName);
 		//trace('Pos of ' + lastDifficultyName + ' is ' + newPos);
-		if(newPos > -1)
+		if(Difficulty.hardest() > -1)
+			curDifficulty = Difficulty.hardest();
+		else if(newPos > -1)
 		{
 			curDifficulty = newPos;
 		}
