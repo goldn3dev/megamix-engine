@@ -35,6 +35,9 @@ class SmokeTest
 	static var chaptersAt:Float = 0;
 	static var listenedAt:Float = 0;
 	static var shot:Int = 0;
+	static var scrollLast:Float = 0;
+	static var scrollNote:String = '';
+	static var scrollSongs:Int = -1;
 	static var preShot:Int = 0; // SMOKE_PRE: a screenshot every second before the countdown
 	static var endingTime:Float = 0;
 	static var skipStep:Int = 0;
@@ -145,6 +148,22 @@ class SmokeTest
 			else if(elapsed > 5 && shot == 0) @:privateAccess { save('achievements_all'); shot = 1; for (i => entry in menu.all) entry.unlocked = i % 3 > 0; menu.refresh(); menu.select(60); menu.scrollTarget = menu.maxScroll() / 2; }
 			else if(elapsed > 8 && shot == 1) @:privateAccess { save('achievements_unlocked'); shot = 2; menu.pickTab(menu.categories.indexOf('Secret')); menu.select(4); }
 			else if(elapsed > 10 && shot == 2) { save('achievements_secret'); Sys.exit(0); }
+			return;
+		}
+		if(Sys.getEnv('SMOKE_UI') == 'scroll') // Freeplay: every song one a frame, then every mod; frames over 0.25 s go to smoke.log with what was picked
+		{
+			var menu = Std.downcast(FlxG.state, states.FreeplayState);
+			if(elapsed > 1 && !running) { running = true; FlxG.sound.playMusic(Paths.music('freakyMenu'), 0); MusicBeatState.switchState(new states.FreeplayState()); }
+			if(menu == null || elapsed < 4) return;
+			var now:Float = haxe.Timer.stamp();
+			if(scrollLast > 0 && now - scrollLast > 0.25) write('$out/smoke.log', 'SLOW	${Math.round((now - scrollLast) * 1000)} ms	$scrollNote');
+			scrollLast = now;
+			scrollNote = backend.FreezeLog.note;
+			@:privateAccess if(scrollSongs < 0) scrollSongs = menu.songs.length;
+			@:privateAccess if(shot < scrollSongs) menu.changeSelection(1, false);
+			else @:privateAccess if(shot < scrollSongs + menu.mods.length) menu.pickMod(shot - scrollSongs);
+			else { write('$out/smoke.log', 'SCROLLED	$scrollSongs songs'); Sys.exit(0); }
+			shot++;
 			return;
 		}
 		if(Sys.getEnv('SMOKE_UI') == 'outdated') // the main menu's outdated-mods notice, then ENTER: the downloader replacing them

@@ -11,6 +11,7 @@ class FreezeLog
 	static var lastFrame:Float = 0;
 	static var cpuThen:Float = 0;
 	static var doing:String = '';
+	static var phase:String = 'updating'; // which part of the frame: a stall between frames is the sound, the window or the system, not the game's own code
 	static var input:String = 'starting';
 	static var inputAt:Float = 0;
 	/** What a menu last started, for the log: the click's own effect. **/
@@ -22,6 +23,7 @@ class FreezeLog
 		FlxG.signals.preUpdate.add(function()
 		{
 			lastFrame = Sys.time();
+			phase = 'updating';
 			cpuThen = Sys.cpuTime();
 			doing = Type.getClassName(Type.getClass(FlxG.state)) + (FlxG.state.subState == null ? '' : ' + ' + Type.getClassName(Type.getClass(FlxG.state.subState)));
 		});
@@ -32,6 +34,9 @@ class FreezeLog
 		}
 		FlxG.stage.addEventListener('keyDown', (e:openfl.events.KeyboardEvent) -> pressed(flixel.input.keyboard.FlxKey.toStringMap.get(e.keyCode)));
 		FlxG.stage.addEventListener('mouseDown', _ -> pressed('a click'));
+		FlxG.stage.addEventListener('mouseWheel', _ -> pressed('the mouse wheel'));
+		FlxG.signals.preDraw.add(() -> phase = 'drawing');
+		FlxG.signals.postDraw.add(() -> phase = 'between frames');
 		Thread.create(function()
 		{
 			var logged:Float = 0;
@@ -57,7 +62,7 @@ class FreezeLog
 		var now:String = FlxG.state == null ? '' : Type.getClassName(Type.getClass(FlxG.state));
 		var into:String = now != '' && !doing.startsWith(now) ? ' (opening $now)' : '';
 		var what:String = note != '' ? ', last: $note' : '';
-		file.writeString('${Date.now()}: stopped for ${Math.round(Sys.time() - frame)}+ seconds in $doing$into$what, ${Math.round((frame - inputAt) * 10) / 10} s after $input (${Math.round(cpu * 10) / 10} s of processor time, ${Math.round(openfl.system.System.totalMemory / 1048576)} MB)\n');
+		file.writeString('${Date.now()}: stopped for ${Math.round(Sys.time() - frame)}+ seconds $phase in $doing$into$what, ${Math.round((frame - inputAt) * 10) / 10} s after $input (${Math.round(cpu * 10) / 10} s of processor time, ${Math.round(openfl.system.System.totalMemory / 1048576)} MB)\n');
 		file.close();
 	}
 }
