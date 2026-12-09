@@ -20,6 +20,7 @@ import hxvlc.openfl.Video;
 @:access(flixel.system.frontEnds)
 class SongSkip
 {
+	public static inline var WARNING:String = 'WARNING: skipping may break some songs!';
 	static inline var STEP:Float = 1 / 60;
 	static var screen:SkipScreen = null;
 
@@ -283,11 +284,23 @@ class CodenameSkip extends SongSkip
 	{
 		var half:Float = game.maxHealth / 2;
 		game.health = funkin.game.PlayState.opponentMode ? Math.min(game.health, half) : Math.max(game.health, half);
-		#if VIDEOS_ALLOWED
-		for (video in held) video.resume(); // the mod pauses them along with the song, if it does
-		#end
+		if(!game.startingSong) for (sound in sounds()) // a song that was restarted still has its beginning ready to play, which setting the time doesn't change
+		{
+			sound.prepare(0);
+			sound.prepare(position() + funkin.backend.system.Conductor.songOffset);
+		}
+		game.__afterSkip = function() // once it's unpaused
+		{
+			#if VIDEOS_ALLOWED
+			for (video in held) video.resume();
+			#end
+		};
 		game.pauseGame();
-		if(!game.paused) game.resyncVocals(); // a script didn't want that
+		if(!game.paused) // a script didn't want that
+		{
+			game.__unpaused();
+			game.resyncVocals();
+		}
 	}
 }
 #end
@@ -295,6 +308,7 @@ class CodenameSkip extends SongSkip
 class SkipScreen extends Sprite
 {
 	public var text:TextField;
+	var warning:TextField;
 	var logo:Bitmap;
 
 	public function new()
@@ -302,12 +316,20 @@ class SkipScreen extends Sprite
 		super();
 		logo = new Bitmap(BitmapData.fromFile(Paths.getSharedPath('images/loading_screen/icon.png')), null, true);
 		addChild(logo);
-		text = new TextField();
-		text.defaultTextFormat = new TextFormat(openfl.utils.Assets.getFont('assets/fonts/vcr.ttf').fontName, 32, 0xFFFFFF, null, null, null, null, null, CENTER);
+		text = addText(32, 0xFFFFFF);
+		warning = addText(24, 0xFFD84A);
+		warning.text = SongSkip.WARNING;
+	}
+
+	function addText(size:Int, color:Int):TextField
+	{
+		var text:TextField = new TextField();
+		text.defaultTextFormat = new TextFormat(openfl.utils.Assets.getFont('assets/fonts/vcr.ttf').fontName, size, color, null, null, null, null, null, CENTER);
 		text.selectable = text.mouseEnabled = false;
 		text.width = 800;
 		text.height = 60;
 		addChild(text);
+		return text;
 	}
 
 	public function place(progress:Float)
@@ -325,8 +347,9 @@ class SkipScreen extends Sprite
 		logo.scaleX = logo.scaleY = h * 0.5 / logo.bitmapData.height;
 		logo.x = (w - logo.width) / 2;
 		logo.y = h * 0.15;
-		text.scaleX = text.scaleY = scale;
-		text.x = (w - 800 * scale) / 2;
+		text.scaleX = text.scaleY = warning.scaleX = warning.scaleY = scale;
+		text.x = warning.x = (w - 800 * scale) / 2;
+		warning.y = h * 0.04;
 		text.y = h * 0.78;
 	}
 

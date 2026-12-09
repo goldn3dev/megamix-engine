@@ -290,6 +290,7 @@ class SkipTimePicker extends flixel.group.FlxGroup
 		cam.bgColor = 0xD9000000;
 		cameras = [cam];
 
+		addText(40, 28, backend.SongSkip.WARNING + (chapters.length > 0 ? "\n" + backend.SongChapters.CREDIT : "")).color = 0xFFFFD84A;
 		addText(200, 48, "Skip Time");
 		text = addText(310, 64, "");
 		chapterText = addText(390, 32, "");

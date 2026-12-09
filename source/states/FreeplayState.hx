@@ -694,6 +694,7 @@ class FreeplayState extends MusicBeatState
 				Mods.currentModDirectory = songs[curSelected].folder;
 				var poop:String = Highscore.formatSong(songs[curSelected].songName.toLowerCase(), curDifficulty);
 				Song.loadFromJson(poop, songs[curSelected].songName.toLowerCase());
+				Paths.streamSounds = true;
 				if (PlayState.SONG.needsVoices)
 				{
 					vocals = new FlxSound();
@@ -746,6 +747,7 @@ class FreeplayState extends MusicBeatState
 				}
 
 				FlxG.sound.playMusic(Paths.inst(PlayState.SONG.song), 0.8);
+				Paths.streamSounds = false;
 				FlxG.sound.music.pause();
 				instPlaying = curSelected;
 

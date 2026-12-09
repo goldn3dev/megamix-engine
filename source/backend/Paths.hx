@@ -437,6 +437,7 @@ class Paths
 	}
 
 	public static var currentTrackedSounds:Map<String, Sound> = [];
+	public static var streamSounds:Bool = false; // rather than loading all of a song before it plays
 	public static function returnSound(key:String, ?path:String, ?modsAllowed:Bool = true, ?beepOnNull:Bool = true)
 	{
 		var file:String = getPath(Language.getFileTranslation(key) + '.$SOUND_EXT', SOUND, path, modsAllowed);
@@ -446,7 +447,10 @@ class Paths
 		{
 			#if sys
 			if(FileSystem.exists(file))
+			{
+				if(streamSounds) return Sound.fromAudioBuffer(lime.media.AudioBuffer.fromFile(file, true));
 				currentTrackedSounds.set(file, Sound.fromFile(file));
+			}
 			#else
 			if(OpenFlAssets.exists(file, SOUND))
 				currentTrackedSounds.set(file, OpenFlAssets.getSound(file));

@@ -33,6 +33,7 @@ class SmokeTest
 	static var notes:Array<String> = [];
 	static var lastFrame:Float = 0;
 	static var chaptersAt:Float = 0;
+	static var listenedAt:Float = 0;
 	static var shot:Int = 0;
 	static var preShot:Int = 0; // SMOKE_PRE: a screenshot every second before the countdown
 	static var endingTime:Float = 0;
@@ -209,6 +210,28 @@ class SmokeTest
 			return;
 		}
 		#end
+		if(Sys.getEnv('SMOKE_FREEZE') == 'load') // how long each song's chart and audio take before its loading screen
+		{
+			if(elapsed > 1 && !running) { running = true; MusicBeatState.switchState(new FreeplayState()); return; }
+			var menu:FreeplayState = Std.downcast(FlxG.state, FreeplayState);
+			if(menu == null || elapsed < 4) return;
+			@:privateAccess for (song in menu.allSongs)
+			{
+				if(song.codename != null) continue;
+				var times:Array<Float> = [Sys.time()];
+				FreeplayState.loadDifficulties(song);
+				var path:String = Paths.formatToSongPath(song.songName);
+				try
+				{
+					backend.Song.loadFromJson(backend.Highscore.formatSong(path, 0), path); times.push(Sys.time());
+					states.LoadingState.prepareToSong(); times.push(Sys.time());
+				}
+				catch(e) { write('$out/smoke.log', 'FAILED	${song.folder}/${song.songName}	$e'); continue; }
+				if(times[times.length - 1] - times[0] > 0.3) write('$out/smoke.log', 'LOAD	${song.folder}/${song.songName}	${[for (i in 1...times.length) Math.round((times[i] - times[i - 1]) * 1000)]}');
+			}
+			write('$out/smoke.log', 'DONE');
+			Sys.exit(0);
+		}
 		if(Sys.getEnv('SMOKE_FREEZE') != null) // Freeplay's slow frames: every song of every mod is selected, and with "listen" each mod's first one listened to
 		{
 			var now:Float = Sys.time();
@@ -222,7 +245,15 @@ class SmokeTest
 				lastFrame = now;
 				if(elapsed < 2.5) return;
 				elapsed = 2.45;
-				if(menu.player.playingMusic) { pressKey(ESCAPE); return; }
+				if(menu.player.playingMusic)
+				{
+					if(listenedAt == 0) listenedAt = now;
+					if(now - listenedAt < 1.5) return;
+					write('$out/smoke.log', 'LISTENED	${song.songName}	${FlxG.sound.music.time} of ${FlxG.sound.music.length}	voices ${FreeplayState.vocals == null ? -1 : FreeplayState.vocals.time} ${FreeplayState.opponentVocals == null ? -1 : FreeplayState.opponentVocals.time}');
+					listenedAt = 0;
+					pressKey(ESCAPE);
+					return;
+				}
 				while(codenameKeys.length > 0) FlxG.keys.getKey(codenameKeys.pop()).release();
 				if(FreeplayState.curSelected + 1 < menu.songs.length) menu.changeSelection(1);
 				else if(shot + 1 < menu.mods.length)
@@ -408,6 +439,7 @@ class SmokeTest
 						pause.regenMenu();
 					}
 					if(Sys.time() - chaptersAt < 1.5) return;
+					save('chapters');
 					note('TIMESKIP ${Math.round(Conductor.songPosition)} ms after ${Sys.time() - Math.abs(timeSkip)} s, music ${FlxG.sound.music.time}');
 					save('skipped');
 					var back:String = Sys.getEnv('SMOKE_TIMEBACK'); // and then back to this one
@@ -577,14 +609,15 @@ class SmokeTest
 		{
 			var to:Array<String> = Sys.getEnv('SMOKE_TIMESKIP').split(',');
 			var pause:funkin.menus.PauseSubState = game.subState is funkin.menus.PauseSubState ? cast game.subState : null;
-			if(game.__skip != null || (pause == null && timeSkip > 0)) { optionsSince = elapsed; return; }
-			if(elapsed - optionsSince < 2) return;
+			if(game.__skip != null) { optionsSince = elapsed; return; }
+			if(elapsed - optionsSince < (pause == null ? 3 : 2)) return; // it's played for a bit in between
 			optionsSince = elapsed;
 			if(pause == null) return game.pauseGame();
 			@:privateAccess if(pause.__skipPicker == null)
 			{
 				save('pause$timeSkip');
-				write('$out/smoke.log', 'TIMESKIP	$timeSkip	${funkin.backend.system.Conductor.songPosition}	step ${funkin.backend.system.Conductor.curStep}');
+				write('$out/smoke.log', 'TIMESKIP	$timeSkip	${funkin.backend.system.Conductor.songPosition}	step ${funkin.backend.system.Conductor.curStep}	playing ${[for (sound in [game.inst, game.vocals].concat([for (line in game.strumLines.members) line.vocals])) sound.playing]} videos ${backend.SongSkip.playingVideos().length}');
+				if(timeSkip > 0 && chaptersAt != timeSkip) { chaptersAt = timeSkip; return pause.close(); }
 				if(timeSkip == to.length) { timeSkip = 1e13; return pause.close(); }
 				pause.__pickTime();
 				write('$out/smoke.log', 'CHAPTERS	${[for (chapter in pause.__skipPicker.chapters) backend.SongChapters.label(chapter)].join(", ")}');

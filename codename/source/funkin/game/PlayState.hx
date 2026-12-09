@@ -1023,6 +1023,13 @@ class PlayState extends MusicBeatState
 		__skip = new backend.SongSkip.CodenameSkip(this, target);
 	}
 
+	@:dox(hide) public var __afterSkip:Void->Void = null;
+	@:dox(hide) public function __unpaused() {
+		paused = false;
+		if (__afterSkip != null) __afterSkip();
+		__afterSkip = null;
+	}
+
 	@:dox(hide) override function tryUpdate(elapsed:Float) {
 		if (__skip != null && __skip.running()) __skip.update();
 		else __updateOnce(elapsed);
@@ -1318,6 +1325,7 @@ class PlayState extends MusicBeatState
 
 		if (paused)
 		{
+			__unpaused();
 			if (FlxG.sound.music != null && !startingSong)
 			{
 				resyncVocals();
@@ -1325,7 +1333,6 @@ class PlayState extends MusicBeatState
 
 			if (startTimer != null && !startTimer.finished)
 				startTimer.active = true;
-			paused = false;
 
 			updateDiscordPresence();
 		}
@@ -1360,7 +1367,7 @@ class PlayState extends MusicBeatState
 	 */
 	public function resyncVocals():Void
 	{
-		if (__skip != null) return;
+		if (__skip != null || paused) return; // megamix: the pause menu opens a frame later after a skip, and this would play the song over it
 		final time = Conductor.songPosition + Conductor.songOffset;
 		final arr = [inst.prepare(time), vocals.prepare(time)];
 		for (strumLine in strumLines.members) arr.push(strumLine.vocals.prepare(time));

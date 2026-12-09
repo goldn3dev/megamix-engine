@@ -11,16 +11,25 @@ class FreezeLog
 	static var lastFrame:Float = 0;
 	static var cpuThen:Float = 0;
 	static var doing:String = '';
+	static var input:String = 'starting';
+	static var inputAt:Float = 0;
 
 	public static function start()
 	{
-		lastFrame = Sys.time();
+		lastFrame = inputAt = Sys.time();
 		FlxG.signals.preUpdate.add(function()
 		{
 			lastFrame = Sys.time();
 			cpuThen = Sys.cpuTime();
 			doing = Type.getClassName(Type.getClass(FlxG.state)) + (FlxG.state.subState == null ? '' : ' + ' + Type.getClassName(Type.getClass(FlxG.state.subState)));
 		});
+		function pressed(what:String)
+		{
+			input = what;
+			inputAt = Sys.time();
+		}
+		FlxG.stage.addEventListener('keyDown', (e:openfl.events.KeyboardEvent) -> pressed(flixel.input.keyboard.FlxKey.toStringMap.get(e.keyCode)));
+		FlxG.stage.addEventListener('mouseDown', _ -> pressed('a click'));
 		Thread.create(function()
 		{
 			var logged:Float = 0;
@@ -42,7 +51,7 @@ class FreezeLog
 	{
 		if(!FileSystem.exists('crash')) FileSystem.createDirectory('crash');
 		var file = File.append('crash/freezes.txt', false);
-		file.writeString('${Date.now()}: stopped for ${Math.round(Sys.time() - frame)}+ seconds in $doing (${Math.round(cpu * 10) / 10} s of processor time, ${Math.round(openfl.system.System.totalMemory / 1048576)} MB)\n');
+		file.writeString('${Date.now()}: stopped for ${Math.round(Sys.time() - frame)}+ seconds in $doing, ${Math.round((frame - inputAt) * 10) / 10} s after $input (${Math.round(cpu * 10) / 10} s of processor time, ${Math.round(openfl.system.System.totalMemory / 1048576)} MB)\n');
 		file.close();
 	}
 }

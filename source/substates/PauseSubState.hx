@@ -26,6 +26,7 @@ class PauseSubState extends MusicBeatSubstate
 	var pauseMusic:FlxSound;
 	var practiceText:FlxText;
 	var skipTimeText:FlxText;
+	var skipWarning:FlxText;
 	var skipTimeTracker:Alphabet;
 	var curTime:Float = Math.max(0, Conductor.songPosition);
 
@@ -147,6 +148,11 @@ class PauseSubState extends MusicBeatSubstate
 		missingText.scrollFactor.set();
 		missingText.visible = false;
 		add(missingText);
+
+		skipWarning = new FlxText(0, 20, FlxG.width, SongSkip.WARNING, 28);
+		skipWarning.setFormat(Paths.font('vcr.ttf'), 28, 0xFFFFD84A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		skipWarning.scrollFactor.set();
+		add(skipWarning);
 
 		regenMenu();
 		cameras = [FlxG.cameras.list[FlxG.cameras.list.length - 1]];
@@ -477,6 +483,8 @@ class PauseSubState extends MusicBeatSubstate
 				}
 			}
 		}
+		skipWarning.text = SongSkip.WARNING + (menuItems == chapterChoices ? '\n' + backend.SongChapters.CREDIT : '');
+		skipWarning.visible = menuItems == chapterChoices || ['Skip Time', 'Chapters'].contains(menuItems[curSelected]);
 		missingText.visible = false;
 		missingTextBG.visible = false;
 		FlxG.sound.play(Paths.sound('scrollMenu'), 0.4);
