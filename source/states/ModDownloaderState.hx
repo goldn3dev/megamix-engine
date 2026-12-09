@@ -47,6 +47,7 @@ class ModDownloaderState extends MusicBeatState
 
 	var queue:Array<ModCard> = [];
 	var busy:Bool = false;
+	var updateOffered:Bool = false;
 	var failure:String;
 	var installedCount:Int = 0;
 	var leaving:Bool = false;
@@ -118,6 +119,7 @@ class ModDownloaderState extends MusicBeatState
 		message.wordWrap = true;
 		add(message);
 
+		#if windows MegaUpdater.check(); #end // a new game version is offered here too, not only on the main menu
 		load();
 		super.create();
 	}
@@ -204,6 +206,15 @@ class ModDownloaderState extends MusicBeatState
 	{
 		super.update(elapsed);
 		if(leaving) return;
+
+		#if windows
+		if(!updateOffered && !busy && subState == null && MegaUpdater.latest != null)
+		{
+			updateOffered = true;
+			persistentUpdate = false;
+			return openSubState(new substates.OutdatedSubState());
+		}
+		#end
 
 		if(catalog == null)
 		{
