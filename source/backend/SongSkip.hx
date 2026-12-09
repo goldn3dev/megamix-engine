@@ -107,7 +107,7 @@ class SongSkip
 		});
 
 		// what the bot hits isn't the player's
-		var stats:Array<String> = ['songScore', 'songHits', 'songMisses', 'totalPlayed', 'totalNotesHit', 'combo'];
+		var stats:Array<String> = ['songScore', 'songHits', 'songMisses', 'totalPlayed', 'totalNotesHit', 'combo', 'maxCombo'];
 		var values:Array<Dynamic> = [for (stat in stats) Reflect.field(game, stat)];
 		var hits:Array<Int> = [for (rating in game.ratingsData) rating.hits];
 		var sounds:Array<FlxSound> = FlxG.sound.list.members.copy();

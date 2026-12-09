@@ -275,6 +275,8 @@ class PlayState extends MusicBeatState
 	 * Current combo.
 	 */
 	public var combo:Int = 0;
+	@:dox(hide) var __maxCombo:Int = 0; // megamix: for its results screen, with the next one
+	@:dox(hide) var __newHighscore:Bool = false;
 
 	/**
 	 * Whenever the misses should show "Combo Breaks" instead of "Misses".
@@ -1980,7 +1982,7 @@ class PlayState extends MusicBeatState
 
 		if (validScore) {
 			#if !switch
-			FunkinSave.setSongHighscore(SONG.meta.name, difficulty, variation, {
+			__newHighscore = FunkinSave.setSongHighscore(SONG.meta.name, difficulty, variation, {
 				score: songScore,
 				misses: misses,
 				accuracy: accuracy,
@@ -2043,8 +2045,21 @@ class PlayState extends MusicBeatState
 		}
 		else if (chartingMode)
 			FlxG.switchState(new funkin.editors.charter.Charter(SONG.meta.name, difficulty, variation, false));
-		else
+		else {
+			if (backend.CodenameRuntime.song != null) backend.CodenameRuntime.results = {
+				title: SONG.meta.displayName ?? SONG.meta.name,
+				difficulty: difficulty,
+				character: boyfriend?.curCharacter,
+				score: songScore,
+				newHighscore: __newHighscore,
+				hits: hits,
+				misses: misses,
+				maxCombo: __maxCombo,
+				points: totalAccuracyAmount,
+				judged: accuracyPressedNotes
+			};
 			FlxG.switchState(new FreeplayState());
+		}
 	}
 
 	public function registerSmoothTransition() {
@@ -2209,8 +2224,10 @@ class PlayState extends MusicBeatState
 				if (event.misses) {
 					combo = 0;
 					misses++;
-				} else if (event.countAsCombo)
+				} else if (event.countAsCombo) {
 					combo++;
+					if (combo > __maxCombo) __maxCombo = combo;
+				}
 
 				if (event.charsComboAnim && event.player && combo > 0) {
 					var comboAnim:String = 'combo$combo';

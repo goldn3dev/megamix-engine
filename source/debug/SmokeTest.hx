@@ -163,6 +163,40 @@ class SmokeTest
 			return;
 		}
 		#end
+		#if CODENAME_ALLOWED
+		if(Sys.getEnv('SMOKE_RESULTS') != null) // perfect,shit,pico/good...: the results screen of those ranks, left with ENTER after its screenshots
+		{
+			while(codenameKeys.length > 0) @:privateAccess FlxG.keys.getKey(codenameKeys.pop()).release();
+			var ranks:Array<String> = Sys.getEnv('SMOKE_RESULTS').split(',');
+			var times:Array<Float> = [1.5, 4, 8, 11];
+			if(!running)
+			{
+				if(elapsed < 1) return;
+				if(index >= ranks.length) Sys.exit(0);
+				running = true;
+				elapsed = shot = 0;
+				var rank:String = ranks[index].split('/').pop();
+				var accuracy:Float = ['perfect' => 0.97, 'excellent' => 0.93, 'great' => 0.85, 'good' => 0.7, 'shit' => 0.34].get(rank);
+				FlxTransitionableState.skipNextTransIn = true;
+				MusicBeatState.switchState(new states.ResultsState({title: 'Dad Battle', difficulty: index % 2 == 0 ? 'Hard' : 'Voiid', character: ranks[index], score: 1234567, newHighscore: true,
+					hits: ['sick' => 421, 'good' => 37, 'bad' => rank == 'perfect' ? 0 : 9, 'shit' => 0], misses: rank == 'perfect' ? 0 : 12, maxCombo: 208, points: accuracy * 500, judged: 500}, () -> new FreeplayState()));
+			}
+			else if(shot < times.length)
+			{
+				if(elapsed < times[shot]) return;
+				save('results_${ranks[index].replace('/', '-')}_${times[shot]}');
+				if(++shot == times.length) pressKey(ENTER);
+			}
+			else if(elapsed > times[times.length - 1] + 4)
+			{
+				write('$out/smoke.log', 'RESULTS	${FlxG.state is FreeplayState ? 'OK' : 'STUCK'}	${ranks[index]}	${runtime()}	${notes.join(" ~ ")}');
+				index++;
+				running = false;
+				elapsed = 0;
+			}
+			return;
+		}
+		#end
 		if(Sys.getEnv('SMOKE_FREEPLAY') != null) // screenshots of freeplay: every song, one mod, a search, its second song starred, the favorites
 		{
 			if(elapsed > 1 && !running) { running = true; MusicBeatState.switchState(new states.FreeplayState()); }

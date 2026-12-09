@@ -10,7 +10,7 @@ Psych Engine 1.0.4 and [Codename Engine](https://github.com/CodenameCrew/Codenam
 
 See [how the two engines fit together](docs/CODENAME_RUNTIME.md), [what works](docs/CODENAME_COMPATIBILITY.md) and [how to build it](docs/BUILDING.md).
 
-Codename Engine is by the [Codename Crew](https://github.com/CodenameCrew/CodenameEngine/graphs/contributors), under the [Apache 2.0 licence](codename/LICENSE-CodenameEngine).
+Codename Engine is by the [Codename Crew](https://github.com/CodenameCrew/CodenameEngine/graphs/contributors), under the [Apache 2.0 licence](codename/LICENSE-CodenameEngine). The results screen is adapted from [P-Slice Engine](https://github.com/Psych-Slice/P-Slice)'s, under the [Apache 2.0 licence](LICENSE) too.
 
 ## Mod credits
 

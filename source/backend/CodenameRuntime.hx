@@ -40,6 +40,9 @@ class CodenameRuntime
 	/** Makes what Codename starts with, instead of the mod's title screen or the song. **/
 	public static var first:Void->FlxState = null;
 
+	/** How that song went, once it was played to its end. **/
+	public static var results:states.ResultsState.Results = null;
+
 	static var undo:Array<Void->Void> = [];
 	static var back:Void->FlxState;
 	static var ownOptions:FlxState;
@@ -58,6 +61,7 @@ class CodenameRuntime
 		CodenameRuntime.song = song;
 		CodenameRuntime.first = first;
 		resume = null;
+		results = null;
 		if(FlxG.sound.music != null) FlxG.sound.music.stop();
 		MusicBeatState.switchState(new CodenameSwitchState(mod));
 	}
@@ -167,7 +171,7 @@ class CodenameRuntime
 		clearCaches();
 		Mods.loadTopMod();
 		FlxG.sound.playMusic(Paths.music('freakyMenu'), 0.7);
-		if(resume == null) return back();
+		if(resume == null) return results == null ? back() : states.ResultsState.open(results, back);
 		options.OptionsState.onPlayState = false;
 		return new options.OptionsState();
 	}
