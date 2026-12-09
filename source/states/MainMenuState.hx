@@ -347,6 +347,7 @@ class MainMenuState extends MusicBeatState
 						case 'options':
 							MusicBeatState.switchState(new OptionsState());
 							OptionsState.onPlayState = false;
+							#if CODENAME_ALLOWED backend.CodenameRuntime.resume = null; #end
 							if (PlayState.SONG != null)
 							{
 								PlayState.SONG.arrowSkin = null;

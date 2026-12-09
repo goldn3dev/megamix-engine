@@ -15,7 +15,6 @@ import funkin.backend.utils.FunkinParentDisabler.ParentDisableable;
 import funkin.editors.charter.Charter;
 import funkin.menus.StoryMenuState;
 import funkin.options.OptionsMenu;
-import funkin.options.keybinds.KeybindsOptions;
 
 class PauseSubState extends MusicBeatSubstate
 {
@@ -169,10 +168,7 @@ class PauseSubState extends MusicBeatSubstate
 				parentDisabler.reset();
 				game.registerSmoothTransition();
 				FlxG.resetState();
-			case "Change Controls":
-				persistentDraw = false;
-				openSubState(new KeybindsOptions());
-			case "Change Options":
+			case "Change Controls" | "Change Options":
 				FlxG.switchState(new OptionsMenu((_) -> FlxG.switchState(new PlayState())));
 			case "Exit to charter":
 				FlxG.switchState(new Charter(PlayState.SONG.meta.name, PlayState.difficulty, PlayState.variation, false));

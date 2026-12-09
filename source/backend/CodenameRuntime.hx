@@ -31,11 +31,21 @@ class CodenameRuntime
 
 	static inline final SAVE_PATH:String = 'ShadowMario/MegaMixEngine-Codename';
 
+	/** Goes back to the mod that MegaMix's options were opened from, or to its own options. Null if they weren't opened from one. **/
+	public static var resume:(ownOptions:Bool)->Void = null;
+
+	/** Whether that mod has options of its own. **/
+	public static var hasOwnOptions(default, null):Bool = false;
+
+	/** Makes what Codename starts with, instead of the mod's title screen or the song. **/
+	public static var first:Void->FlxState = null;
+
 	static var undo:Array<Void->Void> = [];
 	static var back:Void->FlxState;
+	static var ownOptions:FlxState;
 
 	/** Plays a mod, from its title screen unless there's a song. `back` makes the state to go back to after. **/
-	public static function start(mod:String, ?song:{name:String, difficulty:String, ?variation:String}, ?back:Void->FlxState)
+	public static function start(mod:String, ?song:{name:String, difficulty:String, ?variation:String}, ?back:Void->FlxState, ?first:Void->FlxState)
 	{
 		if(CodenameRuntime.mod != null) return;
 		if(!FileSystem.exists('assets/codename/data'))
@@ -46,6 +56,8 @@ class CodenameRuntime
 
 		CodenameRuntime.back = back == null ? () -> new states.ModsMenuState(mod) : back;
 		CodenameRuntime.song = song;
+		CodenameRuntime.first = first;
+		resume = null;
 		if(FlxG.sound.music != null) FlxG.sound.music.stop();
 		MusicBeatState.switchState(new CodenameSwitchState(mod));
 	}
@@ -56,6 +68,11 @@ class CodenameRuntime
 	/** What Codename should switch to when it wants to switch to `state`. **/
 	public static function redirect(state:FlxState):FlxState
 	{
+		if(Type.getClass(state) == funkin.options.OptionsMenu && state != ownOptions)
+		{
+			openOptions(state);
+			return new CodenameSwitchState(null);
+		}
 		if(song == null) return state;
 		switch(Type.getClass(state))
 		{
@@ -65,6 +82,29 @@ class CodenameRuntime
 				return state;
 		}
 	}
+
+	/** MegaMix's options, instead of Codename's: `menu` **/
+	static function openOptions(menu:FlxState)
+	{
+		// a page in its options, keys, a script for the menu, or another menu instead of it
+		var requested:Dynamic = FlxG.game._nextState;
+		hasOwnOptions = requested != menu || funkin.backend.system.Flags.MOD_REDIRECT_STATES.exists('OptionsMenu') || modsHave('options') || modsHave('controls')
+			|| Lambda.exists(ModsFolder.getLoadedMods(), mod -> openfl.utils.Assets.exists(funkin.backend.assets.Paths.script('data/states/OptionsMenu/LIB_$mod')));
+
+		var mod:String = CodenameRuntime.mod;
+		var song = CodenameRuntime.song;
+		var inSong:Bool = FlxG.state is funkin.game.PlayState;
+		resume = own -> start(mod, song, back, function():FlxState
+		{
+			if(own) return ownOptions = new funkin.options.OptionsMenu(inSong ? _ -> FlxG.switchState(new funkin.game.PlayState()) : null);
+			if(inSong) return new funkin.game.PlayState(); // it still knows the song, and the rest of the week
+			return new funkin.menus.MainMenuState();
+		});
+	}
+
+	/** Whether the mod has this file in data/config **/
+	public static function modsHave(xml:String):Bool
+		return Lambda.exists(ModsFolder.getLoadedMods(), mod -> funkin.backend.assets.Paths.assetsTree.existsSpecific(funkin.backend.assets.Paths.xml('config/$xml/LIB_$mod'), 'TEXT'));
 
 	@:allow(backend.CodenameSwitchState)
 	static function enter(mod:String)
@@ -127,7 +167,9 @@ class CodenameRuntime
 		clearCaches();
 		Mods.loadTopMod();
 		FlxG.sound.playMusic(Paths.music('freakyMenu'), 0.7);
-		return back();
+		if(resume == null) return back();
+		options.OptionsState.onPlayState = false;
+		return new options.OptionsState();
 	}
 
 	/** An error that a mod's scripts and files caused goes back to Psych, rather than out of the game. **/
@@ -234,7 +276,6 @@ ${e.details()}', 'Codename Engine mod');
 				if(window.x != x || window.y != y) window.move(x, y);
 			}
 			FlxG.mouse.load(); // the cursor that a mod's script put
-			#if windows funkin.backend.utils.native.Windows.resetWindowIcon(title); #end
 			#if IMGUI_ENABLED
 			var imgui = lime.tools.imgui.ImGuiHandler.instance;
 			if(imgui.parent != null) imgui.parent.removeChild(imgui);

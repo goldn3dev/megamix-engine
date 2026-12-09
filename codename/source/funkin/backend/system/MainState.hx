@@ -178,7 +178,10 @@ class MainState extends FlxState {
 		}
 
 		var song = backend.CodenameRuntime.song;
-		if (song != null) {
+		var first = backend.CodenameRuntime.first;
+		backend.CodenameRuntime.first = null;
+		if (first != null) FlxG.switchState(first());
+		else if (song != null) {
 			PlayState.loadSong(song.name, song.difficulty, song.variation);
 			FlxG.switchState(new PlayState());
 		}
@@ -205,6 +208,6 @@ class MainState extends FlxState {
 		// the game itself started long ago, though not for this mod
 		var next = @:privateAccess FlxG.game._nextState;
 		funkin.backend.scripting.GlobalScript.call("postGameStart");
-		if (song != null) @:privateAccess FlxG.game._nextState = next; // rather than the menu that it may have opened
+		if (song != null || first != null) @:privateAccess FlxG.game._nextState = next; // rather than the menu that it may have opened
 	}
 }
