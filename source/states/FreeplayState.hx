@@ -826,7 +826,8 @@ class FreeplayState extends MusicBeatState
 	function pickVersion(song:SongMetadata)
 	{
 		var path:String = Paths.formatToSongPath(song.songName);
-		if(song.codename != null || !FileSystem.exists(Paths.mods('${song.folder}/data/$path/$path-2022.json'))) return playSong(song);
+		if(song.codename != null || !FileSystem.exists(Paths.mods('${song.folder}/data/$path/$path-2022.json'))
+			|| !FileSystem.exists(Paths.mods('${song.folder}/songs/$path-2022/Inst.ogg'))) return playSong(song);
 
 		persistentUpdate = false;
 		openSubState(new substates.ChoiceSubState('"${song.songName}" has two versions', 'Which version do you want to play?',
