@@ -29,11 +29,13 @@ class FlxSpriteElement extends FlxElement
 			matrix.scale(-1, 1);
 			matrix.translate(now[2], 0);
 		}
+		// flixel-animate moves only the character's position by the atlas: it keeps its own size and offsets
 		matrix.translate(-character.origin.x, -character.origin.y);
 		matrix.scale(character.scale.x, character.scale.y);
-		matrix.rotate(character.angle * Math.PI / 180);
-		matrix.translate(character.origin.x + character.x - character.offset.x, character.origin.y + character.y - character.offset.y);
-		matrix.concat(place);
+		matrix.rotate(character.angle * Math.PI / 180 + Math.atan2(place.b, place.a));
+		matrix.translate(character.origin.x - character.offset.x, character.origin.y - character.offset.y);
+		matrix.scale(1 / parent.scale.x, 1 / parent.scale.y);
+		matrix.translate(place.transformX(character.x, character.y), place.transformY(character.x, character.y));
 
 		var tint:openfl.geom.ColorTransform = new openfl.geom.ColorTransform();
 		tint.concat(character.colorTransform);

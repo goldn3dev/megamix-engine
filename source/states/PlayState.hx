@@ -188,7 +188,6 @@ class PlayState extends MusicBeatState
 	{
 		if(camVideo == null)
 		{
-			if(psychlua.SonicCompat.made(Paths.mods(Mods.currentModDirectory + '/'))) return camHUD;
 			camVideo = new FlxCamera(0, 0, camGame.width, camGame.height);
 			camVideo.bgColor = FlxColor.TRANSPARENT;
 			FlxG.cameras.insert(camVideo, FlxG.cameras.list.indexOf(camHUD), false);

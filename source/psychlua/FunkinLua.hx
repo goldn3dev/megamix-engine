@@ -1165,6 +1165,8 @@ class FunkinLua {
 			}
 
 			if(object != null) {
+				// Vs Sonic's songs fade their HUD out over these
+				if(obj == 'videoCutscene' && SonicCompat.made(Paths.mods(Mods.currentModDirectory + '/'))) camera = 'camVideo';
 				object.cameras = [LuaUtils.cameraFromString(camera)];
 				return true;
 			}

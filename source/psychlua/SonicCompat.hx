@@ -290,6 +290,7 @@ class GameplayCam
 		var file:String = sonicEngine ? Paths.getTextFromFile('data/${game.songName}/cameraSettings.json') : null;
 		customCameraEnabled = file != null && game.songName != 'prey';
 		if(file != null) apply(haxe.Json.parse(file));
+		if(settings.OverrideZoom == true) overrideZoomValue = settings.OGZoom; // it has no other to start with
 	}
 
 	function apply(values:Dynamic)
@@ -614,7 +615,7 @@ class SonicVideo extends hxvlc.flixel.FlxVideoSprite
 	public function onStart(func:Void->Void) bitmap.onOpening.add(func);
 	public function onEnd(func:Void->Void) bitmap.onEndReached.add(func);
 	public function onComplete(func:Void->Void) bitmap.onEndReached.add(func);
-	public function isPlaying():Bool return bitmap.isPlaying;
+	public function isPlaying():Bool return bitmap != null && bitmap.isPlaying; // scripts ask after destroying it too
 	public function seekToSeconds(seconds:Float) bitmap.time = cast seconds * 1000;
 	public function setVideoPercent(percent:Float) bitmap.position = percent;
 
