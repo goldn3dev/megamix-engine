@@ -339,16 +339,17 @@ class PlayState extends MusicBeatState
 		if(window.title != windowBefore.title) window.title = windowBefore.title;
 		if(window.borderless != windowBefore.borderless) window.borderless = windowBefore.borderless;
 		if(window.opacity != windowBefore.opacity) window.opacity = windowBefore.opacity;
+		if(windowBefore.fullscreen && ClientPrefs.data.startFullscreen && !FlxG.fullscreen) windowResized = true;
 		if(windowResized)
 		{
-			windowResized = false;
-			if(windowBefore.fullscreen) FlxG.fullscreen = true;
-			else if(windowBefore.maximized) window.maximized = true;
-			else
+			FlxG.fullscreen = windowBefore.fullscreen;
+			if(windowBefore.maximized && !windowBefore.fullscreen) window.maximized = true;
+			else if(!windowBefore.fullscreen)
 			{
 				window.resize(windowBefore.width, windowBefore.height);
 				window.move(windowBefore.x, windowBefore.y);
 			}
+			windowResized = false; // resizing sets it (Main)
 		}
 	}
 	public var healthBar:Bar;
@@ -2687,6 +2688,31 @@ class PlayState extends MusicBeatState
 		}
 	}
 
+
+	/** For a script that closes the game, which not every player wants. **/
+	public static function closeGame()
+	{
+		if(instance == null || FlxG.state != instance) return; // a late callback of a song that was already left
+		if(ClientPrefs.data.modsCanClose) Sys.exit(0);
+		if(instance.transitioning) return; // scripts may ask more than once
+
+		if(instance.songLength > 0 && instance.songLength - Conductor.songPosition < 15000 && !instance.endingSong && !instance.isDead) // it's how the song ends
+		{
+			instance.endSong();
+			if(instance.transitioning || chartingMode) return;
+		}
+		instance.transitioning = true;
+		instance.persistentUpdate = false;
+		deathCounter = 0;
+		seenCutscene = false;
+		instance.canResync = false;
+		#if DISCORD_ALLOWED DiscordClient.resetClientID(); #end
+		Mods.loadTopMod();
+		MusicBeatState.switchState(isStoryMode ? new StoryMenuState() : new FreeplayState());
+		FlxG.sound.playMusic(Paths.music('freakyMenu'));
+		changedDifficulty = false;
+		chartingMode = false;
+	}
 
 	public var transitioning = false;
 	public function endSong()

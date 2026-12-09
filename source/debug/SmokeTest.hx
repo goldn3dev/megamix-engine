@@ -162,12 +162,14 @@ class SmokeTest
 			return;
 		}
 		#end
-		if(Sys.getEnv('SMOKE_FREEPLAY') != null) // screenshots of freeplay: every song, one mod, a search
+		if(Sys.getEnv('SMOKE_FREEPLAY') != null) // screenshots of freeplay: every song, one mod, a search, its second song starred, the favorites
 		{
 			if(elapsed > 1 && !running) { running = true; MusicBeatState.switchState(new states.FreeplayState()); }
 			else if(elapsed > 4 && shot == 0) { save('freeplay_all'); shot = 1; @:privateAccess (cast FlxG.state:states.FreeplayState).pickMod(3); }
 			else if(elapsed > 7 && shot == 1) { save('freeplay_mod'); shot = 2; @:privateAccess { var f = (cast FlxG.state:states.FreeplayState); f.search.text = 'sonic'; f.refreshList(true); } }
-			else if(elapsed > 10 && shot == 2) { save('freeplay_search'); Sys.exit(0); }
+			else if(elapsed > 10 && shot == 2) { save('freeplay_search'); shot = 3; FlxG.save.data.favorites = null; @:privateAccess (cast FlxG.state:states.FreeplayState).toggleFavorite(1); }
+			else if(elapsed > 10.05 && shot == 3) { save('freeplay_star'); shot = 4; @:privateAccess (cast FlxG.state:states.FreeplayState).pickMod(1); }
+			else if(elapsed > 12 && shot == 4) { save('freeplay_favorites'); Sys.exit(0); }
 			return;
 		}
 		if(Sys.getEnv('SMOKE_DOWNLOADER') != null) // a screenshot of the mod downloader once its covers are in

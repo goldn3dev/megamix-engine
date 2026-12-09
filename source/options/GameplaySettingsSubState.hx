@@ -39,6 +39,19 @@ class GameplaySettingsSubState extends BaseOptionsMenu
 		addOption(option);
 		option.onChange = onChangeAutoPause;
 
+		var option:Option = new Option('Start in Fullscreen',
+			'If checked, the game always starts in fullscreen. Some songs\nchange the window\'s size, and fullscreen comes back after them.',
+			'startFullscreen',
+			BOOL);
+		addOption(option);
+		option.onChange = () -> FlxG.fullscreen = ClientPrefs.data.startFullscreen;
+
+		var option:Option = new Option('Mods Can Close the Game',
+			'Some songs close the game, like Megalo Strike Back.\nIf unchecked, they go back to the menu instead.',
+			'modsCanClose',
+			BOOL);
+		addOption(option);
+
 		var option:Option = new Option('Disable Reset Button',
 			"If checked, pressing Reset won't do anything.",
 			'noReset',

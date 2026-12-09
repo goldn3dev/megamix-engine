@@ -1,0 +1,82 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				875,
+				1722
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "firstDeath",
+			"loop": false,
+			"name": "start-wh"
+		},
+		{
+			"offsets": [
+				875,
+				1722
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "deathLoop",
+			"loop": true,
+			"name": "loop-wh"
+		},
+		{
+			"offsets": [
+				875,
+				1722
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "deathConfirm",
+			"loop": false,
+			"name": "confirm-wh"
+		},
+		{
+			"offsets": [
+				875,
+				1722
+			],
+			"indices": [
+				57,
+				58,
+				59,
+				60,
+				61,
+				62,
+				63,
+				64,
+				65,
+				66,
+				67,
+				68,
+				69
+			],
+			"fps": 24,
+			"anim": "deathConfirm-loop",
+			"loop": true,
+			"name": "confirm-wh"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/amtake/week5/bf-xmas-wh-death",
+	"position": [
+		67.5,
+		465
+	],
+	"healthicon": "bf-amtake",
+	"flip_x": true,
+	"healthbar_colors": [
+		49,
+		176,
+		209
+	],
+	"camera_position": [
+		0,
+		0
+	],
+	"sing_duration": 6.0,
+	"scale": 1
+}

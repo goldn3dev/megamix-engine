@@ -20,6 +20,7 @@ class PsychFlxAnimate extends OriginalFlxAnimate
 			// Atlases exported by Better Texture Atlas have shorter matrices
 			if((myJson:String).contains('"MX"')) myJson = ~/"MX"\s*:\s*\[([^\],]+),([^\],]+),([^\],]+),([^\],]+),([^\],]+),([^\],]+)\]/g.replace(myJson, '"M3D":[$$1,$$2,0,0,$$3,$$4,0,0,0,0,1,0,$$5,$$6,0,1]');
 			animJson = cast haxe.Json.parse(_removeBOM(myJson));
+			if((myJson:String).contains('"LF"')) keepLastFrames(animJson);
 		}
 		else animJson = cast myJson;
 
@@ -67,6 +68,50 @@ class PsychFlxAnimate extends OriginalFlxAnimate
 		if(!isXml) frames = FlxAnimateFrames.fromSpriteMap(cast myData, img);
 		else frames = FlxAnimateFrames.fromSparrow(cast myData, img);
 		origin = anim.curInstance.symbol.transformationPoint;
+	}
+
+	// Those by Better Texture Atlas may end or loop a symbol before its last frame, which FlxAnimate doesn't know, so that's made into keyframes
+	static function keepLastFrames(atlas:Dynamic)
+	{
+		var timelines:Array<Dynamic> = [atlas.AN.TL];
+		if(atlas.SD != null) for (symbol in (atlas.SD.S:Array<Dynamic>)) timelines.push(symbol.TL);
+		for (timeline in timelines) for (layer in (timeline.L:Array<Dynamic>))
+		{
+			var frames:Array<Dynamic> = [];
+			for (frame in (layer.FR:Array<Dynamic>))
+			{
+				frames.push(frame);
+				var symbol:Dynamic = frame.E != null && frame.E.length == 1 ? frame.E[0].SI : null;
+				if(symbol == null || symbol.LF == null || symbol.LP == 'SF') continue;
+
+				var first:Int = symbol.FF == null ? 0 : symbol.FF;
+				var last:Int = symbol.LF, duration:Int = frame.DU, start:Int = frame.I;
+				var length:Int = last - first + 1;
+				var left:Int = duration - length;
+				if(length < 1 || left < 1) continue;
+				frame.DU = length;
+				var at:Int = start + length;
+				while(left > 0)
+				{
+					var next:Dynamic = Reflect.copy(frame);
+					Reflect.deleteField(next, 'N');
+					var copy:Dynamic = Reflect.copy(symbol);
+					var taken:Int = symbol.LP == 'PO' || left < length ? left : length;
+					next.I = at;
+					next.DU = taken;
+					if(symbol.LP == 'PO') // stays on its last frame
+					{
+						copy.LP = 'SF';
+						copy.FF = last;
+					}
+					next.E = [{SI: copy}];
+					frames.push(next);
+					at += taken;
+					left -= taken;
+				}
+			}
+			layer.FR = frames;
+		}
 	}
 
 	/** Measured by ports/atlas_bounds.py, for mods whose engine puts the corner of those at the sprite's position. '#' is the whole atlas. **/

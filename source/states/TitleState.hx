@@ -80,9 +80,9 @@ class TitleState extends MusicBeatState
 
 		if(!initialized)
 		{
-			if(FlxG.save.data != null && FlxG.save.data.fullscreen)
+			if(ClientPrefs.data.startFullscreen || (FlxG.save.data != null && FlxG.save.data.fullscreen))
 			{
-				FlxG.fullscreen = FlxG.save.data.fullscreen;
+				FlxG.fullscreen = true;
 				//trace('LOADED FULLSCREEN SETTING!!');
 			}
 			persistentUpdate = true;

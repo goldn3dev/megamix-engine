@@ -600,11 +600,17 @@ class CustomInterp extends crowplexus.hscript.Interp
 			Reflect.setProperty(ClientPrefs.data, f, v);
 			return v;
 		}
+		if(o == FlxG && f == 'fullscreen') @:privateAccess PlayState.windowResized = true; // to be put back after the song
 		return super.set(o, f, v);
 	}
 
 	override function fcall(o:Dynamic, funcToRun:String, args:Array<Dynamic>):Dynamic {
 		if(o == null) return null; // from x?.call()
+		if((funcToRun == 'exit' && (o == Sys || o == openfl.system.System || o == lime.system.System)) || (funcToRun == 'close' && o is lime.ui.Window))
+		{
+			PlayState.closeGame();
+			return null;
+		}
 		for (_using in usings) {
 			var v = _using.call(o, funcToRun, args);
 			if (v != null)

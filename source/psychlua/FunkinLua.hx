@@ -209,6 +209,8 @@ class FunkinLua {
 		set('buildTarget', LuaUtils.getBuildTarget());
 
 		//
+		Lua_helper.add_callback(lua, "closeGame", () -> PlayState.closeGame());
+		LuaL.dostring(lua, "local close = closeGame; os.exit = function() close() end");
 		Lua_helper.add_callback(lua, "getRunningScripts", function() {
 			var runningScripts:Array<String> = [];
 			for (script in game.luaArray)

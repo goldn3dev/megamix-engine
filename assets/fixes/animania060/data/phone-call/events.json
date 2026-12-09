@@ -1,0 +1,18 @@
+{
+	"song": {
+		"format": "psych_v1_convert",
+		"notes": [],
+		"events": [
+			[
+				65477,
+				[
+					[
+						"Alt Idle Animation",
+						"bf",
+						"-alt"
+					]
+				]
+			]
+		]
+	}
+}

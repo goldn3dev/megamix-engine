@@ -16,7 +16,7 @@ class SetupState extends MusicBeatState
 		['guitarHeroSustains', 'Sustains as one note'], ['noReset', 'Reset key turned off'], ['noteOffset', 'Note delay'], ['ratingOffset', 'Rating offset'],
 		['hitsoundVolume', 'Hitsound volume'], ['pauseMusic', 'Pause music'], ['noteSkin', 'Note skin'], ['timeBarType', 'Time bar'], ['hideHud', 'Hide HUD'],
 		['camZooms', 'Camera zooms'], ['flashing', 'Flashing lights'], ['framerate', 'Framerate'], ['showFPS', 'FPS counter'], ['antialiasing', 'Anti-aliasing'],
-		['lowQuality', 'Low quality'], ['shaders', 'Shaders'], ['cacheOnGPU', 'GPU caching'], ['autoPause', 'Auto pause'], ['discordRPC', 'Discord status']];
+		['lowQuality', 'Low quality'], ['shaders', 'Shaders'], ['cacheOnGPU', 'GPU caching'], ['autoPause', 'Auto pause'], ['startFullscreen', 'Start in fullscreen'], ['modsCanClose', 'Mods can close the game'], ['discordRPC', 'Discord status']];
 	static final KEYS:Array<Array<String>> = [
 		['note_left', 'Note left'], ['note_down', 'Note down'], ['note_up', 'Note up'], ['note_right', 'Note right'], ['ui_left', 'Menu left'],
 		['ui_down', 'Menu down'], ['ui_up', 'Menu up'], ['ui_right', 'Menu right'], ['accept', 'Accept'], ['back', 'Back'], ['pause', 'Pause'], ['reset', 'Reset']];
@@ -26,6 +26,7 @@ class SetupState extends MusicBeatState
 	var before:GameSettings;
 	var imported:OtherGame = null;
 	var reviewing:Bool = false;
+	var asked:Bool = false;
 	var screens:Array<Void->FlxSubState> = []; // to open one after another
 
 	var page:FlxTypedGroup<FlxText>;
@@ -58,7 +59,7 @@ class SetupState extends MusicBeatState
 	{
 		SettingsImport.apply(before);
 		imported = null;
-		reviewing = false;
+		reviewing = asked = false;
 		newPage(firstBoot ? 'Welcome to MegaMix Engine!' : 'Import settings',
 			games.length > 0 ? 'Use the controls and settings you have in another game?' : firstBoot ? 'First, your controls and gameplay options.' : 'No settings of Psych Engine or the base game were found.');
 		var y:Float = 210;
@@ -106,8 +107,38 @@ class SetupState extends MusicBeatState
 		if(!wasTransition) nextScreen();
 	}
 
+	function ask(title:String, notes:Array<String>, yes:String, no:String, answer:Bool->Void)
+	{
+		newPage(title, notes[0]);
+		for (i in 1...notes.length) addText(0, 88 + i * 30, FlxG.width, notes[i], 22, CENTER);
+		addItem(260, yes, () -> answer(true));
+		addItem(310, no, () -> answer(false));
+		changeSelection();
+	}
+
+	function askFullscreen()
+		ask('Start in fullscreen?', ['Should the game always start in fullscreen?', 'Some songs change the size of the window. Fullscreen comes back after them.'],
+			'Yes, fullscreen', 'No, in a window', function(yes:Bool)
+			{
+				ClientPrefs.data.startFullscreen = FlxG.fullscreen = yes;
+				askClosing();
+			});
+
+	function askClosing()
+		ask('Can mods close the game?', ['Some songs close the whole game on purpose, like Megalo Strike Back when it ends.', 'If you say no, they go back to the menu instead.'],
+			'Yes, let them', 'No, go to the menu', function(yes:Bool)
+			{
+				ClientPrefs.data.modsCanClose = yes;
+				review();
+			});
+
 	function review():Void
 	{
+		if(firstBoot && !asked)
+		{
+			asked = true;
+			return askFullscreen();
+		}
 		reviewing = true;
 		newPage('Does this look right?', imported == null ? 'These are your settings now.' : 'Found in ${imported.name}. What is gray was not in there, and stays as it is.');
 
@@ -117,7 +148,7 @@ class SetupState extends MusicBeatState
 		var prefs:Array<Array<String>> = [for (pref in SHOWN) [pref[0], pref[1], show(Reflect.field(ClientPrefs.data, pref[0]))]];
 		prefs.push(['volume', 'Volume', FlxG.sound.muted ? 'Muted' : show(Math.round(FlxG.sound.volume * 100)) + '%']);
 		var half:Int = Math.ceil(prefs.length / 2);
-		function inThere(name:String) return name == 'volume' ? imported.settings.volume != null : imported.settings.prefs.exists(name);
+		function inThere(name:String) return name == 'volume' ? imported.settings.volume != null : imported.settings.prefs.exists(name) || (asked && (name == 'startFullscreen' || name == 'modsCanClose'));
 		addColumn(460, 380, prefs.slice(0, half), inThere);
 		addColumn(880, 360, prefs.slice(half), inThere);
 
@@ -143,8 +174,8 @@ class SetupState extends MusicBeatState
 		for (i => row in rows)
 		{
 			var color:FlxColor = imported == null || inThere(row[0]) ? FlxColor.WHITE : FlxColor.GRAY;
-			addText(x, 135 + i * 26, width, row[1], 20, LEFT).color = color;
-			addText(x, 135 + i * 26, width, row[2], 20, RIGHT).color = color;
+			addText(x, 135 + i * 25, width, row[1], 20, LEFT).color = color;
+			addText(x, 135 + i * 25, width, row[2], 20, RIGHT).color = color;
 		}
 
 	function accept()

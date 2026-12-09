@@ -1061,6 +1061,7 @@ songs/eggnog/Inst.ogg	songs/eggnog/Inst.ogg
 songs/eggnog/Voices-parents-christmas.ogg	songs/eggnog/Voices-Opponent.ogg
 songs/eggnog/Voices-bf-christmas.ogg	songs/eggnog/Voices-Player.ogg
 songs/fresh/Inst.ogg	songs/fresh/Inst.ogg
+songs/fresh/Inst-sfx.ogg	songs/fresh/Inst-sfx.ogg
 songs/fresh/Voices-dad.ogg	songs/fresh/Voices-Opponent.ogg
 songs/fresh/Voices-bf.ogg	songs/fresh/Voices-Player.ogg
 songs/manager/Inst.ogg	songs/manager/Inst.ogg
@@ -1075,6 +1076,8 @@ songs/tutorial/Inst.ogg	songs/tutorial/Inst.ogg
 songs/tutorial/Voices-gf.ogg	songs/tutorial/Voices-Opponent.ogg
 songs/tutorial/Voices-bf.ogg	songs/tutorial/Voices-Player.ogg
 songs/winter-horrorland/Inst.ogg	songs/winter-horrorland/Inst.ogg
+songs/winter-horrorland/Voices-animania-bf-christmas.ogg	songs/winter-horrorland/Voices-Player.ogg
+songs/winter-horrorland/Voices-monster-christmas.ogg	songs/winter-horrorland/Voices-Opponent.ogg
 shared/sounds/ANGRY.ogg	sounds/ANGRY.ogg
 shared/sounds/ANGRY_TEXT_BOX.ogg	sounds/ANGRY_TEXT_BOX.ogg
 sounds/UPDATE.ogg	sounds/UPDATE.ogg

@@ -78,6 +78,8 @@ import states.TitleState;
 	public var guitarHeroSustains:Bool = true;
 	public var discordRPC:Bool = true;
 	public var loadingScreen:Bool = true;
+	public var startFullscreen:Bool = false;
+	public var modsCanClose:Bool = true; // mods may close the game, or else they go to the menu
 	public var language:String = 'en-US';
 }
 

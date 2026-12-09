@@ -18,6 +18,7 @@ class DiscordClient
 	private static var presence:DiscordPresence = new DiscordPresence();
 	// hides this field from scripts and reflection in general
 	@:unreflective private static var __thread:Thread;
+	@:unreflective public static var avatar(default, null):String = null; // the address of the player's picture
 
 	public static function check()
 	{
@@ -51,6 +52,9 @@ class DiscordClient
 			message += '($user#$discriminator)';
 		else //New Discord IDs/Discriminator system
 			message += '($user)';
+
+		final picture = cast (request[0].avatar, String);
+		avatar = 'https://cdn.discordapp.com/' + (picture == '' ? 'embed/avatars/0.png' : 'avatars/${cast (request[0].userId, String)}/$picture.png?size=256');
 
 		trace(message);
 		changePresence();

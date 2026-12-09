@@ -82,7 +82,17 @@ class CodenameRuntime
 
 		Main.fpsVar.visible = false;
 		Main.fpsVar.parent.addChild(funkin.backend.system.Main.framerateSprite);
-		#if DISCORD_ALLOWED DiscordClient.changePresence('Playing a Codename Engine mod', mod); #end
+		#if DISCORD_ALLOWED
+		DiscordClient.changePresence('Playing a Codename Engine mod', mod);
+		if(mod == 'bikini-horrors' && ClientPrefs.data.discordRPC && DiscordClient.avatar != null) // Made in China shows the player's picture: they get that, but not who it is
+			MegaUpdater.fetch(DiscordClient.avatar, _ -> {}, function(bytes, error)
+			{
+				var picture = bytes == null ? null : openfl.display.BitmapData.fromBytes(bytes);
+				if(picture == null || CodenameRuntime.mod != mod) return;
+				funkin.backend.utils.DiscordUtil.user = {getAvatar: Reflect.makeVarArgs(_ -> picture)};
+				undo.push(() -> funkin.backend.utils.DiscordUtil.user = null);
+			});
+		#end
 		FlxG.signals.preStateSwitch.add(foxlite.FoxCache.cleanup); // Foxlite adds it only once
 		FlxG.signals.postUpdate.add(() -> if(FlxG.keys.checkStatus(EXIT_KEY, JUST_PRESSED)) stop());
 	}
