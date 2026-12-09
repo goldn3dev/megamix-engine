@@ -362,6 +362,14 @@ class SmokeTest
 				{
 					note('TIMESKIP ${Math.round(Conductor.songPosition)} ms after ${Sys.time() - Math.abs(timeSkip)} s, music ${FlxG.sound.music.time}');
 					save('skipped');
+					var back:String = Sys.getEnv('SMOKE_TIMEBACK'); // and then back to this one
+					if(back != null && timeSkip < 1e12)
+					{
+						timeSkip = 1e13;
+						backend.SongSkip.show(PlayState.skipTarget = Std.parseFloat(back) * 1000);
+						substates.PauseSubState.restartSong(true);
+						return;
+					}
 					game.subState.close();
 				}
 			}
@@ -455,6 +463,8 @@ class SmokeTest
 	// SMOKE_CODENAME=mod,mod/song/difficulty,... : plays those with the Codename runtime, going back to Psych after each, and Psych's own songs after all
 	static var codename:Array<String> = Sys.getEnv('SMOKE_CODENAME') == null ? null : Sys.getEnv('SMOKE_CODENAME').split(',');
 	static var codenameStep:Int = 0;
+	static var optionsStep:Int = Sys.getEnv('SMOKE_OPTIONS') == null ? -1 : 0;
+	static var optionsSince:Float = 0;
 
 	static function updateCodename()
 	{
@@ -475,7 +485,30 @@ class SmokeTest
 		while(codenameKeys.length > 0) @:privateAccess FlxG.keys.getKey(codenameKeys.pop()).release();
 		var result:String = null;
 		var game = funkin.game.PlayState.instance;
-		if(backend.CodenameRuntime.mod == null)
+		if(optionsStep >= 0) // SMOKE_OPTIONS: from the song to MegaMix's options, the mod's own, and the song again
+		{
+			var at:String = Type.getClassName(Type.getClass(FlxG.state));
+			if(at != ['funkin.game.PlayState', 'options.OptionsState', 'funkin.options.OptionsMenu', 'funkin.game.PlayState'][optionsStep] || (at == 'funkin.game.PlayState' && game.startingSong))
+			{
+				if(elapsed > 60) result = 'STUCK at options $optionsStep in $at';
+				else optionsSince = elapsed;
+			}
+			else if(elapsed - optionsSince > 3)
+			{
+				save('options$optionsStep');
+				write('$out/smoke.log', 'OPTIONS	$optionsStep	${runtime()}	${backend.Native.describeWindow()}');
+				optionsSince = elapsed;
+				switch(optionsStep++)
+				{
+					case 0: FlxG.switchState(new funkin.options.OptionsMenu(_ -> FlxG.switchState(new funkin.game.PlayState())));
+					case 1: backend.CodenameRuntime.resume(true);
+					case 2: pressKey(ESCAPE);
+					default: result = 'OK';
+				}
+			}
+			if(result == null) return;
+		}
+		else if(backend.CodenameRuntime.mod == null)
 		{
 			if(elapsed > 3) result = 'BACK'; // by itself, as when a song ends
 		}
