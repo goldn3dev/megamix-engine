@@ -412,6 +412,7 @@ class FreeplayState extends MusicBeatState
 		var off:Bool = favorites.remove(favoriteKey(song));
 		if(!off) favorites.push(favoriteKey(song));
 		FlxG.save.data.favorites = favorites;
+		backend.FreezeLog.note = 'Freeplay: starred ${song.folder}/${song.songName}';
 		FlxG.save.flush();
 
 		FlxG.sound.play(Paths.sound(off ? 'unfav' : 'fav'));
@@ -489,6 +490,7 @@ class FreeplayState extends MusicBeatState
 		index = FlxMath.wrap(index, 0, mods.length - 1);
 		FlxG.sound.play(Paths.sound('scrollMenu'), 0.4);
 		category = mods[index].folder;
+		backend.FreezeLog.note = 'Freeplay: picked mod ${mods[index].name}';
 		curSelected = 0;
 		search.text = '';
 		var top:Float = index * MOD_ROW;
@@ -692,6 +694,7 @@ class FreeplayState extends MusicBeatState
 				FlxG.sound.music.volume = 0;
 
 				Mods.currentModDirectory = songs[curSelected].folder;
+				backend.FreezeLog.note = 'Freeplay: listening to ${songs[curSelected].folder}/${songs[curSelected].songName}';
 				var poop:String = Highscore.formatSong(songs[curSelected].songName.toLowerCase(), curDifficulty);
 				Song.loadFromJson(poop, songs[curSelected].songName.toLowerCase());
 				Paths.streamSounds = true;
@@ -848,6 +851,7 @@ class FreeplayState extends MusicBeatState
 
 	function playSong(song:SongMetadata, ?difficulty:String)
 	{
+			backend.FreezeLog.note = 'Freeplay: started ${song.folder}/${song.songName}';
 			persistentUpdate = false;
 			if(song != songs[curSelected])
 			{
@@ -1008,6 +1012,7 @@ class FreeplayState extends MusicBeatState
 			FlxTween.color(bg, 1, bg.color, intendedColor);
 		}
 
+		backend.FreezeLog.note = 'Freeplay: selected ${songs[curSelected].folder}/${songs[curSelected].songName}';
 		loadDifficulties(songs[curSelected]);
 
 		var savedDiff:String = songs[curSelected].lastDifficulty;

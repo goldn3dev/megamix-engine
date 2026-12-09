@@ -87,6 +87,7 @@ class Controls
 	public var gamepadBinds:Map<String, Array<FlxGamepadInputID>>;
 	public function justPressed(key:String)
 	{
+		if(key == 'space') return FlxG.keys.justPressed.SPACE; // Psych 0.7 scripts' extra key, which 1.0 dropped
 		var result:Bool = (FlxG.keys.anyJustPressed(keyboardBinds[key]) == true);
 		if(result) controllerMode = false;
 
@@ -95,6 +96,7 @@ class Controls
 
 	public function pressed(key:String)
 	{
+		if(key == 'space') return FlxG.keys.pressed.SPACE;
 		var result:Bool = (FlxG.keys.anyPressed(keyboardBinds[key]) == true);
 		if(result) controllerMode = false;
 
@@ -103,6 +105,7 @@ class Controls
 
 	public function justReleased(key:String)
 	{
+		if(key == 'space') return FlxG.keys.justReleased.SPACE;
 		var result:Bool = (FlxG.keys.anyJustReleased(keyboardBinds[key]) == true);
 		if(result) controllerMode = false;
 

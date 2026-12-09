@@ -13,6 +13,8 @@ class FreezeLog
 	static var doing:String = '';
 	static var input:String = 'starting';
 	static var inputAt:Float = 0;
+	/** What a menu last started, for the log: the click's own effect. **/
+	public static var note:String = '';
 
 	public static function start()
 	{
@@ -51,7 +53,11 @@ class FreezeLog
 	{
 		if(!FileSystem.exists('crash')) FileSystem.createDirectory('crash');
 		var file = File.append('crash/freezes.txt', false);
-		file.writeString('${Date.now()}: stopped for ${Math.round(Sys.time() - frame)}+ seconds in $doing, ${Math.round((frame - inputAt) * 10) / 10} s after $input (${Math.round(cpu * 10) / 10} s of processor time, ${Math.round(openfl.system.System.totalMemory / 1048576)} MB)\n');
+		// a switch builds the next state inside the stuck frame, so name that one too
+		var now:String = FlxG.state == null ? '' : Type.getClassName(Type.getClass(FlxG.state));
+		var into:String = now != '' && !doing.startsWith(now) ? ' (opening $now)' : '';
+		var what:String = note != '' ? ', last: $note' : '';
+		file.writeString('${Date.now()}: stopped for ${Math.round(Sys.time() - frame)}+ seconds in $doing$into$what, ${Math.round((frame - inputAt) * 10) / 10} s after $input (${Math.round(cpu * 10) / 10} s of processor time, ${Math.round(openfl.system.System.totalMemory / 1048576)} MB)\n');
 		file.close();
 	}
 }
