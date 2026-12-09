@@ -2,6 +2,7 @@
 
     py -3 updater/make_megamix.py v0.0.1 <exe>                  MegaMix-Engine-v0.0.1.zip, the game without mods
     py -3 updater/make_megamix.py v0.0.2 <exe> <v0.0.1's zip>   and MegaMixEngine-update.zip, what the game's updater installs
+    ... <v0.0.1's zip> <later releases' zips>                    also deletes the files that later releases had and this one doesn't
 
 Always compare with the zip of the first release: players update from any version straight to the newest.
 Both go in export/release; version.txt and the release's tag have to be the same.
@@ -53,7 +54,11 @@ if since:
         for name in after:
             if before.get(name) != after[name] and name != TOP + 'version.txt':  # the updater writes that
                 add(z, name[len(TOP):], new.read(name))
-        gone = [name[len(TOP):] for name in before if name not in after]
+        gone = {name for name in before if name not in after}
+        for later in since[1:]:  # files added after the first release and gone since
+            with zipfile.ZipFile(later) as other:
+                gone.update(name for name in other.namelist() if name not in after and not name.endswith('/') and name != TOP + 'version.txt')
+        gone = sorted(name[len(TOP):] for name in gone)
         if gone:
             z.writestr('deleted.txt', '\n'.join(gone))
         print(update, round(os.path.getsize(update) / 1e6), 'MB:', *z.namelist()[:20], sep='\n  ')

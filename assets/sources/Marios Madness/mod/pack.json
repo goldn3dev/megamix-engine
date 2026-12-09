@@ -1,9 +1,6 @@
 {
 	"name": "Marios Madness",
-	"color": [
-		146,
-		113,
-		253
-	],
-	"description": "Installed from a standalone game, without effects built into its .exe."
+	"description": "Mario's Madness V2: Rentarou Aijo's optimized Psych Engine port, from GameBanana.",
+	"restart": false,
+	"color": [80, 0, 0]
 }

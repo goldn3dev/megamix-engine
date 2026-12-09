@@ -1105,6 +1105,9 @@ class FunkinLua {
 			var obj:FlxSprite = LuaUtils.getObjectDirectly(tag);
 			if(obj == null || obj.destroy == null)
 				return;
+			// Psych 0.7 only removed scripts' own sprites: Mario's Madness asks to remove 'gf' and 'dad' expecting nothing to happen
+			if(Std.isOfType(obj, Character) && !MusicBeatState.getVariables().exists(tag))
+				return;
 			
 			var groupObj:Dynamic = null;
 			if(group == null) groupObj = LuaUtils.getTargetInstance();
