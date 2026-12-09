@@ -32,6 +32,7 @@ class SmokeTest
 	static var inSong:Float = 0;
 	static var notes:Array<String> = [];
 	static var lastFrame:Float = 0;
+	static var chaptersAt:Float = 0;
 	static var shot:Int = 0;
 	static var preShot:Int = 0; // SMOKE_PRE: a screenshot every second before the countdown
 	static var endingTime:Float = 0;
@@ -397,6 +398,16 @@ class SmokeTest
 				}
 				if(game.subState is substates.PauseSubState)
 				{
+					if(chaptersAt == 0) @:privateAccess
+					{
+						chaptersAt = Sys.time();
+						var pause:substates.PauseSubState = cast game.subState;
+						note('CHAPTERS ${pause.chapterChoices.join(", ")}');
+						pause.menuItems = pause.chapterChoices;
+						pause.deleteSkipTimeText();
+						pause.regenMenu();
+					}
+					if(Sys.time() - chaptersAt < 1.5) return;
 					note('TIMESKIP ${Math.round(Conductor.songPosition)} ms after ${Sys.time() - Math.abs(timeSkip)} s, music ${FlxG.sound.music.time}');
 					save('skipped');
 					var back:String = Sys.getEnv('SMOKE_TIMEBACK'); // and then back to this one
@@ -576,6 +587,8 @@ class SmokeTest
 				write('$out/smoke.log', 'TIMESKIP	$timeSkip	${funkin.backend.system.Conductor.songPosition}	step ${funkin.backend.system.Conductor.curStep}');
 				if(timeSkip == to.length) { timeSkip = 1e13; return pause.close(); }
 				pause.__pickTime();
+				write('$out/smoke.log', 'CHAPTERS	${[for (chapter in pause.__skipPicker.chapters) backend.SongChapters.label(chapter)].join(", ")}');
+				pressKey(DOWN);
 			}
 			else
 			{

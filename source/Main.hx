@@ -204,6 +204,8 @@ class Main extends Sprite
 		#end
 
 		// shader coords fix
+		backend.FreezeLog.start();
+
 		FlxG.signals.gameResized.add(function (w, h) {
 		     if (FlxG.cameras != null) {
 			   for (cam in FlxG.cameras.list) {

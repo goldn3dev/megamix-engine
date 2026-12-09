@@ -94,6 +94,14 @@ class FreeplayState extends MusicBeatState
 	/** The icon of who a song of the current mod is against, read without parsing its whole chart. **/
 	static function opponentIcon(song:String):String
 	{
+		var key:String = Mods.currentModDirectory + '/' + song;
+		if(!opponentIcons.exists(key)) opponentIcons.set(key, readOpponentIcon(song));
+		return opponentIcons.get(key);
+	}
+	static var opponentIcons:Map<String, String> = []; // charts are big, and Freeplay opens often
+
+	static function readOpponentIcon(song:String):String
+	{
 		#if MODS_ALLOWED
 		var mod:String = Paths.mods(Mods.currentModDirectory);
 		var name:String = Paths.formatToSongPath(song);
