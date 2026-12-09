@@ -248,9 +248,9 @@ class Paths
 		return cacheBitmap(key, parentFolder, bitmap, allowGPU);
 	}
 
-	// Codename Engine keeps its images only on the graphics card, and its mods have gigabytes of them
+	// Codename Engine keeps its images only on the graphics card, and its mods have gigabytes of them; a Psych mod's fixes can ask for the same (megamix-gpu.txt): uploading a big image the first time it's drawn stalls the song
 	static function onGPU():Bool
-		return #if SMOKE_TEST Sys.getEnv('SMOKE_GPU') != '0' && #end FileSystem.exists(mods('${Mods.currentModDirectory}/codename'));
+		return #if SMOKE_TEST Sys.getEnv('SMOKE_GPU') != '0' && #end (FileSystem.exists(mods('${Mods.currentModDirectory}/codename')) || FileSystem.exists(mods('${Mods.currentModDirectory}/megamix-gpu.txt')));
 
 	public static function cacheBitmap(key:String, ?parentFolder:String = null, ?bitmap:BitmapData, ?allowGPU:Bool = true):FlxGraphic
 	{
