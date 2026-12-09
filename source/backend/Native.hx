@@ -31,6 +31,7 @@ struct HandleData {
 	HWND handle = 0;
 };
 
+LRESULT ownIcon = 0; // what resetIcon set, or none
 BOOL CALLBACK findByPID(HWND handle, LPARAM lParam) {
 	DWORD targetPID = ((HandleData*)lParam)->pid;
 	DWORD curPID = 0;
@@ -139,13 +140,11 @@ class Native
 	public static function resetIcon():Void
 	{
 		#if (cpp && windows)
-		untyped __cpp__('
-			getHandle();
-			if (curHandle != (HWND)0) {
-				SendMessageW(curHandle, WM_SETICON, ICON_BIG, 0);
-				SendMessageW(curHandle, WM_SETICON, ICON_SMALL, 0);
-			}
-		');
+		untyped __cpp__('getHandle()');
+		var changed:Bool = untyped __cpp__('(SendMessageW(curHandle, WM_GETICON, ICON_BIG, 0) != ownIcon || SendMessageW(curHandle, WM_GETICON, ICON_SMALL, 0) != ownIcon)');
+		if(!changed) return;
+		Application.current.window.setIcon(new WindowIcon()); // having no icon again isn't enough: the taskbar keeps the last one, and SDL brings it back after fullscreen
+		untyped __cpp__('ownIcon = SendMessageW(curHandle, WM_GETICON, ICON_BIG, 0)');
 		#end
 	}
 
@@ -154,7 +153,7 @@ class Native
 	{
 		untyped __cpp__('getHandle()');
 		var maximize:Bool = untyped __cpp__('(GetWindowLongPtrW(curHandle, GWL_STYLE) & WS_MAXIMIZEBOX) != 0');
-		var icon:Bool = untyped __cpp__('SendMessageW(curHandle, WM_GETICON, ICON_BIG, 0) != 0');
+		var icon:Bool = untyped __cpp__('SendMessageW(curHandle, WM_GETICON, ICON_BIG, 0) != ownIcon');
 		var own:Bool = untyped __cpp__('GetClassLongPtrW(curHandle, GCLP_HICON) != 0');
 		return (maximize ? '' : ' no-maximize') + (icon ? ' mod-icon' : '') + (own ? '' : ' NO OWN ICON');
 	}
@@ -191,3 +190,7 @@ class Native
 		#end
 	}
 }
+
+#if (cpp && windows)
+@:image('art/icons/icon64.png') private class WindowIcon extends lime.graphics.Image {}
+#end

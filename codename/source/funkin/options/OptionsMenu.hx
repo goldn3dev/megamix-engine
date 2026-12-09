@@ -63,7 +63,10 @@ class OptionsMenu extends TreeMenu {
 
 		for (i in mainOptions) if (i.name == "optionsTree.language-name" && Flags.DISABLE_LANGUAGES) mainOptions.remove(i);
 
-		addMenu(new TreeMenuScreen('optionsMenu.header.title', 'optionsMenu.header.desc', [for (o in mainOptions) new TextOption(o.name, o.desc, o.suffix != null ? o.suffix : " >", () -> {
+		// not what MegaMix's options already have, unless a script may count on it
+		var hidden = stateScripts.scripts.length > 0 ? [] : ['optionsTree.gameplay-name', 'optionsTree.appearance-name', 'optionsTree.miscellaneous-name',
+			backend.CodenameRuntime.modsHave('controls') ? '' : 'optionsTree.controls-name'];
+		addMenu(new TreeMenuScreen('optionsMenu.header.title', 'optionsMenu.header.desc', [for (o in mainOptions) if (!hidden.contains(o.name)) new TextOption(o.name, o.desc, o.suffix != null ? o.suffix : " >", () -> {
 			if (o.substate != null) {
 				persistentUpdate = false;
 				persistentDraw = true;

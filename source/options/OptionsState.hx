@@ -39,6 +39,10 @@ class OptionsState extends MusicBeatState
 				MusicBeatState.switchState(new states.SetupState(false));
 			case 'Language':
 				openSubState(new options.LanguageSubState());
+			#if CODENAME_ALLOWED
+			case 'Mod Options':
+				backend.CodenameRuntime.resume(true);
+			#end
 		}
 	}
 
@@ -47,6 +51,10 @@ class OptionsState extends MusicBeatState
 
 	override function create()
 	{
+		#if CODENAME_ALLOWED
+		if(backend.CodenameRuntime.resume != null && backend.CodenameRuntime.hasOwnOptions) options.push('Mod Options');
+		#end
+
 		#if DISCORD_ALLOWED
 		DiscordClient.changePresence("Options Menu", null);
 		#end
@@ -66,7 +74,7 @@ class OptionsState extends MusicBeatState
 		{
 			var optionText:Alphabet = new Alphabet(0, 0, Language.getPhrase('options_$option', option), true);
 			optionText.screenCenter();
-			optionText.y += (82 * (num - (options.length / 2))) + 45;
+			optionText.y += (Math.min(82, 680 / options.length) * (num - (options.length / 2))) + 45;
 			grpOptions.add(optionText);
 		}
 
@@ -101,6 +109,10 @@ class OptionsState extends MusicBeatState
 		if (controls.BACK)
 		{
 			FlxG.sound.play(Paths.sound('cancelMenu'));
+			#if CODENAME_ALLOWED
+			if(backend.CodenameRuntime.resume != null) backend.CodenameRuntime.resume(false);
+			else
+			#end
 			if(onPlayState)
 			{
 				StageData.loadDirectory(PlayState.SONG);

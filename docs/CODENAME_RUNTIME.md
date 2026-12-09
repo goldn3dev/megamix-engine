@@ -45,6 +45,8 @@ There is no interface that both implement. With two engines, one of which is the
 
 **Saves and settings.** Every save is a section of one file, `ShadowMario/MegaMixEngine/save.json` (`SaveFile`), apart from any Codename Engine installed on its own. While a Codename mod runs, all that it opens goes to its own sections (`FlxSave.room`), so it can't see, change or erase another mod's or Psych's. Psych's settings and keys are copied over every time Codename starts (`syncSettings`); what is changed in Codename's options is not copied back.
 
+**Options.** A mod that opens Codename's options gets MegaMix's: `redirect()` leaves Codename for them, and closing them (`resume`) starts it again, with the song that was paused or with the mod's main menu. If the mod has options, keys or an options menu of its own, "Mod Options" there goes to it.
+
 **Detection** goes by what is in the mod's folder:
 
 | Psych | Codename |
@@ -101,7 +103,7 @@ Not put back, and not used by any of the 54 installed mods: `FlxG.addPostProcess
 
 - **Windows only** (`CODENAME_ALLOWED` in `Project.xml`). Nothing is known to prevent the others, it's untested.
 - **Mods' scripts can do anything the game can**, files and network included, as in Codename itself. Psych's scripts are no different. Only play mods you trust.
-- What a mod's script adds to the openfl stage, or the icon it gives the window, stays after leaving.
+- What a mod's script adds to the openfl stage stays after leaving.
 - `-dce no` keeps all classes for scripts to use, and makes the program bigger.
 
 ## Testing
