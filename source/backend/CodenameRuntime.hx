@@ -163,6 +163,8 @@ class CodenameRuntime
 		funkin.backend.utils.MemoryUtil.disableCount = 0;
 		funkin.backend.utils.MemoryUtil.enable();
 
+		states.PlayState.skipTarget = -1; // in case it was left while restarting a song for Skip Time
+		SongSkip.hide();
 		while(undo.length > 0) undo.pop()();
 		FlxG.codename = false;
 		mod = null;

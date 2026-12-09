@@ -535,6 +535,28 @@ class SmokeTest
 				game.gameOver();
 			}
 		}
+		else if(FlxG.state == game && game != null && Sys.getEnv('SMOKE_TIMESKIP') != null && timeSkip < 1e13 && !game.startingSong) // Skip Time to each of these seconds
+		{
+			var to:Array<String> = Sys.getEnv('SMOKE_TIMESKIP').split(',');
+			var pause:funkin.menus.PauseSubState = game.subState is funkin.menus.PauseSubState ? cast game.subState : null;
+			if(game.__skip != null || (pause == null && timeSkip > 0)) { optionsSince = elapsed; return; }
+			if(elapsed - optionsSince < 2) return;
+			optionsSince = elapsed;
+			if(pause == null) return game.pauseGame();
+			@:privateAccess if(pause.__skipPicker == null)
+			{
+				save('pause$timeSkip');
+				write('$out/smoke.log', 'TIMESKIP	$timeSkip	${funkin.backend.system.Conductor.songPosition}	step ${funkin.backend.system.Conductor.curStep}');
+				if(timeSkip == to.length) { timeSkip = 1e13; return pause.close(); }
+				pause.__pickTime();
+			}
+			else
+			{
+				save('picker$timeSkip');
+				pause.__skipPicker.time = Std.parseFloat(to[Std.int(timeSkip++)]) * 1000;
+				pressKey(ENTER);
+			}
+		}
 		else if(FlxG.state == game && game != null && (game.startTimer != null || !game.startingSong))
 		{
 			CodenameProbe.play(game);

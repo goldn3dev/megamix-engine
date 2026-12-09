@@ -82,7 +82,17 @@ index e041219..0795612 100644
 diff --git a/source/hxvlc/openfl/Video.hx b/source/hxvlc/openfl/Video.hx
 --- a/source/hxvlc/openfl/Video.hx
 +++ b/source/hxvlc/openfl/Video.hx
-@@ -206,6 +206,10 @@
+@@ -91,6 +91,9 @@
+ 	/** Selected subtitle track. */
+ 	public var spuTrack(get, set):Int;
+ 
++	/** megapack: called with each video that is about to play. */
++	public static var onPlay:Null<Video->Void> = null;
++
+ 	/** Event triggered when the media is opening. */
+ 	public var onOpening(default, null):Event<Void->Void> = new Event<Void->Void>();
+ 
+@@ -206,6 +209,10 @@
  	private var alFrameSize:Null<Int>;
  	#end
  
@@ -93,7 +103,7 @@ diff --git a/source/hxvlc/openfl/Video.hx b/source/hxvlc/openfl/Video.hx
  	/**
  	 * Initializes a Video object.
  	 * 
-@@ -237,7 +241,13 @@
+@@ -237,7 +244,13 @@
  		// crashes the whole thing, so by dispatching the events inside the main thread we bypass this issue, obviously this isnt the best solution
  		// but it is what it is
  		this.mediaPlayerEvents.onOpening = () -> MainLoop.runInMainThread(() -> onOpening.dispatch());
@@ -108,10 +118,13 @@ diff --git a/source/hxvlc/openfl/Video.hx b/source/hxvlc/openfl/Video.hx
  		this.mediaPlayerEvents.onStopped = () -> MainLoop.runInMainThread(() -> onStopped.dispatch());
  		this.mediaPlayerEvents.onPaused = () -> MainLoop.runInMainThread(() -> onPaused.dispatch());
  		this.mediaPlayerEvents.onEndReached = () -> MainLoop.runInMainThread(() -> onEndReached.dispatch());
-@@ -448,30 +458,40 @@
+@@ -448,30 +461,43 @@
  	 */
  	public function play():Bool
  	{
++		if (onPlay != null)
++			onPlay(this);
++
 +		paused = false;
 +
  		return mediaPlayer.play();

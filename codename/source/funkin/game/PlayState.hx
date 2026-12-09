@@ -1010,7 +1010,25 @@ class PlayState extends MusicBeatState
 		__updateNote_event = EventManager.get(NoteUpdateEvent);
 
 		gameAndCharsCall("postCreate", null, "gamePostCreate");
+
+		if (states.PlayState.skipTarget >= 0) __skipTime(states.PlayState.skipTarget); // megamix
+		states.PlayState.skipTarget = -1;
 	}
+
+	// megamix: Skip Time of the pause menu
+	@:dox(hide) public var __skip:backend.SongSkip = null;
+	@:dox(hide) public function __skipTime(target:Float) {
+		validScore = false;
+		backend.MegaAchievements.disqualify();
+		__skip = new backend.SongSkip.CodenameSkip(this, target);
+	}
+
+	@:dox(hide) override function tryUpdate(elapsed:Float) {
+		if (__skip != null && __skip.running()) __skip.update();
+		else __updateOnce(elapsed);
+	}
+
+	@:dox(hide) function __updateOnce(elapsed:Float) super.tryUpdate(elapsed);
 
 	/**
 	 * Function used to update Discord Presence.
@@ -1140,6 +1158,7 @@ class PlayState extends MusicBeatState
 	}
 
 	public override function destroy() {
+		if (__skip != null) __skip.stop();
 		var notNull = stage != null;
 		if (notNull) PlayState.instance.gameAndCharsCall("onStageDestroy", [stage]);
 		scripts.call("destroy");
@@ -1341,6 +1360,7 @@ class PlayState extends MusicBeatState
 	 */
 	public function resyncVocals():Void
 	{
+		if (__skip != null) return;
 		final time = Conductor.songPosition + Conductor.songOffset;
 		final arr = [inst.prepare(time), vocals.prepare(time)];
 		for (strumLine in strumLines.members) arr.push(strumLine.vocals.prepare(time));
@@ -1372,6 +1392,7 @@ class PlayState extends MusicBeatState
 	 * Pauses the game.
 	 */
 	public function pauseGame() {
+		if (__skip != null) return;
 		var e = gameAndCharsEvent("onGamePause", EventManager.get(PauseGameEvent).recycle([], allowGitaroo));
 		if (e.cancelled) return;
 		backend.MegaAchievements.pause(Conductor.songPosition);
@@ -1583,6 +1604,7 @@ class PlayState extends MusicBeatState
 	}
 
 	override function draw() {
+		if (__skip != null && __skip.running()) return;
 		var e = scripts.event("draw", EventManager.get(DrawEvent).recycle());
 		if (!e.cancelled)
 			super.draw();
@@ -1936,6 +1958,7 @@ class PlayState extends MusicBeatState
 	 * @param retrySFX SFX played whenever the player retries. Defaults to `retrySFX` (`gameOverEnd`)
 	 */
 	public function gameOver(?character:Character, ?deathCharID:String, ?gameOverSong:String, ?lossSFX:String, ?retrySFX:String) {
+		if (__skip != null) return;
 		var charToUse:Character = character.getDefault(opponentMode ? dad : boyfriend);  // Imma still make it check null later just in case dad or bf are also null for some weird scripts  - Nex
 		var event:GameOverEvent = gameAndCharsEvent("onGameOver", EventManager.get(GameOverEvent).recycle(
 			charToUse == null ? 0 : charToUse.x,

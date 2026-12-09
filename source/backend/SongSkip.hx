@@ -8,12 +8,14 @@ import openfl.display.Sprite;
 import openfl.text.TextField;
 import openfl.text.TextFormat;
 import states.PlayState;
+#if VIDEOS_ALLOWED
+import hxvlc.openfl.Video;
+#end
 
 /**
 	Skip Time of the pause menu. Plays the song up to a point as fast as it can, with the bot, muted and behind a loading screen,
 	so that everything the song does on the way there still happens. It's paused again when it gets there.
 **/
-@:access(states.PlayState)
 @:access(flixel.FlxG)
 @:access(flixel.system.frontEnds)
 class SongSkip
@@ -21,20 +23,34 @@ class SongSkip
 	static inline var STEP:Float = 1 / 60;
 	static var screen:SkipScreen = null;
 
-	var game:PlayState;
 	var target:Float;
 	var from:Float = 0;
 	var lastAt:Float = 0; // when the song last got further, in case something stops it
 	var lastPosition:Float = 0;
 	var undo:Array<Void->Void> = null; // null until it starts
-	var videos:haxe.ds.ObjectMap<Dynamic, Float> = new haxe.ds.ObjectMap(); // when in the song each one started
+	var stopped:Bool = false;
+	#if VIDEOS_ALLOWED
+	var videos:haxe.ds.ObjectMap<Video, Float> = new haxe.ds.ObjectMap(); // when in the song each one started
+	#end
 
-	public function new(game:PlayState, target:Float)
+	function new(target:Float)
 	{
-		this.game = game;
 		this.target = target;
 		show(target);
 	}
+
+	// What is different in the two engines
+	function ready():Bool return false;
+	function starting():Bool return false;
+	function ended():Bool return false;
+	function position():Float return 0;
+	function sounds():Array<FlxSound> return [];
+	function pressedBack():Bool return false;
+	function begin() {}
+	function holdVideos() {}
+	function step() {}
+	function release() {}
+	function arrive() {}
 
 	public static function show(target:Float)
 	{
@@ -43,7 +59,7 @@ class SongSkip
 		screen.place(0);
 	}
 
-	static function hide()
+	public static function hide()
 	{
 		if(screen != null) screen.close();
 		screen = null;
@@ -52,7 +68,7 @@ class SongSkip
 	/** False while something that isn't the song has to be seen: a cutscene before it, or a menu a script opened. **/
 	public function running():Bool
 	{
-		var can:Bool = game.startedCountdown && !game.paused && game.subState == null && !game.isDead;
+		var can:Bool = ready();
 		if(screen != null) screen.visible = can;
 		return can;
 	}
@@ -62,90 +78,219 @@ class SongSkip
 		if(undo == null) start();
 
 		var music:FlxSound = FlxG.sound.music;
-		for (sound in [music, game.vocals, game.opponentVocals]) if(sound.playing && !game.startingSong) sound.pause();
-		if(!game.startingSong) music.time = Conductor.songPosition - Conductor.offset;
-
-		game.pauseVideos(true); // they can't be sped up, so they wait and then jump to where they should be
-		for (video in game.pausedVideos) if(!videos.exists(video)) videos.set(video, Conductor.songPosition);
+		for (sound in sounds()) if(sound.playing && !starting()) sound.pause();
+		if(!starting()) music.time = position() - Conductor.offset;
+		holdVideos(); // they can't be sped up, so they wait and then jump to where they should be
 
 		var until:Float = Sys.time() + 0.05;
 		while(Sys.time() < until)
 		{
-			if(Conductor.songPosition >= Math.min(target, music.length > 0 && !game.startingSong ? music.length - 2000 : target) || game.endingSong) return finish();
+			if(position() >= Math.min(target, music.length > 0 && !starting() ? music.length - 2000 : target) || ended()) return finish();
 			FlxG.elapsed = STEP * FlxG.timeScale;
 			FlxG.plugins.update(FlxG.elapsed); // tweens and timers
-			game.updateOnce(FlxG.elapsed);
+			step();
 			FlxG.cameras.update(FlxG.elapsed);
-			if(game.skip != this || !running()) return;
+			if(stopped || !running()) return;
 		}
 
-		if(Conductor.songPosition > lastPosition)
+		if(position() > lastPosition)
 		{
-			lastPosition = Conductor.songPosition;
+			lastPosition = position();
 			lastAt = Sys.time();
 		}
-		if(Controls.instance.BACK || Sys.time() - lastAt > 10) finish();
-		else screen.place((Conductor.songPosition - from) / (target - from));
+		if(pressedBack() || Sys.time() - lastAt > 10) finish();
+		else screen.place((position() - from) / (target - from));
 	}
 
 	function start()
 	{
 		undo = [];
-		from = lastPosition = Conductor.songPosition;
+		from = lastPosition = position();
 		lastAt = Sys.time();
 
-		var muted:Bool = FlxG.sound.muted, maxElapsed:Float = FlxG.maxElapsed, bot:Bool = game.cpuControlled, practice:Bool = game.practiceMode;
+		var muted:Bool = FlxG.sound.muted, maxElapsed:Float = FlxG.maxElapsed;
+		var before:Array<FlxSound> = FlxG.sound.list.members.concat(sounds());
 		FlxG.sound.muted = true;
 		FlxG.maxElapsed = 0.0001; // the real time that goes by between the steps
-		game.cpuControlled = game.practiceMode = true;
+		#if VIDEOS_ALLOWED
+		for (video in playingVideos()) videos.set(video, position() - haxe.Int64.toInt(video.time));
+		Video.onPlay = video -> if(!videos.exists(video)) videos.set(video, position());
+		#end
 		undo.push(function()
 		{
 			FlxG.sound.muted = muted;
 			FlxG.maxElapsed = maxElapsed;
-			game.cpuControlled = bot;
-			game.practiceMode = practice;
-		});
-
-		// what the bot hits isn't the player's
-		var stats:Array<String> = ['songScore', 'songHits', 'songMisses', 'totalPlayed', 'totalNotesHit', 'combo', 'maxCombo'];
-		var values:Array<Dynamic> = [for (stat in stats) Reflect.field(game, stat)];
-		var hits:Array<Int> = [for (rating in game.ratingsData) rating.hits];
-		var sounds:Array<FlxSound> = FlxG.sound.list.members.copy();
-		undo.push(function()
-		{
-			for (i => stat in stats) Reflect.setField(game, stat, values[i]);
-			for (i => rating in game.ratingsData) if(i < hits.length) rating.hits = hits[i];
 			for (sound in FlxG.sound.list.members)
-				if(sound != null && sound.playing && !sound.looped && sound.onComplete == null && !sounds.contains(sound) && sound != game.vocals && sound != game.opponentVocals) sound.stop();
+				if(sound != null && sound.playing && !sound.looped && sound.onComplete == null && !before.contains(sound)) sound.stop();
+			#if VIDEOS_ALLOWED
+			Video.onPlay = null;
+			#end
 		});
+		begin();
 	}
 
 	function finish()
 	{
 		stop();
-		if(game.endingSong) return;
-		if(game.health < 1) game.health = 1;
-		game.RecalculateRating(false);
-		if(!game.startingSong) FlxG.sound.music.time = Conductor.songPosition - Conductor.offset; // resuming puts the voices there too
+		if(ended()) return;
+		if(!starting()) FlxG.sound.music.time = position() - Conductor.offset; // resuming puts the voices there too
 		#if VIDEOS_ALLOWED
 		for (video => started in videos)
 		{
-			var video:hxvlc.openfl.Video = cast video;
-			var time:Float = haxe.Int64.toInt(video.time) + (Conductor.songPosition - started), length:Int = haxe.Int64.toInt(video.length);
-			if(length > 0) video.time = haxe.Int64.ofInt(Std.int(Math.min(time, length - 100)));
+			var length:Int = haxe.Int64.toInt(video.length);
+			if(length > 0) video.time = haxe.Int64.ofInt(Std.int(Math.min(position() - started, length - 100)));
 		}
 		#end
-		game.openPauseMenu();
+		arrive();
 	}
 
 	/** Puts everything back, wherever the song is. **/
 	public function stop()
 	{
+		stopped = true;
 		if(undo != null) while(undo.length > 0) undo.pop()();
 		if(PlayState.skipTarget < 0) hide(); // or the next one uses it
-		game.skip = null;
+		release();
+	}
+
+	#if VIDEOS_ALLOWED
+	public static function playingVideos():Array<Video>
+	{
+		var list:Array<Video> = [];
+		function walk(parent:openfl.display.DisplayObjectContainer)
+			for (i in 0...parent.numChildren)
+			{
+				var child = parent.getChildAt(i);
+				if(child is Video)
+				{
+					var video:Video = cast child;
+					if(video.isPlaying) list.push(video);
+				}
+				else if(child is openfl.display.DisplayObjectContainer) walk(cast child);
+			}
+		walk(FlxG.stage);
+		return list;
+	}
+	#end
+}
+
+@:access(states.PlayState)
+class PsychSkip extends SongSkip
+{
+	var game:PlayState;
+
+	public function new(game:PlayState, target:Float)
+	{
+		super(target);
+		this.game = game;
+	}
+
+	override function ready():Bool return game.startedCountdown && !game.paused && game.subState == null && !game.isDead;
+	override function starting():Bool return game.startingSong;
+	override function ended():Bool return game.endingSong;
+	override function position():Float return Conductor.songPosition;
+	override function sounds():Array<FlxSound> return [FlxG.sound.music, game.vocals, game.opponentVocals];
+	override function pressedBack():Bool return Controls.instance.BACK;
+	override function holdVideos() game.pauseVideos(true);
+	override function step() game.updateOnce(FlxG.elapsed);
+	override function release() game.skip = null;
+
+	override function begin()
+	{
+		var bot:Bool = game.cpuControlled, practice:Bool = game.practiceMode;
+		game.cpuControlled = game.practiceMode = true;
+
+		// what the bot hits isn't the player's
+		var stats:Array<String> = ['songScore', 'songHits', 'songMisses', 'totalPlayed', 'totalNotesHit', 'combo', 'maxCombo'];
+		var values:Array<Dynamic> = [for (stat in stats) Reflect.field(game, stat)];
+		var hits:Array<Int> = [for (rating in game.ratingsData) rating.hits];
+		undo.push(function()
+		{
+			game.cpuControlled = bot;
+			game.practiceMode = practice;
+			for (i => stat in stats) Reflect.setField(game, stat, values[i]);
+			for (i => rating in game.ratingsData) if(i < hits.length) rating.hits = hits[i];
+		});
+	}
+
+	override function arrive()
+	{
+		if(game.health < 1) game.health = 1;
+		game.RecalculateRating(false);
+		game.openPauseMenu();
 	}
 }
+
+#if CODENAME_ALLOWED
+@:access(funkin.game.PlayState)
+@:access(funkin.backend.system.Conductor)
+class CodenameSkip extends SongSkip
+{
+	var game:funkin.game.PlayState;
+	#if VIDEOS_ALLOWED
+	var held:Array<Video> = [];
+	#end
+
+	public function new(game:funkin.game.PlayState, target:Float)
+	{
+		super(target);
+		this.game = game;
+	}
+
+	override function ready():Bool return game.startedCountdown && !game.paused && game.subState == null && !game.inCutscene;
+	override function starting():Bool return game.startingSong;
+	override function ended():Bool return game.endingSong;
+	override function position():Float return funkin.backend.system.Conductor.songPosition;
+	override function sounds():Array<FlxSound> return [game.inst, game.vocals].concat([for (line in game.strumLines.members) line.vocals]);
+	override function pressedBack():Bool return funkin.options.PlayerSettings.solo.controls.BACK;
+	override function release() game.__skip = null;
+
+	override function holdVideos()
+	{
+		#if VIDEOS_ALLOWED
+		for (video in SongSkip.playingVideos())
+		{
+			video.pause();
+			if(!held.contains(video)) held.push(video);
+		}
+		#end
+	}
+
+	override function step()
+	{
+		if(!game.startingSong) funkin.backend.system.Conductor.songPosition += FlxG.elapsed * 1000; // the music would do that
+		funkin.backend.system.Conductor.update();
+		game.__updateOnce(FlxG.elapsed);
+	}
+
+	// Notes that a strumline hits by itself aren't in the score
+	override function begin()
+	{
+		var canDie:Bool = game.canDie, canDadDie:Bool = game.canDadDie;
+		var lines = game.strumLines.members.copy();
+		var cpu:Array<Bool> = [for (line in lines) line.cpu];
+		game.canDie = game.canDadDie = false;
+		for (line in lines) line.cpu = true;
+		undo.push(function()
+		{
+			game.canDie = canDie;
+			game.canDadDie = canDadDie;
+			for (i => line in lines) line.cpu = cpu[i];
+		});
+	}
+
+	override function arrive()
+	{
+		var half:Float = game.maxHealth / 2;
+		game.health = funkin.game.PlayState.opponentMode ? Math.min(game.health, half) : Math.max(game.health, half);
+		#if VIDEOS_ALLOWED
+		for (video in held) video.resume(); // the mod pauses them along with the song, if it does
+		#end
+		game.pauseGame();
+		if(!game.paused) game.resyncVocals(); // a script didn't want that
+	}
+}
+#end
 
 class SkipScreen extends Sprite
 {

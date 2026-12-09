@@ -1902,7 +1902,7 @@ class PlayState extends MusicBeatState
 	{
 		timeSkipped = changedDifficulty = true;
 		MegaAchievements.disqualify();
-		skip = new backend.SongSkip(this, target);
+		skip = new backend.SongSkip.PsychSkip(this, target);
 	}
 
 	override function tryUpdate(elapsed:Float)
@@ -2193,22 +2193,11 @@ class PlayState extends MusicBeatState
 			pausedVideos = [];
 			return;
 		}
-		function walk(parent:openfl.display.DisplayObjectContainer)
-			for (i in 0...parent.numChildren)
-			{
-				var child = parent.getChildAt(i);
-				if(Std.isOfType(child, hxvlc.openfl.Video))
-				{
-					var video:hxvlc.openfl.Video = cast child;
-					if(video.isPlaying)
-					{
-						video.pause();
-						pausedVideos.push(video);
-					}
-				}
-				else if(Std.isOfType(child, openfl.display.DisplayObjectContainer)) walk(cast child);
-			}
-		walk(FlxG.stage);
+		for (video in backend.SongSkip.playingVideos())
+		{
+			video.pause();
+			pausedVideos.push(video);
+		}
 		#end
 	}
 

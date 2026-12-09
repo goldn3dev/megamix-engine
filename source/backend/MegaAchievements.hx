@@ -375,11 +375,14 @@ class MegaAchievements
 	{
 		var difficulties:Array<String> = funkin.game.PlayState.SONG.meta.difficulties;
 		songStart(CodenameRuntime.mod, funkin.game.PlayState.SONG.meta.name, funkin.game.PlayState.variation,
-			difficulties != null && difficulties.length > 1 && funkin.game.PlayState.difficulty.toLowerCase() == 'easy', !funkin.game.PlayState.chartingMode);
+			difficulties != null && difficulties.length > 1 && funkin.game.PlayState.difficulty.toLowerCase() == 'easy', !funkin.game.PlayState.chartingMode && game.validScore);
 	}
 
 	public static function codenameDeath(game:funkin.game.PlayState)
+	{
+		if(!game.validScore) disqualify();
 		death(game.inst != null && game.inst.length > 0 ? funkin.backend.system.Conductor.songPosition / game.inst.length : 0);
+	}
 
 	public static function codenameEnd(game:funkin.game.PlayState)
 	{
