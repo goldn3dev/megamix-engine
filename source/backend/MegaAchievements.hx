@@ -338,7 +338,7 @@ class MegaAchievements
 
 	// Psych
 	static function psychCounts(game:PlayState):Bool
-		return !PlayState.chartingMode && !game.practiceMode && (!game.cpuControlled || game.cpuAssist) && ClientPrefs.getGameplaySetting('songspeed') >= 1
+		return !PlayState.chartingMode && !game.timeSkipped && !game.practiceMode && (!game.cpuControlled || game.cpuAssist) && ClientPrefs.getGameplaySetting('songspeed') >= 1
 			&& ClientPrefs.getGameplaySetting('healthgain') <= 1 && ClientPrefs.getGameplaySetting('healthloss') >= 1;
 
 	public static function psychStart(game:PlayState)

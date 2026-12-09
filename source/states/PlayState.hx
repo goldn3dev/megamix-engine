@@ -1901,6 +1901,7 @@ class PlayState extends MusicBeatState
 	public function skipTime(target:Float)
 	{
 		timeSkipped = changedDifficulty = true;
+		MegaAchievements.disqualify();
 		skip = new backend.SongSkip(this, target);
 	}
 
