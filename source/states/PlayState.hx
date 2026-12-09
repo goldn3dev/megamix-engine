@@ -1445,6 +1445,7 @@ class PlayState extends MusicBeatState
 	function startSong():Void
 	{
 		startingSong = false;
+		MegaAchievements.psychStart(this);
 
 		@:privateAccess
 		FlxG.sound.playMusic(inst._sound, 1, false);
@@ -2212,6 +2213,7 @@ class PlayState extends MusicBeatState
 
 	function openPauseMenu()
 	{
+		MegaAchievements.pause(Conductor.songPosition);
 		FlxG.camera.followLerp = 0;
 		persistentUpdate = false;
 		persistentDraw = true;
@@ -2286,6 +2288,7 @@ class PlayState extends MusicBeatState
 		if (((skipHealthCheck && instakillOnMiss) || health <= 0) && !practiceMode && !isDead && gameOverTimer == null)
 		{
 			var ret:Dynamic = callOnScripts('onGameOver', null, true);
+			if(ret != LuaUtils.Function_Stop) MegaAchievements.psychDeath(this);
 			if(ret != LuaUtils.Function_Stop && ClientPrefs.getGameplaySetting('instantrestart')) // gameplay modifier: straight back to the start
 			{
 				deathCounter++;
@@ -2784,6 +2787,7 @@ class PlayState extends MusicBeatState
 		{
 			var results:ResultsState.Results = ResultsState.fromSong(this);
 			#if !switch
+			MegaAchievements.psychEnd(this);
 			var percent:Float = ratingPercent;
 			if(Math.isNaN(percent)) percent = 0;
 			if(!timeSkipped) Highscore.saveScore(Song.loadedSongName, songScore, storyDifficulty, percent);
@@ -3224,6 +3228,7 @@ class PlayState extends MusicBeatState
 		});
 
 		noteMissCommon(daNote.noteData, daNote);
+		MegaAchievements.psychMiss(this, daNote);
 		stagesFunc(function(stage:BaseStage) stage.noteMiss(daNote));
 		var result:Dynamic = callOnLuas('noteMiss', [notes.members.indexOf(daNote), daNote.noteData, daNote.noteType, daNote.isSustainNote]);
 		if(result != LuaUtils.Function_Stop && result != LuaUtils.Function_StopHScript && result != LuaUtils.Function_StopAll) callOnHScript('noteMiss', [daNote]);
@@ -3443,6 +3448,7 @@ class PlayState extends MusicBeatState
 				if(combo > 9999) combo = 9999;
 				if(combo > maxCombo) maxCombo = combo;
 				popUpScore(note);
+				MegaAchievements.psychHit(this, note);
 			}
 			var gainHealth:Bool = true; // prevent health gain, *if* sustains are treated as a singular note
 			if (guitarHeroSustains && note.isSustainNote) gainHealth = false;

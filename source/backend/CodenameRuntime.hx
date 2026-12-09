@@ -345,7 +345,7 @@ ${e.details()}', 'Codename Engine mod');
 		{
 			for (child in [for (i in 0...FlxG.game.numChildren) FlxG.game.getChildAt(i)])
 			{
-				if(children.contains(child)) continue;
+				if(children.contains(child) || child is objects.AchievementPopup) continue;
 				#if hxvlc
 				if(child is hxvlc.openfl.Video)
 					try (cast child:hxvlc.openfl.Video).dispose() catch(e:haxe.Exception) trace('A Codename video: ${e.message}');

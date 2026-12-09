@@ -19,37 +19,19 @@ class AchievementPopup extends openfl.display.Sprite {
 		graphics.drawRoundRect(0, 0, 420, 130, 16, 16);
 
 		// achievement icon
-		var graphic = null;
-		var hasAntialias:Bool = ClientPrefs.data.antialiasing;
-		var image:String = 'achievements/$achieve';
-		
 		var achievement:Achievement = null;
 		if(Achievements.exists(achieve)) achievement = Achievements.get(achieve);
 
-		#if MODS_ALLOWED
-		var lastMod = Mods.currentModDirectory;
-		if(achievement != null) Mods.currentModDirectory = achievement.mod != null ? achievement.mod : '';
-		#end
-
-		if(Paths.fileExists('images/$image-pixel.png', IMAGE))
-		{
-			graphic = Paths.image('$image-pixel', false);
-			hasAntialias = false;
-		}
-		else graphic = Paths.image(image, false);
-
-		#if MODS_ALLOWED
-		Mods.currentModDirectory = lastMod;
-		#end
-
-		if(graphic == null) graphic = Paths.image('unknownMod', false);
+		var icon = Achievements.icon(achieve);
+		var hasAntialias:Bool = icon.smooth && ClientPrefs.data.antialiasing;
 
 		var sizeX = 100;
 		var sizeY = 100;
 
 		var imgX = 15;
 		var imgY = 15;
-		var image = graphic.bitmap;
+		var image = icon.bitmap;
+		bitmaps.push(image);
 		graphics.beginBitmapFill(image, new Matrix(sizeX / image.width, 0, 0, sizeY / image.height, imgX, imgY), false, hasAntialias);
 		graphics.drawRect(imgX, imgY, sizeX + 10, sizeY + 10);
 
@@ -68,7 +50,7 @@ class AchievementPopup extends openfl.display.Sprite {
 		var text:FlxText = new FlxText(0, 0, 270, 'TEST!!!', 16);
 		text.setFormat(Paths.font("vcr.ttf"), 16, FlxColor.WHITE, LEFT);
 		drawTextAt(text, name, textX, textY);
-		drawTextAt(text, desc, textX, textY + 30);
+		drawTextAt(text, desc, textX, textY + Math.max(30, text.height)); // below a name of two lines
 		graphics.endFill();
 
 		text.graphic.bitmap.dispose();
