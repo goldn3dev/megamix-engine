@@ -383,6 +383,9 @@ class Note extends FlxSprite
 	static var _lastValidChecked:String; //optimization
 	public var originalHeight:Float = 6;
 	public var correctionOffset:Float = 0; //dont mess with this
+	/** Each note loading its skin took seconds on long songs. PlayState empties this for every song, which loads them again. **/
+	public static var skinFrames:Map<String, flixel.graphics.frames.FlxAtlasFrames> = [];
+
 	public function reloadNote(texture:String = '', postfix:String = '') {
 		if(texture == null) texture = '';
 		if(postfix == null) postfix = '';
@@ -434,8 +437,13 @@ class Note extends FlxSprite
 				offsetX -= _lastNoteOffX;
 			}
 		} else {
-			frames = Paths.getSparrowAtlas(skin);
-			if(frames == null) frames = Paths.getSparrowAtlas(defaultNoteSkin); // the mod doesn't have that skin
+			var kept:flixel.graphics.frames.FlxAtlasFrames = skinFrames.get(skin);
+			if(kept == null || kept.parent == null || kept.parent.bitmap == null) // or the game has let go of it
+			{
+				var loaded:flixel.graphics.frames.FlxAtlasFrames = Paths.getSparrowAtlas(skin);
+				skinFrames.set(skin, loaded != null ? loaded : Paths.getSparrowAtlas(defaultNoteSkin)); // the mod doesn't have that skin
+			}
+			frames = skinFrames.get(skin);
 			loadNoteAnims();
 			if(!isSustainNote)
 			{

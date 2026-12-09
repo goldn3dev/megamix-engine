@@ -454,6 +454,7 @@ class PlayState extends MusicBeatState
 	{
 		//trace('Playback Rate: ' + playbackRate);
 		_lastLoadedModDirectory = Mods.currentModDirectory;
+		Note.skinFrames.clear();
 		Paths.clearStoredMemory();
 		if(nextReloadAll)
 		{
