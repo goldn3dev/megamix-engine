@@ -172,9 +172,12 @@ function goodNoteHit(note:Note)
     if(collectedEmeralds >= 7) setVar('canTransform', true);
 }
 
+var opponentVocalsMuted:Bool = false;
 function onUpdatePost()
 {
     if(muteOpponentVocals) opponentVocals.volume = 0;
+    else if(opponentVocalsMuted) opponentVocals.volume = 1; // MegaMix: Psych 1.0 never turns the opponent back up by itself, so Fleetway stayed silent
+    opponentVocalsMuted = muteOpponentVocals;
 }
 
 // useless?
