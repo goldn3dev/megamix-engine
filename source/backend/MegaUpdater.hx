@@ -88,7 +88,7 @@ class MegaUpdater
 	static function fixMod(mod:String)
 	{
 		var from:String = '${dir()}/assets/fixes/$mod', to:String = '${dir()}/mods/$mod', version:String = 'megamix-fixes.txt';
-		if(!FileSystem.exists('$from/$version') || !modInstalled(mod)) return;
+		if(!FileSystem.exists('$from/$version') || !modInstalled(mod) || modOutdated(mod)) return; // fixes are for the version the game downloads now
 		if(FileSystem.exists('$to/$version') && File.getContent('$to/$version') == File.getContent('$from/$version')) return;
 
 		function copy(sub:String)
@@ -109,6 +109,41 @@ class MegaUpdater
 	// A mod whose download stopped partway still has this file, and gets downloaded again in full
 	static inline var UNFINISHED:String = 'download-unfinished.txt';
 
+	// A mod made from its makers' download remembers which one, so a game update that switches it (a new port) can say so
+	static inline var FROM:String = 'megamix-source.txt';
+
+	/** True when the game now downloads another version of this mod than the one installed. **/
+	public static function modOutdated(folder:String):Bool
+	{
+		#if windows
+		var from = source(folder);
+		if(from == null || !modInstalled(folder) || ModRuntime.of(folder) == CODENAME) return false; // the Codename original is another download
+		var mod:String = '${dir()}/mods/$folder';
+		try
+		{
+			if(FileSystem.exists('$mod/$FROM')) return File.getContent('$mod/$FROM') != from.url;
+			// installed before mods remembered that: the pack.json it was made with tells
+			var made:String = '${dir()}/assets/sources/$folder/mod/pack.json', fixed:String = '${dir()}/assets/fixes/$folder/pack.json';
+			if(!FileSystem.exists(made) || !FileSystem.exists('$mod/pack.json')) return false;
+			function read(file:String):String return File.getContent(file).split('').join('').trim(); // git may have changed its line endings
+			var have:String = read('$mod/pack.json');
+			return have != read(made) && !(FileSystem.exists(fixed) && have == read(fixed));
+		}
+		catch(e:Dynamic) return false;
+		#else
+		return false;
+		#end
+	}
+
+	public static function outdatedMods():Array<String>
+	{
+		#if windows
+		var list:String = '${dir()}/assets/sources/sources.json';
+		if(FileSystem.exists(list)) try return [for (folder in Reflect.fields(haxe.Json.parse(File.getContent(list)))) if(modOutdated(folder)) folder] catch(e:Dynamic) {}
+		#end
+		return [];
+	}
+
 	public static function modInstalled(folder:String):Bool
 		return FileSystem.isDirectory('${dir()}/mods/$folder') && !FileSystem.exists('${dir()}/mods/$folder/$UNFINISHED');
 
@@ -124,6 +159,7 @@ class MegaUpdater
 			return downloadArchive(folder, from.url, function(file:String)
 			{
 				ModInstaller.rebuild(file, folder, '${dir()}/assets/sources/$folder');
+				File.saveContent('${dir()}/mods/$folder/$FROM', from.url);
 				fixMod(folder);
 				return null;
 			}, progress, done);

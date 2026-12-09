@@ -15,7 +15,7 @@ enum MainMenuColumn {
 class MainMenuState extends MusicBeatState
 {
 	public static var psychEngineVersion:String = '1.0.4'; // what mods check
-	public static var megaMixVersion:String = '0.0.6.5'; // what players see
+	public static var megaMixVersion:String = '0.0.6.6'; // what players see
 	public static var curSelected:Int = 0;
 	public static var curColumn:MainMenuColumn = CENTER;
 	var allowMouse:Bool = true; //Turn this off to block mouse movement in menus
@@ -42,6 +42,7 @@ class MainMenuState extends MusicBeatState
 	static var showOutdatedWarning:Bool = true;
 	static var updateChecked:Bool = false;
 	static var modsChecked:Bool = false;
+	static var outdatedModsChecked:Bool = false; // once a run: Freeplay keeps saying so after that
 	override function create()
 	{
 		super.create();
@@ -175,6 +176,14 @@ class MainMenuState extends MusicBeatState
 			persistentUpdate = false;
 			showOutdatedWarning = false;
 			openSubState(new substates.OutdatedSubState());
+		}
+		else if (!outdatedModsChecked && !selectedSomethin && subState == null) {
+			outdatedModsChecked = true;
+			var old:Array<String> = backend.MegaUpdater.outdatedMods();
+			if (old.length > 0) {
+				persistentUpdate = false;
+				openSubState(new substates.OutdatedModsSubState(old));
+			}
 		}
 		#end
 

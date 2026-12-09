@@ -54,16 +54,19 @@ class ModDownloaderState extends MusicBeatState
 	var loadFailed:Bool = false;
 	var confirming:ModCard = null; // the card that was asked to uninstall its mod once
 	var confirmingFor:Float = 0;
+	var replacing:ModCard = null; // the outdated card that was asked to be replaced once
+	var replaceNow:Array<String>; // folders the player already agreed to replace
 
 	var subtitle:FlxText;
 	var status:FlxText;
 	var hint:FlxText;
 	var message:FlxText; // loading and error text in the middle of the screen
 
-	public function new(firstBoot:Bool = false)
+	public function new(firstBoot:Bool = false, ?replaceNow:Array<String>)
 	{
 		super();
 		this.firstBoot = firstBoot;
+		this.replaceNow = replaceNow;
 	}
 
 	public static function label(x:Float, y:Float, width:Float, size:Int, color:FlxColor = 0xFFFFFFFF):FlxText
@@ -170,6 +173,7 @@ class ModDownloaderState extends MusicBeatState
 			}
 			refreshHint();
 			select(0);
+			if(replaceNow != null) for (card in cards) if(Lambda.exists(card.mods(), mod -> replaceNow.contains(mod.folder))) replaceMod(card);
 		});
 	}
 
@@ -185,6 +189,7 @@ class ModDownloaderState extends MusicBeatState
 		cur = Std.int(FlxMath.bound(i, 0, cards.length - 1));
 		for (j => card in cards) card.highlight(j == cur);
 		if(confirming != null && confirming != cards[cur]) cancelUninstall();
+		if(replacing != null && replacing != cards[cur]) { replacing = null; status.text = ''; }
 	}
 
 	function maxScroll():Float
@@ -264,6 +269,18 @@ class ModDownloaderState extends MusicBeatState
 
 	function request(card:ModCard)
 	{
+		if(card.outdated)
+		{
+			if(replacing != card)
+			{
+				replacing = card;
+				confirmingFor = 0;
+				status.text = '${card.mod.title} is outdated. Press ENTER again to replace it with the new version.';
+				FlxG.sound.play(Paths.sound('scrollMenu'));
+			}
+			else if(confirmingFor >= 0.5) replaceMod(card);
+			return;
+		}
 		if(!card.canDownload()) return;
 		#if (windows && CODENAME_ALLOWED)
 		var original = ORIGINALS.get(card.mod.folder);
@@ -313,6 +330,21 @@ class ModDownloaderState extends MusicBeatState
 		Mods.updatedOnState = false;
 		Mods.pushGlobalMods();
 		Mods.loadTopMod();
+	}
+
+	// the old version goes and the new one downloads; scores and saves aren't in the mod's folder, so they stay
+	function replaceMod(card:ModCard)
+	{
+		replacing = null;
+		var error:String = null;
+		for (mod in card.mods()) if(error == null) error = MegaUpdater.uninstallMod(mod.folder);
+		if(error != null)
+		{
+			status.text = '${card.mod.title} could not be replaced: $error';
+			return;
+		}
+		card.setState(AVAILABLE);
+		enqueue(card);
 	}
 
 	function cancelUninstall()
@@ -402,6 +434,7 @@ class ModCard extends FlxSpriteGroup
 
 	public var mod:Dynamic;
 	public var original:String; // where to download the Codename version, if that was picked
+	public var outdated:Bool = false; // installed, but the game now downloads another version
 	public var bg:FlxSprite;
 	public var button:FlxSprite; // downloads, or uninstalls once it's installed
 	var trash:FlxSprite;
@@ -510,6 +543,7 @@ class ModCard extends FlxSpriteGroup
 	{
 		state = s;
 		var installed:Bool = s == INSTALLED;
+		outdated = installed && Lambda.exists(mods(), mod -> MegaUpdater.modOutdated(mod.folder));
 		badge.visible = badgeText.visible = installed;
 		#if (windows && CODENAME_ALLOWED)
 		engineText.text = installed ? 'Codename' : 'Psych or Codename';
@@ -527,9 +561,10 @@ class ModCard extends FlxSpriteGroup
 			case AVAILABLE: size;
 			case QUEUED: 'Waiting...';
 			case DOWNLOADING: 'Downloading...';
-			case INSTALLED: size; // the badge on the cover says installed
+			case INSTALLED: outdated ? 'Outdated: ENTER to replace' : size; // the badge on the cover says installed
 			case FAILED: 'Failed - click to try again';
 		}
+		info.color = outdated ? 0xFFFFA030 : FlxColor.WHITE;
 	}
 
 	public static function gb(bytes:Float):String

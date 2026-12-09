@@ -147,6 +147,15 @@ class SmokeTest
 			else if(elapsed > 10 && shot == 2) { save('achievements_secret'); Sys.exit(0); }
 			return;
 		}
+		if(Sys.getEnv('SMOKE_UI') == 'outdated') // the main menu's outdated-mods notice, then ENTER: the downloader replacing them
+		{
+			if(elapsed > 1 && !running) { running = true; FlxG.sound.playMusic(Paths.music('freakyMenu'), 0); MusicBeatState.switchState(new states.MainMenuState()); }
+			else if(elapsed > 5 && shot == 0) { shot = 1; save('outdated_notice'); pressKey(ESCAPE); }
+			else if(elapsed > 8 && shot == 1) { shot = 2; MusicBeatState.switchState(new states.FreeplayState()); }
+			else if(elapsed > 12 && shot == 2) { shot = 3; save('outdated_freeplay'); MusicBeatState.switchState(new states.ModDownloaderState(false, ['Marios Madness'])); }
+			else if(elapsed > 20 && shot == 3) { save('outdated_replacing'); Sys.exit(0); }
+			return;
+		}
 		if(Sys.getEnv('SMOKE_UI') != null) // mods/<mod>, freeplay/<search> or story/<week number>: that menu, ENTER, then F10
 		{
 			while(codenameKeys.length > 0) @:privateAccess FlxG.keys.getKey(codenameKeys.pop()).release();
