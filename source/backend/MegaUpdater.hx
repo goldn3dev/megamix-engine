@@ -224,7 +224,7 @@ class MegaUpdater
 		{
 			try
 			{
-				var curl = new sys.io.Process(Sys.getEnv('SystemRoot') + '/System32/curl.exe', ['-fL#', '-o', file, url]);
+				var curl = new sys.io.Process(Sys.getEnv('SystemRoot') + '/System32/curl.exe', ['-fL#', '--retry', '3', '-o', file, url]);
 				var number:String = '';
 				try while(true) // it draws a bar that ends in how many percent it has
 				{
@@ -237,15 +237,18 @@ class MegaUpdater
 					}
 				}
 				catch(e:haxe.io.Eof) {}
-				var failed:Bool = curl.exitCode() != 0;
+				var code:Int = curl.exitCode();
 				curl.close();
+				var failed:Bool = code != 0;
+				var why:String = curlError(code);
 				if(!failed) // Google Drive has a web page for it when a file was downloaded too much
 				{
 					var start = File.read(file);
 					failed = start.readByte() == '<'.code;
 					start.close();
+					why = 'its host says it was downloaded too much today';
 				}
-				if(failed) error = 'the download failed, try again later';
+				if(failed) error = 'the download failed ($why), try again later';
 				else
 				{
 					part = 1;
@@ -266,6 +269,19 @@ class MegaUpdater
 		};
 	}
 	#end
+
+	// What Windows' curl's exit code means, for the message a player can pass on
+	static function curlError(code:Int):String
+		return switch(code)
+		{
+			case 6 | 7: 'no connection to its host';
+			case 18 | 56: 'the connection dropped partway';
+			case 22: 'its host refused it';
+			case 23: 'the file could not be written: is the drive full?';
+			case 28: 'it timed out';
+			case 35 | 60: 'a secure connection failed: antivirus or an old Windows?';
+			default: 'curl error $code';
+		}
 
 	static function safeFolder(folder:String):Bool
 		return folder != null && folder.trim().length > 0 && folder != '.' && !folder.contains('/') && !folder.contains('\\') && safe('mods/$folder');

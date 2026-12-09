@@ -11,7 +11,7 @@ typedef SongChapterEvent = {time:Float, name:String, value1:String, value2:Strin
 **/
 class SongChapters
 {
-	public static inline var CREDIT:String = 'These were not created by me,\nthese are from the mod developers';
+	public static inline var CREDIT:String = 'These chapters in Psych and Codename mods were not made by me,\nthey are from the mod developers';
 	static inline var LEAD:Float = 1500; // it's skipped to a bit before they begin
 
 	static final BIG = ~/stage|background|\bbg\b|scene|phase|\bact\b|transform|summon|video|transition/i;
