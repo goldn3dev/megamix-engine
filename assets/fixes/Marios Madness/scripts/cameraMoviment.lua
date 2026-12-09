@@ -14,6 +14,8 @@ local cameraOffsets = {
 }
 
 local cameraZooms = {} -- MegaMix: setZoom was called by All-Stars and Overdue but never existed; zoom per singer, like the original game
+local zoomSet = nil
+local zoomTarget = nil
 
 local followX = true
 local followY = true
@@ -38,6 +40,59 @@ function onCreatePost()
     if allowCam then
         detectStage(curStage)
         detectOfs(curStage)
+        originalCamera()
+    end
+end
+
+-- MegaMix: the original game aims the camera from its stage files: [x, y, camera x, camera y, zoom, note lean] per singer,
+-- then changes a few stages and songs in its code (github.com/Dewott2501/Mario-Madness, PlayState.hx)
+local originalSongs = {
+    ['Its a me'] = {dad = {470,350,0.5,20}, boyfriend = {1020,500,0.5,20}},
+    ['Its a me Old'] = {dad = {420,450,0.9,30}, boyfriend = {720,450,0.9,30}},
+    ['Golden Land Old'] = {dad = {420,450}, boyfriend = {720,450}},
+    ['Powerdown Old'] = {dad = {380,350}, boyfriend = {1120,550}},
+    ['Oh God No'] = {dad = {620,290}, boyfriend = {220,350}},
+    ['I Hate You Old'] = {dad = {220,450}, boyfriend = {920,550}},
+    ['Alone Old'] = {dad = {420,450}, boyfriend = {720,450}},
+    ['Apparition Old'] = {boyfriend = {nil,nil,nil,0}},
+    ['Forbidden Star'] = {boyfriend = {nil,nil,nil,0}}
+}
+function originalCamera()
+    local text = getTextFromFile('stages/'..curStage..'.json')
+    if text == nil or text == '' then
+        return
+    end
+    local follow = curStage ~= 'bootleg'
+    local zooms = curStage ~= 'luigiout'
+    local function apply(target,x,y,zoom,lean)
+        if follow and x ~= nil and y ~= nil then
+            setCamPos(x,y,target)
+        end
+        if zooms and zoom ~= nil then
+            setZoom(zoom,target)
+        end
+        if lean ~= nil then
+            setOffs(lean,target)
+        end
+    end
+    for key,target in pairs({boyfriend = 'boyfriend',opponent = 'dad',girlfriend = 'gf'}) do
+        local found = string.match(text,'"'..key..'"%s*:%s*(%b[])')
+        if found ~= nil then
+            local a = {}
+            for n in string.gmatch(found,'-?[%d%.]+') do
+                a[#a+1] = tonumber(n)
+            end
+            apply(target,a[3],a[4],a[5],a[6])
+        end
+    end
+    if curStage == 'directstream' or curStage == 'piracy' then
+        setOffs(0,'boyfriend')
+    end
+    local song = originalSongs[songName]
+    if song ~= nil then
+        for target,v in pairs(song) do
+            apply(target,v[1],v[2],v[3],v[4])
+        end
     end
 end
 
@@ -141,8 +196,10 @@ end
 
 function onUpdatePost()
     local zoom = cameraZooms[curTarget] or cameraZooms['all']
-    if zoom ~= nil and not inGameOver then
+    if zoom ~= nil and not inGameOver and (zoom ~= zoomSet or curTarget ~= zoomTarget) then -- only on a change: songs also set the zoom themselves
         setProperty('defaultCamZoom',zoom)
+        zoomSet = zoom
+        zoomTarget = curTarget
     end
     if not inGameOver and not getProperty('isCameraOnForcedPos') then
         local ofsX = 0

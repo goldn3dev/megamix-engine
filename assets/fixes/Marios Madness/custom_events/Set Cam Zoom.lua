@@ -7,16 +7,21 @@ function onEvent(name,value1,value2)
         theease = 'sineInOut'
     end
     if name == "Set Cam Zoom" then
-        
-        if value2 == '' then
-      	  setProperty("defaultCamZoom",value1)
-
-	else
-            doTweenZoom('camz','camGame',tonumber(value1),tonumber(value2),theease)
-	end
-            
+        -- MegaMix: as in the original game, value 2 says whose zoom this is (bf, gf, dad) or, empty, everyone's
+        local targets = {bf = 'boyfriend', boyfriend = 'boyfriend', gf = 'gf', girlfriend = 'gf', dad = 'dad', opponent = 'dad'}
+        local zoom = tonumber(value1)
+        if tonumber(value2) ~= nil then
+            doTweenZoom('camz','camGame',zoom,tonumber(value2),theease)
+            setZoom(zoom)
+        elseif curStage == 'luigiout' then -- the original doesn't zoom by singer here
+            setProperty("defaultCamZoom",zoom)
+        elseif targets[value2] ~= nil then
+            setZoom(zoom,targets[value2])
+        elseif zoom ~= nil then
+            setZoom(zoom)
+            setProperty("defaultCamZoom",zoom)
+        end
     end
-
 
 end
 

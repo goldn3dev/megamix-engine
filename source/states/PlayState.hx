@@ -1141,6 +1141,8 @@ class PlayState extends MusicBeatState
 	var finishTimer:FlxTimer = null;
 
 	// For being able to mess with the sprites on Lua
+	// songs whose original release had no 3, 2, 1, Go (assets/shared/data/megaNoCountdown.txt, "mod folder/song"): it still takes its time, unseen and silent
+	var silentCountdown:Bool = false;
 	public var countdownReady:FlxSprite;
 	public var countdownSet:FlxSprite;
 	public var countdownGo:FlxSprite;
@@ -1176,6 +1178,11 @@ class PlayState extends MusicBeatState
 		var ret:Dynamic = callOnScripts('onStartCountdown', null, true);
 		if(ret != LuaUtils.Function_Stop) {
 			if (skipCountdown || startOnTime > 0) skipArrowStartTween = true;
+			#if sys
+			var list:String = 'assets/shared/data/megaNoCountdown.txt';
+			var song:String = '${Mods.currentModDirectory}/${Paths.formatToSongPath(SONG.song)}';
+			silentCountdown = FileSystem.exists(list) && Lambda.exists([for (line in File.getContent(list).split(String.fromCharCode(10))) line.trim()], line -> line == song || (line.endsWith('/*') && song.startsWith(line.substr(0, line.length - 1)))); // "mod/*": every song of that mod
+			#end
 
 			canPause = true;
 			generateStaticArrows(0);
@@ -1227,19 +1234,19 @@ class PlayState extends MusicBeatState
 				switch (swagCounter)
 				{
 					case 0:
-						FlxG.sound.play(Paths.sound('intro3' + introSoundsSuffix), 0.6);
+						if(!silentCountdown) FlxG.sound.play(Paths.sound('intro3' + introSoundsSuffix), 0.6);
 						tick = THREE;
 					case 1:
 						countdownReady = createCountdownSprite(introAlts[0], antialias);
-						FlxG.sound.play(Paths.sound('intro2' + introSoundsSuffix), 0.6);
+						if(!silentCountdown) FlxG.sound.play(Paths.sound('intro2' + introSoundsSuffix), 0.6);
 						tick = TWO;
 					case 2:
 						countdownSet = createCountdownSprite(introAlts[1], antialias);
-						FlxG.sound.play(Paths.sound('intro1' + introSoundsSuffix), 0.6);
+						if(!silentCountdown) FlxG.sound.play(Paths.sound('intro1' + introSoundsSuffix), 0.6);
 						tick = ONE;
 					case 3:
 						countdownGo = createCountdownSprite(introAlts[2], antialias);
-						FlxG.sound.play(Paths.sound('introGo' + introSoundsSuffix), 0.6);
+						if(!silentCountdown) FlxG.sound.play(Paths.sound('introGo' + introSoundsSuffix), 0.6);
 						tick = GO;
 					case 4:
 						tick = START;
@@ -1280,6 +1287,7 @@ class PlayState extends MusicBeatState
 
 		spr.screenCenter();
 		spr.antialiasing = antialias;
+		spr.visible = !silentCountdown;
 		insert(members.indexOf(noteGroup), spr);
 		FlxTween.tween(spr, {/*y: spr.y + 100,*/ alpha: 0}, Conductor.crochet / 1000, {
 			ease: FlxEase.cubeInOut,
