@@ -3,7 +3,11 @@ package backend;
 #if ACHIEVEMENTS_ALLOWED
 import objects.AchievementPopup;
 import haxe.Exception;
+import flixel.util.FlxSave;
 import haxe.Json;
+import openfl.display.BitmapData;
+import openfl.geom.Matrix;
+import openfl.geom.Rectangle;
 
 #if LUA_ALLOWED
 import psychlua.FunkinLua;
@@ -16,6 +20,16 @@ typedef Achievement =
 	@:optional var hidden:Bool;
 	@:optional var maxScore:Float;
 	@:optional var maxDecimals:Int;
+
+	// from data/megaAchievements.json, for the game's own
+	@:optional var points:Int;
+	@:optional var category:String;
+	@:optional var goal:String; // how to unlock it, if the description doesn't say
+	@:optional var icon:Array<String>; // the first that is there: see Achievements.icon
+	@:optional var songs:Array<String>;
+	@:optional var fc:Bool;
+	@:optional var count:String;
+	@:optional var need:Float;
 
 	//handled automatically, ignore these two
 	@:optional var mod:String;
@@ -59,6 +73,8 @@ class Achievements {
 		createAchievement('pessy_easter_egg',		{name: "Engine Gal Pal", description: "Teehee, you found me~!", hidden: true});
 		#end
 
+		MegaAchievements.init();
+
 		//dont delete this thing below
 		_originalLength = _sortID + 1;
 	}
@@ -67,6 +83,9 @@ class Achievements {
 	public static var variables:Map<String, Float> = [];
 	public static var achievementsUnlocked:Array<String> = [];
 	private static var _firstLoad:Bool = true;
+
+	/** The game's own save, also while FlxG.save is a Codename mod's. **/
+	public static var saveSlot:FlxSave;
 
 	public static function get(name:String):Achievement
 		return achievements.get(name);
@@ -80,6 +99,7 @@ class Achievements {
 		if(_originalLength < 0) init();
 
 		if(FlxG.save.data != null) {
+			saveSlot = FlxG.save;
 			if(FlxG.save.data.achievementsUnlocked != null)
 				achievementsUnlocked = FlxG.save.data.achievementsUnlocked;
 
@@ -97,8 +117,10 @@ class Achievements {
 
 	public static function save():Void
 	{
-		FlxG.save.data.achievementsUnlocked = achievementsUnlocked;
-		FlxG.save.data.achievementsVariables = variables;
+		if(saveSlot == null) return;
+		saveSlot.data.achievementsUnlocked = achievementsUnlocked;
+		saveSlot.data.achievementsVariables = variables;
+		MegaAchievements.save();
 	}
 	
 	public static function getScore(name:String):Float
@@ -138,7 +160,7 @@ class Achievements {
 			variables.set(name, val);
 
 			Achievements.save();
-			if(saveIfNotUnlocked || val >= achievement.maxScore) FlxG.save.flush();
+			if(saveIfNotUnlocked || val >= achievement.maxScore) saveSlot.flush();
 			return val;
 		}
 		return -1;
@@ -167,7 +189,7 @@ class Achievements {
 		}
 
 		Achievements.save();
-		FlxG.save.flush();
+		saveSlot.flush();
 
 		if(autoStartPopup) startPopup(name);
 		return name;
@@ -193,6 +215,66 @@ class Achievements {
 		var newPop:AchievementPopup = new AchievementPopup(achieve, endFunc);
 		_popups.push(newPop);
 		//trace('Giving achievement ' + achieve);
+	}
+
+	/**
+		An achievement's picture. It's a new one each time, for the caller to dispose of: what's cached goes away when the game switches engines.
+
+		Icons are an image of the game or "mod folder:image", cut to a health icon's frame (the first, or "#1" for the second) or to "@x,y,width,height".
+	**/
+	public static function icon(name:String):{bitmap:BitmapData, smooth:Bool}
+	{
+		var data:Achievement = achievements.get(name);
+		var lastMod:String = Mods.currentModDirectory;
+		Mods.currentModDirectory = data != null && data.mod != null ? data.mod : '';
+
+		var out:{bitmap:BitmapData, smooth:Bool} = null;
+		try
+		{
+			if(data != null && data.icon != null)
+				for (icon in data.icon) if(out == null) out = framedIcon(icon);
+			if(out == null) out = plainIcon('achievements/$name-pixel');
+			if(out == null) out = plainIcon('achievements/$name');
+		}
+		catch(e:Exception) trace('Picture of $name: ${e.message}');
+		if(out == null) out = plainIcon('unknownMod');
+		Mods.currentModDirectory = lastMod;
+		return out == null ? {bitmap: new BitmapData(150, 150), smooth: true} : out;
+	}
+
+	public static function plainIcon(image:String):{bitmap:BitmapData, smooth:Bool}
+	{
+		var file:String = Paths.getPath('images/$image.png', IMAGE);
+		var bitmap:BitmapData = FileSystem.exists(file) ? BitmapData.fromFile(file) : null;
+		return bitmap == null ? null : {bitmap: bitmap, smooth: !image.endsWith('-pixel')};
+	}
+
+	static function framedIcon(icon:String):{bitmap:BitmapData, smooth:Bool}
+	{
+		var parts = ~/^(?:([^:]+):)?([^#@]+)(?:#([0-9]+))?(?:@([0-9]+),([0-9]+),([0-9]+),([0-9]+))?$/;
+		if(!parts.match(icon)) return null;
+		var mod:String = parts.matched(1), image:String = parts.matched(2);
+		var file:String = mod == null ? Paths.getPath('images/$image.png', IMAGE)
+			: Lambda.find([image, image.replace('icons/icon-', 'icons/'), image.replace('icons/', 'icons/icon-')].map(name -> Paths.mods('$mod/images/$name.png')), FileSystem.exists); // ports name them one way or the other
+		if(file == null || !FileSystem.exists(file)) return null;
+		var picture:BitmapData = BitmapData.fromFile(file);
+		var frame = plainIcon('achievements/emptyAchievement');
+		if(picture == null || frame == null) return null;
+
+		var cut:Rectangle = picture.rect.clone();
+		if(parts.matched(4) != null) cut = new Rectangle(Std.parseInt(parts.matched(4)), Std.parseInt(parts.matched(5)), Std.parseInt(parts.matched(6)), Std.parseInt(parts.matched(7)));
+		else if(image.startsWith('icons/'))
+		{
+			cut.width = Math.floor(cut.width / Math.max(1, Math.round(cut.width / cut.height)));
+			if(parts.matched(3) != null) cut.x = Std.parseInt(parts.matched(3)) * cut.width;
+		}
+
+		var size:Float = frame.bitmap.width * 0.82;
+		var scale:Float = Math.min(size / cut.width, size / cut.height);
+		var at:Rectangle = new Rectangle((frame.bitmap.width - cut.width * scale) / 2, (frame.bitmap.height - cut.height * scale) / 2, cut.width * scale, cut.height * scale);
+		frame.bitmap.draw(picture, new Matrix(scale, 0, 0, scale, at.x - cut.x * scale, at.y - cut.y * scale), null, null, at, !image.endsWith('-pixel'));
+		picture.dispose();
+		return frame;
 	}
 
 	// Map sorting cuz haxe is physically incapable of doing that by itself

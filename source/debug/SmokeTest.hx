@@ -78,6 +78,7 @@ class SmokeTest
 		var args:Array<String> = Sys.args();
 		if(args[0] != '--smoke') return;
 		psychlua.ModCompat.ModManager.selfTest();
+		MegaAchievements.selfTest();
 		if(Sys.getEnv('SMOKE_SAVES') != null) { backend.SaveFile.selfTest(Sys.getEnv('SMOKE_SAVES')); write('$out/smoke.log', 'SAVES OK'); }
 		if(args[1] != null) index = Std.parseInt(args[1]);
 		only = args[2];
@@ -132,6 +133,15 @@ class SmokeTest
 			if(shot < keys.length) { if(keys[shot] != 'WAIT') pressKey(flixel.input.keyboard.FlxKey.fromString(keys[shot])); shot++; return; }
 			write('$out/smoke.log', 'SETTINGS	' + haxe.Json.stringify(backend.SettingsImport.current()));
 			Sys.exit(0);
+		}
+		if(Sys.getEnv('SMOKE_UI') == 'achievements') // screenshots of the achievements: all, further down with some unlocked (not saved), and the secret ones
+		{
+			var menu = Std.downcast(FlxG.state, states.AchievementsMenuState);
+			if(elapsed > 1 && !running) { running = true; Achievements.reloadList(); MusicBeatState.switchState(new states.AchievementsMenuState()); }
+			else if(elapsed > 5 && shot == 0) @:privateAccess { save('achievements_all'); shot = 1; for (i => entry in menu.all) entry.unlocked = i % 3 > 0; menu.refresh(); menu.select(60); menu.scrollTarget = menu.maxScroll() / 2; }
+			else if(elapsed > 8 && shot == 1) @:privateAccess { save('achievements_unlocked'); shot = 2; menu.pickTab(menu.categories.indexOf('Secret')); menu.select(4); }
+			else if(elapsed > 10 && shot == 2) { save('achievements_secret'); Sys.exit(0); }
+			return;
 		}
 		if(Sys.getEnv('SMOKE_UI') != null) // mods/<mod>, freeplay/<search> or story/<week number>: that menu, ENTER, then F10
 		{

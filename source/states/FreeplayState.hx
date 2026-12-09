@@ -115,6 +115,7 @@ class FreeplayState extends MusicBeatState
 	override function create()
 	{
 		persistentUpdate = true;
+		MegaAchievements.freeplayOpened();
 		PlayState.isStoryMode = false;
 		WeekData.reloadWeekFiles(false);
 
@@ -537,6 +538,7 @@ class FreeplayState extends MusicBeatState
 		if(WeekData.weeksList.length < 1)
 			return;
 
+		MegaAchievements.freeplay(elapsed);
 		search.active = !player.playingMusic; // a search would change the list under the music player
 		if (FlxG.sound.music.volume < 0.7)
 			FlxG.sound.music.volume += 0.5 * elapsed;

@@ -1124,6 +1124,7 @@ class PlayState extends MusicBeatState
 	@:dox(hide) function startSong():Void
 	{
 		gameAndCharsCall("onSongStart");
+		backend.MegaAchievements.codenameStart(this);
 		startingSong = false;
 
 		inst.onComplete = endSong;
@@ -1371,6 +1372,7 @@ class PlayState extends MusicBeatState
 	public function pauseGame() {
 		var e = gameAndCharsEvent("onGamePause", EventManager.get(PauseGameEvent).recycle([], allowGitaroo));
 		if (e.cancelled) return;
+		backend.MegaAchievements.pause(Conductor.songPosition);
 
 		persistentUpdate = false;
 		persistentDraw = true;
@@ -1946,6 +1948,7 @@ class PlayState extends MusicBeatState
 
 		if (event.cancelled) return;
 
+		backend.MegaAchievements.codenameDeath(this);
 		if (character != null)
 			character.stunned = true;
 
@@ -1971,6 +1974,7 @@ class PlayState extends MusicBeatState
 	public function endSong():Void
 	{
 		if (gameAndCharsEvent("onSongEnd", new CancellableEvent()).cancelled) return;
+		backend.MegaAchievements.codenameEnd(this);
 		endingSong = true;
 		canPause = false;
 
@@ -2110,6 +2114,7 @@ class PlayState extends MusicBeatState
 
 		songScore += event.score;
 		misses += event.misses;
+		if (hasNote && event.misses > 0) backend.MegaAchievements.miss(note.strumTime);
 
 		if (event.playMissSound) FlxG.sound.play(event.missSound, event.missVolume);
 
@@ -2228,6 +2233,7 @@ class PlayState extends MusicBeatState
 					ratingNum += 1;
 				}
 				if (event.player) hits[rating.name] += 1;
+				if (event.player) backend.MegaAchievements.noteHit(rating.name == "sick" || rating.accuracy >= 1, combo, note.strumTime);
 			}
 
 			if (strumLine != null) strumLine.addHealth(event.healthGain);

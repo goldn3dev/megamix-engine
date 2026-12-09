@@ -12,6 +12,7 @@ import llua.Lua;
 
 #if ACHIEVEMENTS_ALLOWED
 import backend.Achievements;
+import backend.MegaAchievements;
 #end
 
 #if sys
