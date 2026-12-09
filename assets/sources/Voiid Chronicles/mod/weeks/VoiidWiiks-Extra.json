@@ -1,0 +1,86 @@
+{
+	"storyName": "Wiik 3 Title",
+	"songs": [
+		[
+			"Alter Ego",
+			"icon-RevMatt",
+			[
+				73,
+				69,
+				78
+			]
+		],
+		[
+			"Sport Swinging",
+			"icon-Wiik2VoiidMatt",
+			[
+				73,
+				69,
+				78
+			]
+		],
+		[
+			"Boxing Gladiators",
+			"icon-Wiik2VoiidMatt",
+			[
+				73,
+				69,
+				78
+			]
+		],
+		[
+			"Rejected",
+			"icon-Rejected",
+			[
+				73,
+				69,
+				78
+			]
+		],
+		[
+			"TKO",
+			"icon-Wiik2VoiidMatt",
+			[
+				73,
+				69,
+				78
+			]
+		],
+		[
+			"Flaming Glove",
+			"icon-FlamingGloveMatt",
+			[
+				73,
+				69,
+				78
+			]
+		],
+		[
+			"Average Voiid Song",
+			"icon-Wiik2VoiidMatt",
+			[
+				73,
+				69,
+				78
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"",
+		""
+	],
+	"freeplayColor": [
+		73,
+		69,
+		78
+	],
+	"weekBefore": "",
+	"weekName": "week-voiid3",
+	"hiddenUntilUnlocked": false,
+	"startUnlocked": false,
+	"hideStoryMode": true,
+	"hideFreeplay": false,
+	"weekBackground": "wiik2",
+	"difficulties": "Voiid"
+}

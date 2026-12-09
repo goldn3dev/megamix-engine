@@ -1,327 +1,661 @@
-mods/VC/images/BottomBar.png	images/BottomBar.png
-mods/VC/images/characters/FireGlove.png	images/FireGlove.png
-mods/VC/images/characters/FireGlove.xml	images/FireGlove.xml
-mods/VC/images/credits/icons/none.png	images/PhantomBF.png
-mods/VC/images/TopBar.png	images/TopBar.png
-mods/VC/images/bf.png	images/bf.png
-mods/VC/images/bgdim.png	images/bgdim.png
-mods/VC/images/menubackgrounds/menu_extra.png	images/campaign menu/backgrounds/menu_extra.png
-mods/VC/images/menubackgrounds/menu_wiik1.png	images/campaign menu/backgrounds/menu_wiik1.png
-mods/VC/images/menubackgrounds/menu_wiik2.png	images/campaign menu/backgrounds/menu_wiik2.png
-mods/VC/images/campaign menu/characters/FlamingGlove.png	images/campaign menu/characters/FlamingGlove.png
-mods/VC/images/campaign menu/characters/FlamingGlove.xml	images/campaign menu/characters/FlamingGlove.xml
-mods/VC/images/campaign menu/characters/Wiik1.png	images/campaign menu/characters/Wiik1.png
-mods/VC/images/campaign menu/characters/Wiik1.xml	images/campaign menu/characters/Wiik1.xml
-mods/VC/images/campaign menu/characters/Wiik2.png	images/campaign menu/characters/Wiik2.png
-mods/VC/images/campaign menu/characters/Wiik2.xml	images/campaign menu/characters/Wiik2.xml
-mods/VC/images/menudifficulties/hard.png	images/campaign menu/difficulties/Voiid/Voiid.png
-mods/VC/images/menudifficulties/hard.png	images/campaign menu/difficulties/Voiid/hard.png
-mods/VC/images/storymenu/SXM.png	images/campaign menu/weeks/VoiidMatt/SXM.png
-mods/VC/images/storymenu/flamingglove.png	images/campaign menu/weeks/VoiidMatt/flamingglove.png
-mods/VC/images/storymenu/purgatory.png	images/campaign menu/weeks/VoiidMatt/purgatory.png
-mods/VC/images/storymenu/wiik1.png	images/campaign menu/weeks/VoiidMatt/wiik1.png
-mods/VC/images/storymenu/wiik2.png	images/campaign menu/weeks/VoiidMatt/wiik2.png
-mods/VC/images/storymenu/wiik3.png	images/campaign menu/weeks/VoiidMatt/wiik3.png
-mods/VC/images/storymenu/wiik4.png	images/campaign menu/weeks/VoiidMatt/wiik4.png
-mods/VC/images/characters/BFWiik3Echo.png	images/characters/BFWiik3Echo.png
-mods/VC/images/characters/BFWiik3Echo.xml	images/characters/BFWiik3Echo.xml
-mods/VC/images/characters/BF_WIIK_100.png	images/characters/BF_WIIK_100.png
-mods/VC/images/characters/BF_WIIK_100.xml	images/characters/BF_WIIK_100.xml
-mods/VC/images/characters/BF_WIIK_3_FG.png	images/characters/BF_WIIK_3_FG.png
-mods/VC/images/characters/BF_WIIK_3_FG.xml	images/characters/BF_WIIK_3_FG.xml
-mods/VC/images/characters/BOYFRIEND-RED.png	images/characters/BOYFRIEND-RED.png
-mods/VC/images/characters/BOYFRIEND-RED.xml	images/characters/BOYFRIEND-RED.xml
-mods/VC/images/characters/BoyfriendRTXRejected.png	images/characters/BoyfriendRTXRejected.png
-mods/VC/images/characters/BF_WIIK_100.xml	images/characters/BoyfriendRTXRejected.xml
-mods/VC/images/characters/BoyfriendRTXWiik1And2.png	images/characters/BoyfriendRTXWiik1And2.png
-mods/VC/images/characters/BF_WIIK_100.xml	images/characters/BoyfriendRTXWiik1And2.xml
-mods/VC/images/characters/BoyfriendSingRTXWiik3.png	images/characters/BoyfriendSingRTXWiik3.png
-mods/VC/images/characters/BoyfriendSingRTXWiik3.xml	images/characters/BoyfriendSingRTXWiik3.xml
-mods/VC/images/characters/BoyfriendTKODark.png	images/characters/BoyfriendTKODark.png
-mods/VC/images/characters/BF_WIIK_3_FG.xml	images/characters/BoyfriendTKODark.xml
-mods/VC/images/characters/BoyfriendWiik3.png	images/characters/BoyfriendWiik3.png
-mods/VC/images/characters/BF_WIIK_3_FG.xml	images/characters/BoyfriendWiik3.xml
-mods/VC/images/characters/EchoGlove.png	images/characters/EchoGlove.png
-mods/VC/images/characters/EchoGlove.xml	images/characters/EchoGlove.xml
-mods/VC/images/characters/FireGlove.png	images/characters/FireGlove.png
-mods/VC/images/characters/FireGlove.xml	images/characters/FireGlove.xml
-mods/VC/images/characters/FlamingGloveMatt.png	images/characters/FlamingGloveMatt.png
-mods/VC/images/characters/FlamingGloveMatt.xml	images/characters/FlamingGloveMatt.xml
-mods/VC/images/characters/FlamingGlove_Matt.png	images/characters/FlamingGlove_Matt.png
-mods/VC/images/characters/FlamingGlove_Matt.xml	images/characters/FlamingGlove_Matt.xml
-mods/VC/images/characters/GFRTXWIIk3.png	images/characters/GFRTXWIIk3.png
-mods/VC/images/characters/GFRTXWIIk3.xml	images/characters/GFRTXWIIk3.xml
-mods/VC/images/characters/GFRTXWiik1And2.png	images/characters/GFRTXWiik1And2.png
-mods/VC/images/characters/GFRTXWiik1And2.xml	images/characters/GFRTXWiik1And2.xml
-mods/VC/images/characters/MEL_TKO1.png	images/characters/MEL_TKO1.png
-mods/VC/images/characters/MEL_TKO1.xml	images/characters/MEL_TKO1.xml
-mods/VC/images/characters/MEL_TKO2.png	images/characters/MEL_TKO2.png
-mods/VC/images/characters/MEL_TKO1.xml	images/characters/MEL_TKO2.xml
-mods/VC/images/characters/MEL_WIIK_100.png	images/characters/MEL_WIIK_100.png
-mods/VC/images/characters/MEL_TKO1.xml	images/characters/MEL_WIIK_100.xml
-mods/VC/images/characters/MEL_WIIK_3.png	images/characters/MEL_WIIK_3.png
-mods/VC/images/characters/MEL_WIIK_3.xml	images/characters/MEL_WIIK_3.xml
-mods/VC/images/characters/MattSlash.png	images/characters/MattSlash.png
-mods/VC/images/characters/MattSlash.xml	images/characters/MattSlash.xml
-mods/VC/images/characters/MattStand_Attack.png	images/characters/MattStand_Attack.png
-mods/VC/images/characters/MattStand_Attack.xml	images/characters/MattStand_Attack.xml
-mods/VC/images/characters/MattWiik2RTX.png	images/characters/MattWiik2RTX.png
-mods/VC/images/characters/MattWiik2RTX.xml	images/characters/MattWiik2RTX.xml
-mods/VC/images/characters/MattWiik3Echo.png	images/characters/MattWiik3Echo.png
-mods/VC/images/characters/MattWiik3Echo.xml	images/characters/MattWiik3Echo.xml
-mods/VC/images/characters/Matt_TKO_POWERUP.png	images/characters/Matt_TKO_POWERUP.png
-mods/VC/images/characters/Matt_TKO_POWERUP.xml	images/characters/Matt_TKO_POWERUP.xml
-mods/VC/images/characters/ONI_TKO.png	images/characters/ONI_TKO.png
-mods/VC/images/characters/ONI_TKO.xml	images/characters/ONI_TKO.xml
-mods/VC/images/characters/ONI_WIIK_3.png	images/characters/ONI_WIIK_3.png
-mods/VC/images/characters/ONI_TKO.xml	images/characters/ONI_WIIK_3.xml
-mods/VC/images/characters/RejectedRTX.png	images/characters/RejectedRTX.png
-mods/VC/images/characters/RejectedRTX.xml	images/characters/RejectedRTX.xml
-mods/VC/images/characters/RevBF.png	images/characters/RevBF.png
-mods/VC/images/characters/RevBF.xml	images/characters/RevBF.xml
-mods/VC/images/characters/RevMatt.png	images/characters/RevMatt.png
-mods/VC/images/characters/RevMatt.xml	images/characters/RevMatt.xml
-mods/VC/images/characters/RevMattEpic.png	images/characters/RevMattEpic.png
-mods/VC/images/characters/RevMattEpic.xml	images/characters/RevMattEpic.xml
-mods/VC/images/characters/RevMattSlash.png	images/characters/RevMattSlash.png
-mods/VC/images/characters/MattSlash.xml	images/characters/RevMattSlash.xml
-mods/VC/images/characters/RevMattStand_Attack.png	images/characters/RevMattStand_Attack.png
-mods/VC/images/characters/RevMattStand_Attack.xml	images/characters/RevMattStand_Attack.xml
-mods/VC/images/characters/ShieldStand_BF.png	images/characters/ShieldStand_BF.png
-mods/VC/images/characters/ShieldStand_BF.xml	images/characters/ShieldStand_BF.xml
-mods/VC/images/characters/ShieldStand_Matt.png	images/characters/ShieldStand_Matt.png
-mods/VC/images/characters/ShieldStand_Matt.xml	images/characters/ShieldStand_Matt.xml
-mods/VC/images/characters/Splash.png	images/characters/Splash.png
-mods/VC/images/characters/Splash.xml	images/characters/Splash.xml
-mods/VC/images/characters/TKODarkMatt.png	images/characters/TKODarkMatt.png
-mods/VC/images/characters/VoiidMatt.png	images/characters/VoiidMatt.png
-mods/VC/images/campaign menu/characters/Wiik2.xml	images/characters/VoiidMatt.xml
-mods/VC/images/characters/WIIK_3_SING_MATT.png	images/characters/WIIK_3_SING_MATT.png
-mods/VC/images/characters/WIIK_3_SING_MATT.xml	images/characters/WIIK_3_SING_MATT.xml
-mods/VC/images/characters/WhiteMattSlash.png	images/characters/WhiteMattSlash.png
-mods/VC/images/characters/WhiteMattSlash.xml	images/characters/WhiteMattSlash.xml
-mods/VC/images/characters/WhiteMattStand_Attack.png	images/characters/WhiteMattStand_Attack.png
-mods/VC/images/characters/MattStand_Attack.xml	images/characters/WhiteMattStand_Attack.xml
-mods/VC/images/characters/Wiik1Matt.png	images/characters/Wiik1Matt.png
-mods/VC/images/characters/Wiik1Matt.xml	images/characters/Wiik1Matt.xml
-mods/VC/images/characters/Wiik3Matt.png	images/characters/Wiik3Matt.png
-mods/VC/images/characters/Wiik_2_Echo.png	images/characters/Wiik_2_Echo.png
-mods/VC/images/characters/Wiik_2_Echo.xml	images/characters/Wiik_2_Echo.xml
-mods/VC/images/characters/aura.png	images/characters/aura.png
-mods/VC/images/characters/aura.xml	images/characters/aura.xml
-mods/VC/images/characters/bf1.png	images/characters/bf1.png
-mods/VC/images/characters/bf1.xml	images/characters/bf1.xml
-mods/VC/images/characters/empty.png	images/characters/empty.png
-mods/VC/images/characters/empty.xml	images/characters/empty.xml
-mods/VC/images/characters/gf1.png	images/characters/gf1.png
-mods/VC/images/characters/gf1.xml	images/characters/gf1.xml
-mods/VC/images/characters/gf2.png	images/characters/gf2.png
-mods/VC/images/characters/gf1.xml	images/characters/gf2.xml
-mods/VC/images/characters/melody.png	images/characters/melody.png
-mods/VC/images/characters/melody.xml	images/characters/melody.xml
-mods/VC/images/characters/the.png	images/characters/the.png
-mods/VC/images/characters/the.xml	images/characters/the.xml
-mods/VC/images/characters/voiid100.png	images/characters/voiid100.png
-mods/VC/images/characters/voiid100.xml	images/characters/voiid100.xml
-mods/VC/images/circleThing.png	images/circleThing.png
-mods/VC/images/cuatro-god.png	images/cuatro-god.png
-mods/VC/images/cuatro.png	images/cuatro.png
-mods/VC/images/dos-god.png	images/dos-god.png
-mods/VC/images/dos.png	images/dos.png
-mods/VC/images/icons/custom/AlterEgo-Icons.png	images/icons/AlterEgo-Icons.png
-mods/VC/images/icons/custom/FlamingGloveMatt-icons.png	images/icons/FlamingGloveMatt-icons.png
-mods/VC/images/icons/custom/OniiBF-icons.png	images/icons/OniiBF-icons.png
-mods/VC/images/icons/custom/PicoPlayer-icons.png	images/icons/PicoPlayer-icons.png
-mods/VC/images/icons/icon-RevBF.png	images/icons/RevBF-icons.png
-mods/VC/images/icons/icon-RevMatt.png	images/icons/RevMatt-Icons.png
-mods/VC/images/icons/custom/Wiik100VoiidMatt-icons.png	images/icons/Wiik100VoiidMatt-icons.png
-mods/VC/images/icons/custom/Wiik1VoiidMatt-icons.png	images/icons/Wiik1VoiidMatt-icons.png
-mods/VC/images/icons/custom/Wiik2VoiidMatt-icons.png	images/icons/Wiik2VoiidMatt-icons.png
-mods/VC/images/icons/custom/Wiik3VoiidMatt-icons.png	images/icons/Wiik3VoiidMatt-icons.png
-mods/VC/images/levels/bf.png	images/levels/bf.png
-mods/VC/images/menuBG.png	images/menuBG.png
-mods/VC/images/oldShader.png	images/oldShader.png
-mods/VC/images/mechanics/punch1.png	images/punch1.png
-mods/VC/images/mechanics/punch1.xml	images/punch1.xml
-mods/VC/images/mechanics/punch2.png	images/punch2.png
-mods/VC/images/mechanics/punch2.xml	images/punch2.xml
-mods/VC/images/mechanics/punch3.png	images/punch3.png
-mods/VC/images/mechanics/punch3.xml	images/punch3.xml
-mods/VC/images/punches/LongBF.png	images/punches/LongBF.png
-mods/VC/images/punches/LongMatt.png	images/punches/LongMatt.png
-mods/VC/images/punches/MidBF.png	images/punches/MidBF.png
-mods/VC/images/punches/MidMatt.png	images/punches/MidMatt.png
-mods/VC/images/que opinas de este gato.png	images/que opinas de este gato.png
-mods/VC/images/songPopupThingy.png	images/songPopupThingy.png
-mods/VC/images/Nightforest/sky.png	images/stages/Nightforest/sky.png
-mods/VC/images/Nightforest/wawa.png	images/stages/Nightforest/wawa.png
-mods/VC/images/Nightrocks/lights2.png	images/stages/Nightrocks/lights2.png
-mods/VC/images/Nightrocks/rocks.png	images/stages/Nightrocks/rocks.png
-mods/VC/images/Nightrocks/ruido.png	images/stages/Nightrocks/ruido.png
-mods/VC/images/Nightrocks/skyrocks.png	images/stages/Nightrocks/skyrocks.png
-mods/VC/images/Rejected/BG.png	images/stages/Rejected/BG.png
-mods/VC/images/Rejected/Island.png	images/stages/Rejected/Island.png
-mods/VC/images/Rejected/Main.png	images/stages/Rejected/Main.png
-mods/VC/images/Rejected/Vortex.png	images/stages/Rejected/Vortex.png
-mods/VC/images/Rejected/Vortex.xml	images/stages/Rejected/Vortex.xml
-mods/VC/images/Rejected/ruido.png	images/stages/Rejected/ruido.png
-mods/VC/images/RevBG/AlterEgoRevPartBG.png	images/stages/RevBG/AlterEgoRevPartBG.png
-mods/VC/images/RevBG/Grain.png	images/stages/RevBG/Grain.png
-mods/VC/images/RevBG/arenaring.png	images/stages/RevBG/arenaring.png
-mods/VC/images/RevBG/arenaringback.png	images/stages/RevBG/arenaringback.png
-mods/VC/images/RevBG/crowd.png	images/stages/RevBG/crowd.png
-mods/VC/images/RevBG/galaxy.png	images/stages/RevBG/galaxy.png
-mods/VC/images/RevBG/ring.png	images/stages/RevBG/ring.png
-mods/VC/images/TKO/floor.png	images/stages/TKO/floor.png
-mods/VC/images/TKO/void.png	images/stages/TKO/void.png
-mods/VC/images/TKODark/floor.png	images/stages/TKODark/floor.png
-mods/VC/images/TKODark/floordarknew.png	images/stages/TKODark/floordarknew.png
-mods/VC/images/TKODark/void.png	images/stages/TKODark/void.png
-mods/VC/images/VoiidArena/CROWD.png	images/stages/VoiidArena/CROWD.png
-mods/VC/images/VoiidArena/CROWD.xml	images/stages/VoiidArena/CROWD.xml
-mods/VC/images/VoiidArena/FLOOR.png	images/stages/VoiidArena/FLOOR.png
-mods/VC/images/VoiidArena/GRAIN.png	images/stages/VoiidArena/GRAIN.png
-mods/VC/images/VoiidArena/SKY.png	images/stages/VoiidArena/SKY.png
-mods/VC/images/VoiidArena/WATER.png	images/stages/VoiidArena/WATER.png
-mods/VC/images/VoiidArena/WAWA.png	images/stages/VoiidArena/WAWA.png
-mods/VC/images/VoiidArena/railing.png	images/stages/VoiidArena/railing.png
-mods/VC/images/VoiidBoxingRing/mountain 1.png	images/stages/VoiidBoxingRing/mountain 1.png
-mods/VC/images/VoiidBoxingRing/mountain 2.png	images/stages/VoiidBoxingRing/mountain 2.png
-mods/VC/images/VoiidBoxingRing/mountain 3.png	images/stages/VoiidBoxingRing/mountain 3.png
-mods/VC/images/VoiidBoxingRing/ring.png	images/stages/VoiidBoxingRing/ring.png
-mods/VC/images/VoiidBoxingRing/ring2.png	images/stages/VoiidBoxingRing/ring2.png
-mods/VC/images/VoiidBoxingRing/ring3.png	images/stages/VoiidBoxingRing/ring3.png
-mods/VC/images/Nightrocks/ruido.png	images/stages/VoiidBoxingRing/ruido.png
-mods/VC/images/VoiidBoxingRing/sea.png	images/stages/VoiidBoxingRing/sea.png
-mods/VC/images/VoiidBoxingRing/sky.png	images/stages/VoiidBoxingRing/sky.png
-mods/VC/images/VoiidBoxingRing/trees.png	images/stages/VoiidBoxingRing/trees.png
-mods/VC/images/VoiidBoxingRing/mountain 1.png	images/stages/VoiidBoxingRing2/mountainn 1.png
-mods/VC/images/VoiidBoxingRing/mountain 2.png	images/stages/VoiidBoxingRing2/mountainn 2.png
-mods/VC/images/VoiidBoxingRing/mountain 3.png	images/stages/VoiidBoxingRing2/mountainn 3.png
-mods/VC/images/VoiidBoxingRing/ring2.png	images/stages/VoiidBoxingRing2/ring1.png
-mods/VC/images/Nightrocks/ruido.png	images/stages/VoiidBoxingRing2/ruido1.png
-mods/VC/images/VoiidBoxingRing/sea.png	images/stages/VoiidBoxingRing2/sea1.png
-mods/VC/images/VoiidBoxingRing/sky.png	images/stages/VoiidBoxingRing2/sky1.png
-mods/VC/images/VoiidBoxingRing/trees.png	images/stages/VoiidBoxingRing2/trees1.png
-mods/VC/images/VoiidBoxingRing/mountain 1.png	images/stages/VoiidBoxingRing3/mountain 1.png
-mods/VC/images/VoiidBoxingRing/mountain 2.png	images/stages/VoiidBoxingRing3/mountain 2.png
-mods/VC/images/VoiidBoxingRing/mountain 3.png	images/stages/VoiidBoxingRing3/mountain 3.png
-mods/VC/images/VoiidBoxingRing/ring3.png	images/stages/VoiidBoxingRing3/ring.png
-mods/VC/images/Nightrocks/ruido.png	images/stages/VoiidBoxingRing3/ruido.png
-mods/VC/images/VoiidBoxingRing/sea.png	images/stages/VoiidBoxingRing3/sea.png
-mods/VC/images/VoiidBoxingRing/sky.png	images/stages/VoiidBoxingRing3/sky.png
-mods/VC/images/VoiidBoxingRing/trees.png	images/stages/VoiidBoxingRing3/trees.png
-mods/VC/images/VoiidBoxingRingFar/Mountain 1.png	images/stages/VoiidBoxingRingFar/Mountain 1.png
-mods/VC/images/VoiidBoxingRingFar/Mountain 2.png	images/stages/VoiidBoxingRingFar/Mountain 2.png
-mods/VC/images/VoiidBoxingRingFar/Mountain 3.png	images/stages/VoiidBoxingRingFar/Mountain 3.png
-mods/VC/images/VoiidBoxingRingFar/Ring.png	images/stages/VoiidBoxingRingFar/Ring.png
-mods/VC/images/VoiidBoxingRingFar/Ring2.png	images/stages/VoiidBoxingRingFar/Ring2.png
-mods/VC/images/VoiidBoxingRingFar/Ring3.png	images/stages/VoiidBoxingRingFar/Ring3.png
-mods/VC/images/VoiidBoxingRingFar/Sea.png	images/stages/VoiidBoxingRingFar/Sea.png
-mods/VC/images/VoiidBoxingRingFar/Sky.png	images/stages/VoiidBoxingRingFar/Sky.png
-mods/VC/images/VoiidBoxingRingFar/Trees.png	images/stages/VoiidBoxingRingFar/Trees.png
-mods/VC/images/VoiidBoxingRingFar/ruido.png	images/stages/VoiidBoxingRingFar/ruido.png
-mods/VC/images/VoiidWiik3Animated/Voiid1 - Copy.png	images/stages/VoiidWiik3/Voiid1 - Copy.png
-mods/VC/images/VoiidWiik3/Voiid1.png	images/stages/VoiidWiik3/Voiid1.png
-mods/VC/images/VoiidWiik3/Voiid2.png	images/stages/VoiidWiik3/Voiid2.png
-mods/VC/images/VoiidWiik3/Voiid3.png	images/stages/VoiidWiik3/Voiid3.png
-mods/VC/images/VoiidWiik3Animated/Voiid1 - Copy.png	images/stages/VoiidWiik3Animated/Voiid1 - Copy.png
-mods/VC/images/VoiidWiik3Animated/Voiid1.png	images/stages/VoiidWiik3Animated/Voiid1.png
-mods/VC/images/VoiidWiik3Animated/Voiid2.png	images/stages/VoiidWiik3Animated/Voiid2.png
-mods/VC/images/VoiidWiik3Animated/Voiid2Animated.png	images/stages/VoiidWiik3Animated/Voiid2Animated.png
-mods/VC/images/VoiidWiik3Animated/Voiid2Animated.xml	images/stages/VoiidWiik3Animated/Voiid2Animated.xml
-mods/VC/images/VoiidWiik3Animated/Voiid3.png	images/stages/VoiidWiik3Animated/Voiid3.png
-mods/VC/images/Wiik100/BGCity.png	images/stages/Wiik100/BGCity.png
-mods/VC/images/Wiik100/BGSky.png	images/stages/Wiik100/BGSky.png
-mods/VC/images/Wiik100/Front.png	images/stages/Wiik100/Front.png
-mods/VC/images/Wiik100/Rooftop.png	images/stages/Wiik100/Rooftop.png
-mods/VC/images/tres-god.png	images/tres-god.png
-mods/VC/images/tres.png	images/tres.png
-mods/VC/images/tutorials/MECHANICS_KH.png	images/tutorials/MECHANICS_KH.png
-mods/VC/images/tutorials/MECHANICS_WIIK2.png	images/tutorials/MECHANICS_WIIK2.png
-mods/VC/images/tutorials/MECHANICS_WIIK3.png	images/tutorials/MECHANICS_WIIK3.png
-mods/VC/images/WiiNotes/BoxingMatchPunch.png	images/ui skins/default/arrows/BoxingMatchPunch.png
-mods/VC/images/noteSplashes.png	images/ui skins/default/arrows/Note_Splashes.png
-mods/VC/images/WiiNotes/Note_Splashes.xml	images/ui skins/default/arrows/Note_Splashes.xml
-mods/VC/images/WiiNotes/ParryNote.png	images/ui skins/default/arrows/ParryNote.png
-mods/VC/images/WiiNotes/REJECTED_NOTES.png	images/ui skins/default/arrows/REJECTED_NOTES.png
-mods/VC/images/WiiNotes/RevPunch.png	images/ui skins/default/arrows/RevPunch.png
-mods/VC/images/WiiNotes/RevPunchAlt.png	images/ui skins/default/arrows/RevPunchAlt.png
-mods/VC/images/WiiNotes/RevSword.png	images/ui skins/default/arrows/RevSword.png
-mods/VC/images/WiiNotes/VoiidBullet.png	images/ui skins/default/arrows/VoiidBullet.png
-mods/VC/images/WiiNotes/Wiik3Punch.png	images/ui skins/default/arrows/Wiik3Punch.png
-mods/VC/images/WiiNotes/Wiik3PunchAlt.png	images/ui skins/default/arrows/Wiik3PunchAlt.png
-mods/VC/images/WiiNotes/Wiik4Sword.png	images/ui skins/default/arrows/Wiik4Sword.png
-mods/VC/images/NOTE_assets.png	images/ui skins/default/arrows/default.png
-mods/VC/images/go.png	images/ui skins/default/countdown/go.png
-mods/VC/images/ready.png	images/ui skins/default/countdown/ready.png
-mods/VC/images/set.png	images/ui skins/default/countdown/set.png
-mods/VC/images/num0.png	images/ui skins/default/numbers/num0.png
-mods/VC/images/num1.png	images/ui skins/default/numbers/num1.png
-mods/VC/images/num2.png	images/ui skins/default/numbers/num2.png
-mods/VC/images/num3.png	images/ui skins/default/numbers/num3.png
-mods/VC/images/num4.png	images/ui skins/default/numbers/num4.png
-mods/VC/images/num5.png	images/ui skins/default/numbers/num5.png
-mods/VC/images/num6.png	images/ui skins/default/numbers/num6.png
-mods/VC/images/num7.png	images/ui skins/default/numbers/num7.png
-mods/VC/images/num8.png	images/ui skins/default/numbers/num8.png
-mods/VC/images/num9.png	images/ui skins/default/numbers/num9.png
-mods/VC/images/ui skins/default/other/healthBar.png	images/ui skins/default/other/healthBar.png
-mods/VC/images/bad.png	images/ui skins/default/ratings/bad.png
-mods/VC/images/good.png	images/ui skins/default/ratings/good.png
-mods/VC/images/marvelous.png	images/ui skins/default/ratings/marvelous.png
-mods/VC/images/shit.png	images/ui skins/default/ratings/shit.png
-mods/VC/images/sick.png	images/ui skins/default/ratings/sick.png
-mods/VC/images/ui skins/pixel/arrows/default.png	images/ui skins/pixel/arrows/default.png
-mods/VC/images/ui skins/pixel/arrows/default.xml	images/ui skins/pixel/arrows/default.xml
-mods/VC/images/uno-god.png	images/uno-god.png
-mods/VC/images/uno.png	images/uno.png
-mods/VC/music/deaths/bf-dead/loop.ogg	music/deaths/bf-dead/loop.ogg
-assets/shared/music/gameOverEnd.ogg	music/deaths/bf-dead/retry.ogg
-mods/VC/music/freakyMenu.ogg	music/freakyMenu.ogg
-mods/VC/music/freakyMenu.ogg	music/freakyNightMenu.ogg
-mods/VC/songs/alter-ego/Inst.ogg	songs/alter-ego/Inst.ogg
-mods/VC/songs/alter-ego/Voices.ogg	songs/alter-ego/Voices.ogg
-mods/VC/songs/average-voiid-song/Inst.ogg	songs/average-voiid-song/Inst.ogg
-mods/VC/songs/banger/Inst.ogg	songs/banger/Inst.ogg
-mods/VC/songs/banger/Voices.ogg	songs/banger/Voices.ogg
-mods/VC/songs/blastout/Inst.ogg	songs/blastout/Inst.ogg
-mods/VC/songs/blastout/Voices.ogg	songs/blastout/Voices.ogg
-mods/VC/songs/boxing-gladiators/Inst.ogg	songs/boxing-gladiators/Inst.ogg
-mods/VC/songs/boxing-gladiators/Voices.ogg	songs/boxing-gladiators/Voices.ogg
-mods/VC/songs/boxing-match/Inst.ogg	songs/boxing-match/Inst.ogg
-mods/VC/songs/boxing-match/Voices.ogg	songs/boxing-match/Voices.ogg
-mods/VC/songs/burnout/Inst.ogg	songs/burnout/Inst.ogg
-mods/VC/songs/burnout/Voices.ogg	songs/burnout/Voices.ogg
-mods/VC/songs/Edgy/Inst.ogg	songs/edgy/Inst.ogg
-mods/VC/songs/Edgy/Voices.ogg	songs/edgy/Voices.ogg
-mods/VC/songs/Fisticuffs/Inst.ogg	songs/fisticuffs/Inst.ogg
-mods/VC/songs/Fisticuffs/Voices.ogg	songs/fisticuffs/Voices.ogg
-mods/VC/songs/flaming-glove/Inst.ogg	songs/flaming-glove/Inst.ogg
-mods/VC/songs/flaming-glove/Voices.ogg	songs/flaming-glove/Voices.ogg
-mods/VC/songs/Immortal/Inst.ogg	songs/immortal/Inst.ogg
-mods/VC/songs/Immortal/Voices.ogg	songs/immortal/Voices.ogg
-mods/VC/songs/light-it-up/Inst.ogg	songs/light-it-up/Inst.ogg
-mods/VC/songs/light-it-up/Voices.ogg	songs/light-it-up/Voices.ogg
-mods/VC/songs/Mat/Inst.ogg	songs/mat/Inst.ogg
-mods/VC/songs/Mat/Voices.ogg	songs/mat/Voices.ogg
-mods/VC/songs/Rejected/Inst.ogg	songs/rejected/Inst.ogg
-mods/VC/songs/Rejected/Voices.ogg	songs/rejected/Voices.ogg
-mods/VC/songs/Ruckus/Inst.ogg	songs/ruckus/Inst.ogg
-mods/VC/songs/Ruckus/Voices.ogg	songs/ruckus/Voices.ogg
-mods/VC/songs/sport-swinging/Inst.ogg	songs/sport-swinging/Inst.ogg
-mods/VC/songs/sport-swinging/Voices.ogg	songs/sport-swinging/Voices.ogg
-mods/VC/songs/sporting/Inst.ogg	songs/sporting/Inst.ogg
-mods/VC/songs/sporting/Voices.ogg	songs/sporting/Voices.ogg
-mods/VC/songs/target-practice/Inst.ogg	songs/target-practice/Inst.ogg
-mods/VC/songs/target-practice/Voices.ogg	songs/target-practice/Voices.ogg
-mods/VC/songs/TKO/Inst.ogg	songs/tko/Inst.ogg
-mods/VC/songs/TKO/Voices.ogg	songs/tko/Voices.ogg
-mods/VC/songs/voiid-rush/Inst.ogg	songs/voiid-rush/Inst.ogg
-mods/VC/songs/voiid-rush/Voices.ogg	songs/voiid-rush/Voices.ogg
-mods/VC/sounds/intro1.ogg	sounds/intro1.ogg
-mods/VC/sounds/intro2.ogg	sounds/intro2.ogg
-mods/VC/sounds/intro3.ogg	sounds/intro3.ogg
-mods/VC/sounds/introGo.ogg	sounds/introGo.ogg
-mods/VC/videos/REJECTED_CUTSCENE2.mp4	videos/REJECTED_CUTSCENE.mp4
-mods/VC/videos/rejectedcutscene_noaudio.mp4	videos/rejectedcutscene_noaudio.mp4
+mods/Voiid Chronicles/characters/FGBFRTX.json	characters/FGBFRTX.json
+mods/Voiid Chronicles/characters/FlamingGloveMatt.json	characters/FlamingGloveMatt.json
+mods/Voiid Chronicles/characters/RejectedBFRTX.json	characters/RejectedBFRTX.json
+mods/Voiid Chronicles/characters/RejectedMatt.json	characters/RejectedMatt.json
+mods/Voiid Chronicles/characters/RejectedMatt.lua	characters/RejectedMatt.lua
+mods/Voiid Chronicles/characters/RevBF.json	characters/RevBF.json
+mods/Voiid Chronicles/characters/RevMatt.json	characters/RevMatt.json
+mods/Voiid Chronicles/characters/TKOBFDark.json	characters/TKOBFDark.json
+mods/Voiid Chronicles/characters/TKOBFOnii.json	characters/TKOBFOnii.json
+mods/Voiid Chronicles/characters/TKOGF.json	characters/TKOGF.json
+mods/Voiid Chronicles/characters/TKOGFDark.json	characters/TKOGFDark.json
+mods/Voiid Chronicles/characters/TKOMattDark.json	characters/TKOMattDark.json
+mods/Voiid Chronicles/characters/TKOPowerup.json	characters/TKOPowerup.json
+mods/Voiid Chronicles/characters/Wiik100BF.json	characters/Wiik100BF.json
+mods/Voiid Chronicles/characters/Wiik100GF.json	characters/Wiik100GF.json
+mods/Voiid Chronicles/characters/Wiik100Matt.json	characters/Wiik100Matt.json
+mods/Voiid Chronicles/characters/Wiik1BFRTX.json	characters/Wiik1BFRTX.json
+mods/Voiid Chronicles/characters/Wiik1GFRTX.json	characters/Wiik1GFRTX.json
+mods/Voiid Chronicles/characters/Wiik1VoiidMatt.json	characters/Wiik1VoiidMatt.json
+mods/Voiid Chronicles/characters/Wiik2BFRTX.json	characters/Wiik2BFRTX.json
+mods/Voiid Chronicles/characters/Wiik2GFRTX.json	characters/Wiik2GFRTX.json
+mods/Voiid Chronicles/characters/Wiik2VoiidMatt.json	characters/Wiik2VoiidMatt.json
+mods/Voiid Chronicles/characters/Wiik3BFOnii.json	characters/Wiik3BFOnii.json
+mods/Voiid Chronicles/characters/Wiik3BFRTX.json	characters/Wiik3BFRTX.json
+mods/Voiid Chronicles/characters/Wiik3BFSingRTX.json	characters/Wiik3BFSingRTX.json
+mods/Voiid Chronicles/characters/Wiik3GFRTX.json	characters/Wiik3GFRTX.json
+mods/Voiid Chronicles/characters/Wiik3VoiidMatt.json	characters/Wiik3VoiidMatt.json
+mods/Voiid Chronicles/characters/Wiik3VoiidMattSing.json	characters/Wiik3VoiidMattSing.json
+mods/Voiid Chronicles/characters/bf-dead.json	characters/bf-dead.json
+mods/Voiid Chronicles/characters/empty.json	characters/empty.json
+mods/Voiid Chronicles/characters/make/FGBFRTX/offsets.txt	characters/make/FGBFRTX/offsets.txt
+mods/Voiid Chronicles/characters/make/GFMII/config.json	characters/make/GFMII/config.json
+mods/Voiid Chronicles/characters/make/GFMII/offsets.txt	characters/make/GFMII/offsets.txt
+mods/Voiid Chronicles/characters/make/TKOPowerupWithEcho/config.json	characters/make/TKOPowerupWithEcho/config.json
+mods/Voiid Chronicles/characters/make/TKOPowerupWithEcho/offsets.txt	characters/make/TKOPowerupWithEcho/offsets.txt
+mods/Voiid Chronicles/characters/make/VoiidBF-Dead/config.json	characters/make/VoiidBF-Dead/config.json
+mods/Voiid Chronicles/characters/make/VoiidBF-Dead/offsets.txt	characters/make/VoiidBF-Dead/offsets.txt
+mods/Voiid Chronicles/characters/make/Wiik2VoiidMatt/config.json	characters/make/Wiik2VoiidMatt/config.json
+mods/Voiid Chronicles/characters/make/Wiik2VoiidMatt/offsets.txt	characters/make/Wiik2VoiidMatt/offsets.txt
+mods/Voiid Chronicles/characters/make/Wiik3BFAndEcho/Wiik3BFAndEcho.json	characters/make/Wiik3BFAndEcho/Wiik3BFAndEcho.json
+mods/Voiid Chronicles/characters/make/Wiik3BFAndEcho/offsets.txt	characters/make/Wiik3BFAndEcho/offsets.txt
+mods/Voiid Chronicles/characters/make/Wiik3BFAndEchoSing/config.json	characters/make/Wiik3BFAndEchoSing/config.json
+mods/Voiid Chronicles/characters/make/Wiik3BFAndEchoSing/offsets.txt	characters/make/Wiik3BFAndEchoSing/offsets.txt
+mods/Voiid Chronicles/characters/make/Wiik3BFOniiAndEcho/offsets.txt	characters/make/Wiik3BFOniiAndEcho/offsets.txt
+mods/Voiid Chronicles/characters/make/Wiik3BFRTX - Copy/config.json	characters/make/Wiik3BFRTX - Copy/config.json
+mods/Voiid Chronicles/characters/make/Wiik3BFRTX - Copy/offsets.txt	characters/make/Wiik3BFRTX - Copy/offsets.txt
+mods/Voiid Chronicles/characters/make/Wiik3BFShieldEcho/config.json	characters/make/Wiik3BFShieldEcho/config.json
+mods/Voiid Chronicles/characters/make/Wiik3BFShieldEcho/offsets.txt	characters/make/Wiik3BFShieldEcho/offsets.txt
+mods/Voiid Chronicles/characters/make/Wiik3BFSingRTX/config.json	characters/make/Wiik3BFSingRTX/config.json
+mods/Voiid Chronicles/characters/make/Wiik3BFSingRTX/offsets.txt	characters/make/Wiik3BFSingRTX/offsets.txt
+mods/Voiid Chronicles/characters/make/Wiik3EchoMatt/config.json	characters/make/Wiik3EchoMatt/config.json
+mods/Voiid Chronicles/characters/make/Wiik3EchoMatt/offsets.txt	characters/make/Wiik3EchoMatt/offsets.txt
+mods/Voiid Chronicles/characters/make/Wiik3EchoParry/config.json	characters/make/Wiik3EchoParry/config.json
+mods/Voiid Chronicles/characters/make/Wiik3EchoParry/offsets.txt	characters/make/Wiik3EchoParry/offsets.txt
+mods/Voiid Chronicles/characters/make/Wiik3EchoParryDark/config.json	characters/make/Wiik3EchoParryDark/config.json
+mods/Voiid Chronicles/characters/make/Wiik3EchoParryDark/offsets.txt	characters/make/Wiik3EchoParryDark/offsets.txt
+mods/Voiid Chronicles/characters/make/Wiik3GFRTX/config.json	characters/make/Wiik3GFRTX/config.json
+mods/Voiid Chronicles/characters/make/Wiik3MattAndEcho/Wiik3MattAndEcho.json	characters/make/Wiik3MattAndEcho/Wiik3MattAndEcho.json
+mods/Voiid Chronicles/characters/make/Wiik3MattAndEcho/offsets.txt	characters/make/Wiik3MattAndEcho/offsets.txt
+mods/Voiid Chronicles/characters/make/Wiik3MattAndEchoSing/config.json	characters/make/Wiik3MattAndEchoSing/config.json
+mods/Voiid Chronicles/characters/make/Wiik3MattAndEchoSing/offsets.txt	characters/make/Wiik3MattAndEchoSing/offsets.txt
+mods/Voiid Chronicles/characters/make/Wiik3ShieldEchoMatt/config.json	characters/make/Wiik3ShieldEchoMatt/config.json
+mods/Voiid Chronicles/characters/make/Wiik3ShieldEchoMatt/offsets.txt	characters/make/Wiik3ShieldEchoMatt/offsets.txt
+mods/Voiid Chronicles/characters/make/Wiik3VoiidMattSing/config.json	characters/make/Wiik3VoiidMattSing/config.json
+mods/Voiid Chronicles/characters/make/Wiik3VoiidMattSing/offsets.txt	characters/make/Wiik3VoiidMattSing/offsets.txt
+mods/Voiid Chronicles/characters/make/Wiik3WhiteEchoMatt/config.json	characters/make/Wiik3WhiteEchoMatt/config.json
+mods/Voiid Chronicles/characters/make/Wiik3WhiteEchoMatt/offsets.txt	characters/make/Wiik3WhiteEchoMatt/offsets.txt
+mods/Voiid Chronicles/characters/make/empty/config.json	characters/make/empty/config.json
+mods/Voiid Chronicles/characters/make/empty/offsets.txt	characters/make/empty/offsets.txt
+mods/Voiid Chronicles/characters/make/guydrinking/config.json	characters/make/guydrinking/config.json
+mods/Voiid Chronicles/characters/make/guydrinking/offsets.txt	characters/make/guydrinking/offsets.txt
+mods/Voiid Chronicles/characters/unused/Wiik3BFAndEchoSing.json	characters/unused/Wiik3BFAndEchoSing.json
+mods/Voiid Chronicles/characters/unused/Wiik3BFEcho.json	characters/unused/Wiik3BFEcho.json
+mods/Voiid Chronicles/custom_events/Camera Flash.lua	custom_events/Camera Flash.lua
+mods/Voiid Chronicles/custom_events/Camera Flash.txt	custom_events/Camera Flash.txt
+mods/Voiid Chronicles/custom_events/Change Stage.lua	custom_events/Change Stage.lua
+mods/Voiid Chronicles/custom_events/Change Stage.txt	custom_events/Change Stage.txt
+mods/Voiid Chronicles/custom_events/Set Camera Zoom.lua	custom_events/Set Camera Zoom.lua
+mods/Voiid Chronicles/custom_events/Set Camera Zoom.txt	custom_events/Set Camera Zoom.txt
+mods/Voiid Chronicles/custom_events/black bars.lua	custom_events/black bars.lua
+mods/Voiid Chronicles/custom_events/black bars.txt	custom_events/black bars.txt
+mods/Voiid Chronicles/custom_events/brightness sine.lua	custom_events/brightness sine.lua
+mods/Voiid Chronicles/custom_events/brightness sine.txt	custom_events/brightness sine.txt
+mods/Voiid Chronicles/custom_events/ca burst.lua	custom_events/ca burst.lua
+mods/Voiid Chronicles/custom_events/ca burst.txt	custom_events/ca burst.txt
+mods/Voiid Chronicles/custom_events/camera rotate on.lua	custom_events/camera rotate on.lua
+mods/Voiid Chronicles/custom_events/camera rotate on.txt	custom_events/camera rotate on.txt
+mods/Voiid Chronicles/custom_events/change block state.txt	custom_events/change block state.txt
+mods/Voiid Chronicles/custom_events/change camera speed.lua	custom_events/change camera speed.lua
+mods/Voiid Chronicles/custom_events/change camera speed.txt	custom_events/change camera speed.txt
+mods/Voiid Chronicles/custom_events/colorfill.lua	custom_events/colorfill.lua
+mods/Voiid Chronicles/custom_events/colorfill.txt	custom_events/colorfill.txt
+mods/Voiid Chronicles/custom_events/flip echo direction.txt	custom_events/flip echo direction.txt
+mods/Voiid Chronicles/custom_events/hud rotate on.lua	custom_events/hud rotate on.lua
+mods/Voiid Chronicles/custom_events/hud rotate on.txt	custom_events/hud rotate on.txt
+mods/Voiid Chronicles/custom_events/middlescroll.lua	custom_events/middlescroll.lua
+mods/Voiid Chronicles/custom_events/middlescroll.txt	custom_events/middlescroll.txt
+mods/Voiid Chronicles/custom_events/punch.lua	custom_events/punch.lua
+mods/Voiid Chronicles/custom_events/punch.txt	custom_events/punch.txt
+mods/Voiid Chronicles/custom_events/rotate shit.lua	custom_events/rotate shit.lua
+mods/Voiid Chronicles/custom_events/rotate shit.txt	custom_events/rotate shit.txt
+mods/Voiid Chronicles/custom_events/toggle bf echo trail.txt	custom_events/toggle bf echo trail.txt
+mods/Voiid Chronicles/custom_events/toggle bg dim off.lua	custom_events/toggle bg dim off.lua
+mods/Voiid Chronicles/custom_events/toggle bg dim on.lua	custom_events/toggle bg dim on.lua
+mods/Voiid Chronicles/custom_events/vignette.lua	custom_events/vignette.lua
+mods/Voiid Chronicles/custom_events/vignette.txt	custom_events/vignette.txt
+mods/Voiid Chronicles/custom_notetypes/BoxingMatchPunch.lua	custom_notetypes/BoxingMatchPunch.lua
+mods/Voiid Chronicles/custom_notetypes/REJECTED_NOTES.lua	custom_notetypes/REJECTED_NOTES.lua
+mods/Voiid Chronicles/custom_notetypes/VoiidBullet.lua	custom_notetypes/VoiidBullet.lua
+mods/Voiid Chronicles/custom_notetypes/VoiidParry.lua	custom_notetypes/VoiidParry.lua
+mods/Voiid Chronicles/custom_notetypes/Wiik3Punch.lua	custom_notetypes/Wiik3Punch.lua
+mods/Voiid Chronicles/custom_notetypes/Wiik4Sword.lua	custom_notetypes/Wiik4Sword.lua
+mods/Voiid Chronicles/cutscenes/boxingMatch.json	cutscenes/boxingMatch.json
+mods/Voiid Chronicles/cutscenes/fisticuffs.json	cutscenes/fisticuffs.json
+mods/Voiid Chronicles/cutscenes/kinghit.json	cutscenes/kinghit.json
+mods/Voiid Chronicles/data/Blastout/blastout-voiid.json	data/Blastout/blastout-voiid.json
+mods/Voiid Chronicles/data/Immortal/Immortal-Voiid.json	data/Immortal/Immortal-Voiid.json
+mods/Voiid Chronicles/data/Sporting/events.json	data/Sporting/events.json
+mods/Voiid Chronicles/data/Sporting/sporting-voiid.json	data/Sporting/sporting-voiid.json
+mods/Voiid Chronicles/data/alter-ego/alter-ego-voiid.json	data/alter-ego/alter-ego-voiid.json
+mods/Voiid Chronicles/data/average-voiid-song/average-voiid-song-voiid.json	data/average-voiid-song/average-voiid-song-voiid.json
+mods/Voiid Chronicles/data/banger/banger-voiid.json	data/banger/banger-voiid.json
+mods/Voiid Chronicles/data/boxing-gladiators/boxing-gladiators-voiid.json	data/boxing-gladiators/boxing-gladiators-voiid.json
+mods/Voiid Chronicles/data/boxing-gladiators/events.json	data/boxing-gladiators/events.json
+mods/Voiid Chronicles/data/boxing-match/boxing-match-voiid.json	data/boxing-match/boxing-match-voiid.json
+mods/Voiid Chronicles/data/boxing-match/events.json	data/boxing-match/events.json
+mods/Voiid Chronicles/data/boxing-match/poweredStage.lua	data/boxing-match/poweredStage.lua
+mods/Voiid Chronicles/data/burnout/burnout-voiid.json	data/burnout/burnout-voiid.json
+mods/Voiid Chronicles/data/burnout/events.json	data/burnout/events.json
+mods/Voiid Chronicles/data/edgy/edgy-voiid.json	data/edgy/edgy-voiid.json
+mods/Voiid Chronicles/data/fisticuffs/fisticuffs-voiid.json	data/fisticuffs/fisticuffs-voiid.json
+mods/Voiid Chronicles/data/flaming-glove/flaming-glove-voiid.json	data/flaming-glove/flaming-glove-voiid.json
+mods/Voiid Chronicles/data/king-hit/king-hit-voiid.json	data/king-hit/king-hit-voiid.json
+mods/Voiid Chronicles/data/light-it-up/light-it-up-voiid.json	data/light-it-up/light-it-up-voiid.json
+mods/Voiid Chronicles/data/mat/mat-voiid.json	data/mat/mat-voiid.json
+mods/Voiid Chronicles/data/rejected/events.json	data/rejected/events.json
+mods/Voiid Chronicles/data/rejected/rejected-voiid.json	data/rejected/rejected-voiid.json
+mods/Voiid Chronicles/data/ruckus/ruckus-voiid.json	data/ruckus/ruckus-voiid.json
+mods/Voiid Chronicles/data/sport-swinging/events.json	data/sport-swinging/events.json
+mods/Voiid Chronicles/data/sport-swinging/sport-swinging-voiid.json	data/sport-swinging/sport-swinging-voiid.json
+mods/Voiid Chronicles/data/tko/events.json	data/tko/events.json
+mods/Voiid Chronicles/data/tko/tko-voiid.json	data/tko/tko-voiid.json
+mods/Voiid Chronicles/extra_scripts/noteCamera.lua	extra_scripts/noteCamera.lua
+mods/Voiid Chronicles/extra_scripts/voiidVideo1.lua	extra_scripts/voiidVideo1.lua
+mods/Voiid Chronicles/fonts/Contb___.ttf	fonts/Contb___.ttf
+mods/Voiid Chronicles/fonts/alphabet.ttf	fonts/alphabet.ttf
+mods/Voiid Chronicles/fonts/dumbnerd.ttf	fonts/dumbnerd.ttf
+mods/Voiid Chronicles/fonts/pixel.otf	fonts/pixel.otf
+mods/Voiid Chronicles/images/BottomBar.png	images/BottomBar.png
+mods/Voiid Chronicles/images/FireGlove.png	images/FireGlove.png
+mods/Voiid Chronicles/images/FireGlove.xml	images/FireGlove.xml
+mods/Voiid Chronicles/images/Nightforest/sky.png	images/Nightforest/sky.png
+mods/Voiid Chronicles/images/Nightforest/wawa.png	images/Nightforest/wawa.png
+mods/Voiid Chronicles/images/Nightrocks/lights2.png	images/Nightrocks/lights2.png
+mods/Voiid Chronicles/images/Nightrocks/rocks.png	images/Nightrocks/rocks.png
+mods/Voiid Chronicles/images/Nightrocks/ruido.png	images/Nightrocks/ruido.png
+mods/Voiid Chronicles/images/Nightrocks/skyrocks.png	images/Nightrocks/skyrocks.png
+mods/Voiid Chronicles/images/PhantomBF.png	images/PhantomBF.png
+mods/Voiid Chronicles/images/Rejected/BG.png	images/Rejected/BG.png
+mods/Voiid Chronicles/images/Rejected/Island.png	images/Rejected/Island.png
+mods/Voiid Chronicles/images/Rejected/Main.png	images/Rejected/Main.png
+mods/Voiid Chronicles/images/Rejected/Vortex.png	images/Rejected/Vortex.png
+mods/Voiid Chronicles/images/Rejected/Vortex.xml	images/Rejected/Vortex.xml
+mods/Voiid Chronicles/images/Rejected/ruido.png	images/Rejected/ruido.png
+mods/Voiid Chronicles/images/RevBG/AlterEgoRevPartBG.png	images/RevBG/AlterEgoRevPartBG.png
+mods/Voiid Chronicles/images/RevBG/Grain.png	images/RevBG/Grain.png
+mods/Voiid Chronicles/images/RevBG/arenaring.png	images/RevBG/arenaring.png
+mods/Voiid Chronicles/images/RevBG/arenaringback.png	images/RevBG/arenaringback.png
+mods/Voiid Chronicles/images/RevBG/crowd.png	images/RevBG/crowd.png
+mods/Voiid Chronicles/images/RevBG/galaxy.png	images/RevBG/galaxy.png
+mods/Voiid Chronicles/images/RevBG/ring.png	images/RevBG/ring.png
+mods/Voiid Chronicles/images/TKO/floor.png	images/TKO/floor.png
+mods/Voiid Chronicles/images/TKO/void.png	images/TKO/void.png
+mods/Voiid Chronicles/images/TKODark/floor.png	images/TKODark/floor.png
+mods/Voiid Chronicles/images/TKODark/floordarknew.png	images/TKODark/floordarknew.png
+mods/Voiid Chronicles/images/TKODark/void.png	images/TKODark/void.png
+mods/Voiid Chronicles/images/TopBar.png	images/TopBar.png
+mods/Voiid Chronicles/images/VoiidArena/CROWD.png	images/VoiidArena/CROWD.png
+mods/Voiid Chronicles/images/VoiidArena/CROWD.xml	images/VoiidArena/CROWD.xml
+mods/Voiid Chronicles/images/VoiidArena/FLOOR.png	images/VoiidArena/FLOOR.png
+mods/Voiid Chronicles/images/VoiidArena/GRAIN.png	images/VoiidArena/GRAIN.png
+mods/Voiid Chronicles/images/VoiidArena/SKY.png	images/VoiidArena/SKY.png
+mods/Voiid Chronicles/images/VoiidArena/WATER.png	images/VoiidArena/WATER.png
+mods/Voiid Chronicles/images/VoiidArena/WAWA.png	images/VoiidArena/WAWA.png
+mods/Voiid Chronicles/images/VoiidArena/railing.png	images/VoiidArena/railing.png
+mods/Voiid Chronicles/images/VoiidBoxingRing/mountain 1.png	images/VoiidBoxingRing/mountain 1.png
+mods/Voiid Chronicles/images/VoiidBoxingRing/mountain 2.png	images/VoiidBoxingRing/mountain 2.png
+mods/Voiid Chronicles/images/VoiidBoxingRing/mountain 3.png	images/VoiidBoxingRing/mountain 3.png
+mods/Voiid Chronicles/images/VoiidBoxingRing/ring.png	images/VoiidBoxingRing/ring.png
+mods/Voiid Chronicles/images/VoiidBoxingRing/ring2.png	images/VoiidBoxingRing/ring2.png
+mods/Voiid Chronicles/images/VoiidBoxingRing/ring3.png	images/VoiidBoxingRing/ring3.png
+mods/Voiid Chronicles/images/VoiidBoxingRing/ruido.png	images/VoiidBoxingRing/ruido.png
+mods/Voiid Chronicles/images/VoiidBoxingRing/sea.png	images/VoiidBoxingRing/sea.png
+mods/Voiid Chronicles/images/VoiidBoxingRing/sky.png	images/VoiidBoxingRing/sky.png
+mods/Voiid Chronicles/images/VoiidBoxingRing/trees.png	images/VoiidBoxingRing/trees.png
+mods/Voiid Chronicles/images/VoiidBoxingRing2/mountainn 1.png	images/VoiidBoxingRing2/mountainn 1.png
+mods/Voiid Chronicles/images/VoiidBoxingRing2/mountainn 2.png	images/VoiidBoxingRing2/mountainn 2.png
+mods/Voiid Chronicles/images/VoiidBoxingRing2/mountainn 3.png	images/VoiidBoxingRing2/mountainn 3.png
+mods/Voiid Chronicles/images/VoiidBoxingRing2/ring1.png	images/VoiidBoxingRing2/ring1.png
+mods/Voiid Chronicles/images/VoiidBoxingRing2/ruido1.png	images/VoiidBoxingRing2/ruido1.png
+mods/Voiid Chronicles/images/VoiidBoxingRing2/sea1.png	images/VoiidBoxingRing2/sea1.png
+mods/Voiid Chronicles/images/VoiidBoxingRing2/sky1.png	images/VoiidBoxingRing2/sky1.png
+mods/Voiid Chronicles/images/VoiidBoxingRing2/trees1.png	images/VoiidBoxingRing2/trees1.png
+mods/Voiid Chronicles/images/VoiidBoxingRing3/mountain 1.png	images/VoiidBoxingRing3/mountain 1.png
+mods/Voiid Chronicles/images/VoiidBoxingRing3/mountain 2.png	images/VoiidBoxingRing3/mountain 2.png
+mods/Voiid Chronicles/images/VoiidBoxingRing3/mountain 3.png	images/VoiidBoxingRing3/mountain 3.png
+mods/Voiid Chronicles/images/VoiidBoxingRing3/ring.png	images/VoiidBoxingRing3/ring.png
+mods/Voiid Chronicles/images/VoiidBoxingRing3/ruido.png	images/VoiidBoxingRing3/ruido.png
+mods/Voiid Chronicles/images/VoiidBoxingRing3/sea.png	images/VoiidBoxingRing3/sea.png
+mods/Voiid Chronicles/images/VoiidBoxingRing3/sky.png	images/VoiidBoxingRing3/sky.png
+mods/Voiid Chronicles/images/VoiidBoxingRing3/trees.png	images/VoiidBoxingRing3/trees.png
+mods/Voiid Chronicles/images/VoiidBoxingRingFar/Mountain 1.png	images/VoiidBoxingRingFar/Mountain 1.png
+mods/Voiid Chronicles/images/VoiidBoxingRingFar/Mountain 2.png	images/VoiidBoxingRingFar/Mountain 2.png
+mods/Voiid Chronicles/images/VoiidBoxingRingFar/Mountain 3.png	images/VoiidBoxingRingFar/Mountain 3.png
+mods/Voiid Chronicles/images/VoiidBoxingRingFar/Ring.png	images/VoiidBoxingRingFar/Ring.png
+mods/Voiid Chronicles/images/VoiidBoxingRingFar/Ring2.png	images/VoiidBoxingRingFar/Ring2.png
+mods/Voiid Chronicles/images/VoiidBoxingRingFar/Ring3.png	images/VoiidBoxingRingFar/Ring3.png
+mods/Voiid Chronicles/images/VoiidBoxingRingFar/Sea.png	images/VoiidBoxingRingFar/Sea.png
+mods/Voiid Chronicles/images/VoiidBoxingRingFar/Sky.png	images/VoiidBoxingRingFar/Sky.png
+mods/Voiid Chronicles/images/VoiidBoxingRingFar/Trees.png	images/VoiidBoxingRingFar/Trees.png
+mods/Voiid Chronicles/images/VoiidBoxingRingFar/ruido.png	images/VoiidBoxingRingFar/ruido.png
+mods/Voiid Chronicles/images/VoiidWiik3/Voiid1.png	images/VoiidWiik3/Voiid1.png
+mods/Voiid Chronicles/images/VoiidWiik3/Voiid2.png	images/VoiidWiik3/Voiid2.png
+mods/Voiid Chronicles/images/VoiidWiik3/Voiid3.png	images/VoiidWiik3/Voiid3.png
+mods/Voiid Chronicles/images/VoiidWiik3Animated/Voiid1 - Copy.png	images/VoiidWiik3Animated/Voiid1 - Copy.png
+mods/Voiid Chronicles/images/VoiidWiik3Animated/Voiid1.png	images/VoiidWiik3Animated/Voiid1.png
+mods/Voiid Chronicles/images/VoiidWiik3Animated/Voiid2.png	images/VoiidWiik3Animated/Voiid2.png
+mods/Voiid Chronicles/images/VoiidWiik3Animated/Voiid2Animated.png	images/VoiidWiik3Animated/Voiid2Animated.png
+mods/Voiid Chronicles/images/VoiidWiik3Animated/Voiid2Animated.xml	images/VoiidWiik3Animated/Voiid2Animated.xml
+mods/Voiid Chronicles/images/VoiidWiik3Animated/Voiid3.png	images/VoiidWiik3Animated/Voiid3.png
+mods/Voiid Chronicles/images/WiiNotes/BoxingMatchPunch.png	images/WiiNotes/BoxingMatchPunch.png
+mods/Voiid Chronicles/images/WiiNotes/BoxingMatchPunch.xml	images/WiiNotes/BoxingMatchPunch.xml
+mods/Voiid Chronicles/images/WiiNotes/Note_Splashes.png	images/WiiNotes/Note_Splashes.png
+mods/Voiid Chronicles/images/WiiNotes/Note_Splashes.xml	images/WiiNotes/Note_Splashes.xml
+mods/Voiid Chronicles/images/WiiNotes/ParryNote.png	images/WiiNotes/ParryNote.png
+mods/Voiid Chronicles/images/WiiNotes/ParryNote.xml	images/WiiNotes/ParryNote.xml
+mods/Voiid Chronicles/images/WiiNotes/REJECTED_NOTES.png	images/WiiNotes/REJECTED_NOTES.png
+mods/Voiid Chronicles/images/WiiNotes/REJECTED_NOTES.xml	images/WiiNotes/REJECTED_NOTES.xml
+mods/Voiid Chronicles/images/WiiNotes/RevPunch.png	images/WiiNotes/RevPunch.png
+mods/Voiid Chronicles/images/WiiNotes/RevPunch.xml	images/WiiNotes/RevPunch.xml
+mods/Voiid Chronicles/images/WiiNotes/RevPunchAlt.png	images/WiiNotes/RevPunchAlt.png
+mods/Voiid Chronicles/images/WiiNotes/RevPunchAlt.xml	images/WiiNotes/RevPunchAlt.xml
+mods/Voiid Chronicles/images/WiiNotes/RevSword.png	images/WiiNotes/RevSword.png
+mods/Voiid Chronicles/images/WiiNotes/RevSword.xml	images/WiiNotes/RevSword.xml
+mods/Voiid Chronicles/images/WiiNotes/VoiidBullet.png	images/WiiNotes/VoiidBullet.png
+mods/Voiid Chronicles/images/WiiNotes/VoiidBullet.xml	images/WiiNotes/VoiidBullet.xml
+mods/Voiid Chronicles/images/WiiNotes/Wiik3Punch.png	images/WiiNotes/Wiik3Punch.png
+mods/Voiid Chronicles/images/WiiNotes/Wiik3Punch.xml	images/WiiNotes/Wiik3Punch.xml
+mods/Voiid Chronicles/images/WiiNotes/Wiik3PunchAlt.png	images/WiiNotes/Wiik3PunchAlt.png
+mods/Voiid Chronicles/images/WiiNotes/Wiik3PunchAlt.xml	images/WiiNotes/Wiik3PunchAlt.xml
+mods/Voiid Chronicles/images/WiiNotes/Wiik4Sword.png	images/WiiNotes/Wiik4Sword.png
+mods/Voiid Chronicles/images/WiiNotes/Wiik4Sword.xml	images/WiiNotes/Wiik4Sword.xml
+mods/Voiid Chronicles/images/WiiNotes/caution.png	images/WiiNotes/caution.png
+mods/Voiid Chronicles/images/WiiNotes/caution.xml	images/WiiNotes/caution.xml
+mods/Voiid Chronicles/images/WiiNotes/death.png	images/WiiNotes/death.png
+mods/Voiid Chronicles/images/WiiNotes/death.xml	images/WiiNotes/death.xml
+mods/Voiid Chronicles/images/WiiNotes/hurt.png	images/WiiNotes/hurt.png
+mods/Voiid Chronicles/images/WiiNotes/hurt.xml	images/WiiNotes/hurt.xml
+mods/Voiid Chronicles/images/Wiik100/BGCity.png	images/Wiik100/BGCity.png
+mods/Voiid Chronicles/images/Wiik100/BGSky.png	images/Wiik100/BGSky.png
+mods/Voiid Chronicles/images/Wiik100/Front.png	images/Wiik100/Front.png
+mods/Voiid Chronicles/images/Wiik100/Rooftop.png	images/Wiik100/Rooftop.png
+mods/Voiid Chronicles/images/bad.png	images/bad.png
+mods/Voiid Chronicles/images/bf.png	images/bf.png
+mods/Voiid Chronicles/images/bgdim.png	images/bgdim.png
+mods/Voiid Chronicles/images/campaign menu/characters/FlamingGlove.png	images/campaign menu/characters/FlamingGlove.png
+mods/Voiid Chronicles/images/campaign menu/characters/FlamingGlove.xml	images/campaign menu/characters/FlamingGlove.xml
+mods/Voiid Chronicles/images/campaign menu/characters/Wiik1.png	images/campaign menu/characters/Wiik1.png
+mods/Voiid Chronicles/images/campaign menu/characters/Wiik1.xml	images/campaign menu/characters/Wiik1.xml
+mods/Voiid Chronicles/images/campaign menu/characters/Wiik2.png	images/campaign menu/characters/Wiik2.png
+mods/Voiid Chronicles/images/campaign menu/characters/Wiik2.xml	images/campaign menu/characters/Wiik2.xml
+mods/Voiid Chronicles/images/characters/BFWiik3Echo.png	images/characters/BFWiik3Echo.png
+mods/Voiid Chronicles/images/characters/BFWiik3Echo.xml	images/characters/BFWiik3Echo.xml
+mods/Voiid Chronicles/images/characters/BF_WIIK_100.png	images/characters/BF_WIIK_100.png
+mods/Voiid Chronicles/images/characters/BF_WIIK_100.xml	images/characters/BF_WIIK_100.xml
+mods/Voiid Chronicles/images/characters/BF_WIIK_3_FG.png	images/characters/BF_WIIK_3_FG.png
+mods/Voiid Chronicles/images/characters/BF_WIIK_3_FG.xml	images/characters/BF_WIIK_3_FG.xml
+mods/Voiid Chronicles/images/characters/BOYFRIEND-RED.png	images/characters/BOYFRIEND-RED.png
+mods/Voiid Chronicles/images/characters/BOYFRIEND-RED.xml	images/characters/BOYFRIEND-RED.xml
+mods/Voiid Chronicles/images/characters/BoyfriendRTXRejected.png	images/characters/BoyfriendRTXRejected.png
+mods/Voiid Chronicles/images/characters/BoyfriendRTXRejected.xml	images/characters/BoyfriendRTXRejected.xml
+mods/Voiid Chronicles/images/characters/BoyfriendRTXWiik1And2.png	images/characters/BoyfriendRTXWiik1And2.png
+mods/Voiid Chronicles/images/characters/BoyfriendRTXWiik1And2.xml	images/characters/BoyfriendRTXWiik1And2.xml
+mods/Voiid Chronicles/images/characters/BoyfriendSingRTXWiik3.png	images/characters/BoyfriendSingRTXWiik3.png
+mods/Voiid Chronicles/images/characters/BoyfriendSingRTXWiik3.xml	images/characters/BoyfriendSingRTXWiik3.xml
+mods/Voiid Chronicles/images/characters/BoyfriendTKODark.png	images/characters/BoyfriendTKODark.png
+mods/Voiid Chronicles/images/characters/BoyfriendTKODark.xml	images/characters/BoyfriendTKODark.xml
+mods/Voiid Chronicles/images/characters/BoyfriendWiik3.png	images/characters/BoyfriendWiik3.png
+mods/Voiid Chronicles/images/characters/BoyfriendWiik3.xml	images/characters/BoyfriendWiik3.xml
+mods/Voiid Chronicles/images/characters/EchoGlove.png	images/characters/EchoGlove.png
+mods/Voiid Chronicles/images/characters/EchoGlove.xml	images/characters/EchoGlove.xml
+mods/Voiid Chronicles/images/characters/FireGlove.png	images/characters/FireGlove.png
+mods/Voiid Chronicles/images/characters/FireGlove.xml	images/characters/FireGlove.xml
+mods/Voiid Chronicles/images/characters/FlamingGloveMatt.png	images/characters/FlamingGloveMatt.png
+mods/Voiid Chronicles/images/characters/FlamingGloveMatt.xml	images/characters/FlamingGloveMatt.xml
+mods/Voiid Chronicles/images/characters/FlamingGlove_Matt.png	images/characters/FlamingGlove_Matt.png
+mods/Voiid Chronicles/images/characters/FlamingGlove_Matt.xml	images/characters/FlamingGlove_Matt.xml
+mods/Voiid Chronicles/images/characters/GFRTXWIIk3.png	images/characters/GFRTXWIIk3.png
+mods/Voiid Chronicles/images/characters/GFRTXWIIk3.xml	images/characters/GFRTXWIIk3.xml
+mods/Voiid Chronicles/images/characters/GFRTXWiik1And2.png	images/characters/GFRTXWiik1And2.png
+mods/Voiid Chronicles/images/characters/GFRTXWiik1And2.xml	images/characters/GFRTXWiik1And2.xml
+mods/Voiid Chronicles/images/characters/MEL_TKO1.png	images/characters/MEL_TKO1.png
+mods/Voiid Chronicles/images/characters/MEL_TKO1.xml	images/characters/MEL_TKO1.xml
+mods/Voiid Chronicles/images/characters/MEL_TKO2.png	images/characters/MEL_TKO2.png
+mods/Voiid Chronicles/images/characters/MEL_TKO2.xml	images/characters/MEL_TKO2.xml
+mods/Voiid Chronicles/images/characters/MEL_WIIK_100.png	images/characters/MEL_WIIK_100.png
+mods/Voiid Chronicles/images/characters/MEL_WIIK_100.xml	images/characters/MEL_WIIK_100.xml
+mods/Voiid Chronicles/images/characters/MEL_WIIK_3.png	images/characters/MEL_WIIK_3.png
+mods/Voiid Chronicles/images/characters/MEL_WIIK_3.xml	images/characters/MEL_WIIK_3.xml
+mods/Voiid Chronicles/images/characters/MattSlash.png	images/characters/MattSlash.png
+mods/Voiid Chronicles/images/characters/MattSlash.xml	images/characters/MattSlash.xml
+mods/Voiid Chronicles/images/characters/MattStand_Attack.png	images/characters/MattStand_Attack.png
+mods/Voiid Chronicles/images/characters/MattStand_Attack.xml	images/characters/MattStand_Attack.xml
+mods/Voiid Chronicles/images/characters/MattWiik2RTX.png	images/characters/MattWiik2RTX.png
+mods/Voiid Chronicles/images/characters/MattWiik2RTX.xml	images/characters/MattWiik2RTX.xml
+mods/Voiid Chronicles/images/characters/MattWiik3Echo.png	images/characters/MattWiik3Echo.png
+mods/Voiid Chronicles/images/characters/MattWiik3Echo.xml	images/characters/MattWiik3Echo.xml
+mods/Voiid Chronicles/images/characters/Matt_TKO_POWERUP.png	images/characters/Matt_TKO_POWERUP.png
+mods/Voiid Chronicles/images/characters/Matt_TKO_POWERUP.xml	images/characters/Matt_TKO_POWERUP.xml
+mods/Voiid Chronicles/images/characters/ONI_TKO.png	images/characters/ONI_TKO.png
+mods/Voiid Chronicles/images/characters/ONI_TKO.xml	images/characters/ONI_TKO.xml
+mods/Voiid Chronicles/images/characters/ONI_WIIK_3.png	images/characters/ONI_WIIK_3.png
+mods/Voiid Chronicles/images/characters/ONI_WIIK_3.xml	images/characters/ONI_WIIK_3.xml
+mods/Voiid Chronicles/images/characters/RejectedRTX.png	images/characters/RejectedRTX.png
+mods/Voiid Chronicles/images/characters/RejectedRTX.xml	images/characters/RejectedRTX.xml
+mods/Voiid Chronicles/images/characters/RevBF.png	images/characters/RevBF.png
+mods/Voiid Chronicles/images/characters/RevBF.xml	images/characters/RevBF.xml
+mods/Voiid Chronicles/images/characters/RevMatt.png	images/characters/RevMatt.png
+mods/Voiid Chronicles/images/characters/RevMatt.xml	images/characters/RevMatt.xml
+mods/Voiid Chronicles/images/characters/RevMattEpic.png	images/characters/RevMattEpic.png
+mods/Voiid Chronicles/images/characters/RevMattEpic.xml	images/characters/RevMattEpic.xml
+mods/Voiid Chronicles/images/characters/RevMattSlash.png	images/characters/RevMattSlash.png
+mods/Voiid Chronicles/images/characters/RevMattSlash.xml	images/characters/RevMattSlash.xml
+mods/Voiid Chronicles/images/characters/RevMattStand_Attack.png	images/characters/RevMattStand_Attack.png
+mods/Voiid Chronicles/images/characters/RevMattStand_Attack.xml	images/characters/RevMattStand_Attack.xml
+mods/Voiid Chronicles/images/characters/ShieldStand_BF.png	images/characters/ShieldStand_BF.png
+mods/Voiid Chronicles/images/characters/ShieldStand_BF.xml	images/characters/ShieldStand_BF.xml
+mods/Voiid Chronicles/images/characters/ShieldStand_Matt.png	images/characters/ShieldStand_Matt.png
+mods/Voiid Chronicles/images/characters/ShieldStand_Matt.xml	images/characters/ShieldStand_Matt.xml
+mods/Voiid Chronicles/images/characters/Splash.png	images/characters/Splash.png
+mods/Voiid Chronicles/images/characters/Splash.xml	images/characters/Splash.xml
+mods/Voiid Chronicles/images/characters/TKODarkMatt.png	images/characters/TKODarkMatt.png
+mods/Voiid Chronicles/images/characters/TKODarkMatt.xml	images/characters/TKODarkMatt.xml
+mods/Voiid Chronicles/images/characters/VoiidMatt.png	images/characters/VoiidMatt.png
+mods/Voiid Chronicles/images/characters/VoiidMatt.xml	images/characters/VoiidMatt.xml
+mods/Voiid Chronicles/images/characters/WIIK_3_SING_MATT.png	images/characters/WIIK_3_SING_MATT.png
+mods/Voiid Chronicles/images/characters/WIIK_3_SING_MATT.xml	images/characters/WIIK_3_SING_MATT.xml
+mods/Voiid Chronicles/images/characters/WhiteMattSlash.png	images/characters/WhiteMattSlash.png
+mods/Voiid Chronicles/images/characters/WhiteMattSlash.xml	images/characters/WhiteMattSlash.xml
+mods/Voiid Chronicles/images/characters/WhiteMattStand_Attack.png	images/characters/WhiteMattStand_Attack.png
+mods/Voiid Chronicles/images/characters/WhiteMattStand_Attack.xml	images/characters/WhiteMattStand_Attack.xml
+mods/Voiid Chronicles/images/characters/Wiik1Matt.png	images/characters/Wiik1Matt.png
+mods/Voiid Chronicles/images/characters/Wiik1Matt.xml	images/characters/Wiik1Matt.xml
+mods/Voiid Chronicles/images/characters/Wiik3Matt.png	images/characters/Wiik3Matt.png
+mods/Voiid Chronicles/images/characters/Wiik3Matt.xml	images/characters/Wiik3Matt.xml
+mods/Voiid Chronicles/images/characters/Wiik_2_Echo.png	images/characters/Wiik_2_Echo.png
+mods/Voiid Chronicles/images/characters/Wiik_2_Echo.xml	images/characters/Wiik_2_Echo.xml
+mods/Voiid Chronicles/images/characters/aura.png	images/characters/aura.png
+mods/Voiid Chronicles/images/characters/aura.xml	images/characters/aura.xml
+mods/Voiid Chronicles/images/characters/bf1.png	images/characters/bf1.png
+mods/Voiid Chronicles/images/characters/bf1.xml	images/characters/bf1.xml
+mods/Voiid Chronicles/images/characters/empty.png	images/characters/empty.png
+mods/Voiid Chronicles/images/characters/empty.xml	images/characters/empty.xml
+mods/Voiid Chronicles/images/characters/gf1.png	images/characters/gf1.png
+mods/Voiid Chronicles/images/characters/gf1.xml	images/characters/gf1.xml
+mods/Voiid Chronicles/images/characters/gf2.png	images/characters/gf2.png
+mods/Voiid Chronicles/images/characters/gf2.xml	images/characters/gf2.xml
+mods/Voiid Chronicles/images/characters/melody.png	images/characters/melody.png
+mods/Voiid Chronicles/images/characters/melody.xml	images/characters/melody.xml
+mods/Voiid Chronicles/images/characters/the.png	images/characters/the.png
+mods/Voiid Chronicles/images/characters/the.xml	images/characters/the.xml
+mods/Voiid Chronicles/images/characters/voiid100.png	images/characters/voiid100.png
+mods/Voiid Chronicles/images/characters/voiid100.xml	images/characters/voiid100.xml
+mods/Voiid Chronicles/images/checkboxanim.png	images/checkboxanim.png
+mods/Voiid Chronicles/images/checkboxanim.xml	images/checkboxanim.xml
+mods/Voiid Chronicles/images/circleThing.png	images/circleThing.png
+mods/Voiid Chronicles/images/credits/Animators.png	images/credits/Animators.png
+mods/Voiid Chronicles/images/credits/Artists.png	images/credits/Artists.png
+mods/Voiid Chronicles/images/credits/Charters.png	images/credits/Charters.png
+mods/Voiid Chronicles/images/credits/Coders.png	images/credits/Coders.png
+mods/Voiid Chronicles/images/credits/Credits-BG.png	images/credits/Credits-BG.png
+mods/Voiid Chronicles/images/credits/Directors.png	images/credits/Directors.png
+mods/Voiid Chronicles/images/credits/Musicians.png	images/credits/Musicians.png
+mods/Voiid Chronicles/images/credits/Others.png	images/credits/Others.png
+mods/Voiid Chronicles/images/credits/arrow.png	images/credits/arrow.png
+mods/Voiid Chronicles/images/credits/icons/bruvdiego.png	images/credits/icons/bruvdiego.png
+mods/Voiid Chronicles/images/credits/icons/const.png	images/credits/icons/const.png
+mods/Voiid Chronicles/images/credits/icons/cosmos.png	images/credits/icons/cosmos.png
+mods/Voiid Chronicles/images/credits/icons/dane.png	images/credits/icons/dane.png
+mods/Voiid Chronicles/images/credits/icons/delta.png	images/credits/icons/delta.png
+mods/Voiid Chronicles/images/credits/icons/fallnnn.png	images/credits/icons/fallnnn.png
+mods/Voiid Chronicles/images/credits/icons/haze.png	images/credits/icons/haze.png
+mods/Voiid Chronicles/images/credits/icons/hippo.png	images/credits/icons/hippo.png
+mods/Voiid Chronicles/images/credits/icons/impaper.png	images/credits/icons/impaper.png
+mods/Voiid Chronicles/images/credits/icons/invalid.png	images/credits/icons/invalid.png
+mods/Voiid Chronicles/images/credits/icons/jayd.png	images/credits/icons/jayd.png
+mods/Voiid Chronicles/images/credits/icons/joa.png	images/credits/icons/joa.png
+mods/Voiid Chronicles/images/credits/icons/legendary.png	images/credits/icons/legendary.png
+mods/Voiid Chronicles/images/credits/icons/masker.png	images/credits/icons/masker.png
+mods/Voiid Chronicles/images/credits/icons/mel.png	images/credits/icons/mel.png
+mods/Voiid Chronicles/images/credits/icons/mlom.png	images/credits/icons/mlom.png
+mods/Voiid Chronicles/images/credits/icons/noicy.png	images/credits/icons/noicy.png
+mods/Voiid Chronicles/images/credits/icons/none.png	images/credits/icons/none.png
+mods/Voiid Chronicles/images/credits/icons/paciofd.png	images/credits/icons/paciofd.png
+mods/Voiid Chronicles/images/credits/icons/revilo.png	images/credits/icons/revilo.png
+mods/Voiid Chronicles/images/credits/icons/rhys.png	images/credits/icons/rhys.png
+mods/Voiid Chronicles/images/credits/icons/salva.png	images/credits/icons/salva.png
+mods/Voiid Chronicles/images/credits/icons/scott.png	images/credits/icons/scott.png
+mods/Voiid Chronicles/images/credits/icons/shag.png	images/credits/icons/shag.png
+mods/Voiid Chronicles/images/credits/icons/silent.png	images/credits/icons/silent.png
+mods/Voiid Chronicles/images/credits/icons/singular.png	images/credits/icons/singular.png
+mods/Voiid Chronicles/images/credits/icons/spike.png	images/credits/icons/spike.png
+mods/Voiid Chronicles/images/credits/icons/spring.png	images/credits/icons/spring.png
+mods/Voiid Chronicles/images/credits/icons/ushear.png	images/credits/icons/ushear.png
+mods/Voiid Chronicles/images/credits/icons/voiid.png	images/credits/icons/voiid.png
+mods/Voiid Chronicles/images/credits/icons/ys.png	images/credits/icons/ys.png
+mods/Voiid Chronicles/images/credits/icons/zoro.png	images/credits/icons/zoro.png
+mods/Voiid Chronicles/images/credits/rectangle.png	images/credits/rectangle.png
+mods/Voiid Chronicles/images/cuatro-god.png	images/cuatro-god.png
+mods/Voiid Chronicles/images/cuatro.png	images/cuatro.png
+mods/Voiid Chronicles/images/dodgeIcon.png	images/dodgeIcon.png
+mods/Voiid Chronicles/images/dos-god.png	images/dos-god.png
+mods/Voiid Chronicles/images/dos.png	images/dos.png
+mods/Voiid Chronicles/images/eventSprite.png	images/eventSprite.png
+mods/Voiid Chronicles/images/gfDanceTitle.json	images/gfDanceTitle.json
+mods/Voiid Chronicles/images/go.png	images/go.png
+mods/Voiid Chronicles/images/good.png	images/good.png
+mods/Voiid Chronicles/images/healthBar.png	images/healthBar.png
+mods/Voiid Chronicles/images/healthBar_bg.png	images/healthBar_bg.png
+mods/Voiid Chronicles/images/icons/custom/AlterEgo-Icons.png	images/icons/custom/AlterEgo-Icons.png
+mods/Voiid Chronicles/images/icons/custom/FlamingGloveMatt-icons.png	images/icons/custom/FlamingGloveMatt-icons.png
+mods/Voiid Chronicles/images/icons/custom/OniiBF-icons.png	images/icons/custom/OniiBF-icons.png
+mods/Voiid Chronicles/images/icons/custom/PicoPlayer-icons.png	images/icons/custom/PicoPlayer-icons.png
+mods/Voiid Chronicles/images/icons/custom/Rejected-icons.png	images/icons/custom/Rejected-icons.png
+mods/Voiid Chronicles/images/icons/custom/Wiik100VoiidMatt-icons.png	images/icons/custom/Wiik100VoiidMatt-icons.png
+mods/Voiid Chronicles/images/icons/custom/Wiik1BFRTX-icons.png	images/icons/custom/Wiik1BFRTX-icons.png
+mods/Voiid Chronicles/images/icons/custom/Wiik1VoiidMatt-icons.png	images/icons/custom/Wiik1VoiidMatt-icons.png
+mods/Voiid Chronicles/images/icons/custom/Wiik2VoiidMatt-icons.png	images/icons/custom/Wiik2VoiidMatt-icons.png
+mods/Voiid Chronicles/images/icons/custom/Wiik3VoiidMatt-icons.png	images/icons/custom/Wiik3VoiidMatt-icons.png
+mods/Voiid Chronicles/images/icons/icon-AlterEgo.png	images/icons/icon-AlterEgo.png
+mods/Voiid Chronicles/images/icons/icon-FlamingGloveMatt.png	images/icons/icon-FlamingGloveMatt.png
+mods/Voiid Chronicles/images/icons/icon-OniiBF.png	images/icons/icon-OniiBF.png
+mods/Voiid Chronicles/images/icons/icon-Rejected.png	images/icons/icon-Rejected.png
+mods/Voiid Chronicles/images/icons/icon-RevBF.png	images/icons/icon-RevBF.png
+mods/Voiid Chronicles/images/icons/icon-RevMatt.png	images/icons/icon-RevMatt.png
+mods/Voiid Chronicles/images/icons/icon-Wiik100VoiidMatt.png	images/icons/icon-Wiik100VoiidMatt.png
+mods/Voiid Chronicles/images/icons/icon-Wiik1BFRTX.png	images/icons/icon-Wiik1BFRTX.png
+mods/Voiid Chronicles/images/icons/icon-Wiik1VoiidMatt.png	images/icons/icon-Wiik1VoiidMatt.png
+mods/Voiid Chronicles/images/icons/icon-Wiik2VoiidMatt.png	images/icons/icon-Wiik2VoiidMatt.png
+mods/Voiid Chronicles/images/icons/icon-Wiik3VoiidMatt.png	images/icons/icon-Wiik3VoiidMatt.png
+mods/Voiid Chronicles/images/icons/icon-pico.png	images/icons/icon-pico.png
+mods/Voiid Chronicles/images/idSprite.png	images/idSprite.png
+mods/Voiid Chronicles/images/levels/bf.png	images/levels/bf.png
+mods/Voiid Chronicles/images/logoBumpin.png	images/logoBumpin.png
+mods/Voiid Chronicles/images/logoBumpin.xml	images/logoBumpin.xml
+mods/Voiid Chronicles/images/marvelous.png	images/marvelous.png
+mods/Voiid Chronicles/images/mechanics/punch1.png	images/mechanics/punch1.png
+mods/Voiid Chronicles/images/mechanics/punch1.xml	images/mechanics/punch1.xml
+mods/Voiid Chronicles/images/mechanics/punch2.png	images/mechanics/punch2.png
+mods/Voiid Chronicles/images/mechanics/punch2.xml	images/mechanics/punch2.xml
+mods/Voiid Chronicles/images/mechanics/punch3.png	images/mechanics/punch3.png
+mods/Voiid Chronicles/images/mechanics/punch3.xml	images/mechanics/punch3.xml
+mods/Voiid Chronicles/images/menu_characters/FlamingGlove.json	images/menu_characters/FlamingGlove.json
+mods/Voiid Chronicles/images/menu_characters/Wiik1Matt.json	images/menu_characters/Wiik1Matt.json
+mods/Voiid Chronicles/images/menu_characters/Wiik2Matt.json	images/menu_characters/Wiik2Matt.json
+mods/Voiid Chronicles/images/menubackgrounds/menu_extra.png	images/menubackgrounds/menu_extra.png
+mods/Voiid Chronicles/images/menubackgrounds/menu_wiik1.png	images/menubackgrounds/menu_wiik1.png
+mods/Voiid Chronicles/images/menubackgrounds/menu_wiik2.png	images/menubackgrounds/menu_wiik2.png
+mods/Voiid Chronicles/images/menudifficulties/Voiid.png	images/menudifficulties/Voiid.png
+mods/Voiid Chronicles/images/menudifficulties/hard.png	images/menudifficulties/hard.png
+mods/Voiid Chronicles/images/noteSkins/NOTE_assets.png	images/noteSkins/NOTE_assets.png
+mods/Voiid Chronicles/images/noteSkins/NOTE_assets.xml	images/noteSkins/NOTE_assets.xml
+mods/Voiid Chronicles/images/noteSplashes/noteSplashes.png	images/noteSplashes/noteSplashes.png
+mods/Voiid Chronicles/images/noteSplashes/noteSplashes.txt	images/noteSplashes/noteSplashes.txt
+mods/Voiid Chronicles/images/noteSplashes/noteSplashes.xml	images/noteSplashes/noteSplashes.xml
+mods/Voiid Chronicles/images/num0.png	images/num0.png
+mods/Voiid Chronicles/images/num1.png	images/num1.png
+mods/Voiid Chronicles/images/num2.png	images/num2.png
+mods/Voiid Chronicles/images/num3.png	images/num3.png
+mods/Voiid Chronicles/images/num4.png	images/num4.png
+mods/Voiid Chronicles/images/num5.png	images/num5.png
+mods/Voiid Chronicles/images/num6.png	images/num6.png
+mods/Voiid Chronicles/images/num7.png	images/num7.png
+mods/Voiid Chronicles/images/num8.png	images/num8.png
+mods/Voiid Chronicles/images/num9.png	images/num9.png
+mods/Voiid Chronicles/images/oldShader.png	images/oldShader.png
+mods/Voiid Chronicles/images/pixelUI/noteSkins/NOTE_assets.png	images/pixelUI/noteSkins/NOTE_assets.png
+mods/Voiid Chronicles/images/pixelUI/noteSkins/NOTE_assetsENDS.png	images/pixelUI/noteSkins/NOTE_assetsENDS.png
+mods/Voiid Chronicles/images/punches/LongBF.png	images/punches/LongBF.png
+mods/Voiid Chronicles/images/punches/LongMatt.png	images/punches/LongMatt.png
+mods/Voiid Chronicles/images/punches/MidBF.png	images/punches/MidBF.png
+mods/Voiid Chronicles/images/punches/MidMatt.png	images/punches/MidMatt.png
+mods/Voiid Chronicles/images/que opinas de este gato.png	images/que opinas de este gato.png
+mods/Voiid Chronicles/images/ready.png	images/ready.png
+mods/Voiid Chronicles/images/set.png	images/set.png
+mods/Voiid Chronicles/images/shit.png	images/shit.png
+mods/Voiid Chronicles/images/sick.png	images/sick.png
+mods/Voiid Chronicles/images/songPopupThingy.png	images/songPopupThingy.png
+mods/Voiid Chronicles/images/speech_bubble_talking.png	images/speech_bubble_talking.png
+mods/Voiid Chronicles/images/storymenu/SXM.png	images/storymenu/SXM.png
+mods/Voiid Chronicles/images/storymenu/flamingglove.png	images/storymenu/flamingglove.png
+mods/Voiid Chronicles/images/storymenu/purgatory.png	images/storymenu/purgatory.png
+mods/Voiid Chronicles/images/timeBarBG.png	images/timeBarBG.png
+mods/Voiid Chronicles/images/titleEnter.png	images/titleEnter.png
+mods/Voiid Chronicles/images/titleEnter.xml	images/titleEnter.xml
+mods/Voiid Chronicles/images/tres-god.png	images/tres-god.png
+mods/Voiid Chronicles/images/tres.png	images/tres.png
+mods/Voiid Chronicles/images/tutorials/MECHANICS_KH.png	images/tutorials/MECHANICS_KH.png
+mods/Voiid Chronicles/images/tutorials/MECHANICS_WIIK2.png	images/tutorials/MECHANICS_WIIK2.png
+mods/Voiid Chronicles/images/tutorials/MECHANICS_WIIK3.png	images/tutorials/MECHANICS_WIIK3.png
+mods/Voiid Chronicles/images/ui skins/default/other/GonehealthBar.png	images/ui skins/default/other/GonehealthBar.png
+mods/Voiid Chronicles/images/ui skins/default/other/healthBar.png	images/ui skins/default/other/healthBar.png
+mods/Voiid Chronicles/images/ui skins/pixel/arrows/default.png	images/ui skins/pixel/arrows/default.png
+mods/Voiid Chronicles/images/ui skins/pixel/arrows/default.xml	images/ui skins/pixel/arrows/default.xml
+mods/Voiid Chronicles/images/uno-god.png	images/uno-god.png
+mods/Voiid Chronicles/images/uno.png	images/uno.png
+mods/Voiid Chronicles/modcharts/Alter Ego.lua	modcharts/Alter Ego.lua
+mods/Voiid Chronicles/modcharts/Banger.lua	modcharts/Banger.lua
+mods/Voiid Chronicles/modcharts/Blastout.lua	modcharts/Blastout.lua
+mods/Voiid Chronicles/modcharts/Boxing Gladiators.lua	modcharts/Boxing Gladiators.lua
+mods/Voiid Chronicles/modcharts/Boxing Match.lua	modcharts/Boxing Match.lua
+mods/Voiid Chronicles/modcharts/Burnout.lua	modcharts/Burnout.lua
+mods/Voiid Chronicles/modcharts/Edgy.lua	modcharts/Edgy.lua
+mods/Voiid Chronicles/modcharts/Fisticuffs.lua	modcharts/Fisticuffs.lua
+mods/Voiid Chronicles/modcharts/Immortal.lua	modcharts/Immortal.lua
+mods/Voiid Chronicles/modcharts/King Hit.lua	modcharts/King Hit.lua
+mods/Voiid Chronicles/modcharts/Mat.lua	modcharts/Mat.lua
+mods/Voiid Chronicles/modcharts/Rejected.lua	modcharts/Rejected.lua
+mods/Voiid Chronicles/modcharts/Ruckus.lua	modcharts/Ruckus.lua
+mods/Voiid Chronicles/modcharts/Sport Swinging.lua	modcharts/Sport Swinging.lua
+mods/Voiid Chronicles/modcharts/Sporting.lua	modcharts/Sporting.lua
+mods/Voiid Chronicles/modcharts/TKO.lua	modcharts/TKO.lua
+mods/Voiid Chronicles/modcharts/Target Practice.lua	modcharts/Target Practice.lua
+mods/Voiid Chronicles/music/deaths/bf-dead/loop.ogg	music/deaths/bf-dead/loop.ogg
+mods/Voiid Chronicles/music/deaths/bf-dead/retry.ogg	music/deaths/bf-dead/retry.ogg
+mods/Voiid Chronicles/music/freakyMenu.ogg	music/freakyMenu.ogg
+mods/Voiid Chronicles/music/freakyNightMenu.ogg	music/freakyNightMenu.ogg
+mods/Voiid Chronicles/music/title.ogg	music/title.ogg
+mods/Voiid Chronicles/music/titleShoot.ogg	music/titleShoot.ogg
+mods/Voiid Chronicles/pack.png	pack.png
+mods/Voiid Chronicles/scripts/blockStuff.lua	scripts/blockStuff.lua
+mods/Voiid Chronicles/scripts/cameraMovement.lua	scripts/cameraMovement.lua
+mods/Voiid Chronicles/scripts/fixSplash.lua	scripts/fixSplash.lua
+mods/Voiid Chronicles/scripts/flashImage.lua	scripts/flashImage.lua
+mods/Voiid Chronicles/scripts/ghostEffect.lua	scripts/ghostEffect.lua
+mods/Voiid Chronicles/scripts/loadEvents.lua	scripts/loadEvents.lua
+mods/Voiid Chronicles/scripts/mattNotes.lua	scripts/mattNotes.lua
+mods/Voiid Chronicles/scripts/shader.lua	scripts/shader.lua
+mods/Voiid Chronicles/scripts/voiidHud.lua	scripts/voiidHud.lua
+mods/Voiid Chronicles/shaders/AreaCloneEffect.frag	shaders/AreaCloneEffect.frag
+mods/Voiid Chronicles/shaders/BarrelBlurEffect.frag	shaders/BarrelBlurEffect.frag
+mods/Voiid Chronicles/shaders/BarrelBlurEffectWithMirror.frag	shaders/BarrelBlurEffectWithMirror.frag
+mods/Voiid Chronicles/shaders/BloomEffect.frag	shaders/BloomEffect.frag
+mods/Voiid Chronicles/shaders/BlurEffect.frag	shaders/BlurEffect.frag
+mods/Voiid Chronicles/shaders/ChromAbEffect.frag	shaders/ChromAbEffect.frag
+mods/Voiid Chronicles/shaders/ColorFillEffect.frag	shaders/ColorFillEffect.frag
+mods/Voiid Chronicles/shaders/ColorShader.frag	shaders/ColorShader.frag
+mods/Voiid Chronicles/shaders/ColorSwapEffect.frag	shaders/ColorSwapEffect.frag
+mods/Voiid Chronicles/shaders/GreyscaleEffect.frag	shaders/GreyscaleEffect.frag
+mods/Voiid Chronicles/shaders/MirrorEffect.frag	shaders/MirrorEffect.frag
+mods/Voiid Chronicles/shaders/MirrorRepeatEffect.frag	shaders/MirrorRepeatEffect.frag
+mods/Voiid Chronicles/shaders/MosaicEffect.frag	shaders/MosaicEffect.frag
+mods/Voiid Chronicles/shaders/ScanlineEffect.frag	shaders/ScanlineEffect.frag
+mods/Voiid Chronicles/shaders/VignetteEffect.frag	shaders/VignetteEffect.frag
+mods/Voiid Chronicles/songs/Edgy/Inst.ogg	songs/Edgy/Inst.ogg
+mods/Voiid Chronicles/songs/Edgy/Voices.ogg	songs/Edgy/Voices.ogg
+mods/Voiid Chronicles/songs/Fisticuffs/Inst.ogg	songs/Fisticuffs/Inst.ogg
+mods/Voiid Chronicles/songs/Fisticuffs/Voices.ogg	songs/Fisticuffs/Voices.ogg
+mods/Voiid Chronicles/songs/Immortal/Inst.ogg	songs/Immortal/Inst.ogg
+mods/Voiid Chronicles/songs/Immortal/Voices.ogg	songs/Immortal/Voices.ogg
+mods/Voiid Chronicles/songs/Mat/Inst.ogg	songs/Mat/Inst.ogg
+mods/Voiid Chronicles/songs/Mat/Voices.ogg	songs/Mat/Voices.ogg
+mods/Voiid Chronicles/songs/Rejected/Inst.ogg	songs/Rejected/Inst.ogg
+mods/Voiid Chronicles/songs/Rejected/Voices.ogg	songs/Rejected/Voices.ogg
+mods/Voiid Chronicles/songs/Ruckus/Inst.ogg	songs/Ruckus/Inst.ogg
+mods/Voiid Chronicles/songs/Ruckus/Voices.ogg	songs/Ruckus/Voices.ogg
+mods/Voiid Chronicles/songs/TKO/Inst.ogg	songs/TKO/Inst.ogg
+mods/Voiid Chronicles/songs/TKO/Voices.ogg	songs/TKO/Voices.ogg
+mods/Voiid Chronicles/songs/alter-ego/Inst.ogg	songs/alter-ego/Inst.ogg
+mods/Voiid Chronicles/songs/alter-ego/Voices.ogg	songs/alter-ego/Voices.ogg
+mods/Voiid Chronicles/songs/average-voiid-song/Inst.ogg	songs/average-voiid-song/Inst.ogg
+mods/Voiid Chronicles/songs/banger/Inst.ogg	songs/banger/Inst.ogg
+mods/Voiid Chronicles/songs/banger/Voices.ogg	songs/banger/Voices.ogg
+mods/Voiid Chronicles/songs/blastout/Inst.ogg	songs/blastout/Inst.ogg
+mods/Voiid Chronicles/songs/blastout/Voices.ogg	songs/blastout/Voices.ogg
+mods/Voiid Chronicles/songs/boxing-gladiators/Inst.ogg	songs/boxing-gladiators/Inst.ogg
+mods/Voiid Chronicles/songs/boxing-gladiators/Voices.ogg	songs/boxing-gladiators/Voices.ogg
+mods/Voiid Chronicles/songs/boxing-match/Inst.ogg	songs/boxing-match/Inst.ogg
+mods/Voiid Chronicles/songs/boxing-match/Voices.ogg	songs/boxing-match/Voices.ogg
+mods/Voiid Chronicles/songs/burnout/Inst-Old.ogg	songs/burnout/Inst-Old.ogg
+mods/Voiid Chronicles/songs/burnout/Inst.ogg	songs/burnout/Inst.ogg
+mods/Voiid Chronicles/songs/burnout/Voices-Old.ogg	songs/burnout/Voices-Old.ogg
+mods/Voiid Chronicles/songs/burnout/Voices.ogg	songs/burnout/Voices.ogg
+mods/Voiid Chronicles/songs/flaming-glove/Inst.ogg	songs/flaming-glove/Inst.ogg
+mods/Voiid Chronicles/songs/flaming-glove/Voices.ogg	songs/flaming-glove/Voices.ogg
+mods/Voiid Chronicles/songs/king-hit/Inst.ogg	songs/king-hit/Inst.ogg
+mods/Voiid Chronicles/songs/king-hit/Voices.ogg	songs/king-hit/Voices.ogg
+mods/Voiid Chronicles/songs/light-it-up/Inst.ogg	songs/light-it-up/Inst.ogg
+mods/Voiid Chronicles/songs/light-it-up/Voices.ogg	songs/light-it-up/Voices.ogg
+mods/Voiid Chronicles/songs/sport-swinging/Inst.ogg	songs/sport-swinging/Inst.ogg
+mods/Voiid Chronicles/songs/sport-swinging/Voices.ogg	songs/sport-swinging/Voices.ogg
+mods/Voiid Chronicles/songs/sporting/Inst.ogg	songs/sporting/Inst.ogg
+mods/Voiid Chronicles/songs/sporting/Inst.ogg.sfk	songs/sporting/Inst.ogg.sfk
+mods/Voiid Chronicles/songs/sporting/Voices.ogg	songs/sporting/Voices.ogg
+mods/Voiid Chronicles/songs/sporting/Voices.ogg.sfk	songs/sporting/Voices.ogg.sfk
+mods/Voiid Chronicles/songs/target-practice/Inst.ogg	songs/target-practice/Inst.ogg
+mods/Voiid Chronicles/songs/target-practice/Voices.ogg	songs/target-practice/Voices.ogg
+mods/Voiid Chronicles/sounds/CLAP.ogg	sounds/CLAP.ogg
+mods/Voiid Chronicles/sounds/SNAP.ogg	sounds/SNAP.ogg
+mods/Voiid Chronicles/sounds/ssj_burst.ogg	sounds/ssj_burst.ogg
+mods/Voiid Chronicles/stages/Nightforest.json	stages/Nightforest.json
+mods/Voiid Chronicles/stages/Nightforest.lua	stages/Nightforest.lua
+mods/Voiid Chronicles/stages/Nightrocks.json	stages/Nightrocks.json
+mods/Voiid Chronicles/stages/Rejected.json	stages/Rejected.json
+mods/Voiid Chronicles/stages/Rejected.lua	stages/Rejected.lua
+mods/Voiid Chronicles/stages/RevBG.json	stages/RevBG.json
+mods/Voiid Chronicles/stages/TKO.json	stages/TKO.json
+mods/Voiid Chronicles/stages/TKO.lua	stages/TKO.lua
+mods/Voiid Chronicles/stages/TKODark.json	stages/TKODark.json
+mods/Voiid Chronicles/stages/TKODark.lua	stages/TKODark.lua
+mods/Voiid Chronicles/stages/VoiidArena.json	stages/VoiidArena.json
+mods/Voiid Chronicles/stages/VoiidArena.lua	stages/VoiidArena.lua
+mods/Voiid Chronicles/stages/VoiidBoxingRing.json	stages/VoiidBoxingRing.json
+mods/Voiid Chronicles/stages/VoiidBoxingRing1.json	stages/VoiidBoxingRing1.json
+mods/Voiid Chronicles/stages/VoiidBoxingRing2.json	stages/VoiidBoxingRing2.json
+mods/Voiid Chronicles/stages/VoiidBoxingRing2.lua	stages/VoiidBoxingRing2.lua
+mods/Voiid Chronicles/stages/VoiidBoxingRing3.json	stages/VoiidBoxingRing3.json
+mods/Voiid Chronicles/stages/VoiidBoxingRingFar.json	stages/VoiidBoxingRingFar.json
+mods/Voiid Chronicles/stages/VoiidBoxingRingFar.lua	stages/VoiidBoxingRingFar.lua
+mods/Voiid Chronicles/stages/VoiidWiik3.json	stages/VoiidWiik3.json
+mods/Voiid Chronicles/stages/VoiidWiik3.lua	stages/VoiidWiik3.lua
+mods/Voiid Chronicles/stages/VoiidWiik3Animated.json	stages/VoiidWiik3Animated.json
+mods/Voiid Chronicles/stages/VoiidWiik3Animated.lua	stages/VoiidWiik3Animated.lua
+mods/Voiid Chronicles/stages/Wiik100.json	stages/Wiik100.json
+mods/Voiid Chronicles/stages/Wiik100.lua	stages/Wiik100.lua
+mods/Voiid Chronicles/stages/empty.json	stages/empty.json
+mods/Voiid Chronicles/stages/rain.lua	stages/rain.lua
+mods/Voiid Chronicles/stages/rejectedStage.lua	stages/rejectedStage.lua
+mods/Voiid Chronicles/stages/smoke.lua	stages/smoke.lua
+mods/Voiid Chronicles/ui skins/default/AltAnim.txt	ui skins/default/AltAnim.txt
+mods/Voiid Chronicles/ui skins/default/BoxingMatchPunch.txt	ui skins/default/BoxingMatchPunch.txt
+mods/Voiid Chronicles/ui skins/default/ParryNote.txt	ui skins/default/ParryNote.txt
+mods/Voiid Chronicles/ui skins/default/REJECTED_NOTES.txt	ui skins/default/REJECTED_NOTES.txt
+mods/Voiid Chronicles/ui skins/default/RevPunch.txt	ui skins/default/RevPunch.txt
+mods/Voiid Chronicles/ui skins/default/RevSword.txt	ui skins/default/RevSword.txt
+mods/Voiid Chronicles/ui skins/default/VoiidBullet.txt	ui skins/default/VoiidBullet.txt
+mods/Voiid Chronicles/ui skins/default/Wiik3Punch.txt	ui skins/default/Wiik3Punch.txt
+mods/Voiid Chronicles/ui skins/default/Wiik4Sword.txt	ui skins/default/Wiik4Sword.txt
+mods/Voiid Chronicles/videos/REJECTED_CUTSCENE.mp4	videos/REJECTED_CUTSCENE.mp4
+mods/Voiid Chronicles/videos/REJECTED_CUTSCENE2.mp4	videos/REJECTED_CUTSCENE2.mp4
+mods/Voiid Chronicles/videos/rejectedcutscene_noaudio.mp4	videos/rejectedcutscene_noaudio.mp4
+mods/Voiid Chronicles/weeks/VoiidWiiks-1.json	weeks/VoiidWiiks-1.json
+mods/Voiid Chronicles/weeks/VoiidWiiks-2.json	weeks/VoiidWiiks-2.json
+mods/Voiid Chronicles/weeks/VoiidWiiks-3.json	weeks/VoiidWiiks-3.json
+mods/Voiid Chronicles/weeks/VoiidWiiks-4.json	weeks/VoiidWiiks-4.json
+mods/Voiid Chronicles/images/storymenu/VoiidWiiks-1.png	images/storymenu/VoiidWiiks-1.png
+mods/Voiid Chronicles/images/storymenu/VoiidWiiks-2.png	images/storymenu/VoiidWiiks-2.png
+mods/Voiid Chronicles/images/storymenu/VoiidWiiks-3.png	images/storymenu/VoiidWiiks-3.png
+mods/Voiid Chronicles/images/storymenu/VoiidWiiks-4.png	images/storymenu/VoiidWiiks-4.png
+mods/Voiid Chronicles/scripts/songCredits.lua	scripts/songCredits.lua
+mods/Voiid Chronicles/data/target-practice/target-practice-voiid.json	data/target-practice/target-practice-voiid.json

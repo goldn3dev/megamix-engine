@@ -121,7 +121,7 @@ class PlayState extends MusicBeatState
 	public static var stageUI(default, set):String = "normal";
 	public static var uiPrefix:String = "";
 	public static var uiPostfix:String = "";
-	public static var isPixelStage(get, never):Bool;
+	public static var isPixelStage(get, set):Bool;
 
 	@:noCompletion
 	static function set_stageUI(value:String):String
@@ -138,6 +138,13 @@ class PlayState extends MusicBeatState
 	@:noCompletion
 	static function get_isPixelStage():Bool
 		return stageUI == "pixel" || stageUI.endsWith("-pixel");
+
+	@:noCompletion
+	static function set_isPixelStage(value:Bool):Bool // Psych 0.7 scripts set it, as setPropertyFromClass('PlayState', 'isPixelStage', true)
+	{
+		if(value != isPixelStage) stageUI = value ? "pixel" : "normal";
+		return value;
+	}
 
 	public static var SONG:SwagSong = null;
 	public static var isStoryMode:Bool = false;
