@@ -31,6 +31,9 @@ class CodenameRuntime
 
 	static inline final SAVE_PATH:String = 'ShadowMario/MegaMixEngine-Codename';
 
+	/** How that song went, once it was played to its end. **/
+	public static var results:states.ResultsState.Results = null;
+
 	static var undo:Array<Void->Void> = [];
 	static var back:Void->FlxState;
 
@@ -46,6 +49,7 @@ class CodenameRuntime
 
 		CodenameRuntime.back = back == null ? () -> new states.ModsMenuState(mod) : back;
 		CodenameRuntime.song = song;
+		results = null;
 		if(FlxG.sound.music != null) FlxG.sound.music.stop();
 		MusicBeatState.switchState(new CodenameSwitchState(mod));
 	}
@@ -127,7 +131,7 @@ class CodenameRuntime
 		clearCaches();
 		Mods.loadTopMod();
 		FlxG.sound.playMusic(Paths.music('freakyMenu'), 0.7);
-		return back();
+		return results == null ? back() : states.ResultsState.open(results, back);
 	}
 
 	/** An error that a mod's scripts and files caused goes back to Psych, rather than out of the game. **/
