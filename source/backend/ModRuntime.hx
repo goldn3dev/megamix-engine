@@ -103,8 +103,11 @@ class ModRuntime
 				ids = [for (line in CoolUtil.coolTextFile(Paths.mods('$folder/$list'))) if(line.length > 0 && !line.startsWith('#')) line];
 		if(ids == null) ids = [];
 		var listed:Array<String> = [for (id in ids) id.toLowerCase()];
+		// songs a mod plays some other way, like a credits song: "mod/song" lines
+		var hidden:String = 'assets/shared/data/megaHiddenSongs.txt';
+		var skip:Array<String> = FileSystem.exists(hidden) ? [for (line in CoolUtil.coolTextFile(hidden)) line.trim().toLowerCase()] : [];
 		for (id in folders(dir)) // some mods leave songs out of their list, to find them another way
-			if(!listed.contains(id.toLowerCase()) && isDir('$dir/$id/charts')) ids.push(id);
+			if(!listed.contains(id.toLowerCase()) && isDir('$dir/$id/charts') && !skip.contains('$folder/$id'.toLowerCase())) ids.push(id);
 
 		var songs:Array<CodenameSong> = [];
 		for (id in ids)
