@@ -92,7 +92,7 @@ class TouchControls extends Sprite
 		var w:Float = Lib.current.stage.stageWidth, h:Float = Lib.current.stage.stageHeight;
 		if (gameplay)
 		{
-			var p = Math.max(80, h * 0.07); // 80px, but not tiny on high-res screens
+			var p = Math.max(150, h * 0.16); // big enough to hit with a thumb
 			buttons.push({x: w - p, y: 0, w: p, h: p, key: FlxKey.ENTER, color: 0x000000, label: "II"}); // first, so it wins over the right lane
 			for (i in 0...4) buttons.push({x: w * i / 4, y: 0, w: w / 4, h: h, key: noteKey(i), color: LANE_COLORS[i], lane: true});
 		}
@@ -183,6 +183,7 @@ class TouchControls extends Sprite
 		{
 			touches.set(e.touchPointID, b);
 			press(b.key);
+			if (b.lane != true) backend.Haptics.menu();
 		}
 		draw();
 	}

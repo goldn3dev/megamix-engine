@@ -20,6 +20,15 @@ class GameplaySettingsSubState extends BaseOptionsMenu
 			BOOL);
 		addOption(option);
 
+		#if mobile
+		var option:Option = new Option('Haptics',
+			'When the phone taps: on note hits only, or also on misses and menu buttons.',
+			'haptics',
+			STRING,
+			['None', 'Note Hits Only', 'All']);
+		addOption(option);
+		#end
+
 		var option:Option = new Option('Opponent Notes',
 			'If unchecked, opponent notes get hidden.',
 			'opponentStrums',

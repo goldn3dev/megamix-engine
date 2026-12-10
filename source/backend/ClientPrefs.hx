@@ -9,7 +9,8 @@ import states.TitleState;
 // Add a variable here and it will get automatically saved
 @:structInit class SaveVariables {
 	public var downScroll:Bool = false;
-	public var middleScroll:Bool = false;
+	public var middleScroll:Bool = #if mobile true #else false #end;
+	public var haptics:String = 'All'; // phones: None, Note Hits Only or All
 	public var opponentStrums:Bool = true;
 	public var showFPS:Bool = true;
 	public var flashing:Bool = true;
@@ -180,6 +181,13 @@ class ClientPrefs {
 		for (key in Reflect.fields(data))
 			if (key != 'gameplaySettings' && Reflect.hasField(FlxG.save.data, key))
 				Reflect.setField(data, key, Reflect.field(FlxG.save.data, key));
+		#if mobile // phones play middlescroll; once, so a save from before this default gets it too
+		if(FlxG.save.data.mobileDefaults == null)
+		{
+			data.middleScroll = true;
+			FlxG.save.data.mobileDefaults = true;
+		}
+		#end
 		
 		if(Main.fpsVar != null)
 			Main.fpsVar.visible = data.showFPS;
