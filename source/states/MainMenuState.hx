@@ -15,7 +15,20 @@ enum MainMenuColumn {
 class MainMenuState extends MusicBeatState
 {
 	public static var psychEngineVersion:String = '1.0.4'; // what mods check
-	public static var megaMixVersion:String = '0.0.6.10'; // what players see
+	public static var megaMixVersion:String = installedVersion(); // what players see
+	static function installedVersion():String
+	{
+		#if sys
+		try
+		{
+			var version:String = backend.MegaUpdater.installed();
+			if(version.startsWith('v')) version = version.substr(1);
+			if(version.length > 0) return version;
+		}
+		catch(e:Dynamic) {}
+		#end
+		return 'development';
+	}
 	public static var curSelected:Int = 0;
 	public static var curColumn:MainMenuColumn = CENTER;
 	var allowMouse:Bool = true; //Turn this off to block mouse movement in menus

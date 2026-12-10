@@ -76,6 +76,7 @@ function onUpdate(el)
     local now = getSongPosition()
     if previousPosition ~= nil and now - previousPosition > 1000 then
         while #punchHits > 0 and punchHits[1] < now - hitWindow do table.remove(punchHits, 1) end
+        while #punchEvents > 0 and punchEvents[1][2] < now - hitWindow do table.remove(punchEvents, 1) end
     end
     previousPosition = now
     if feedbackTime > 0 then
@@ -111,9 +112,7 @@ function onUpdate(el)
             end
             local event = punchEvent[1]
             if event == 'punch' then
-                if strumTime > stepCrochet*20 then
-                    punchEvents[events][1] = 'voiidPunchSet'
-                end
+                punchEvents[events][1] = 'voiidPunchSet'
             elseif event == 'voiidPunchSet' then
                 local speed = tonumber(punchEvent[4])
                 if speed == nil then
