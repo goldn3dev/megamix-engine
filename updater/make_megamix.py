@@ -7,7 +7,7 @@
 Always compare with the zip of the first release: players update from any version straight to the newest.
 Both go in export/release; version.txt and the release's tag have to be the same.
 """
-import os, sys, zipfile
+import os, sys, zipfile, json, hashlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BIN, OUT, TOP = f'{ROOT}/export/release/windows/bin', f'{ROOT}/export/release', 'MegaMix Engine/'
@@ -37,6 +37,20 @@ def read(path):
 
 
 version, exe, *since = sys.argv[1:]
+fix_root = f'{BIN}/assets/fixes'
+manifest = json.load(open(f'{fix_root}/manifest.json', encoding='utf-8'))
+actual = {}
+for mod in os.listdir(fix_root):
+    folder = os.path.join(fix_root, mod)
+    if not os.path.isdir(folder):
+        continue
+    actual[mod] = {}
+    for root, _, names in os.walk(folder):
+        for name in names:
+            path = os.path.join(root, name)
+            actual[mod][os.path.relpath(path, folder).replace(os.sep, '/')] = hashlib.sha256(read(path)).hexdigest()
+if manifest != actual:
+    sys.exit('Fix manifest does not match the built assets; regenerate it and rebuild the game.')
 if b'--update-test' in read(exe):
     sys.exit(f'{exe} is a test build (SMOKE_TEST): build it normally first.')
 
@@ -52,7 +66,7 @@ if since:
     with zipfile.ZipFile(since[0]) as old, zipfile.ZipFile(full) as new, zipfile.ZipFile(update, 'w') as z:
         before, after = ({i.filename: i.CRC for i in x.infolist()} for x in (old, new))
         for name in after:
-            if before.get(name) != after[name] and name != TOP + 'version.txt':  # the updater writes that
+            if (name.startswith(TOP + 'assets/fixes/') or before.get(name) != after[name]) and name != TOP + 'version.txt':
                 add(z, name[len(TOP):], new.read(name))
         gone = {name for name in before if name not in after}
         for later in since[1:]:  # files added after the first release and gone since
@@ -61,4 +75,7 @@ if since:
         gone = sorted(name[len(TOP):] for name in gone)
         if gone:
             z.writestr('deleted.txt', '\n'.join(gone))
+        for name in after:
+            if name.startswith(TOP + 'assets/fixes/'):
+                assert name[len(TOP):] in z.namelist() and z.getinfo(name[len(TOP):]).CRC == after[name], name
         print(update, round(os.path.getsize(update) / 1e6), 'MB:', *z.namelist()[:20], sep='\n  ')

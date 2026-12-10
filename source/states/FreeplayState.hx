@@ -1090,6 +1090,7 @@ class FreeplayModRow extends FlxSpriteGroup
 	var picked:Bool = false;
 	var countText:FlxText;
 	var outdated:Bool = false; // the game now downloads another version of this mod
+	var fixesMissing:Bool = false;
 
 	public function new(entry:FreeplayModEntry)
 	{
@@ -1103,14 +1104,17 @@ class FreeplayModRow extends FlxSpriteGroup
 		name.text = entry.name;
 		add(name);
 		countText = ModDownloaderState.label(62, 31, 248, 13, 0xFFBBBBBB);
-		#if sys outdated = entry.folder != null && backend.MegaUpdater.modOutdated(entry.folder); #end
+		#if sys
+		outdated = entry.folder != null && backend.MegaUpdater.modOutdated(entry.folder);
+		fixesMissing = entry.folder != null && backend.MegaUpdater.fixesMissing(entry.folder);
+		#end
 		count(entry.songs);
 		if(entry.codename)
 		{
 			countText.text += ' - Codename Engine';
 			countText.color = ModRuntime.CODENAME_COLOR;
 		}
-		if(outdated) countText.color = 0xFFFFA030;
+		if(outdated || fixesMissing) countText.color = 0xFFFFA030;
 		add(countText);
 		highlight(false);
 	}
@@ -1119,7 +1123,8 @@ class FreeplayModRow extends FlxSpriteGroup
 	{
 		countText.text = songs + (songs == 1 ? ' song' : ' songs');
 		#if sys
-		if(outdated) countText.text = 'Outdated: replace it in Mods';
+		if(fixesMissing) countText.text = 'Fixes missing';
+		else if(outdated) countText.text = 'Outdated: replace it in Mods';
 		#end
 	}
 

@@ -82,14 +82,43 @@ class MegaUpdater
 	public static function fixMods()
 	{
 		var fixes:String = '${dir()}/assets/fixes';
-		if(FileSystem.exists(fixes)) for (mod in FileSystem.readDirectory(fixes)) try fixMod(mod) catch(e:Dynamic) trace('fixing $mod: $e');
+		if(FileSystem.exists(fixes)) for (mod in FileSystem.readDirectory(fixes)) if(FileSystem.isDirectory('$fixes/$mod')) try fixMod(mod) catch(e:Dynamic) trace('fixing $mod: $e');
+	}
+
+	static function fixList(mod:String):Dynamic
+	{
+		try return Reflect.field(haxe.Json.parse(File.getContent('${dir()}/assets/fixes/manifest.json')), mod)
+		catch(e:Dynamic) return null;
+	}
+
+	static function matches(file:String, hash:String):Bool
+	{
+		try return FileSystem.exists(file) && haxe.crypto.Sha256.make(File.getBytes(file)).toHex() == hash
+		catch(e:Dynamic) return false;
+	}
+
+	/** Check the shipped fixes and the installed copies, even if their version marker says they were applied. **/
+	public static function fixesMissing(mod:String):Bool
+	{
+		if(!modInstalled(mod)) return false;
+		var list:Dynamic = fixList(mod);
+		if(list == null) return FileSystem.exists('${dir()}/assets/fixes/$mod') || !FileSystem.exists('${dir()}/assets/fixes/manifest.json');
+		for (file in Reflect.fields(list))
+		{
+			var hash:String = Reflect.field(list, file);
+			if(!matches('${dir()}/assets/fixes/$mod/$file', hash) || !matches('${dir()}/mods/$mod/$file', hash)) return true;
+		}
+		return false;
 	}
 
 	static function fixMod(mod:String)
 	{
 		var from:String = '${dir()}/assets/fixes/$mod', to:String = '${dir()}/mods/$mod', version:String = 'megamix-fixes.txt';
 		if(!FileSystem.exists('$from/$version') || !modInstalled(mod) || modOutdated(mod)) return; // fixes are for the version the game downloads now
-		if(FileSystem.exists('$to/$version') && File.getContent('$to/$version') == File.getContent('$from/$version')) return;
+		var list:Dynamic = fixList(mod);
+		if(list == null) return;
+		for (file in Reflect.fields(list)) if(!matches('$from/$file', Reflect.field(list, file))) return;
+		if(!fixesMissing(mod)) return;
 
 		function copy(sub:String)
 			for (name in FileSystem.readDirectory('$from$sub'))

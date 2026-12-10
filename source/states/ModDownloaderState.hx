@@ -544,6 +544,7 @@ class ModCard extends FlxSpriteGroup
 		state = s;
 		var installed:Bool = s == INSTALLED;
 		outdated = installed && Lambda.exists(mods(), mod -> MegaUpdater.modOutdated(mod.folder));
+		var missing:Bool = installed && Lambda.exists(mods(), mod -> MegaUpdater.fixesMissing(mod.folder));
 		badge.visible = badgeText.visible = installed;
 		#if (windows && CODENAME_ALLOWED)
 		engineText.text = installed ? 'Codename' : 'Psych or Codename';
@@ -561,10 +562,10 @@ class ModCard extends FlxSpriteGroup
 			case AVAILABLE: size;
 			case QUEUED: 'Waiting...';
 			case DOWNLOADING: 'Downloading...';
-			case INSTALLED: outdated ? 'Outdated: ENTER to replace' : size; // the badge on the cover says installed
+			case INSTALLED: missing ? 'Fixes missing' : (outdated ? 'Outdated: ENTER to replace' : size);
 			case FAILED: 'Failed - click to try again';
 		}
-		info.color = outdated ? 0xFFFFA030 : FlxColor.WHITE;
+		info.color = outdated || missing ? 0xFFFFA030 : FlxColor.WHITE;
 	}
 
 	public static function gb(bytes:Float):String
