@@ -368,8 +368,8 @@ class SmokeTest
 			if(FlxG.state is states.ResultsState)
 			{
 				lastFrame += FlxG.elapsed;
-				if(lastFrame > 8 && lastFrame - FlxG.elapsed <= 8) save('lan_${role}_results');
-				if(lastFrame > 9) Sys.exit(0);
+				for (at in [5, 8, 12]) if(lastFrame > at && lastFrame - FlxG.elapsed <= at) save('lan_${role}_results${at == 8 ? "" : "_" + at}');
+				if(lastFrame > 13) Sys.exit(0);
 			}
 			return;
 		}
