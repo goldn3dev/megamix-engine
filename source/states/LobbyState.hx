@@ -8,7 +8,7 @@ class LobbyState extends MusicBeatState
 {
 	static final SPEEDS:Array<Float> = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
 	static final WIN_BY:Array<String> = ['score', 'accuracy', 'misses'];
-	static final ROWS:Array<String> = ['icon', 'song', 'wheel', 'swap', 'noDeath', 'speed', 'winBy', 'leave'];
+	static final ROWS:Array<String> = ['icon', 'song', 'wheel', 'swap', 'speed', 'winBy', 'leave'];
 	static inline var FIRST_RULE:Int = 4;
 
 	static var icons:Array<String> = null; // every icon in the game and its mods, as mod|icon
@@ -101,7 +101,7 @@ class LobbyState extends MusicBeatState
 		return switch(row)
 		{
 			case 'song' | 'wheel' | 'swap': Lan.connected;
-			case 'noDeath' | 'speed' | 'winBy': Lan.hosting;
+			case 'speed' | 'winBy': Lan.hosting;
 			default: true;
 		}
 	}
@@ -122,13 +122,11 @@ class LobbyState extends MusicBeatState
 				var list:Array<String> = iconChoices();
 				var at:Int = list.indexOf(Lan.myIcon());
 				Lan.setIcon(list[FlxMath.wrap(at + dir, 0, list.length - 1)]);
-			case 'noDeath':
-				Lan.setSettings({noDeath: !rules.noDeath, speed: rules.speed, winBy: rules.winBy});
 			case 'speed':
 				var at:Int = SPEEDS.indexOf(rules.speed);
-				Lan.setSettings({noDeath: rules.noDeath, speed: SPEEDS[Std.int(FlxMath.bound((at < 0 ? 2 : at) + dir, 0, SPEEDS.length - 1))], winBy: rules.winBy});
+				Lan.setSettings({speed: SPEEDS[Std.int(FlxMath.bound((at < 0 ? 2 : at) + dir, 0, SPEEDS.length - 1))], winBy: rules.winBy});
 			case 'winBy':
-				Lan.setSettings({noDeath: rules.noDeath, speed: rules.speed, winBy: WIN_BY[FlxMath.wrap(WIN_BY.indexOf(rules.winBy) + dir, 0, WIN_BY.length - 1)]});
+				Lan.setSettings({speed: rules.speed, winBy: WIN_BY[FlxMath.wrap(WIN_BY.indexOf(rules.winBy) + dir, 0, WIN_BY.length - 1)]});
 			default:
 				return;
 		}
@@ -185,7 +183,6 @@ class LobbyState extends MusicBeatState
 				case 'song': 'Pick a song';
 				case 'wheel': 'Spin the song wheel';
 				case 'swap': 'Swap sides';
-				case 'noDeath': 'No death: ' + (rules.noDeath ? 'ON' : 'OFF');
 				case 'speed': 'Song speed: ${rules.speed}x';
 				case 'winBy': 'Winner by: ' + rules.winBy.charAt(0).toUpperCase() + rules.winBy.substr(1);
 				default: Lan.hosting ? 'Close the lobby' : 'Leave the lobby';
@@ -199,7 +196,7 @@ class LobbyState extends MusicBeatState
 		var hint:String = switch(ROWS[curSelected])
 		{
 			case 'icon': 'LEFT/RIGHT: change your icon (hold to go faster)';
-			case 'noDeath' | 'speed' | 'winBy': 'LEFT/RIGHT or ENTER: change';
+			case 'speed' | 'winBy': 'LEFT/RIGHT or ENTER: change';
 			default: 'ENTER: select';
 		}
 		var result:String = Lan.lastResult();

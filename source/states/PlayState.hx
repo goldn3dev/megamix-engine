@@ -385,6 +385,8 @@ class PlayState extends MusicBeatState
 	var strumHome:Array<Array<Float>> = null;
 	public inline function playerChar():Character return opponentPlay ? dad : boyfriend;
 	public inline function opponentChar():Character return opponentPlay ? boyfriend : dad;
+	// whose note it was, as Psych Online passes it after the usual arguments: scripts that animate by callback would get it backwards in Play as Opponent
+	inline function charTag(player:Bool):String return player != opponentPlay ? 'boyfriend' : 'dad';
 	public var cpuControlled:Bool = false;
 	public var practiceMode:Bool = false;
 	public var pressMissDamage:Float = 0.05;
@@ -494,10 +496,10 @@ class PlayState extends MusicBeatState
 		healthGain = ClientPrefs.getGameplaySetting('healthgain');
 		healthLoss = ClientPrefs.getGameplaySetting('healthloss');
 		instakillOnMiss = ClientPrefs.getGameplaySetting('instakill');
-		practiceMode = backend.Lan.connected ? backend.Lan.settings.noDeath : ClientPrefs.getGameplaySetting('practice'); // LAN: the lobby's rules
+		practiceMode = backend.Lan.connected || ClientPrefs.getGameplaySetting('practice'); // LAN: nobody dies in a match, whatever takes their health
 		cpuControlled = ClientPrefs.getGameplaySetting('botplay');
 		opponentPlay = backend.Lan.connected ? backend.Lan.opponent : ClientPrefs.getGameplaySetting('opponentplay'); // LAN: the side picked in the lobby
-		opponentSide = opponentPlay && !ClientPrefs.data.middleScroll && ClientPrefs.getGameplaySetting('opponentside') == true;
+		opponentSide = opponentPlay && !ClientPrefs.data.middleScroll && (backend.Lan.connected || ClientPrefs.getGameplaySetting('opponentside') == true); // LAN: the opponent player's notes are on the left
 		noModcharts = ClientPrefs.getGameplaySetting('nomodcharts');
 		guitarHeroSustains = ClientPrefs.data.guitarHeroSustains;
 
@@ -718,7 +720,23 @@ class PlayState extends MusicBeatState
 
 		generateSong();
 		uiGroup.add(breakTimer = new backend.BreakTimer([for (note in unspawnNotes) if (note.mustPress && !note.isSustainNote && !note.ignoreNote) note.strumTime]));
-		if(backend.Lan.connected) uiGroup.add(backend.Lan.scoreboard());
+		if(backend.Lan.connected)
+		{
+			uiGroup.add(backend.Lan.scoreboard());
+			backend.Lan.leaveSong = function() // as the pause menu's Exit to menu
+			{
+				#if DISCORD_ALLOWED DiscordClient.resetClientID(); #end
+				deathCounter = 0;
+				seenCutscene = false;
+				canResync = false;
+				Mods.loadTopMod();
+				MusicBeatState.switchState(new FreeplayState());
+				FlxG.sound.playMusic(Paths.music('freakyMenu'));
+				changedDifficulty = false;
+				chartingMode = false;
+				FlxG.camera.followLerp = 0;
+			};
+		}
 
 		noteGroup.add(grpNoteSplashes);
 
@@ -1967,7 +1985,7 @@ class PlayState extends MusicBeatState
 			botplayTxt.alpha = 1 - Math.sin((Math.PI * botplaySine) / 180);
 		}
 
-		if (controls.PAUSE && startedCountdown && canPause && skip == null)
+		if (startedCountdown && canPause && skip == null && (backend.Lan.connected ? backend.Lan.holdToPause(controls.pressed('pause')) || backend.Lan.takePause() : controls.PAUSE)) // LAN: held 2 seconds, or the other player paused
 		{
 			var ret:Dynamic = callOnScripts('onPause', null, true);
 			if(ret != LuaUtils.Function_Stop) {
@@ -2246,7 +2264,7 @@ class PlayState extends MusicBeatState
 				}
 		}
 		pauseVideos(true);
-		openSubState(new PauseSubState());
+		openSubState(backend.Lan.connected ? new substates.LanPauseSubState() : new PauseSubState());
 
 		#if DISCORD_ALLOWED
 		if(autoUpdateRPC) DiscordClient.changePresence(detailsPausedText, SONG.song + " (" + storyDifficultyText + ")", iconP2.getCharacter());
@@ -3242,7 +3260,7 @@ class PlayState extends MusicBeatState
 		noteMissCommon(daNote.noteData, daNote);
 		MegaAchievements.psychMiss(this, daNote);
 		stagesFunc(function(stage:BaseStage) stage.noteMiss(daNote));
-		var result:Dynamic = callOnLuas('noteMiss', [notes.members.indexOf(daNote), daNote.noteData, daNote.noteType, daNote.isSustainNote]);
+		var result:Dynamic = callOnLuas('noteMiss', [notes.members.indexOf(daNote), daNote.noteData, daNote.noteType, daNote.isSustainNote, charTag(true)]);
 		if(result != LuaUtils.Function_Stop && result != LuaUtils.Function_StopHScript && result != LuaUtils.Function_StopAll) callOnHScript('noteMiss', [daNote]);
 	}
 
@@ -3381,7 +3399,7 @@ class PlayState extends MusicBeatState
 		note.hitByOpponent = true;
 		
 		stagesFunc(function(stage:BaseStage) stage.opponentNoteHit(note));
-		var result:Dynamic = callOnLuas('opponentNoteHit', [notes.members.indexOf(note), Math.abs(note.noteData), note.noteType, note.isSustainNote]);
+		var result:Dynamic = callOnLuas('opponentNoteHit', [notes.members.indexOf(note), Math.abs(note.noteData), note.noteType, note.isSustainNote, charTag(false)]);
 		if(result != LuaUtils.Function_Stop && result != LuaUtils.Function_StopHScript && result != LuaUtils.Function_StopAll) callOnHScript('opponentNoteHit', [note]);
 
 		if (!note.isSustainNote) invalidateNote(note);
@@ -3487,7 +3505,7 @@ class PlayState extends MusicBeatState
 		}
 
 		stagesFunc(function(stage:BaseStage) stage.goodNoteHit(note));
-		var result:Dynamic = callOnLuas('goodNoteHit', [notes.members.indexOf(note), leData, leType, isSus]);
+		var result:Dynamic = callOnLuas('goodNoteHit', [notes.members.indexOf(note), leData, leType, isSus, charTag(true)]);
 		if(result != LuaUtils.Function_Stop && result != LuaUtils.Function_StopHScript && result != LuaUtils.Function_StopAll) callOnHScript('goodNoteHit', [note]);
 		if(!note.isSustainNote) invalidateNote(note);
 	}

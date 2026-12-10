@@ -347,7 +347,7 @@ class SmokeTest
 			{
 				shot = 2;
 				chaptersAt = elapsed;
-				backend.Lan.setSettings({noDeath: true, speed: 1.25, winBy: 'accuracy'});
+				backend.Lan.setSettings({speed: 1.25, winBy: 'accuracy'});
 			}
 			else if(shot == 2 && host && elapsed - chaptersAt > 2)
 			{
@@ -357,7 +357,7 @@ class SmokeTest
 				backend.Lan.spinOnOpen = true;
 				MusicBeatState.switchState(new states.FreeplayState());
 			}
-			else if(shot == 2 && !host && FlxG.state is states.LobbyState && backend.Lan.settings.noDeath) { shot = 3; save('lan_join_lobby'); write('$out/smoke.log', 'LAN join: ${backend.Lan.status} rules ${haxe.Json.stringify(backend.Lan.settings)}'); }
+			else if(shot == 2 && !host && FlxG.state is states.LobbyState && backend.Lan.settings.speed == 1.25) { shot = 3; save('lan_join_lobby'); write('$out/smoke.log', 'LAN join: ${backend.Lan.status} rules ${haxe.Json.stringify(backend.Lan.settings)}'); }
 			else if(shot == 3 && FlxG.state.subState is substates.WheelSubState) { shot = 4; chaptersAt = elapsed; }
 			else if(shot == 4 && elapsed - chaptersAt > 2) { shot = 5; save('lan_${role}_wheel'); }
 			if(Math.floor(elapsed / 3) != Math.floor((elapsed - FlxG.elapsed) / 3))
@@ -365,14 +365,20 @@ class SmokeTest
 			if(playing)
 			{
 				inSong += FlxG.elapsed;
+				function at(t:Float):Bool return inSong > t && inSong - FlxG.elapsed <= t;
+				if(host && FlxG.state is states.PlayState && at(4)) @:privateAccess (cast FlxG.state:states.PlayState).openPauseMenu(); // the host pauses: both should
+				if(at(5.5)) { save('lan_${role}_pause'); write('$out/smoke.log', 'LAN $role paused: sub=${FlxG.state.subState == null ? null : Type.getClassName(Type.getClass(FlxG.state.subState))} pos ${Conductor.songPosition}'); }
+				if(at(6)) backend.Lan.readyToResume();
+				if(at(7.5)) save('lan_${role}_resume');
+				if(at(10.5)) write('$out/smoke.log', 'LAN $role resumed: sub=${FlxG.state.subState} pos ${Math.round(Conductor.songPosition)}');
 				if(inSong > 8 && inSong - FlxG.elapsed <= 8) { save('lan_${role}_song'); write('$out/smoke.log', 'LAN $role in song: me ${haxe.Json.stringify(backend.Lan.me)} rival ${haxe.Json.stringify(backend.Lan.rival)}'); }
-				if(FlxG.state is states.PlayState && inSong > 9 && inSong - FlxG.elapsed <= 9) @:privateAccess { // made-up results: the host wins by accuracy
+				if(FlxG.state is states.PlayState && inSong > 12 && inSong - FlxG.elapsed <= 12) @:privateAccess { // made-up results: the host wins by accuracy
 					var game:states.PlayState = cast FlxG.state;
 					game.songScore = host ? 52000 : 21000;
 					game.ratingPercent = host ? 0.93 : 0.7;
 					game.songMisses = host ? 1 : 12;
 				}
-				if(FlxG.state is states.PlayState && inSong > 11 && inSong - FlxG.elapsed <= 11) { write('$out/smoke.log', 'LAN $role end: me ${haxe.Json.stringify(backend.Lan.me)} rival ${haxe.Json.stringify(backend.Lan.rival)}'); (cast FlxG.state:states.PlayState).endSong(); }
+				if(FlxG.state is states.PlayState && inSong > 14 && inSong - FlxG.elapsed <= 14) { write('$out/smoke.log', 'LAN $role end: me ${haxe.Json.stringify(backend.Lan.me)} rival ${haxe.Json.stringify(backend.Lan.rival)}'); (cast FlxG.state:states.PlayState).endSong(); }
 			}
 			if(FlxG.state is states.ResultsState)
 			{

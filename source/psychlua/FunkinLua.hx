@@ -768,6 +768,7 @@ class FunkinLua {
 			Mods.loadTopMod();
 			return true;
 		});
+		Lua_helper.add_callback(lua, "getPlaysAsBF", function() return !PlayState.instance.opponentPlay); // Psych Online's: ports made for it ask which side you play
 		Lua_helper.add_callback(lua, "getSongPosition", function() {
 			return Conductor.songPosition;
 		});

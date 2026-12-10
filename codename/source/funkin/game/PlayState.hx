@@ -896,7 +896,11 @@ class PlayState extends MusicBeatState
 		// megamix: osu-style countdown in long breaks between the player's notes
 		add(breakTimer = new backend.BreakTimer([for (s in strumLines) if (!s.cpu) for (n in s.notes.members) if (n != null && !n.isSustainNote && !n.avoid) n.strumTime]));
 		breakTimer.cameras = [camHUD];
-		if (backend.Lan.connected) { var board = backend.Lan.scoreboard(); board.cameras = [camHUD]; add(board); if (backend.Lan.settings.noDeath) canDie = false; }
+		if (backend.Lan.connected) {
+			var board = backend.Lan.scoreboard(); board.cameras = [camHUD]; add(board);
+			canDie = canDadDie = false; // megamix LAN: nobody dies in a match (the opponent side dies by canDadDie)
+			backend.Lan.leaveSong = function() { CoolUtil.playMenuSong(); FlxG.switchState(new FreeplayState()); }; // as the pause menu's Exit to menu
+		}
 
 		FlxG.camera.follow(camFollow, LOCKON, Flags.DEFAULT_CAMERA_FOLLOW_SPEED);
 		FlxG.camera.zoom = defaultCamZoom;
@@ -1404,6 +1408,27 @@ class PlayState extends MusicBeatState
 	/**
 	 * Pauses the game.
 	 */
+	/**
+	 * megamix LAN: your notes always show, as with Psych's Play as Opponent. A script that hides the opponent's notes
+	 * (fades them more than the other side's, or moves them off the screen) is undone for the player who plays them.
+	 */
+	function lanShowMyNotes() {
+		var theirs:StrumLine = null;
+		for (line in strumLines.members) if (line != null && line.cpu && line.data != null && line.data.type != 2) theirs = line;
+		for (line in strumLines.members) {
+			if (line == null || line.cpu) continue;
+			line.visible = true;
+			if (theirs == null || theirs == line) continue;
+			for (i in 0...line.members.length) {
+				var mine = line.members[i], other = theirs.members[i];
+				if (mine == null || other == null) continue;
+				mine.visible = true;
+				if (mine.alpha < other.alpha) mine.alpha = other.alpha;
+				if (mine.x < -mine.width || mine.x > FlxG.width) mine.x = FlxG.width - other.x - other.width; // the other side's spot, mirrored
+			}
+		}
+	}
+
 	public function pauseGame() {
 		if (__skip != null) return;
 		var e = gameAndCharsEvent("onGamePause", EventManager.get(PauseGameEvent).recycle([], allowGitaroo));
@@ -1415,7 +1440,8 @@ class PlayState extends MusicBeatState
 		paused = true;
 
 		// 1 / 1000 chance for Gitaroo Man easter egg
-		if (!chartingMode && e.allowGitaroo && FlxG.random.bool(Flags.GITAROO_CHANCE))
+		if (backend.Lan.connected) openSubState(new substates.LanPauseSubState()); // megamix LAN: both games pause together
+		else if (!chartingMode && e.allowGitaroo && FlxG.random.bool(Flags.GITAROO_CHANCE))
 		{
 			// gitaroo man easter egg
 			FlxG.switchState(new GitarooPause());
@@ -1586,8 +1612,9 @@ class PlayState extends MusicBeatState
 		while(events.length > 0 && events.last().time <= Conductor.songPosition)
 			executeEvent(events.pop());
 
-		if (controls.PAUSE && startedCountdown && canPause)
+		if (startedCountdown && canPause && (backend.Lan.connected ? backend.Lan.holdToPause(controls.PAUSE_HOLD) || backend.Lan.takePause() : controls.PAUSE)) // megamix LAN: held 2 seconds, or the other player paused
 			pauseGame();
+		if (backend.Lan.connected) lanShowMyNotes();
 
 		if (generatedMusic)
 			moveCamera();
