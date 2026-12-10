@@ -896,6 +896,7 @@ class PlayState extends MusicBeatState
 		// megamix: osu-style countdown in long breaks between the player's notes
 		add(breakTimer = new backend.BreakTimer([for (s in strumLines) if (!s.cpu) for (n in s.notes.members) if (n != null && !n.isSustainNote && !n.avoid) n.strumTime]));
 		breakTimer.cameras = [camHUD];
+		if (backend.Lan.connected) { var board = backend.Lan.scoreboard(); board.cameras = [camHUD]; add(board); if (backend.Lan.settings.noDeath) canDie = false; }
 
 		FlxG.camera.follow(camFollow, LOCKON, Flags.DEFAULT_CAMERA_FOLLOW_SPEED);
 		FlxG.camera.zoom = defaultCamZoom;
@@ -1106,6 +1107,7 @@ class PlayState extends MusicBeatState
 
 			if (gameAndCharsEvent("onStartCountdown", new CancellableEvent()).cancelled) return;
 		}
+		if (backend.Lan.holdStart(startCountdown)) return; // megamix LAN: until the other player has loaded too
 
 		startedCountdown = true;
 		Conductor.songPosition = 0;

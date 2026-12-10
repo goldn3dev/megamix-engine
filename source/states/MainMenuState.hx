@@ -41,6 +41,7 @@ class MainMenuState extends MusicBeatState
 	var optionShit:Array<String> = [
 		'story_mode',
 		'freeplay',
+		#if sys 'multiplayer', #end
 		#if MODS_ALLOWED 'mods', #end
 		#if sys 'downloads', #end
 		'credits'
@@ -145,9 +146,9 @@ class MainMenuState extends MusicBeatState
 
 	function createMenuItem(name:String, x:Float, y:Float):FlxSprite
 	{
-		if(name == 'downloads') // no menu art for it, so it is written out
+		if(name == 'downloads' || name == 'multiplayer') // no menu art for these, so they are written out
 		{
-			var label:Alphabet = new Alphabet(x, y + 40, 'Download Mods', true);
+			var label:Alphabet = new Alphabet(x, y + 40, name == 'downloads' ? 'Download Mods' : 'Multiplayer', true);
 			label.scrollFactor.set();
 			menuItems.add(label);
 			return label;
@@ -355,6 +356,8 @@ class MainMenuState extends MusicBeatState
 						#end
 
 						#if sys
+						case 'multiplayer':
+							MusicBeatState.switchState(new MultiplayerState());
 						case 'downloads':
 							MusicBeatState.switchState(new ModDownloaderState());
 						#end

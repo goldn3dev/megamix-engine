@@ -478,7 +478,7 @@ class PlayState extends MusicBeatState
 		instance = this;
 
 		PauseSubState.songName = null; //Reset to default
-		playbackRate = ClientPrefs.getGameplaySetting('songspeed');
+		playbackRate = backend.Lan.connected ? backend.Lan.settings.speed : ClientPrefs.getGameplaySetting('songspeed'); // LAN: the lobby's speed, the same for both
 
 		keysArray = [
 			'note_left',
@@ -494,9 +494,9 @@ class PlayState extends MusicBeatState
 		healthGain = ClientPrefs.getGameplaySetting('healthgain');
 		healthLoss = ClientPrefs.getGameplaySetting('healthloss');
 		instakillOnMiss = ClientPrefs.getGameplaySetting('instakill');
-		practiceMode = ClientPrefs.getGameplaySetting('practice');
+		practiceMode = backend.Lan.connected ? backend.Lan.settings.noDeath : ClientPrefs.getGameplaySetting('practice'); // LAN: the lobby's rules
 		cpuControlled = ClientPrefs.getGameplaySetting('botplay');
-		opponentPlay = ClientPrefs.getGameplaySetting('opponentplay');
+		opponentPlay = backend.Lan.connected ? backend.Lan.opponent : ClientPrefs.getGameplaySetting('opponentplay'); // LAN: the side picked in the lobby
 		opponentSide = opponentPlay && !ClientPrefs.data.middleScroll && ClientPrefs.getGameplaySetting('opponentside') == true;
 		noModcharts = ClientPrefs.getGameplaySetting('nomodcharts');
 		guitarHeroSustains = ClientPrefs.data.guitarHeroSustains;
@@ -718,6 +718,7 @@ class PlayState extends MusicBeatState
 
 		generateSong();
 		uiGroup.add(breakTimer = new backend.BreakTimer([for (note in unspawnNotes) if (note.mustPress && !note.isSustainNote && !note.ignoreNote) note.strumTime]));
+		if(backend.Lan.connected) uiGroup.add(backend.Lan.scoreboard());
 
 		noteGroup.add(grpNoteSplashes);
 
@@ -1185,6 +1186,7 @@ class PlayState extends MusicBeatState
 		seenCutscene = true;
 		inCutscene = false;
 		var ret:Dynamic = callOnScripts('onStartCountdown', null, true);
+		if(ret != LuaUtils.Function_Stop && backend.Lan.holdStart(() -> startCountdown())) return false; // LAN: until the other player has loaded too
 		if(ret != LuaUtils.Function_Stop) {
 			if (skipCountdown || startOnTime > 0) skipArrowStartTween = true;
 			#if sys

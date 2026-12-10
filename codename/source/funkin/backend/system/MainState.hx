@@ -182,7 +182,7 @@ class MainState extends FlxState {
 		backend.CodenameRuntime.first = null;
 		if (first != null) FlxG.switchState(first());
 		else if (song != null) {
-			PlayState.loadSong(song.name, song.difficulty, song.variation);
+			PlayState.loadSong(song.name, song.difficulty, song.variation, backend.Lan.connected && backend.Lan.opponent); // megamix LAN: the side picked in the lobby
 			FlxG.switchState(new PlayState());
 		}
 

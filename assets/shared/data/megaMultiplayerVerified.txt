@@ -1,0 +1,3 @@
+# Songs that work 100% in LAN play: Freeplay tags them MULTIPLAYER VERIFIED.
+# One per line, as mod folder/song (the song as its chart folder is named; base game songs as /song), e.g.
+# Voiid Chronicles/light-it-up

@@ -21,6 +21,8 @@ import openfl.utils.Assets;
 import openfl.display.BitmapData;
 
 import haxe.Json;
+import flixel.text.FlxText.FlxTextFormat;
+import flixel.text.FlxText.FlxTextFormatMarkerPair;
 
 // Mods in a column on the left, the chosen mod's songs as big cards on the right, a search box over them.
 // Mouse: click a mod, click a song to pick it and again to play, wheel scrolls whichever column the mouse is over.
@@ -71,6 +73,19 @@ class FreeplayState extends MusicBeatState
 	var player:MusicPlayer;
 	var bottomText:FlxText; // the music player swaps its own tip in
 	var bottomString:String;
+	var lanText:FlxText; // LAN play's state
+	// songs tested to work fully in LAN play, as mod/song lines (Freeplay's favorite keys)
+	static var multiplayerVerified(get, never):Array<String>;
+	static var verifiedList:Array<String> = null;
+	static function get_multiplayerVerified():Array<String>
+	{
+		if(verifiedList == null)
+		{
+			var file:String = 'assets/shared/data/megaMultiplayerVerified.txt';
+			verifiedList = FileSystem.exists(file) ? [for (line in File.getContent(file).split('\n')) if(line.trim().length > 0 && !line.trim().startsWith('#')) line.trim()] : [];
+		}
+		return verifiedList;
+	}
 
 	var mods:Array<FreeplayModEntry> = [];
 	var modRows:Array<FreeplayModRow> = [];
@@ -180,6 +195,8 @@ class FreeplayState extends MusicBeatState
 		}
 		#end
 		Mods.loadTopMod();
+		if(backend.Lan.connected && backend.Lan.rivalSongs != null) // LAN play: only the songs both players have
+			allSongs = [for (song in allSongs) if(backend.Lan.rivalSongs.contains(favoriteKey(song))) song];
 		orderSongs();
 
 		for (song in allSongs)
@@ -276,7 +293,11 @@ class FreeplayState extends MusicBeatState
 		bottomText = ModDownloaderState.label(0, BOTTOM + 8, FlxG.width, 14, FlxColor.WHITE);
 		bottomText.alignment = CENTER;
 		bottomString = bottomText.text = 'CLICK a song: pick, again: play   ARROWS: song/difficulty   SPACE: listen   CTRL: modifiers   F: favorite   RESET: reset score   Q/E: mod   ESCAPE: back';
+		if(backend.Lan.connected) bottomString = bottomText.text = 'LAN PLAY: pick a song for you both   W: spin the song wheel   F: favorite   ESCAPE: back to the lobby';
 		add(bottomText);
+		lanText = ModDownloaderState.label(0, BOTTOM - 26, FlxG.width, 16, 0xFFFFD84A);
+		lanText.alignment = CENTER;
+		add(lanText);
 		countText = ModDownloaderState.label(0, BOTTOM + 30, FlxG.width, 13, 0xFFBBBBBB);
 		countText.alignment = CENTER;
 		add(countText);
@@ -413,6 +434,7 @@ class FreeplayState extends MusicBeatState
 		if(!off) favorites.push(favoriteKey(song));
 		FlxG.save.data.favorites = favorites;
 		backend.FreezeLog.note = 'Freeplay: starred ${song.folder}/${song.songName}';
+		backend.Lan.librarySent = false; // the wheel's favorites changed
 		FlxG.save.flush();
 
 		FlxG.sound.play(Paths.sound(off ? 'unfav' : 'fav'));
@@ -533,7 +555,7 @@ class FreeplayState extends MusicBeatState
 			{
 				card.index = index;
 				var song:SongMetadata = songs[index];
-				card.show(song.songName, song.songCharacter, song.folder, modName(song.folder), song.codename != null);
+				card.show(song.songName, song.songCharacter, song.folder, modName(song.folder), song.codename != null, multiplayerVerified.contains(favoriteKey(song)));
 				card.heading.text = headingOf(index);
 			}
 			card.place(SONG_X, TOP + 4 + tops[index] - songScroll);
@@ -652,6 +674,8 @@ class FreeplayState extends MusicBeatState
 				toggleFavorite(curSelected);
 			else if(FlxG.keys.justPressed.TAB)
 				PsychUIInputText.focusOn = search;
+			else if(FlxG.keys.justPressed.W && backend.Lan.connected)
+				spinWheel();
 
 			mouseControls();
 		}
@@ -675,7 +699,7 @@ class FreeplayState extends MusicBeatState
 			{
 				persistentUpdate = false;
 				FlxG.sound.play(Paths.sound('cancelMenu'));
-				MusicBeatState.switchState(new MainMenuState());
+				MusicBeatState.switchState(backend.Lan.connected || backend.Lan.hosting ? new states.LobbyState() : new MainMenuState()); // LAN play: Freeplay picks the lobby's songs
 			}
 		}
 
@@ -791,10 +815,71 @@ class FreeplayState extends MusicBeatState
 			FlxG.sound.play(Paths.sound('scrollMenu'));
 		}
 		clickedPicked = false;
+		lanText.text = backend.Lan.summary();
+		if(backend.Lan.spinOnOpen && subState == null && backend.Lan.connected)
+		{
+			backend.Lan.spinOnOpen = false;
+			spinWheel();
+		}
+		else if(backend.Lan.pendingWheel != null && subState == null)
+		{
+			var wheel = backend.Lan.pendingWheel;
+			backend.Lan.pendingWheel = null;
+			persistentUpdate = false;
+			openSubState(new substates.WheelSubState(wheel.names, wheel.pick, wheel.from, null)); // their game starts the song it lands on
+		}
+		else if(backend.Lan.pendingSong != null && subState == null) lanSong();
 
 		placeRows(elapsed);
 		super.update(elapsed);
 	}
+
+	// LAN play: a wheel of both players' favorites (or one's, if the other has none, or every song both have on its hardest difficulty)
+	function spinWheel()
+	{
+		function both(s:SongMetadata):Bool return backend.Lan.rivalSongs == null || backend.Lan.rivalSongs.contains(favoriteKey(s));
+		var pool:Array<SongMetadata> = [for (s in allSongs) if((isFavorite(s) || backend.Lan.rivalFavorites.contains(favoriteKey(s))) && both(s)) s];
+		var from:String = 'favorites';
+		if(pool.length < 1)
+		{
+			pool = [for (s in allSongs) if(both(s)) s];
+			from = 'all songs, hardest difficulty';
+		}
+		if(pool.length < 1) return;
+		var pick:Int = FlxG.random.int(0, pool.length - 1);
+		var names:Array<String> = [for (s in pool) s.songName];
+		backend.Lan.send(['wheel', pick, haxe.Json.stringify(names), from]);
+		persistentUpdate = false;
+		openSubState(new substates.WheelSubState(names, pick, from, function() {
+			loadDifficulties(pool[pick]);
+			playSong(pool[pick], Difficulty.list[Difficulty.list.length - 1]);
+		}));
+	}
+
+	// LAN play: starts the song the other player picked
+	function lanSong()
+	{
+		var picked:Array<String> = backend.Lan.pendingSong;
+		backend.Lan.pendingSong = null;
+		var song:SongMetadata = Lambda.find(allSongs, s -> s.folder == picked[0] && s.songName == picked[1]);
+		if(song == null)
+		{
+			backend.Lan.send(['missing', picked[1]]);
+			backend.Lan.status = 'They picked ${picked[1]}, which you do not have';
+			return;
+		}
+		if(player.playingMusic)
+		{
+			FlxG.sound.music.stop();
+			destroyFreeplayVocals();
+			player.playingMusic = false;
+			player.switchPlayMusic();
+		}
+		lanPicked = true; // theirs: not to be sent back
+		playSong(song, picked[2]);
+		lanPicked = false;
+	}
+	var lanPicked:Bool = false;
 
 	function isCodename():Bool
 		return songs.length > 0 && songs[curSelected].codename != null;
@@ -893,6 +978,8 @@ class FreeplayState extends MusicBeatState
 				Difficulty.copyFrom([difficulty]);
 				curDifficulty = 0;
 			}
+
+			if(backend.Lan.connected && !lanPicked) backend.Lan.pickSong(song.folder, song.songName, Difficulty.getString(curDifficulty, false));
 
 			#if CODENAME_ALLOWED
 			if(song.codename != null)
@@ -1209,6 +1296,7 @@ class FreeplaySongCard extends FlxSpriteGroup
 	}
 
 	public static inline var GOLD:FlxColor = 0xFFFFD84A;
+	static final VERIFIED_TAG = new FlxTextFormatMarkerPair(new FlxTextFormat(0xFF66FF66), '#');
 	public static function makeStar():FlxSprite
 	{
 		var star:FlxSprite = new FlxSprite().makeGraphic(52, 52, FlxColor.TRANSPARENT, true);
@@ -1217,11 +1305,11 @@ class FreeplaySongCard extends FlxSpriteGroup
 		return star;
 	}
 
-	public function show(song:String, character:String, folder:String, modName:String, codename:Bool)
+	public function show(song:String, character:String, folder:String, modName:String, codename:Bool, verified:Bool)
 	{
 		title.text = song;
-		from.text = codename ? '$modName - Codename Engine' : modName;
 		from.color = codename ? ModRuntime.CODENAME_COLOR : 0xFFBBBBBB;
+		from.applyMarkup((codename ? '$modName - Codename Engine' : modName) + (verified ? '   #MULTIPLAYER VERIFIED#' : ''), [VERIFIED_TAG]);
 		Mods.currentModDirectory = folder; // the icon comes from the song's mod
 		@:privateAccess icon.char = ''; // two mods can have different icons under one name
 		icon.changeIcon(character);

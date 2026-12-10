@@ -304,6 +304,63 @@ class SmokeTest
 			}
 			return;
 		}
+		if(Sys.getEnv('SMOKE_LAN') != null) // LAN play with two games on this PC (MEGAMIX_LAN_LOOPBACK): "host" opens a lobby and spins the wheel, "join" finds it and joins
+		{
+			var host:Bool = Sys.getEnv('SMOKE_LAN') == 'host';
+			var role:String = host ? 'host' : 'join';
+			var playing:Bool = FlxG.state is states.PlayState #if CODENAME_ALLOWED || FlxG.state is funkin.game.PlayState #end;
+			if(elapsed > 1 && !running)
+			{
+				running = true;
+				ClientPrefs.data.gameplaySettings.set('botplay', true);
+				FlxG.save.data.favorites = host ? [Sys.getEnv('SMOKE_LAN_SONG') == null ? '/bopeebo' : Sys.getEnv('SMOKE_LAN_SONG')] : null; // the joiner has none: the wheel is the host's favorites
+				FlxG.save.data.lanName = null; // Multiplayer asks for one
+				FlxG.sound.playMusic(Paths.music('freakyMenu'), 0); // Freeplay expects the menu's music
+				MusicBeatState.switchState(new states.MultiplayerState());
+			}
+			else if(shot == 0 && elapsed > 3 && FlxG.state is states.MultiplayerState)
+			{
+				shot = 1;
+				save('lan_${role}_username');
+				backend.Lan.setName(Sys.getEnv('MEGAMIX_LAN_NAME'));
+				if(host) { backend.Lan.host(); MusicBeatState.switchState(new states.LobbyState()); }
+				else @:privateAccess (cast FlxG.state:states.MultiplayerState).setMode('join');
+				write('$out/smoke.log', 'LAN $role started: ${backend.Lan.status}');
+			}
+			else if(shot == 1 && !host && backend.Lan.lobbies.length > 0)
+			{
+				shot = 2;
+				save('lan_join_list');
+				write('$out/smoke.log', 'LAN join found ${backend.Lan.lobbies[0].name} at ${backend.Lan.lobbies[0].ip}');
+				backend.Lan.join(backend.Lan.lobbies[0]);
+			}
+			else if(shot == 1 && host && backend.Lan.connected && backend.Lan.rivalSongs != null)
+			{
+				shot = 2;
+				chaptersAt = elapsed;
+				backend.Lan.setSettings({noDeath: true, speed: 1.25, winBy: 'accuracy'});
+			}
+			else if(shot == 2 && host && elapsed - chaptersAt > 2)
+			{
+				shot = 3;
+				save('lan_host_lobby');
+				write('$out/smoke.log', 'LAN host: ${backend.Lan.status}');
+				backend.Lan.spinOnOpen = true;
+				MusicBeatState.switchState(new states.FreeplayState());
+			}
+			else if(shot == 2 && !host && FlxG.state is states.LobbyState && backend.Lan.settings.noDeath) { shot = 3; save('lan_join_lobby'); write('$out/smoke.log', 'LAN join: ${backend.Lan.status} rules ${haxe.Json.stringify(backend.Lan.settings)}'); }
+			else if(shot == 3 && FlxG.state.subState is substates.WheelSubState) { shot = 4; chaptersAt = elapsed; }
+			else if(shot == 4 && elapsed - chaptersAt > 2) { shot = 5; save('lan_${role}_wheel'); }
+			if(Math.floor(elapsed / 3) != Math.floor((elapsed - FlxG.elapsed) / 3))
+				write('$out/smoke.log', 'LAN $role t=${Math.round(elapsed)} ${Type.getClassName(Type.getClass(FlxG.state))} sub=${FlxG.state.subState == null ? null : Type.getClassName(Type.getClass(FlxG.state.subState))} song=${backend.Lan.pendingSong} wheel=${backend.Lan.pendingWheel != null} ${backend.Lan.status}');
+			if(playing)
+			{
+				inSong += FlxG.elapsed;
+				if(inSong > 8 && inSong - FlxG.elapsed <= 8) { save('lan_${role}_song'); write('$out/smoke.log', 'LAN $role in song: me ${haxe.Json.stringify(backend.Lan.me)} rival ${haxe.Json.stringify(backend.Lan.rival)}'); }
+				if(inSong > 20) { write('$out/smoke.log', 'LAN $role end: me ${haxe.Json.stringify(backend.Lan.me)} rival ${haxe.Json.stringify(backend.Lan.rival)}'); Sys.exit(0); }
+			}
+			return;
+		}
 		if(Sys.getEnv('SMOKE_FREEPLAY') != null) // screenshots of freeplay: every song, one mod, a search, its second song starred, the favorites
 		{
 			if(elapsed > 1 && !running) { running = true; MusicBeatState.switchState(new states.FreeplayState()); }
