@@ -100,7 +100,7 @@ class MegaUpdater
 	/** Check the shipped fixes and the installed copies, even if their version marker says they were applied. **/
 	public static function fixesMissing(mod:String):Bool
 	{
-		if(!modInstalled(mod)) return false;
+		if(mod == null || mod.length == 0 || !modInstalled(mod)) return false;
 		var list:Dynamic = fixList(mod);
 		if(list == null) return FileSystem.exists('${dir()}/assets/fixes/$mod') || !FileSystem.exists('${dir()}/assets/fixes/manifest.json');
 		for (file in Reflect.fields(list))
