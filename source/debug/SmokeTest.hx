@@ -357,7 +357,19 @@ class SmokeTest
 			{
 				inSong += FlxG.elapsed;
 				if(inSong > 8 && inSong - FlxG.elapsed <= 8) { save('lan_${role}_song'); write('$out/smoke.log', 'LAN $role in song: me ${haxe.Json.stringify(backend.Lan.me)} rival ${haxe.Json.stringify(backend.Lan.rival)}'); }
-				if(inSong > 20) { write('$out/smoke.log', 'LAN $role end: me ${haxe.Json.stringify(backend.Lan.me)} rival ${haxe.Json.stringify(backend.Lan.rival)}'); Sys.exit(0); }
+				if(FlxG.state is states.PlayState && inSong > 9 && inSong - FlxG.elapsed <= 9) @:privateAccess { // made-up results: the host wins by accuracy
+					var game:states.PlayState = cast FlxG.state;
+					game.songScore = host ? 52000 : 21000;
+					game.ratingPercent = host ? 0.93 : 0.7;
+					game.songMisses = host ? 1 : 12;
+				}
+				if(FlxG.state is states.PlayState && inSong > 11 && inSong - FlxG.elapsed <= 11) { write('$out/smoke.log', 'LAN $role end: me ${haxe.Json.stringify(backend.Lan.me)} rival ${haxe.Json.stringify(backend.Lan.rival)}'); (cast FlxG.state:states.PlayState).endSong(); }
+			}
+			if(FlxG.state is states.ResultsState)
+			{
+				lastFrame += FlxG.elapsed;
+				if(lastFrame > 8 && lastFrame - FlxG.elapsed <= 8) save('lan_${role}_results');
+				if(lastFrame > 9) Sys.exit(0);
 			}
 			return;
 		}

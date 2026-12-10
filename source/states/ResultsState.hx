@@ -147,8 +147,15 @@ class ResultsState extends MusicBeatState
 
 		var accuracy:Float = FlxMath.bound(results.points / results.judged, 0, 1);
 		percentage = Math.floor(accuracy * 100);
-		rank = accuracy == 1 || results.misses + hits('bad') + hits('shit') == 0 ? 'PERFECT' : accuracy >= 0.9 ? 'EXCELLENT' : accuracy >= 0.8 ? 'GREAT' : accuracy >= 0.6 ? 'GOOD' : 'SHIT';
+		rank = rankOf(accuracy, results.misses + hits('bad') + hits('shit') == 0);
+		if(versusOn() && backend.Lan.iWon() == false) rank = 'SHIT'; // multiplayer: the loser gets the loss
 	}
+
+	static function rankOf(accuracy:Float, clean:Bool):String
+		return accuracy == 1 || clean ? 'PERFECT' : accuracy >= 0.9 ? 'EXCELLENT' : accuracy >= 0.8 ? 'GREAT' : accuracy >= 0.6 ? 'GOOD' : 'SHIT';
+
+	static function versusOn():Bool
+		return backend.Lan.connected && backend.Lan.rival != null && backend.Lan.me != null;
 
 	override function create()
 	{
@@ -181,6 +188,9 @@ class ResultsState extends MusicBeatState
 		back = layer();
 		back.camera.angle = -3.8;
 		middle = layer();
+		var who:String = results.character != null && results.character.toLowerCase().startsWith('pico') ? 'pico' : 'bf';
+		var lan:Bool = versusOn(); // multiplayer: both players, either side of a lightning bolt
+		if(lan) versus(who);
 		names = layer(525); // is cut off on the left
 		front = layer();
 
@@ -188,30 +198,7 @@ class ResultsState extends MusicBeatState
 		bgFlash.visible = false;
 		middle.add(bgFlash);
 
-		var who:String = results.character != null && results.character.toLowerCase().startsWith('pico') ? 'pico' : 'bf';
-		for (part in CHARACTERS.get('$who-$rank'))
-		{
-			var file:String = 'results-${part.file}';
-			var sprite:FlxSprite;
-			if(FileSystem.exists(path('$file.xml'))) sprite = sparrow(part.x, part.y, file, '', part.loop);
-			else
-			{
-				var atlas:PsychFlxAnimate = new PsychFlxAnimate(part.x, part.y);
-				atlas.loadAtlasEx(image('$file/spritemap1'), path('$file/spritemap1.json'), path('$file/Animation.json'));
-				atlas.anim.loopType = Loop;
-				atlas.anim.onFrame.add(frame -> if(frame == 0 || frame == part.end) atlas.anim.curFrame = part.loop);
-				sprite = atlas;
-			}
-			if(part.scale != null) sprite.scale.set(part.scale, part.scale);
-			sprite.visible = sprite.active = false;
-			middle.add(sprite);
-			wait(times.character + (part.delay == null ? 0 : part.delay * 24), function()
-			{
-				sprite.visible = sprite.active = true;
-				if(Std.isOfType(sprite, PsychFlxAnimate)) cast(sprite, PsychFlxAnimate).anim.play('', true);
-				else sprite.animation.play('idle', true);
-			});
-		}
+		if(!lan) addCharacter(middle, who, rank);
 
 		var font:FlxBitmapFont = FlxBitmapFont.fromMonospace(image('tardlingSpritesheet'), 'AaBbCcDdEeFfGgHhiIJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz:1234567890', FlxPoint.get(49, 62));
 		var diff:String = 'diff_' + Paths.formatToSongPath(results.difficulty);
@@ -228,8 +215,9 @@ class ResultsState extends MusicBeatState
 		FlxTween.tween(topBar, {y: 0}, 7 / 24, {ease: FlxEase.quartOut, startDelay: 3 / 24});
 		front.add(topBar);
 
-		popIn(sparrow(-15, -180, 'soundSystem', 'sound system'), 8);
+		if(!lan) popIn(sparrow(-15, -180, 'soundSystem', 'sound system'), 8); // multiplayer: it would cover the left player
 		popIn(sparrow(FlxG.width - 1480, -10, 'results', 'results instance 1'), 6);
+		if(!lan) { // multiplayer: the other player's animation is where these are
 		popIn(sparrow(-135, 135, 'ratingsPopin', 'Categories'), 21);
 		popIn(sparrow(-180, 515, 'scorePopin', 'tally score'), 36);
 		if(results.newHighscore) popIn(sparrow(44, 557, 'highscoreNew', 'highscoreAnim0', 16), times.highscore);
@@ -271,12 +259,13 @@ class ResultsState extends MusicBeatState
 			score.visible = true;
 			countPercent(bigPercent);
 		});
+		}
 		wait(times.character, showPercent);
 
 		// not in the middle of the animation
 		image('rankText/rankText$rankName');
 		image('rankText/rankScroll$rankName');
-		wait(times.flash, () -> showRank(rankName));
+		wait(times.flash, () -> lan ? flash(14) : showRank(rankName));
 
 		var song:String = 'results' + (rank == 'GREAT' || rank == 'GOOD' ? 'NORMAL' : rank) + (who == 'pico' ? '-pico' : '');
 		song = '$song/$song';
@@ -284,6 +273,109 @@ class ResultsState extends MusicBeatState
 		if(FileSystem.exists(Paths.getSharedPath('music/$song-intro.ogg'))) songs.unshift('$song-intro');
 		for (file in songs) Paths.music(file, false);
 		wait(times.music, playSong.bind(0));
+	}
+
+	// A character's animation for a rank, from TIMES' character frame on
+	function addCharacter(group:FlxGroup, who:String, rank:String)
+	{
+		for (part in CHARACTERS.get('$who-$rank'))
+		{
+			var file:String = 'results-${part.file}';
+			var sprite:FlxSprite;
+			if(FileSystem.exists(path('$file.xml'))) sprite = sparrow(part.x, part.y, file, '', part.loop);
+			else
+			{
+				var atlas:PsychFlxAnimate = new PsychFlxAnimate(part.x, part.y);
+				atlas.loadAtlasEx(image('$file/spritemap1'), path('$file/spritemap1.json'), path('$file/Animation.json'));
+				atlas.anim.loopType = Loop;
+				atlas.anim.onFrame.add(frame -> if(frame == 0 || frame == part.end) atlas.anim.curFrame = part.loop);
+				sprite = atlas;
+			}
+			if(part.scale != null) sprite.scale.set(part.scale, part.scale);
+			sprite.visible = sprite.active = false;
+			group.add(sprite);
+			wait(TIMES.get(rank).character + (part.delay == null ? 0 : part.delay * 24), function()
+			{
+				sprite.visible = sprite.active = true;
+				if(Std.isOfType(sprite, PsychFlxAnimate)) cast(sprite, PsychFlxAnimate).anim.play('', true);
+				else sprite.animation.play('idle', true);
+			});
+		}
+	}
+
+	// where the lightning bolt crosses the screen: x at its top and at its bottom
+	static inline var BOLT_TOP:Float = 760;
+	static inline var BOLT_BOTTOM:Float = 520;
+
+	/**
+		Multiplayer: the opponent side's player on the left and the BF side's on the right, as they played, each with their own rank's animation
+		and scrolling rank (the loser gets the loss), a lightning bolt between them, and who won over each.
+	**/
+	function versus(who:String)
+	{
+		var won:Null<Bool> = backend.Lan.iWon();
+		var rival = backend.Lan.rival;
+		var theirs:String = won == true ? 'SHIT' : rankOf(rival.accuracy / 100, rival.accuracy >= 100 && rival.misses == 0);
+		var meLeft:Bool = backend.Lan.opponent;
+		var sides:Array<{rank:String, who:String, name:String, stats:backend.Lan.LanStats, won:Null<Bool>}> = [
+			{rank: meLeft ? rank : theirs, who: who == 'pico' ? 'bf' : 'pico', name: meLeft ? backend.Lan.myName() : backend.Lan.rivalName, stats: meLeft ? backend.Lan.me : rival, won: won == null ? null : won == meLeft},
+			{rank: meLeft ? theirs : rank, who: who, name: meLeft ? backend.Lan.rivalName : backend.Lan.myName(), stats: meLeft ? rival : backend.Lan.me, won: won == null ? null : won != meLeft}
+		];
+		var top:FlxGroup = null;
+		for (i => side in sides)
+		{
+			var group:FlxGroup = layer();
+			var camera:FlxCamera = group.camera;
+			camera.scroll.x = (side.rank == 'SHIT' ? 640 : 950) - (i == 0 ? 300 : 980); // the loss fills the screen, the rest are made for its right: each into its own half
+			var mask:SideMask = new SideMask();
+			mask.side.value = [i == 0 ? 1.0 : -1.0];
+			mask.line.value = [BOLT_TOP / FlxG.width, BOLT_BOTTOM / FlxG.width];
+			camera.filters = [new openfl.filters.ShaderFilter(mask)];
+
+			var name:String = side.rank == 'SHIT' ? 'LOSS' : side.rank;
+			for (row in 0...12)
+			{
+				var line:FlxBackdrop = new FlxBackdrop(image('rankText/rankScroll$name'), X, 10, 0);
+				line.setPosition(0, 60 + 67.5 * row);
+				line.velocity.x = row % 2 == 0 ? -7 : 7;
+				line.visible = false;
+				group.add(line);
+				wait(TIMES.get(side.rank).flash, () -> line.visible = true);
+			}
+			addCharacter(group, side.who, side.rank);
+		}
+
+		top = layer();
+		var bolt:FlxSprite = new FlxSprite(BOLT_BOTTOM - 120, -20).makeGraphic(Std.int(BOLT_TOP - BOLT_BOTTOM + 240), FlxG.height + 40, FlxColor.TRANSPARENT, true);
+		var zig:Array<Array<Float>> = [[0, 0], [0.3, 70], [0.33, -45], [0.63, 70], [0.66, -45], [1, 0]]; // down the line: how far along, and a jog to the side
+		var edge:Array<FlxPoint> = [];
+		for (w in [34, -34])
+		{
+			var points:Array<FlxPoint> = [for (z in zig) FlxPoint.get(FlxMath.lerp(BOLT_TOP, BOLT_BOTTOM, z[0]) + z[1] + w - bolt.x, z[0] * (FlxG.height + 40))];
+			if(w < 0) points.reverse();
+			edge = edge.concat(points);
+		}
+		flixel.util.FlxSpriteUtil.drawPolygon(bolt, edge, 0xFFF2F2F2, {thickness: 6, color: FlxColor.BLACK});
+		bolt.scale.y = 0;
+		FlxTween.tween(bolt.scale, {y: 1}, 0.35, {ease: FlxEase.expoOut, startDelay: 0.3});
+		top.add(bolt);
+
+		for (i => side in sides)
+		{
+			var verdict:String = side.won == null ? 'TIE' : side.won ? 'WINNER' : 'LOSER';
+			var label:FlxText = new FlxText(i == 0 ? 30 : FlxG.width - 590, 190, 560, i == 0 ? '$verdict  ${side.name}' : '${side.name}  $verdict', 44);
+			label.setFormat(Paths.font('vcr.ttf'), 44, side.won == true ? 0xFFFFD84A : FlxColor.WHITE, i == 0 ? LEFT : RIGHT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+			label.borderSize = 3;
+			var stat:FlxText = new FlxText(label.x, 242, 560, backend.Lan.showStat(side.stats) + ' (by ${backend.Lan.settings.winBy})', 26);
+			stat.setFormat(Paths.font('vcr.ttf'), 26, FlxColor.WHITE, i == 0 ? LEFT : RIGHT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+			stat.borderSize = 2;
+			for (text in [label, stat])
+			{
+				text.alpha = 0;
+				wait(TIMES.get(side.rank).character, () -> FlxTween.tween(text, {alpha: 1}, 0.3));
+				top.add(text);
+			}
+		}
 	}
 
 	function playSong(index:Int)
@@ -404,7 +496,7 @@ class ResultsState extends MusicBeatState
 			#if FLX_PITCH FlxTween.tween(music, {pitch: 3}, 0.1, {onComplete: _ -> FlxTween.tween(music, {pitch: 0.5}, 0.4)}); #end
 		}
 		if(failed) FlxTransitionableState.skipNextTransIn = true;
-		MusicBeatState.switchState(next());
+		MusicBeatState.switchState(backend.Lan.connected || backend.Lan.hosting ? new LobbyState() : next()); // multiplayer: back to the lobby
 	}
 
 	override function destroy()
@@ -594,5 +686,25 @@ private class ScoreDigit extends FlxSprite
 		if(number == digit) return;
 		animation.play(NAMES[number], true, false, digit < 0 ? 0 : 4); // only the first one glows
 		digit = number;
+	}
+}
+
+// Multiplayer's results: a camera keeps only its side of the lightning bolt's line
+private class SideMask extends flixel.system.FlxAssets.FlxShader
+{
+	@:glFragmentSource('
+		#pragma header
+		uniform float side;
+		uniform vec2 line;
+
+		void main()
+		{
+			vec2 uv = openfl_TextureCoordv;
+			if((uv.x - mix(line.x, line.y, uv.y)) * side > 0.0) gl_FragColor = vec4(0.0);
+			else gl_FragColor = flixel_texture2D(bitmap, uv);
+		}')
+	public function new()
+	{
+		super();
 	}
 }

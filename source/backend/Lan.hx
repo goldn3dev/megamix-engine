@@ -513,9 +513,19 @@ class Lan
 	public static function lastResult():String
 	{
 		if(me == null || rival == null) return null;
-		var mine:Float = settings.winBy == 'accuracy' ? me.accuracy : settings.winBy == 'misses' ? -me.misses : me.score;
-		var theirs:Float = settings.winBy == 'accuracy' ? rival.accuracy : settings.winBy == 'misses' ? -rival.misses : rival.score;
-		function show(s:LanStats):String return settings.winBy == 'accuracy' ? '${s.accuracy}%' : settings.winBy == 'misses' ? '${s.misses} misses' : '${s.score}';
-		return 'LAST SONG (by ${settings.winBy}): you ${show(me)}, $rivalName ${show(rival)}' + (mine > theirs ? ' - YOU WON!' : mine < theirs ? ' - they won' : ' - a tie');
+		var won:Null<Bool> = iWon();
+		return 'LAST SONG (by ${settings.winBy}): you ${showStat(me)}, $rivalName ${showStat(rival)}' + (won == true ? ' - YOU WON!' : won == false ? ' - they won' : ' - a tie');
 	}
+
+	/** Whether I won the last song by the lobby's rule: null for a tie, or without one **/
+	public static function iWon():Null<Bool>
+	{
+		if(me == null || rival == null) return null;
+		function value(s:LanStats):Float return settings.winBy == 'accuracy' ? s.accuracy : settings.winBy == 'misses' ? -s.misses : s.score;
+		return value(me) == value(rival) ? null : value(me) > value(rival);
+	}
+
+	/** The number the lobby's rule goes by **/
+	public static function showStat(s:LanStats):String
+		return settings.winBy == 'accuracy' ? '${s.accuracy}%' : settings.winBy == 'misses' ? '${s.misses} misses' : '${s.score}';
 }
