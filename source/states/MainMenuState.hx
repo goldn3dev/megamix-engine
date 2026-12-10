@@ -44,7 +44,7 @@ class MainMenuState extends MusicBeatState
 		'story_mode',
 		'freeplay',
 		#if MODS_ALLOWED 'mods', #end
-		#if sys 'downloads', #end
+		#if (sys && !ios) 'downloads', #end // it downloads with Windows' curl; on iOS mods are copied in with Finder or Files
 		'credits'
 	];
 
@@ -176,7 +176,7 @@ class MainMenuState extends MusicBeatState
 		if (FlxG.sound.music.volume < 0.8)
 			FlxG.sound.music.volume = Math.min(FlxG.sound.music.volume + 0.5 * elapsed, 0.8);
 
-		#if sys
+		#if (sys && !ios)
 		// a fresh install comes without mods: pick some first. The save outlives the game folder, so it can't say whether this one is new
 		if (!selectedSomethin && !modsChecked)
 		{

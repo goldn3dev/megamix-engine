@@ -530,12 +530,12 @@ class Lan
 
 		var now:LanStats = stats();
 		if(connected) setDoing(now != null ? songDoing() : FlxG.state is states.ResultsState ? 'done' : loadingSong ? 'loading' : 'menus');
-		if(now != null && connected && FlxG.autoPause) // a game that stops when it isn't the focused window falls behind the other
+		if(connected && FlxG.autoPause) // a game that stops when it isn't the focused window falls behind the other; unfocused it still drops to focusLostFramerate
 		{
 			autoPauseWas = true;
 			FlxG.autoPause = false;
 		}
-		else if((now == null || !connected) && autoPauseWas)
+		else if(!connected && autoPauseWas)
 		{
 			autoPauseWas = false;
 			FlxG.autoPause = true;

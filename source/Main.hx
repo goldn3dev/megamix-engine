@@ -65,11 +65,15 @@ class Main extends Sprite
 	public static function main():Void
 	{
 		Lib.current.addChild(new Main());
+		#if mobile mobile.TouchControls.init(); #end // on-screen buttons, above the game
 	}
 
 	public function new()
 	{
 		super();
+		#if CRASH_HANDLER // first, so an error while starting up is caught too
+		Lib.current.loaderInfo.uncaughtErrorEvents.addEventListener(UncaughtErrorEvent.UNCAUGHT_ERROR, onCrash);
+		#end
 
 		#if (cpp && windows)
 		backend.Native.allowSeeThrough();
@@ -80,7 +84,7 @@ class Main extends Sprite
 		#if android
 		Sys.setCwd(Path.addTrailingSlash(Context.getExternalFilesDir()));
 		#elseif ios
-		Sys.setCwd(lime.system.System.applicationStorageDirectory);
+		backend.IOSFiles.init();
 		#end
 		#if VIDEOS_ALLOWED
 		hxvlc.util.Handle.init(['--file-caching=60', '--avcodec-threads=1']); // more threads hold frames back for longer than that, and late ones are dropped: half of a 15 fps video's
@@ -92,7 +96,8 @@ class Main extends Sprite
 		Mods.loadTopMod();
 		#if sys backend.MegaUpdater.fixMods(); #end
 
-		backend.SaveFile.init(Path.normalize('${lime.system.System.applicationStorageDirectory}/../../../${CoolUtil.getSavePath()}'));
+		// on iOS the app may only write inside its own folders, so the save sits in Application Support
+		backend.SaveFile.init(Path.normalize(#if ios lime.system.System.applicationStorageDirectory #else '${lime.system.System.applicationStorageDirectory}/../../../${CoolUtil.getSavePath()}' #end));
 		FlxG.save.bind('funkin', CoolUtil.getSavePath());
 		Highscore.load();
 
@@ -195,10 +200,6 @@ class Main extends Sprite
 		FlxG.game.focusLostFramerate = 60;
 		FlxG.keys.preventDefaultKeys = [TAB];
 		
-		#if CRASH_HANDLER
-		Lib.current.loaderInfo.uncaughtErrorEvents.addEventListener(UncaughtErrorEvent.UNCAUGHT_ERROR, onCrash);
-		#end
-
 		#if DISCORD_ALLOWED
 		DiscordClient.prepare();
 		#end
