@@ -5,7 +5,7 @@
     ... <v0.0.1's zip> <later releases' zips>                    also deletes the files that later releases had and this one doesn't
 
 Always compare with the zip of the first release: players update from any version straight to the newest.
-Both go in export/release; version.txt and the release's tag have to be the same.
+All three go in export/release and on the release: the zips and version.txt, which has to be the same as the release's tag.
 """
 import os, sys, zipfile, json, hashlib
 
@@ -60,6 +60,8 @@ with zipfile.ZipFile(full, 'w') as z:
         add(z, TOP + rel, read(path))
     z.writestr(TOP + 'version.txt', version)
 print(full, round(os.path.getsize(full) / 1e6), 'MB')
+with open(f'{OUT}/version.txt', 'w') as f:  # upload it with the zips: the game reads it when GitHub's API is over its limit
+    f.write(version)
 
 if since:
     update = f'{OUT}/MegaMixEngine-update.zip'

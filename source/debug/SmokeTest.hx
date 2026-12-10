@@ -176,6 +176,15 @@ class SmokeTest
 			else @:privateAccess if(elapsed > 8) { write('$out/smoke.log', 'LISTEN	${menu.songs[FreeplayState.curSelected].songName}	codename ${menu.isCodename()}	player ${menu.player.playingMusic}	music ${FlxG.sound.music.playing} ${Std.int(FlxG.sound.music.time)}/${Std.int(FlxG.sound.music.length)}	vocals ${FreeplayState.vocals != null}'); Sys.exit(0); }
 			return;
 		}
+		if(Sys.getEnv('SMOKE_UI') == 'mainmenu') // the main menu, then LEFT and UP to the multiplayer circle, then ENTER
+		{
+			if(elapsed > 1 && !running) { running = true; FlxG.sound.playMusic(Paths.music('freakyMenu'), 0); MusicBeatState.switchState(new states.MainMenuState()); }
+			else if(elapsed > 5 && shot == 0) { shot = 1; save('mainmenu'); pressKey(LEFT); }
+			else if(elapsed > 6 && shot == 1) { shot = 2; save('mainmenu_achievements'); pressKey(UP); }
+			else if(elapsed > 7 && shot == 2) { shot = 3; save('mainmenu_multiplayer'); pressKey(ENTER); }
+			else if(elapsed > 11 && shot == 3) { save('mainmenu_entered'); Sys.exit(0); }
+			return;
+		}
 		if(Sys.getEnv('SMOKE_UI') == 'outdated') // the main menu's outdated-mods notice, then ENTER: the downloader replacing them
 		{
 			if(elapsed > 1 && !running) { running = true; FlxG.sound.playMusic(Paths.music('freakyMenu'), 0); MusicBeatState.switchState(new states.MainMenuState()); }

@@ -36,12 +36,13 @@ class MainMenuState extends MusicBeatState
 	var menuItems:FlxTypedGroup<FlxSprite>;
 	var leftItem:FlxSprite;
 	var rightItem:FlxSprite;
+	var leftTopItem:FlxSprite; // multiplayer's circle, above achievements'
+	static var leftTop:Bool = false;
 
 	//Centered/Text options
 	var optionShit:Array<String> = [
 		'story_mode',
 		'freeplay',
-		#if sys 'multiplayer', #end
 		#if MODS_ALLOWED 'mods', #end
 		#if sys 'downloads', #end
 		'credits'
@@ -107,6 +108,7 @@ class MainMenuState extends MusicBeatState
 
 		if (leftOption != null)
 			leftItem = createMenuItem(leftOption, 60, 490);
+		#if sys leftTopItem = createMenuItem('multiplayer', 60, 270); #end
 		if (rightOption != null)
 		{
 			rightItem = createMenuItem(rightOption, FlxG.width - 60, 490);
@@ -146,9 +148,9 @@ class MainMenuState extends MusicBeatState
 
 	function createMenuItem(name:String, x:Float, y:Float):FlxSprite
 	{
-		if(name == 'downloads' || name == 'multiplayer') // no menu art for these, so they are written out
+		if(name == 'downloads') // no menu art for it, so it is written out
 		{
-			var label:Alphabet = new Alphabet(x, y + 40, name == 'downloads' ? 'Download Mods' : 'Multiplayer', true);
+			var label:Alphabet = new Alphabet(x, y + 40, 'Download Mods', true);
 			label.scrollFactor.set();
 			menuItems.add(label);
 			return label;
@@ -203,11 +205,19 @@ class MainMenuState extends MusicBeatState
 
 		if (!selectedSomethin)
 		{
-			if (controls.UI_UP_P)
-				changeItem(-1);
+			if (curColumn == LEFT && leftTopItem != null && leftItem != null && (controls.UI_UP_P || controls.UI_DOWN_P))
+			{
+				leftTop = !leftTop; // between the two circles on the left
+				changeItem();
+			}
+			else
+			{
+				if (controls.UI_UP_P)
+					changeItem(-1);
 
-			if (controls.UI_DOWN_P)
-				changeItem(1);
+				if (controls.UI_DOWN_P)
+					changeItem(1);
+			}
 
 			var allowMouse:Bool = allowMouse;
 			if (allowMouse && ((FlxG.mouse.deltaScreenX != 0 && FlxG.mouse.deltaScreenY != 0) || FlxG.mouse.justPressed)) //FlxG.mouse.deltaScreenX/Y checks is more accurate than FlxG.mouse.justMoved
@@ -222,17 +232,28 @@ class MainMenuState extends MusicBeatState
 					case CENTER:
 						selectedItem = menuItems.members[curSelected];
 					case LEFT:
-						selectedItem = leftItem;
+						selectedItem = leftSelected();
 					case RIGHT:
 						selectedItem = rightItem;
 				}
 
-				if(leftItem != null && FlxG.mouse.overlaps(leftItem))
+				if(leftTopItem != null && FlxG.mouse.overlaps(leftTopItem))
+				{
+					allowMouse = true;
+					if(selectedItem != leftTopItem)
+					{
+						curColumn = LEFT;
+						leftTop = true;
+						changeItem();
+					}
+				}
+				else if(leftItem != null && FlxG.mouse.overlaps(leftItem))
 				{
 					allowMouse = true;
 					if(selectedItem != leftItem)
 					{
 						curColumn = LEFT;
+						leftTop = false;
 						changeItem();
 					}
 				}
@@ -281,7 +302,7 @@ class MainMenuState extends MusicBeatState
 			switch(curColumn)
 			{
 				case CENTER:
-					if(controls.UI_LEFT_P && leftOption != null)
+					if(controls.UI_LEFT_P && (leftOption != null || leftTopItem != null))
 					{
 						curColumn = LEFT;
 						changeItem();
@@ -333,8 +354,8 @@ class MainMenuState extends MusicBeatState
 						item = menuItems.members[curSelected];
 
 					case LEFT:
-						option = leftOption;
-						item = leftItem;
+						item = leftSelected();
+						option = item == leftTopItem ? 'multiplayer' : leftOption;
 
 					case RIGHT:
 						option = rightOption;
@@ -411,6 +432,9 @@ class MainMenuState extends MusicBeatState
 		super.update(elapsed);
 	}
 
+	function leftSelected():FlxSprite
+		return (leftTop || leftItem == null) && leftTopItem != null ? leftTopItem : leftItem;
+
 	function changeItem(change:Int = 0)
 	{
 		if(change != 0) curColumn = CENTER;
@@ -430,7 +454,7 @@ class MainMenuState extends MusicBeatState
 			case CENTER:
 				selectedItem = menuItems.members[curSelected];
 			case LEFT:
-				selectedItem = leftItem;
+				selectedItem = leftSelected();
 			case RIGHT:
 				selectedItem = rightItem;
 		}

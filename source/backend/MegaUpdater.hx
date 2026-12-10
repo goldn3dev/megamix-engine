@@ -39,7 +39,26 @@ class MegaUpdater
 				if(zipUrl != null && tag != null && tag != installed()) latest = tag;
 			}
 			catch(e:Dynamic) trace('update check: $e');
-		}).onError(e -> trace('update check failed: $e'));
+			if(zipUrl == null) checkDownloads(); // e.g. GitHub's limit of 60 an hour for a network
+		}).onError(function(e)
+		{
+			trace('update check failed: $e');
+			checkDownloads();
+		});
+	}
+
+	// Without GitHub's API: the newest release's version.txt (make_megamix.py), from its download links, which have no hourly limit
+	static function checkDownloads()
+	{
+		var request:HTTPRequest<String> = new HTTPRequest<String>('https://github.com/$REPO/releases/latest/download/version.txt');
+		request.userAgent = 'MegaMixEngine-Updater';
+		request.load().onComplete(function(body:String)
+		{
+			var tag:String = body == null ? '' : body.trim();
+			if(!~/^v[0-9A-Za-z.\-]{1,30}$/.match(tag) || tag == installed()) return; // a release without one gives GitHub's error page
+			zipUrl = 'https://github.com/$REPO/releases/latest/download/MegaMixEngine-update.zip';
+			latest = tag;
+		}).onError(e -> trace('update check from the downloads failed: $e'));
 	}
 
 	public static function download(progress:Float->Void, done:String->Void)

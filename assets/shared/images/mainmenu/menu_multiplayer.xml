@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="menu_multiplayer.png">
+	<SubTexture name="multiplayer idle0000" x="0" y="0" width="188" height="188"/>
+	<SubTexture name="multiplayer selected0000" x="191" y="0" width="236" height="236"/>
+</TextureAtlas>
