@@ -38,6 +38,10 @@ class TouchControls extends Sprite
 	/** Hidden and inert unless true. init() sets it on mobile only; set it by hand to test on desktop. */
 	public static var enabled:Bool = false;
 
+	/** Gameplay: game pixels between the middles of two of your strums, as FNF's mobile version spaces them (1.575 x 112 x 1.097).
+	 * PlayState.mobileStrum puts the strums there, centred, and each touch lane runs between the midpoints around its strum. */
+	public static inline final LANE_PITCH:Float = 193.5;
+
 	static final LANE_COLORS = [0xC24B99, 0x00FFFF, 0x12FA05, 0xF9393F];
 	static final ARROWS:Array<Int> = [FlxKey.LEFT, FlxKey.DOWN, FlxKey.UP, FlxKey.RIGHT];
 	static final BINDS = ['note_left', 'note_down', 'note_up', 'note_right'];
@@ -278,7 +282,12 @@ class TouchControls extends Sprite
 		{
 			var p = Math.max(150, h * 0.16); // big enough to hit with a thumb
 			buttons.push({x: w - p, y: 0, w: p, h: p, key: FlxKey.ENTER, color: 0x000000, label: "II"}); // first, so it wins over the right lane
-			for (i in 0...4) buttons.push({x: w * i / 4, y: 0, w: w / 4, h: h, key: noteKey(i), color: LANE_COLORS[i], lane: true});
+			var pitch:Float = LANE_PITCH * flixel.FlxG.scaleMode.scale.x; // in screen pixels
+			for (i in 0...4)
+			{
+				var left:Float = i == 0 ? 0 : w / 2 + (i - 2) * pitch, right:Float = i == 3 ? w : w / 2 + (i - 1) * pitch; // the outer lanes reach the screen's sides
+				buttons.push({x: left, y: 0, w: right - left, h: h, key: noteKey(i), color: LANE_COLORS[i], lane: true});
+			}
 		}
 		else
 		{

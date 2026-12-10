@@ -82,7 +82,7 @@ class SmokeTest
 
 	public static function start()
 	{
-		var args:Array<String> = Sys.args();
+		var args:Array<String> = Sys.getEnv('SMOKE_ARGS') != null ? Sys.getEnv('SMOKE_ARGS').split(' ') : Sys.args(); // SMOKE_ARGS: where a launch can't pass arguments (iOS simulator)
 		if(args[0] != '--smoke') return;
 		psychlua.ModCompat.ModManager.selfTest();
 		MegaAchievements.selfTest();
@@ -733,6 +733,7 @@ class SmokeTest
 		if(backend.CodenameRuntime.mod != null) pressKey(backend.CodenameRuntime.EXIT_KEY);
 	}
 
+	#end // the LAN tests and the key helpers below work without Codename too
 	/**
 		LAN play with two games on this PC (MEGAMIX_LAN_LOOPBACK), or one and tools/lanbot. SMOKE_LAN: "host" opens a lobby, sets the rules
 		and spins the wheel; "join" finds it and joins. Each song is played to 9 s of song time (SMOKE_LAN_FULL: to its end), with made-up results;
@@ -894,7 +895,6 @@ class SmokeTest
 		@:privateAccess FlxG.keys.getKey(key).press();
 		codenameKeys.push(key);
 	}
-	#end
 
 	// the engine that is running right now, by what is really there
 	static function runtime():String

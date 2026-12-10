@@ -151,11 +151,13 @@ class Native
 	#if SMOKE_TEST
 	public static function describeWindow():String
 	{
+		#if !(cpp && windows) return ''; #else
 		untyped __cpp__('getHandle()');
 		var maximize:Bool = untyped __cpp__('(GetWindowLongPtrW(curHandle, GWL_STYLE) & WS_MAXIMIZEBOX) != 0');
 		var icon:Bool = untyped __cpp__('SendMessageW(curHandle, WM_GETICON, ICON_BIG, 0) != ownIcon');
 		var own:Bool = untyped __cpp__('GetClassLongPtrW(curHandle, GCLP_HICON) != 0');
 		return (maximize ? '' : ' no-maximize') + (icon ? ' mod-icon' : '') + (own ? '' : ' NO OWN ICON');
+		#end
 	}
 	#end
 

@@ -1863,10 +1863,10 @@ class PlayState extends MusicBeatState
 	}
 
 	#if mobile
-	// Phone middlescroll, as in FNF's mobile port: your strums big along the bottom, each over its touch lane (a quarter
-	// of the screen: mobile.TouchControls), the opponent's small in the top left with their notes rising to them.
+	// Phone middlescroll, as in FNF's mobile version: your strums centred near the bottom, spread wide (TouchControls.LANE_PITCH),
+	// each over its touch lane; the opponent's small in the top left with their notes rising to them.
 	// Zoomed cameras size them, so the notes (put on the same cameras by mobileNote) move just as they always do.
-	static inline final NOTES_ZOOM:Float = 1.4;
+	static inline final NOTES_ZOOM:Float = 1.0;
 	static inline final OPP_ZOOM:Float = 0.5;
 	function mobileStrum(strum:StrumNote, player:Int, i:Int)
 	{
@@ -1875,9 +1875,8 @@ class PlayState extends MusicBeatState
 		var x:Float, y:Float; // its centre on screen
 		if(player == 1)
 		{
-			x = ((i + 0.5) * FlxG.stage.stageWidth / 4 - FlxG.game.x) / FlxG.scaleMode.scale.x;
-			x = FlxMath.bound(x, w / 2 + 4, FlxG.width - w / 2 - 4); // a screen wider than the game has its outer lanes' middles past its sides
-			y = FlxG.height - 12 - h / 2;
+			x = FlxG.width / 2 + (i - 1.5) * mobile.TouchControls.LANE_PITCH;
+			y = (FlxG.height - h) * 0.95 - 24 + h / 2; // FNF mobile's height
 		}
 		else
 		{
