@@ -51,7 +51,7 @@
 
 	<!--Mobile-specific-->
 	<window if="mobile" orientation="landscape" fullscreen="true" width="0" height="0" resizable="false"/>
-	<config:ios deployment="15.0" device="universal" team-id="4VPMBY4FL7" non-exempt-encryption="false" /> <!-- team: the Apple Development certificates on the build Mac -->
+	<config:ios deployment="15.0" device="universal" team-id="QDH86237C4" non-exempt-encryption="false" /> <!-- team: the Apple Development certificates on the build Mac -->
 
 	<!--Switch-specific-->
 	<window if="switch" orientation="landscape" fullscreen="true" width="0" height="0" resizable="true" />
