@@ -76,7 +76,11 @@ class MultiplayerState extends MusicBeatState
 	function select(change:Int)
 	{
 		curSelected = FlxMath.wrap(curSelected + change, 0, OPTIONS.length - 1);
-		for (i => item in items) item.alpha = i == curSelected ? 1 : 0.6;
+		for (i => item in items)
+		{
+			item.alpha = i == curSelected ? 1 : 0.6;
+			item.targetY = i - curSelected; // only read by a phone's taps (mobile.TouchControls)
+		}
 		if(change != 0) FlxG.sound.play(Paths.sound('scrollMenu'));
 	}
 

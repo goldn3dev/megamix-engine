@@ -387,6 +387,18 @@ class PsychUIInputText extends FlxSpriteGroup
 			focusOn.resetCaret();
 		}
 		if(v != null && v != focusOn) v.caretIndex = v.text.length; // a click moves it after this
+		#if mobile
+		var window = FlxG.stage.window; // the on-screen keyboard: its letters come as key presses
+		if(window.textInputEnabled != (v != null))
+		{
+			if(v != null) // SDL moves the game up when the keyboard would cover this (in window points; the game is scaled and centred in the window)
+			{
+				var p = v.behindText.getScreenPosition(null, v.camera), s = FlxG.scaleMode.scale, k = window.scale;
+				window.setTextInputRect(new lime.math.Rectangle((FlxG.game.x + p.x * s.x) / k, (FlxG.game.y + p.y * s.y) / k, v.behindText.width * s.x / k, v.behindText.height * s.y / k));
+			}
+			window.textInputEnabled = v != null;
+		}
+		#end
 		return (focusOn = v);
 	}
 

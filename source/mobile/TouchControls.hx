@@ -1,13 +1,19 @@
 package mobile;
 
 import backend.ClientPrefs;
+import flixel.FlxCamera;
 import flixel.FlxG;
 import flixel.FlxState;
+import flixel.group.FlxGroup;
 import flixel.input.keyboard.FlxKey;
+import lime.ui.MouseWheelMode;
+import objects.Alphabet;
 import openfl.Lib;
+import openfl.display.BitmapData;
 import openfl.display.Sprite;
 import openfl.events.Event;
 import openfl.events.KeyboardEvent;
+import openfl.events.MouseEvent;
 import openfl.events.TouchEvent;
 import openfl.text.TextField;
 import openfl.text.TextFormat;
@@ -21,7 +27,10 @@ typedef TouchButton = {x:Float, y:Float, w:Float, h:Float, key:Int, color:Int, ?
 /**
  * On-screen touch controls. Touches become synthetic stage keyboard events, so FlxG.keys,
  * Psych's PlayState stage listeners, Lua/HScript mods and the Codename runtime all see plain key presses.
- * Gameplay (a *PlayState on top): 4 full-height lanes + pause. Anything else: D-pad + A/B.
+ * Gameplay (a *PlayState on top): 4 full-height lanes + pause. Anything else: a BACK button, and one finger for the menu:
+ * a drag steps the selection (up/down as UP/DOWN, or as mouse-wheel ticks in WHEEL_MENUS; left/right as LEFT/RIGHT),
+ * a tap clicks the mouse there, picks the row of a Psych Alphabet list (tap it again: ENTER), and is ENTER in TAP_ACCEPTS.
+ * SDL's own touch-to-mouse is off, so a drag never clicks.
  */
 class TouchControls extends Sprite
 {
@@ -38,6 +47,28 @@ class TouchControls extends Sprite
 	var keyCount:Map<Int, Int> = []; // keyCode -> fingers holding it
 	var gameplay:Null<Bool> = null; // null until the first layout
 
+	// Menus whose list scrolls by the mouse wheel (Freeplay scrolls the column under the finger)
+	static final WHEEL_MENUS = ['FreeplayState', 'StoryMenuState', 'AchievementsMenuState', 'ModsMenuState', 'ModDownloaderState', 'LanguageSubState'];
+	// Menus with no tap or click of their own, where a tap is ENTER on what the drags selected
+	static final TAP_ACCEPTS = ['StoryMenuState', 'GameOverSubstate', 'FlashingState', 'SetupState', 'ErrorState', 'ModInstallState', 'OutdatedSubState',
+		'OutdatedModsSubState', 'ResetScoreSubState', 'MultiplayerState', 'LobbyState', 'LanPauseSubState'];
+	static inline final TAP:Int = -1; // in the queue: a mouse click at tapX/tapY
+
+	var finger:Null<Int> = null; // touchPointID of the menu finger
+	var startX:Float = 0;
+	var startY:Float = 0;
+	var lastX:Float = 0; // where the last step was counted from
+	var lastY:Float = 0;
+	var axis:Int = 0; // 0: not moved yet (a tap), 1: up/down, 2: left/right
+	var queue:Array<Int> = []; // keys (or TAP) to press, each for one frame: a press and its release in the same frame would not count
+	var held:Null<Int> = null; // pressed last frame, released this one
+	var tapX:Float = 0;
+	var tapY:Float = 0;
+	var tapState:FlxState; // the menu the tap was on
+	var target:Alphabet; // a tapped row: UP/DOWN go on until it is the selected one
+	var targetDir:Int = 0;
+	var cursorHidden:Bool = false;
+
 	public static function init():Void
 	{
 		if (instance != null) return;
@@ -46,6 +77,7 @@ class TouchControls extends Sprite
 		Lib.current.stage.addChild(instance); // on the stage itself, above Main and its FPS counter
 		#if mobile
 		enabled = true;
+		lime.system.System.setHint("SDL_TOUCH_MOUSE_EVENTS", "0"); // taps click through menuFrame(): a finger dragging over a menu must not click
 		#end
 	}
 
@@ -73,15 +105,167 @@ class TouchControls extends Sprite
 		}
 		if (parent != null && parent.getChildIndex(this) < parent.numChildren - 1) parent.addChild(this); // stay above anything added later
 
-		// The deepest open substate decides, so the pause/game-over menus get the pad and the chart editor's EditorPlayState gets lanes.
-		var s:FlxState = FlxG.state;
-		while (s != null && s.subState != null) s = s.subState;
-		var play = s != null && StringTools.endsWith(Type.getClassName(Type.getClass(s)), "PlayState");
+		if (!cursorHidden && FlxG.mouse != null) // menus that show the mouse would leave a cursor where the last tap was
+		{
+			FlxG.mouse.load(new BitmapData(1, 1, true, 0));
+			cursorHidden = true;
+		}
+
+		// The deepest open substate decides, so the pause/game-over menus get the menu controls and the chart editor's EditorPlayState gets lanes.
+		var play = StringTools.endsWith(menuName(deepest()), "PlayState");
 		if (play != gameplay)
 		{
 			gameplay = play;
 			layout();
 		}
+		if (!gameplay) menuFrame();
+	}
+
+	static function deepest():FlxState
+	{
+		var s:FlxState = FlxG.state;
+		while (s != null && s.subState != null) s = s.subState;
+		return s;
+	}
+
+	static function menuName(s:FlxState):String
+	{
+		var name = s == null ? "" : Type.getClassName(Type.getClass(s));
+		return name.substr(name.lastIndexOf(".") + 1);
+	}
+
+	// One key (or click) a frame, each let go the next frame
+	function menuFrame():Void
+	{
+		if (held != null)
+		{
+			if (held == TAP)
+			{
+				mouse(MouseEvent.MOUSE_UP, tapX, tapY);
+				if (deepest() == tapState) tapped(tapState);
+			}
+			else send(KeyboardEvent.KEY_UP, held);
+			held = null;
+			return;
+		}
+		if (queue.length == 0 && target != null)
+		{
+			if (!target.exists || !target.visible || target.targetY == 0 || (target.targetY > 0 ? 1 : -1) != targetDir || deepest() != tapState)
+				target = null; // there, or it can't be selected (a heading the selection skips)
+			else queue.push(targetDir > 0 ? FlxKey.DOWN : FlxKey.UP);
+		}
+		if (queue.length == 0) return;
+		held = queue.shift();
+		if (held == TAP)
+		{
+			mouse(MouseEvent.MOUSE_MOVE, tapX, tapY);
+			mouse(MouseEvent.MOUSE_DOWN, tapX, tapY);
+		}
+		else send(KeyboardEvent.KEY_DOWN, held);
+	}
+
+	// After a tap's click: a list row gets selected (or chosen, if it was already), or the menu gets ENTER if it takes no taps itself
+	function tapped(s:FlxState):Void
+	{
+		var row = tappedRow(s);
+		if (row == null)
+		{
+			if (TAP_ACCEPTS.contains(menuName(s))) queue.push(FlxKey.ENTER);
+		}
+		else if (row.targetY == 0) queue.push(FlxKey.ENTER);
+		else
+		{
+			target = row;
+			targetDir = row.targetY > 0 ? 1 : -1;
+		}
+	}
+
+	// The row of an Alphabet list (Psych's menus set targetY to the row's distance from the selected one) nearest the tap's height.
+	// cam: the camera the group draws on, as a group's cameras are its members' unless they have their own.
+	static function tappedRow(group:FlxGroup, ?cam:FlxCamera):Alphabet
+	{
+		var own = @:privateAccess group._cameras;
+		if (own != null && own.length > 0) cam = own[0];
+		if (cam == null) cam = FlxG.camera;
+		var rows:Array<Alphabet> = [];
+		for (member in group.members)
+		{
+			if (member == null || !member.exists || !member.visible) continue;
+			if (Std.isOfType(member, Alphabet)) rows.push(cast member);
+			else if (Std.isOfType(member, FlxTypedGroup))
+			{
+				var found = tappedRow(cast member, cam);
+				if (found != null) return found;
+			}
+		}
+		if (rows.length < 2 || !Lambda.exists(rows, r -> r.targetY != rows[0].targetY)) return null; // a title, not a list
+		var best:Alphabet = null, bestDist = Math.POSITIVE_INFINITY;
+		for (row in rows)
+		{
+			var rc = @:privateAccess row._cameras, c = cam;
+			if (rc != null && rc.length > 0) c = rc[0];
+			var dist = Math.abs(FlxG.mouse.getViewPosition(c).y - row.getScreenPosition(null, c).y - row.height / 2);
+			if (dist < row.height * 1.25 && dist < bestDist) // rows are far apart in some menus: a tap between two goes to the nearer
+			{
+				best = row;
+				bestDist = dist;
+			}
+		}
+		return best;
+	}
+
+	function menuTouch(e:TouchEvent):Void
+	{
+		if (e.type == TouchEvent.TOUCH_BEGIN)
+		{
+			finger = e.touchPointID;
+			startX = lastX = e.stageX;
+			startY = lastY = e.stageY;
+			axis = 0;
+			return;
+		}
+		var step = Lib.current.stage.stageHeight * 0.09;
+		var wheel = WHEEL_MENUS.contains(menuName(deepest()));
+		if (axis == 0)
+		{
+			var dx = e.stageX - startX, dy = e.stageY - startY;
+			if (Math.max(Math.abs(dx), Math.abs(dy)) < step * 0.4) return;
+			axis = Math.abs(dy) >= Math.abs(dx) ? 1 : 2;
+			target = null;
+			if (axis == 1 && wheel) mouse(MouseEvent.MOUSE_MOVE, startX, startY); // the wheel scrolls what is under the finger
+		}
+		// a finger going down shows what is above: UP, or the wheel turned up
+		while (axis == 1 && Math.abs(e.stageY - lastY) >= step)
+		{
+			var down = e.stageY > lastY;
+			lastY += down ? step : -step;
+			if (wheel) @:privateAccess Lib.current.stage.__onMouseWheel(0, down ? 1 : -1, MouseWheelMode.LINES);
+			else if (queue.length < 8) queue.push(down ? FlxKey.UP : FlxKey.DOWN);
+		}
+		while (axis == 2 && Math.abs(e.stageX - lastX) >= step)
+		{
+			var right = e.stageX > lastX;
+			lastX += right ? step : -step;
+			if (queue.length < 8) queue.push(right ? FlxKey.RIGHT : FlxKey.LEFT);
+		}
+	}
+
+	function menuTouchEnd(e:TouchEvent):Void
+	{
+		finger = null;
+		if (axis != 0) return;
+		tapX = e.stageX;
+		tapY = e.stageY;
+		tapState = deepest();
+		target = null;
+		queue.push(TAP);
+	}
+
+	// As the stage gets a real mouse's events, so FlxG.mouse (position, buttons) and the stage's own targets see it
+	static function mouse(type:String, x:Float, y:Float):Void
+	{
+		var st = Lib.current.stage, m = @:privateAccess st.__displayMatrix;
+		@:privateAccess st.__onMouse(type, @:privateAccess m.__transformX(x, y), @:privateAccess m.__transformY(x, y), 0);
 	}
 
 	function layout():Void
@@ -98,14 +282,8 @@ class TouchControls extends Sprite
 		}
 		else
 		{
-			var s = h * 0.11, g = s * 0.15, m = h * 0.05;
-			var cx = m + s * 1.5 + g, cy = h - m - s * 1.5 - g; // D-pad centre
-			buttons.push({x: cx - s * 1.5 - g, y: cy - s / 2, w: s, h: s, key: FlxKey.LEFT, color: 0x000000, arrow: 0});
-			buttons.push({x: cx - s / 2, y: cy + s / 2 + g, w: s, h: s, key: FlxKey.DOWN, color: 0x000000, arrow: 1});
-			buttons.push({x: cx - s / 2, y: cy - s * 1.5 - g, w: s, h: s, key: FlxKey.UP, color: 0x000000, arrow: 2});
-			buttons.push({x: cx + s / 2 + g, y: cy - s / 2, w: s, h: s, key: FlxKey.RIGHT, color: 0x000000, arrow: 3});
-			buttons.push({x: w - m - s, y: h - m - s * 1.7, w: s, h: s, key: FlxKey.ENTER, color: 0x12FA05, label: "A"});
-			buttons.push({x: w - m - s * 2.3, y: h - m - s, w: s, h: s, key: FlxKey.ESCAPE, color: 0xF9393F, label: "B"});
+			var s = h * 0.11, m = h * 0.05;
+			buttons.push({x: w - m - s, y: h - m - s, w: s, h: s, key: FlxKey.ESCAPE, color: 0xF9393F, arrow: 0}); // BACK
 		}
 		for (b in buttons)
 			if (b.label != null)
@@ -141,8 +319,8 @@ class TouchControls extends Sprite
 			for (t in touches) if (t == b) held = true;
 			if (b.lane)
 			{
-				graphics.lineStyle(2, b.color, 0.3);
-				graphics.beginFill(b.color, held ? 0.25 : 0.08);
+				if (!held) continue; // unseen at rest, like the official mobile game; a faint tint while pressed
+				graphics.beginFill(b.color, 0.1);
 				graphics.drawRect(b.x, b.y, b.w, b.h);
 				graphics.endFill();
 				continue;
@@ -175,6 +353,11 @@ class TouchControls extends Sprite
 	function onTouch(e:TouchEvent):Void
 	{
 		if (!enabled || gameplay == null) return;
+		if (!gameplay && (e.touchPointID == finger || (finger == null && e.type == TouchEvent.TOUCH_BEGIN && hit(e.stageX, e.stageY) == null)))
+		{
+			menuTouch(e);
+			return;
+		}
 		var b = hit(e.stageX, e.stageY), old = touches.get(e.touchPointID);
 		if (b == old) return;
 		if (old != null) release(old.key);
@@ -190,6 +373,11 @@ class TouchControls extends Sprite
 
 	function onTouchEnd(e:TouchEvent):Void
 	{
+		if (e.touchPointID == finger)
+		{
+			menuTouchEnd(e);
+			return;
+		}
 		var old = touches.get(e.touchPointID);
 		if (old == null) return;
 		touches.remove(e.touchPointID);
@@ -217,6 +405,12 @@ class TouchControls extends Sprite
 
 	function releaseAll():Void
 	{
+		finger = null;
+		queue = [];
+		target = null;
+		if (held == TAP) mouse(MouseEvent.MOUSE_UP, tapX, tapY);
+		else if (held != null) send(KeyboardEvent.KEY_UP, held);
+		held = null;
 		if (!keyCount.keys().hasNext() && !touches.keys().hasNext()) return;
 		for (key in keyCount.keys()) send(KeyboardEvent.KEY_UP, key);
 		keyCount.clear();

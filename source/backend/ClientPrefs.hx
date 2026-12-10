@@ -8,7 +8,7 @@ import states.TitleState;
 
 // Add a variable here and it will get automatically saved
 @:structInit class SaveVariables {
-	public var downScroll:Bool = false;
+	public var downScroll:Bool = #if mobile true #else false #end;
 	public var middleScroll:Bool = #if mobile true #else false #end;
 	public var haptics:String = 'All'; // phones: None, Note Hits Only or All
 	public var opponentStrums:Bool = true;
@@ -186,6 +186,12 @@ class ClientPrefs {
 		{
 			data.middleScroll = true;
 			FlxG.save.data.mobileDefaults = true;
+		}
+		if(FlxG.save.data.mobileDownscroll == null) // later, also once: downscroll (the phone layout has your notes at the bottom), and the framerate back to the screen's own (120 on ProMotion)
+		{
+			data.downScroll = true;
+			FlxG.save.data.framerate = null;
+			FlxG.save.data.mobileDownscroll = true;
 		}
 		#end
 		
