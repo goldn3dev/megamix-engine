@@ -51,14 +51,15 @@ class LanPauseSubState extends FlxSubState
 			count.text = Std.string(Math.max(1, Math.ceil(left)));
 			if(left <= 0)
 			{
+				Lan.resumed(); // first: closing plays the song on from where this puts it
 				close();
-				Lan.resumed();
 			}
 			return;
 		}
 		info.text = Lan.pauseText() + '\n\n' + (Lan.wantResume ? 'Ready' : 'ENTER: ready to resume') + '\nESCAPE: leave the song';
-		if(FlxG.keys.justPressed.ENTER) Lan.readyToResume();
-		else if(FlxG.keys.justPressed.ESCAPE && Lan.leaveSong != null) Lan.leaveSong();
+		var controls = backend.Controls.instance;
+		if(FlxG.keys.justPressed.ENTER || (controls != null && controls.ACCEPT)) Lan.readyToResume();
+		else if((FlxG.keys.justPressed.ESCAPE || (controls != null && controls.BACK)) && Lan.leaveSong != null) Lan.leaveSong();
 	}
 
 	override function destroy()

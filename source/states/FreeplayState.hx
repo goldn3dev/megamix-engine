@@ -293,7 +293,7 @@ class FreeplayState extends MusicBeatState
 		bottomText = ModDownloaderState.label(0, BOTTOM + 8, FlxG.width, 14, FlxColor.WHITE);
 		bottomText.alignment = CENTER;
 		bottomString = bottomText.text = 'CLICK a song: pick, again: play   ARROWS: song/difficulty   SPACE: listen   CTRL: modifiers   F: favorite   RESET: reset score   Q/E: mod   ESCAPE: back';
-		if(backend.Lan.connected) bottomString = bottomText.text = 'LAN PLAY: pick a song for you both   W: spin the song wheel   F: favorite   ESCAPE: back to the lobby';
+		if(backend.Lan.connected) bottomString = bottomText.text = 'LAN PLAY: the host (or whoever it hands the pick) picks the song for both   W: spin the song wheel   F: favorite   ESCAPE: back to the lobby';
 		add(bottomText);
 		lanText = ModDownloaderState.label(0, BOTTOM - 26, FlxG.width, 16, 0xFFFFD84A);
 		lanText.alignment = CENTER;
@@ -678,7 +678,7 @@ class FreeplayState extends MusicBeatState
 				toggleFavorite(curSelected);
 			else if(FlxG.keys.justPressed.TAB)
 				PsychUIInputText.focusOn = search;
-			else if(FlxG.keys.justPressed.W && backend.Lan.connected)
+			else if(FlxG.keys.justPressed.W && backend.Lan.connected && lanMayPick())
 				spinWheel();
 
 			mouseControls();
@@ -708,7 +708,7 @@ class FreeplayState extends MusicBeatState
 		}
 
 		if(songs.length < 1) {} // nothing found: only the search, the mods and BACK work
-		else if(FlxG.keys.justPressed.CONTROL && !player.playingMusic)
+		else if(FlxG.keys.justPressed.CONTROL && !player.playingMusic && !backend.Lan.connected) // LAN: no gameplay changers in a match
 		{
 			persistentUpdate = false;
 			openSubState(new GameplayChangersSubstate());
@@ -795,7 +795,7 @@ class FreeplayState extends MusicBeatState
 				player.pauseOrResume(!player.playing);
 			}
 		}
-		else if ((controls.ACCEPT || clickedPicked) && !player.playingMusic)
+		else if ((controls.ACCEPT || clickedPicked) && !player.playingMusic && (!backend.Lan.connected || lanMayPick()))
 		{
 			var selected:SongMetadata = songs[curSelected];
 			var path:String = Paths.formatToSongPath(selected.songName);
@@ -820,7 +820,7 @@ class FreeplayState extends MusicBeatState
 		}
 		clickedPicked = false;
 		lanText.text = backend.Lan.summary();
-		if(backend.Lan.spinOnOpen && subState == null && backend.Lan.connected)
+		if(backend.Lan.spinOnOpen && subState == null && backend.Lan.canPick())
 		{
 			backend.Lan.spinOnOpen = false;
 			spinWheel();
@@ -860,6 +860,15 @@ class FreeplayState extends MusicBeatState
 		}));
 	}
 
+	// LAN play: whether this player picks; if not, says who does
+	function lanMayPick():Bool
+	{
+		if(backend.Lan.canPick()) return true;
+		backend.Lan.status = backend.Lan.pickText();
+		FlxG.sound.play(Paths.sound('cancelMenu'));
+		return false;
+	}
+
 	// LAN play: starts the song the other player picked
 	function lanSong()
 	{
@@ -868,7 +877,7 @@ class FreeplayState extends MusicBeatState
 		var song:SongMetadata = Lambda.find(allSongs, s -> s.folder == picked[0] && s.songName == picked[1]);
 		if(song == null)
 		{
-			backend.Lan.send(['missing', picked[1]]);
+			backend.Lan.missing(picked[1]);
 			backend.Lan.status = 'They picked ${picked[1]}, which you do not have';
 			return;
 		}
@@ -878,6 +887,11 @@ class FreeplayState extends MusicBeatState
 			destroyFreeplayVocals();
 			player.playingMusic = false;
 			player.switchPlayMusic();
+		}
+		if(song.codename != null && backend.Lan.matchSpeed != 1) // their game plays it in Psych at the lobby's speed; Codename plays songs at 1x
+		{
+			backend.Lan.cantLoad('${picked[1]} (a Codename song here, which plays at 1x only)');
+			return;
 		}
 		lanPicked = true; // theirs: not to be sent back
 		playSong(song, picked[2]);
@@ -983,14 +997,14 @@ class FreeplayState extends MusicBeatState
 				curDifficulty = 0;
 			}
 
-			if(backend.Lan.connected && !lanPicked) backend.Lan.pickSong(song.folder, song.songName, Difficulty.getString(curDifficulty, false));
+			if(backend.Lan.connected && !lanPicked && !backend.Lan.pickSong(song.folder, song.songName, Difficulty.getString(curDifficulty, false), song.codename != null)) return; // LAN: only the one who picks
 
 			#if CODENAME_ALLOWED
 			if(song.codename != null)
 			{
 				stopMusicPlay = true;
 				destroyFreeplayVocals();
-				return backend.CodenameRuntime.start(song.folder, {name: song.codename.id, difficulty: Difficulty.getString(curDifficulty, false)}, () -> new FreeplayState());
+				return backend.CodenameRuntime.start(song.folder, {name: song.codename.id, difficulty: Difficulty.getString(curDifficulty, false)}, () -> backend.Lan.connected || backend.Lan.hosting ? new LobbyState() : new FreeplayState()); // LAN: back to the lobby
 			}
 			#end
 

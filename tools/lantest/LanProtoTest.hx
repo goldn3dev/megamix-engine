@@ -1,0 +1,92 @@
+import backend.LanProto;
+
+/** Tests of LAN play's protocol and match logic (source/backend/LanProto.hx), without the game: run.sh **/
+class LanProtoTest
+{
+	static var failed:Int = 0;
+	static var passed:Int = 0;
+
+	static function check(ok:Bool, what:String)
+	{
+		if(ok) passed++;
+		else { failed++; Sys.println('FAIL: $what'); }
+	}
+
+	static function msg(line:String):Array<String> return line.split('\t');
+
+	static function main()
+	{
+		// well formed, or dropped
+		check(LanProto.valid(msg('hello\tAna\t0.0.70\t|icon-bf')), 'hello');
+		check(!LanProto.valid(msg('hello\tAna')), 'hello without its version and icon');
+		check(!LanProto.valid(msg('nonsense\t1')), 'an unknown message');
+		check(!LanProto.valid([]), 'nothing');
+		check(LanProto.valid(msg('bye')), 'bye');
+		check(LanProto.valid(msg('s\t3\t-10\t2\t97.5')), 'stats, a negative score');
+		check(!LanProto.valid(msg('s\t3\t12x\t2\t97.5')), 'stats, a score that is not a number');
+		check(!LanProto.valid(msg('s\t3\t1.5\t2\t97.5')), 'stats, a score that is not whole');
+		check(!LanProto.valid(msg('pos\t3\tNaN\t100')), 'pos at no time');
+		check(!LanProto.valid(msg('pos\t3\t12.5')), 'pos, cut short');
+		check(LanProto.valid(msg('pos\t3\t12.5\t-1800.25\textra')), 'pos with a field more');
+		check(LanProto.valid(msg('song\t4\tmy mod\tBopeebo\tHard\t1.25')), 'song');
+		check(!LanProto.valid(msg('song\tx\tmod\tBopeebo\tHard\t1')), 'song without its number');
+		check(LanProto.valid(msg('pong\t1.5\t1000.25\t1000.26')), 'pong');
+		check(LanProto.line(['a\tb', 'c\nd', 2.5]) == 'a b\tc d\t2.5', 'fields lose their tabs and line breaks');
+
+		// a song's messages: only the song that's on, only from who picks
+		check(LanProto.current(msg('ready\t4'), 4, true, false), 'ready for this song');
+		check(!LanProto.current(msg('ready\t3'), 4, true, false), 'ready for the last song');
+		check(!LanProto.current(msg('quit\t3'), 4, false, false), 'a late quit of the last song');
+		check(LanProto.current(msg('doing\tplaying'), 4, false, false), 'doing has no song number');
+		check(LanProto.current(msg('song\t5\t\tBopeebo\tHard\t1'), 4, false, false), 'the guest takes the host\'s next song');
+		check(!LanProto.current(msg('song\t4\t\tBopeebo\tHard\t1'), 4, false, false), 'the same song again');
+		check(!LanProto.current(msg('song\t5\t\tBopeebo\tHard\t1'), 4, true, false), 'the host ignores a guest\'s song without the pick');
+		check(LanProto.current(msg('song\t5\t\tBopeebo\tHard\t1'), 4, true, true), 'the host takes the song of a guest it handed the pick');
+		check(!LanProto.current(msg('wheel\t0\t["A"]\tfavorites'), 4, true, false), 'the host ignores a guest\'s wheel');
+		check(LanProto.current(msg('wheel\t0\t["A"]\tfavorites'), 4, false, false), 'the guest shows the host\'s wheel');
+		check(!LanProto.current(msg('wheel\t0\t["A"]\tfavorites'), 4, false, true), 'the guest with the pick ignores the host\'s wheel');
+		check(!LanProto.current(msg('pick'), 4, true, false), 'nobody hands the host the pick');
+
+		// who picks
+		check(LanProto.mayPick(true, false, 'menus'), 'the host picks');
+		check(!LanProto.mayPick(false, false, 'menus'), 'the guest does not');
+		check(!LanProto.mayPick(true, true, 'menus'), 'the host after handing the pick over');
+		check(LanProto.mayPick(false, true, 'menus'), 'the guest with the pick');
+		check(!LanProto.mayPick(true, false, 'playing'), 'not while the other is still in a song');
+		check(!LanProto.mayPick(true, false, 'done'), 'not while the other is on the results');
+
+		// the clock between two PCs: theirs is 1000.25 s ahead, the network 1 ms each way, give or take
+		var clock = new LanClock();
+		check(!clock.known, 'no pings, no clock');
+		var offset:Float = 1000.25;
+		var t:Float = 50;
+		var trips:Array<Array<Float>> = [[0.004, 0.0006], [0.0011, 0.0009], [0.0005, 0.003], [0.001, 0.001], [0.002, 0.0007]]; // there, back
+		for (trip in trips)
+		{
+			var t1:Float = t + trip[0] + offset, t2:Float = t1 + 0.016; // they answered a frame later
+			clock.add(t, t1, t2, t2 - offset + trip[1]);
+			t += 0.5;
+		}
+		check(clock.known, 'a clock');
+		check(Math.abs(clock.offset - offset) < 0.0002, 'the offset to within 0.2 ms, from the shortest trip: ${clock.offset - offset}');
+		check(Math.abs(clock.rtt - 0.002) < 0.00001, 'the shortest round trip: ${clock.rtt}');
+		check(!clock.add(t, t + 2 + offset, t + 2 + offset, t + 4), 'a ping that took seconds (a song loading) is thrown away');
+		check(!clock.add(t, t + offset, t + offset + 0.1, t + 0.05), 'a ping that came back before it was answered is thrown away');
+		check(Math.abs(clock.toLocal(t + offset) - t) < 0.0002, 'their time as mine');
+
+		// following the host
+		check(LanProto.nudge(3) == 1, 'a drift under what measuring it wobbles by is left alone');
+		check(LanProto.nudge(20) > 1 && LanProto.nudge(-20) < 1, 'behind plays faster, ahead slower');
+		check(LanProto.nudge(150) <= 1.02 && LanProto.nudge(-150) >= 0.98, 'at most 2% either way');
+
+		// who won
+		var a = {score: 50000, misses: 3, accuracy: 91.5}, b = {score: 52000, misses: 9, accuracy: 88.0};
+		check(LanProto.won(a, b, 'score') == false, 'by score');
+		check(LanProto.won(a, b, 'accuracy') == true, 'by accuracy');
+		check(LanProto.won(a, b, 'misses') == true, 'by misses: fewer wins');
+		check(LanProto.won(a, a, 'score') == null, 'a tie');
+
+		Sys.println('$passed passed, $failed failed');
+		Sys.exit(failed == 0 ? 0 : 1);
+	}
+}

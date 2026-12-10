@@ -1,0 +1,134 @@
+package backend;
+
+/**
+	The parts of LAN play that need nothing of the game, so tools/lantest can test them alone (haxe --interp):
+	which messages are well formed, the clock between the two PCs, how to correct a drift, and who won.
+	tools/lanbot/lanbot.py speaks the same protocol.
+**/
+class LanProto
+{
+	public static inline var TAG:String = 'MEGAMIXLAN2'; // lobby announcements; a protocol change changes it, so older games don't find newer lobbies
+
+	/**
+		Each message's fields after its name: s text, i whole number, n number. More fields are let through, fewer are not.
+		The match's messages start with the song's number (seq), so what's left of an earlier song is dropped.
+	**/
+	static final SHAPES:Map<String, String> = [
+		// the lobby
+		'hello' => 'sss', 'bye' => '', 'ping' => 'n', 'pong' => 'nnn', 'library' => 's', 'icon' => 's', 'settings' => 's',
+		'side' => 's', 'doing' => 's', 'pick' => '', 'wheel' => 'iss',
+		// a song
+		'song' => 'isssn', 'missing' => 'is', 'cant' => 'is', 'quit' => 'i', 'ready' => 'i', 'go' => 'in', 'pos' => 'inn',
+		's' => 'iiin', 'final' => 'iiin', 'pausing' => 'ii', 'pause' => 'in', 'resume' => 'i', 'go3' => 'inn'
+	];
+
+	/** Whether a message is one this game knows, with every field it needs **/
+	public static function valid(m:Array<String>):Bool
+	{
+		if(m == null || m.length < 1 || !SHAPES.exists(m[0])) return false;
+		var shape:String = SHAPES.get(m[0]);
+		if(m.length < shape.length + 1) return false;
+		for (i in 0...shape.length)
+		{
+			var field:String = m[i + 1];
+			switch(shape.charAt(i))
+			{
+				case 'i': if(Std.parseInt(field) == null || Std.string(Std.parseInt(field)) != StringTools.trim(field)) return false;
+				case 'n': if(!finite(Std.parseFloat(field))) return false;
+			}
+		}
+		return true;
+	}
+
+	/** Whether a message belongs to one song: its second field is that song's number **/
+	public static function ofSong(m:Array<String>):Bool
+	{
+		var shape:String = SHAPES.get(m[0]);
+		return shape != null && shape.charAt(0) == 'i' && m[0] != 'wheel';
+	}
+
+	/** Whether a valid message is for now: a song's message must be about this song; a new song (or the wheel) must come from whoever picks **/
+	public static function current(m:Array<String>, seq:Int, hosting:Bool, guestPicks:Bool):Bool
+	{
+		if(m[0] == 'song') return Std.parseInt(m[1]) > seq && (!hosting || guestPicks);
+		if(m[0] == 'pick') return !hosting; // the host hands it over
+		if(m[0] == 'wheel') return hosting == guestPicks; // the guest's only when it has the pick, the host's only when it hasn't handed it over
+		return !ofSong(m) || Std.parseInt(m[1]) == seq;
+	}
+
+	/** Whether this game picks the next song: the host does, unless it handed the pick to the guest; not while the other is still in one **/
+	public static function mayPick(hosting:Bool, guestPicks:Bool, rivalDoing:String):Bool
+		return (hosting ? !guestPicks : guestPicks) && !BUSY.contains(rivalDoing);
+
+	/** What the other player can be doing while a song isn't over for them **/
+	public static final BUSY:Array<String> = ['loading', 'waiting', 'playing', 'paused', 'dead', 'done'];
+
+	public static function finite(f:Float):Bool
+		return !Math.isNaN(f) && Math.isFinite(f);
+
+	/** One line of a message: tab-separated fields, with no tabs or line breaks in them **/
+	public static function line(parts:Array<Dynamic>):String
+		return [for (p in parts) Std.string(p).split('\t').join(' ').split('\r').join(' ').split('\n').join(' ')].join('\t');
+
+	// ___ correcting a drift: how far (ms) the joiner's song is behind the host's (negative: ahead) ___
+
+	public static inline var SEEK_DRIFT:Float = 200; // more than this is a jump, which can be heard: only after a hitch
+	public static inline var STILL_DRIFT:Float = 8; // less than this is what measuring it wobbles by
+
+	/** The pitch, times the song's speed, that catches up a small drift without a jump: at most 2% faster or slower, which isn't heard **/
+	public static function nudge(drift:Float):Float
+		return Math.abs(drift) < STILL_DRIFT ? 1 : 1 + Math.max(-0.02, Math.min(0.02, drift / 2000));
+
+	// ___ who won ___
+
+	public static function value(score:Int, misses:Int, accuracy:Float, winBy:String):Float
+		return winBy == 'accuracy' ? accuracy : winBy == 'misses' ? -misses : score;
+
+	/** Whether the first player won by the rule: null for a tie **/
+	public static function won(a:{score:Int, misses:Int, accuracy:Float}, b:{score:Int, misses:Int, accuracy:Float}, winBy:String):Null<Bool>
+	{
+		var mine:Float = value(a.score, a.misses, a.accuracy, winBy), theirs:Float = value(b.score, b.misses, b.accuracy, winBy);
+		return mine == theirs ? null : mine > theirs;
+	}
+}
+
+/**
+	The other PC's clock, from pings: four times per ping (NTP's way). t0 I sent it, t1 they got it, t2 they answered, t3 I got the answer;
+	t1 and t3 are taken on the threads that read the sockets, so neither game's frames (or a song loading) are in them.
+	The ping with the shortest round trip says the most: the offset is that one's.
+**/
+class LanClock
+{
+	static inline var KEEP:Int = 12;
+	static inline var MAX_RTT:Float = 0.5; // seconds: longer says little about the clock
+
+	var samples:Array<{offset:Float, rtt:Float}> = [];
+	/** Their clock minus mine, in seconds **/
+	public var offset(default, null):Float = 0;
+	/** The shortest recent round trip, in seconds **/
+	public var rtt(default, null):Float = 0;
+	public var known(get, never):Bool;
+
+	public function new() {}
+
+	function get_known():Bool
+		return samples.length > 0;
+
+	/** A ping's four times: false if it was thrown away **/
+	public function add(t0:Float, t1:Float, t2:Float, t3:Float):Bool
+	{
+		var trip:Float = (t3 - t0) - (t2 - t1);
+		if(!LanProto.finite(trip) || trip < 0 || trip > MAX_RTT || t3 - t0 > 5) return false;
+		samples.push({offset: ((t1 - t0) + (t2 - t3)) / 2, rtt: trip});
+		if(samples.length > KEEP) samples.shift();
+		var best = samples[0];
+		for (s in samples) if(s.rtt < best.rtt) best = s;
+		offset = best.offset;
+		rtt = best.rtt;
+		return true;
+	}
+
+	/** One of their times, as mine **/
+	public function toLocal(theirs:Float):Float
+		return theirs - offset;
+}

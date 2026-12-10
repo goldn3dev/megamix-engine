@@ -1,8 +1,10 @@
 package backend;
 
+import backend.LanProto;
 import backend.ModRuntime;
 import flixel.text.FlxText;
 import flixel.util.FlxColor;
+import haxe.Timer;
 import sys.net.Address;
 import sys.net.Host;
 import sys.net.Socket;
@@ -16,14 +18,23 @@ typedef LanSettings = {speed:Float, winBy:String} // winBy: score, accuracy or m
 
 /**
 	LAN play, 1v1, as Psych Online plays. A player opens a lobby, which the games of the others on the network find by themselves
-	(as Minecraft's Open to LAN), and one of them joins. Then who opened it doesn't matter: either picks a song in Freeplay for both,
-	either can swap sides, both start together once both have loaded, and each sees the other's score.
+	(as Minecraft's Open to LAN), and one of them joins. The host picks the songs (or hands the next pick to the guest), either can swap
+	sides, both load the song and start its countdown at the same moment, the guest's song follows the host's, and each sees the other's score.
+	The messages are in LanProto; tools/lanbot/lanbot.py is a stand-in player that speaks them.
 **/
 class Lan
 {
+	#if SMOKE_TEST // tests can run beside a real lobby or bot: MEGAMIX_LAN_PORT moves both ports
+	public static var PORT:Int = Sys.getEnv('MEGAMIX_LAN_PORT') == null ? 7766 : Std.parseInt(Sys.getEnv('MEGAMIX_LAN_PORT'));
+	public static var FIND_PORT:Int = PORT + 1;
+	#else
 	public static inline var PORT:Int = 7766; // TCP: the match
 	public static inline var FIND_PORT:Int = 7767; // UDP: lobby announcements
-	static inline var TAG:String = 'MEGAMIXLAN1';
+	#end
+	static inline var LOAD_TIMEOUT:Float = 90; // seconds for the other game to load a song (a big Codename mod takes a while)
+	static inline var GO_TIMEOUT:Float = 10; // seconds for the host's go, once both have loaded
+	static inline var FINAL_TIMEOUT:Float = 20; // seconds the results wait for the other player's
+	static inline var START_LEAD:Float = 0.4; // seconds from the host's go to both countdowns: the go's trip and a frame or two
 
 	public static var hosting(default, null):Bool = false;
 	public static var connected(default, null):Bool = false;
@@ -45,6 +56,13 @@ class Lan
 	public static var rivalFavorites(default, null):Array<String> = [];
 	public static var rivalSongs(default, null):Array<String> = null;
 
+	/** The host handed the next pick to the guest: one song, then the host picks again **/
+	public static var guestPicks(default, null):Bool = false;
+	/** The song's number: every message about a song carries it, so what's left of an earlier one is dropped **/
+	public static var seq(default, null):Int = 0;
+	/** The speed both play the song at: the lobby's, or 1 for a Codename song, which can't change speed **/
+	public static var matchSpeed(default, null):Float = 1;
+
 	static var inbox:Deque<Array<Dynamic>> = new Deque();
 	static var server:Socket;
 	static var socket:Socket;
@@ -59,14 +77,27 @@ class Lan
 	static var inSong:Bool = false;
 	static var board:FlxText;
 	static var boardState:flixel.FlxState;
+	static var sync:LanClock = new LanClock();
+	static var lastPing:Float = -9;
 
-	// starting together: the host says go once both have loaded the song
+	// starting together: both say ready once loaded, the host says when (its clock), both start the countdown then
 	static var started:Bool = false;
 	static var sentReady:Bool = false;
 	static var rivalReady:Bool = false;
 	static var startFn:Void->Void = null;
-	static var loadingSong:Bool = false; // from picking a song until its PlayState opens
+	public static var loadingSong(default, null):Bool = false; // from picking a song until its PlayState opens
 	static var aborted:Bool = false; // the other game won't play this song
+	static var heldFrames:Int = 0; // 'ready' waits out the song's first frames, which can stall while it finishes loading
+	static var waitSince:Float = -1;
+	static var bothReadySince:Float = -1;
+	static var goAt:Float = -1; // my clock: when both countdowns start
+	static var playSeq:Int = -1; // the song this game is in
+	static var leaveNow:String = null; // leave the song, saying this: from update, never from inside a state's create
+
+	// the end: each says how it went, and the results wait for both
+	static var myFinal:LanStats = null;
+	static var rivalFinal:LanStats = null;
+	static var finishedAt:Float = -1;
 
 	/** Leaves the song as the pause menu's exit does: each PlayState sets its own **/
 	public static var leaveSong:Void->Void = null;
@@ -75,10 +106,12 @@ class Lan
 	public static var rivalDoing(default, null):String = '';
 	static var doing:String = '';
 
-	// the host's song position: the other game follows it, so a hitch on either side doesn't leave them apart
-	static var rtt:Float = 0; // seconds there and back
-	static var lastPing:Float = -9;
-	static var lastPos:Float = 0;
+	// the guest's song follows the host's: small drifts by playing a little faster or slower, a hitch's by a jump
+	static var hostPos:{at:Float, pos:Float} = null; // the host's song position at a time of my clock
+	static var lastPos:Float = -9;
+	static var lastSeek:Float = -9;
+	static var pitch:Float = 1;
+	public static var drift(default, null):Float = 0; // ms the guest's song is behind the host's
 
 	// pausing: held for 2 seconds pauses both games; both resume together, 3 seconds after both said so, at the same spot
 	public static inline var PAUSE_HOLD:Float = 2;
@@ -91,6 +124,7 @@ class Lan
 	public static var wantResume(default, null):Bool = false;
 	static var rivalWantsResume:Bool = false;
 	static var resumeAt:Float = -1;
+	static var resumePos:Null<Float> = null;
 	static var autoPauseWas:Bool = false;
 
 	// tests run on one PC, where nothing needs the firewall's permission
@@ -98,6 +132,9 @@ class Lan
 	static function get_loopback():Bool return Sys.getEnv('MEGAMIX_LAN_LOOPBACK') != null;
 
 	public static var opponent(default, null):Bool = false; // my side in the match
+
+	/** Seconds, on a clock that doesn't jump: both the pings' times and when to start **/
+	static inline function now():Float return Timer.stamp();
 
 	/** Swaps both players' sides **/
 	public static function swapSides()
@@ -140,6 +177,7 @@ class Lan
 
 	public static function setSettings(changed:LanSettings)
 	{
+		if(!hosting) return;
 		settings = changed;
 		send(['settings', haxe.Json.stringify(settings)]);
 	}
@@ -170,7 +208,9 @@ class Lan
 	{
 		if(hooked) return;
 		hooked = true;
+		now(); // its clock starts here
 		FlxG.signals.preUpdate.add(update);
+		FlxG.signals.postUpdate.add(followHost); // after the song's update: its position is this frame's
 	}
 
 	/** Opens a lobby for others on the network to find and join **/
@@ -260,19 +300,30 @@ class Lan
 		});
 	}
 
-	/** Leaves the match, or closes the lobby **/
+	/** Leaves the match, or closes the lobby: nothing of it is left for the next one **/
 	public static function leave()
 	{
 		if(connected) send(['bye']);
+		#if SMOKE_TEST flushDelayed(true); #end
 		gen++;
 		closeAll();
 		hosting = connected = false;
 		rivalName = '';
-		rival = null;
 		status = '';
+		me = rival = null;
 		pendingSong = null;
 		pendingWheel = null;
-		release();
+		settings = {speed: 1, winBy: 'score'};
+		joined = spinOnOpen = librarySent = guestPicks = false;
+		rivalFavorites = [];
+		rivalSongs = null;
+		rivalIcon = '|face';
+		doing = rivalDoing = '';
+		opponent = false;
+		seq = 0;
+		sync = new LanClock();
+		clearMatch();
+		loadingSong = false;
 	}
 
 	static function closeAll()
@@ -285,13 +336,36 @@ class Lan
 	public static function send(parts:Array<Dynamic>)
 	{
 		if(socket == null) return;
+		#if SMOKE_TEST
+		if(DELAY > 0 || JITTER > 0) // tests: a slow, uneven network
+		{
+			var due:Float = Math.max(lastDue, now() + DELAY + Math.random() * JITTER);
+			delayed.push({due: lastDue = due, line: LanProto.line(parts)});
+			return;
+		}
+		#end
+		write(LanProto.line(parts));
+	}
+
+	static function write(line:String)
+	{
+		if(socket == null) return;
 		try
 		{
-			socket.output.writeString([for (p in parts) Std.string(p).split('\t').join(' ').split('\n').join(' ')].join('\t') + '\n');
+			socket.output.writeString(line + '\n');
 			socket.output.flush();
 		}
 		catch(e:Dynamic) lost();
 	}
+
+	#if SMOKE_TEST
+	static final DELAY:Float = Sys.getEnv('MEGAMIX_LAN_DELAY_MS') == null ? 0 : Std.parseFloat(Sys.getEnv('MEGAMIX_LAN_DELAY_MS')) / 1000;
+	static final JITTER:Float = Sys.getEnv('MEGAMIX_LAN_JITTER_MS') == null ? 0 : Std.parseFloat(Sys.getEnv('MEGAMIX_LAN_JITTER_MS')) / 1000;
+	static var delayed:Array<{due:Float, line:String}> = [];
+	static var lastDue:Float = 0;
+	static function flushDelayed(all:Bool = false)
+		while(delayed.length > 0 && (all || delayed[0].due <= now())) write(delayed.shift().line);
+	#end
 
 	static function start(s:Socket)
 	{
@@ -299,10 +373,19 @@ class Lan
 		connected = true;
 		rival = null;
 		doing = rivalDoing = ''; // each tells the other again
+		seq = 0; // a new pair counts its songs from the start
+		guestPicks = false;
+		sync = new LanClock();
+		lastPing = -9;
 		try s.setFastSend(true) catch(e:Dynamic) {}
 		var g:Int = gen;
 		Thread.create(() -> {
-			try while(true) inbox.add([g, 'msg', s.input.readLine().split('\t'), s])
+			// when each line came in, on this thread: the game's frames, and a song loading, aren't in the pings' times
+			try while(true)
+			{
+				var line:String = s.input.readLine();
+				inbox.add([g, 'msg', line.split('\t'), s, now()]);
+			}
 			catch(e:Dynamic) inbox.add([g, 'lost', s]);
 		});
 		send(['hello', myName(), states.MainMenuState.megaMixVersion, myIcon()]);
@@ -314,72 +397,119 @@ class Lan
 		if(socket != null) try socket.close() catch(e:Dynamic) {}
 		socket = null;
 		connected = false;
-		started = true;
-		release();
+		if(startFn != null) // waiting for them to load: the song starts alone
+		{
+			started = true;
+			release();
+		}
 		rivalDoing = '';
 		rivalPausing = false;
+		guestPicks = false;
+		setPitch(1);
 		if(hosting) status = '$who left. The lobby is still open'; // its thread accepts the next one
 		else status = 'Lost the connection to $who';
 		rivalName = '';
 	}
 
-	/** The host's song for both: call before loading it **/
-	public static function pickSong(folder:String, song:String, difficulty:String)
+	/** Whether this game picks the next song: the host does, unless it handed the pick to the guest; not while the other is still in a song **/
+	public static function canPick():Bool
+		return connected && LanProto.mayPick(hosting, guestPicks, rivalDoing);
+
+	/** Why this game can't pick now, for the menus **/
+	public static function pickText():String
 	{
-		newSong();
-		send(['song', folder, song, difficulty]);
+		if(!connected) return '';
+		if(LanProto.BUSY.contains(rivalDoing)) return 'Waiting for $rivalName (${doingText(rivalDoing)})';
+		if(hosting) return guestPicks ? '$rivalName picks the next song' : 'You pick the song';
+		return guestPicks ? 'Your pick! You pick the next song' : '${rivalName} (the host) picks the song';
 	}
 
-	public static function newSong()
+	/** The host gives the next pick to the guest: that one song **/
+	public static function passPick()
 	{
-		started = sentReady = rivalReady = false;
-		startFn = null;
-		rival = null;
+		if(!hosting || !connected || guestPicks) return;
+		guestPicks = true;
+		send(['pick']);
+		status = '$rivalName picks the next song';
+	}
+
+	/** The picker's song for both: call before loading it. False if this game can't pick now **/
+	public static function pickSong(folder:String, song:String, difficulty:String, codename:Bool):Bool
+	{
+		if(!canPick()) return false;
+		seq++;
+		matchSpeed = codename ? 1 : settings.speed;
+		if(!hosting) guestPicks = false; // the guest's one pick
+		newSong();
+		send(['song', seq, folder, song, difficulty, matchSpeed]);
+		return true;
+	}
+
+	static function newSong()
+	{
+		clearMatch();
 		loadingSong = true;
-		aborted = false;
+		pendingWheel = null;
+		me = rival = null;
+	}
+
+	static function clearMatch()
+	{
+		started = sentReady = rivalReady = aborted = false;
+		startFn = null;
+		heldFrames = 0;
+		lastSent = '';
+		waitSince = bothReadySince = goAt = finishedAt = -1;
+		myFinal = rivalFinal = null;
+		hostPos = null;
+		lastPos = lastSeek = -9;
+		drift = 0;
+		leaveNow = null;
 		pauseWanted = pausedNow = wantResume = rivalWantsResume = rivalPausing = false;
-		pausePos = rivalPausePos = null;
+		pausePos = rivalPausePos = resumePos = null;
 		resumeAt = holdSince = -1;
+	}
+
+	/** This game doesn't have the other's song **/
+	public static function missing(song:String)
+	{
+		loadingSong = false;
+		send(['missing', seq, song]);
 	}
 
 	/** This game couldn't load the song: the other one doesn't start it alone **/
 	public static function cantLoad(song:String)
 	{
+		if(!loadingSong && startFn == null) return;
 		loadingSong = false;
-		send(['cant', song]);
+		aborted = true;
+		send(['cant', seq, song]);
+		status = 'Could not load $song';
 	}
 
-	// the other game won't play this song: out of it, if it hasn't started
+	// the other game won't play this song: out of it
 	static function abort(why:String)
 	{
 		status = why;
 		pendingSong = null;
 		loadingSong = false;
 		aborted = true;
+		if(inSong || startFn != null) leaveNow = why; // still loading: holdStart leaves once it's there
 		startFn = null;
-		if(!started && inSong && leaveSong != null) leaveSong(); // still loading: holdStart leaves once it's there
 	}
 
-	/** Called where the song's countdown would start: holds it until the other player has loaded too **/
+	/** Called where the song's countdown would start: holds it until both have loaded and the host says go **/
 	public static function holdStart(start:Void->Void):Bool
 	{
-		if(aborted && !started)
+		if(!connected) return false;
+		if(aborted)
 		{
-			if(leaveSong != null) leaveSong();
+			if(leaveNow == null) leaveNow = status;
 			return true;
 		}
-		if(!connected || started) return false;
-		if(!sentReady)
-		{
-			sentReady = true;
-			send(['ready']);
-		}
-		if(rivalReady) // they loaded first: start now, as they do when my ready reaches them
-		{
-			started = true;
-			return false;
-		}
+		if(started) return false;
 		startFn = start;
+		if(waitSince < 0) waitSince = now();
 		return true;
 	}
 
@@ -388,6 +518,13 @@ class Lan
 		var f = startFn;
 		startFn = null;
 		if(f != null) f();
+	}
+
+	/** Out of the song, back to the lobby, saying why **/
+	static function giveUp(why:String)
+	{
+		if(connected && !aborted) send(['quit', seq]);
+		abort(why);
 	}
 
 	static function handle(m:Array<Dynamic>)
@@ -401,12 +538,12 @@ class Lan
 		{
 			case 'lobby':
 				var parts:Array<String> = cast(m[2], String).split('\t');
-				if(parts[0] != TAG || parts.length < 3) return;
+				if(parts[0] != LanProto.TAG || parts.length < 3) return;
 				var lobby:LanLobby = Lambda.find(lobbies, l -> l.ip == m[3] && l.name == parts[1]);
 				if(lobby == null) lobbies.push(lobby = {name: parts[1], ip: m[3], version: parts[2], seen: 0});
 				lobby.seen = clock;
 			case 'accepted':
-				if(connected) try cast(m[2], Socket).close() catch(e:Dynamic) {} // 1v1
+				if(connected || inSong || loadingSong) try cast(m[2], Socket).close() catch(e:Dynamic) {} // 1v1, and not into a song that's on
 				else start(m[2]);
 			case 'connected':
 				stopFinding();
@@ -416,17 +553,21 @@ class Lan
 			case 'lost':
 				if(m[2] == socket) lost();
 			case 'msg':
-				if(m[3] == socket) message(m[2]);
+				if(m[3] == socket && LanProto.valid(m[2])) message(m[2], m[4]); // anything else is dropped
 		}
 	}
 
-	static function message(m:Array<String>)
+	static function message(m:Array<String>, arrived:Float)
 	{
+		inline function f(i:Int):Float return Std.parseFloat(m[i]);
+		inline function n(i:Int):Int return Std.parseInt(m[i]);
+		if(!LanProto.current(m, seq, hosting, guestPicks)) return; // an earlier song's, or a pick from who doesn't pick
+
 		switch(m[0])
 		{
 			case 'hello':
 				rivalName = m[1];
-				rivalIcon = m[3] != null ? m[3] : '|face';
+				rivalIcon = m[3];
 				if(hosting)
 				{
 					joined = true;
@@ -438,62 +579,87 @@ class Lan
 				rivalFavorites = [];
 				rivalSongs = null;
 				status = sideText() + version;
+			case 'ping':
+				send(['pong', m[1], arrived, now()]);
+			case 'pong':
+				sync.add(f(1), f(2), f(3), arrived);
+			case 'pick':
+				guestPicks = true;
+				status = '$rivalName lets you pick the next song';
 			case 'song':
+				guestPicks = false;
+				seq = n(1);
+				matchSpeed = Math.max(0.25, Math.min(4, f(5)));
 				newSong();
-				pendingSong = [m[1], m[2], m[3]];
+				pendingSong = [m[2], m[3], m[4]];
+				if(inSong) leaveNow = '$rivalName picked ${m[3]}'; // still in a song here: out of it, into theirs
 			case 'missing':
-				abort('$rivalName does not have ${m[1]}');
+				abort('$rivalName does not have ${m[2]}');
 			case 'cant':
-				abort('$rivalName could not load ${m[1]}');
+				abort('$rivalName could not load ${m[2]}');
+			case 'quit':
+				if(myFinal == null) abort('$rivalName left the song');
+			case 'ready':
+				rivalReady = true;
+			case 'go':
+				if(!hosting) goAt = sync.known ? sync.toLocal(f(2)) : now() + START_LEAD; // no clock yet (no ping came back): as if it came at once
+			case 'pos':
+				if(!hosting && sync.known) hostPos = {at: sync.toLocal(f(2)), pos: f(3)};
+			case 's':
+				if(rivalFinal == null) rival = {score: n(2), misses: n(3), accuracy: f(4)};
+			case 'final':
+				rival = rivalFinal = {score: n(2), misses: n(3), accuracy: f(4)};
 			case 'doing':
 				rivalDoing = m[1];
 				if(m[1] != 'playing') rivalPausing = false;
-			case 'ping':
-				send(['pong', m[1]]);
-			case 'pong':
-				var r:Float = Sys.time() - Std.parseFloat(m[1]);
-				if(r >= 0 && r < 5) rtt = rtt == 0 ? r : rtt * 0.7 + r * 0.3;
-			case 'pos':
-				if(!hosting && songRunning())
-				{
-					var target:Float = Std.parseFloat(m[1]) + rtt / 2 * 1000 * rate();
-					if(Math.abs(target - songPos()) > 80) seek(target);
-				}
 			case 'pausing':
-				rivalPausing = m[1] == '1';
+				rivalPausing = m[2] == '1';
 			case 'pause':
-				rivalPausePos = Std.parseFloat(m[1]);
-				rivalPausing = rivalWantsResume = false;
-				if(!pausedNow) pauseWanted = true;
+				rivalPausePos = f(2);
+				rivalPausing = false;
+				if(!pausedNow)
+				{
+					pauseWanted = true;
+					rivalWantsResume = false;
+				}
 			case 'resume':
 				rivalWantsResume = true;
 				checkResume();
 			case 'go3':
-				if(pausedNow && resumeAt < 0) resumeAt = Sys.time() + 3 - rtt / 2;
-			case 'ready':
-				rivalReady = true;
-				if(startFn != null)
+				if(pausedNow && resumeAt < 0)
 				{
-					started = true;
-					release();
+					resumeAt = sync.known ? sync.toLocal(f(2)) : now() + 3;
+					resumePos = f(3);
 				}
 			case 'library':
-				var library:Dynamic = haxe.Json.parse(m[1]);
-				rivalFavorites = library.favorites;
-				rivalSongs = library.songs;
+				try
+				{
+					var library:Dynamic = haxe.Json.parse(m[1]);
+					rivalFavorites = [for (key in (library.favorites:Array<Dynamic>)) Std.string(key)];
+					rivalSongs = [for (key in (library.songs:Array<Dynamic>)) Std.string(key)];
+				}
+				catch(e:Dynamic) {}
 			case 'wheel':
-				pendingWheel = {pick: Std.parseInt(m[1]), names: haxe.Json.parse(m[2]), from: m[3]};
+				try
+				{
+					var names:Array<String> = [for (name in (haxe.Json.parse(m[2]):Array<Dynamic>)) Std.string(name)];
+					if(names.length > 0 && n(1) >= 0 && n(1) < names.length) pendingWheel = {pick: n(1), names: names, from: m[3]};
+				}
+				catch(e:Dynamic) {}
 			case 'icon':
 				rivalIcon = m[1];
 			case 'settings':
-				settings = haxe.Json.parse(m[1]);
+				if(hosting) return; // the host's to set
+				try
+				{
+					var changed:Dynamic = haxe.Json.parse(m[1]);
+					var speed:Float = changed.speed, winBy:String = changed.winBy;
+					if(LanProto.finite(speed) && speed >= 0.25 && speed <= 4 && ['score', 'accuracy', 'misses'].contains(winBy)) settings = {speed: speed, winBy: winBy};
+				}
+				catch(e:Dynamic) {}
 			case 'side':
 				opponent = m[1] == 'opponent';
 				status = sideText();
-			case 'quit':
-				if(!started) abort('$rivalName left before the song started');
-			case 's':
-				rival = {score: Std.parseInt(m[1]), misses: Std.parseInt(m[2]), accuracy: Std.parseFloat(m[3])};
 			case 'bye':
 				lost();
 		}
@@ -502,13 +668,14 @@ class Lan
 	static function update()
 	{
 		clock += FlxG.elapsed;
+		#if SMOKE_TEST flushDelayed(); #end
 		var m:Array<Dynamic>;
 		while((m = inbox.pop(false)) != null) handle(m);
 
-		if(hosting && !connected && announcer != null && clock - lastAnnounce > 1.5)
+		if(hosting && !connected && !inSong && !loadingSong && announcer != null && clock - lastAnnounce > 1.5)
 		{
 			lastAnnounce = clock;
-			var bytes = haxe.io.Bytes.ofString([TAG, myName(), states.MainMenuState.megaMixVersion].join('\t'));
+			var bytes = haxe.io.Bytes.ofString([LanProto.TAG, myName(), states.MainMenuState.megaMixVersion].join('\t'));
 			var to = new Address();
 			to.host = new Host(loopback ? '127.0.0.1' : '255.255.255.255').ip;
 			to.port = FIND_PORT;
@@ -522,14 +689,15 @@ class Lan
 			send(['library', haxe.Json.stringify({favorites: favorites == null ? [] : favorites, songs: songKeys()})]);
 		}
 
-		if(connected && clock - lastPing > 2)
+		if(connected && now() - lastPing > 0.5) // tiny, and often: the clock between the two stays right
 		{
-			lastPing = clock;
-			send(['ping', Sys.time()]);
+			lastPing = now();
+			send(['ping', lastPing]);
 		}
 
-		var now:LanStats = stats();
-		if(connected) setDoing(now != null ? songDoing() : FlxG.state is states.ResultsState ? 'done' : loadingSong ? 'loading' : 'menus');
+		var live:LanStats = stats();
+		var over:Bool = (FlxG.state is states.ResultsState) || (myFinal != null && !(FlxG.state is states.LobbyState) && !(FlxG.state is states.FreeplayState));
+		if(connected) setDoing(live != null ? songDoing() : over ? 'done' : loadingSong ? 'loading' : 'menus');
 		if(connected && FlxG.autoPause) // a game that stops when it isn't the focused window falls behind the other; unfocused it still drops to focusLostFramerate
 		{
 			autoPauseWas = true;
@@ -540,23 +708,27 @@ class Lan
 			autoPauseWas = false;
 			FlxG.autoPause = true;
 		}
-		if(now != null && hosting && connected && started && clock - lastPos > 0.5 && songRunning())
-		{
-			lastPos = clock;
-			send(['pos', songPos()]);
-		}
 
-		if(now != null)
+		if(live != null)
 		{
-			me = now;
+			if(!inSong) playSeq = seq;
+			if(myFinal == null) me = live;
 			inSong = true;
 			loadingSong = false;
-			if(connected && clock - lastStats > 0.25)
+			if(connected && myFinal == null && clock - lastStats > 0.25)
 			{
 				lastStats = clock;
-				var line:String = '${now.score}\t${now.misses}\t${now.accuracy}';
-				if(line != lastSent) send(['s', now.score, now.misses, now.accuracy]);
+				var line:String = '${live.score}\t${live.misses}\t${live.accuracy}';
+				if(line != lastSent) send(['s', seq, live.score, live.misses, live.accuracy]);
 				lastSent = line;
+			}
+			if(startFn != null) waitToStart();
+			if(leaveNow != null && leaveSong != null)
+			{
+				status = leaveNow;
+				leaveNow = null;
+				var leave = leaveSong;
+				leave();
 			}
 			if(board != null && FlxG.state == boardState) board.text = boardText();
 		}
@@ -565,10 +737,40 @@ class Lan
 			inSong = false;
 			board = null;
 			leaveSong = null;
+			startFn = null;
+			leaveNow = null;
 			pauseWanted = pausedNow = false;
 			holdSince = -1;
-			if(connected && !started) send(['quit']); // left before it started: don't keep them waiting
+			if(connected && myFinal == null && !aborted && playSeq == seq) send(['quit', seq]); // left the song: they don't wait for me, or play on alone
 		}
+	}
+
+	// held at the countdown: ready once the first frames are over, the host's go, then the countdown at the moment it said
+	static function waitToStart()
+	{
+		var t:Float = now();
+		if(FlxG.keys.justPressed.ESCAPE || (Controls.instance != null && Controls.instance.BACK)) return giveUp('You left before the song started');
+		if(!sentReady && ++heldFrames >= 3)
+		{
+			sentReady = true;
+			send(['ready', seq]);
+		}
+		if(sentReady && rivalReady && bothReadySince < 0) bothReadySince = t;
+		if(hosting && bothReadySince >= 0 && goAt < 0)
+		{
+			goAt = t + START_LEAD + sync.rtt;
+			send(['go', seq, goAt]);
+		}
+		if(goAt >= 0 && t >= goAt)
+		{
+			started = true;
+			var late:Float = (t - goAt) * 1000 * rate();
+			release();
+			setPos(rawPos() + late - FlxG.elapsed * 1000 * rate()); // started a frame (or a stall) after the moment: as if on it, less the frame the song's update adds
+			return;
+		}
+		if(!rivalReady && t - waitSince > LOAD_TIMEOUT) giveUp('$rivalName took too long to load the song');
+		else if(bothReadySince >= 0 && t - bothReadySince > GO_TIMEOUT) giveUp('$rivalName never started the song');
 	}
 
 	static function stats():LanStats
@@ -589,6 +791,21 @@ class Lan
 		return null;
 	}
 
+	/** The song ended here: how it went, for both results screens **/
+	public static function finish()
+	{
+		if(!connected || myFinal != null || !started) return;
+		var done:LanStats = stats();
+		if(done == null) return;
+		me = myFinal = done;
+		finishedAt = now();
+		send(['final', seq, done.score, done.misses, done.accuracy]);
+	}
+
+	/** The results wait for the other player's, while they're still playing **/
+	public static function awaitingFinal():Bool
+		return connected && myFinal != null && rivalFinal == null && ['waiting', 'playing', 'paused'].contains(rivalDoing) && now() - finishedAt < FINAL_TIMEOUT;
+
 	/** The in-song scoreboard, if there's a match **/
 	public static function scoreboard():FlxText
 	{
@@ -605,8 +822,9 @@ class Lan
 		function line(name:String, s:LanStats):String return s == null ? '$name  -' : '$name  ${s.score}  ${s.misses} miss  ${s.accuracy}%';
 		var text:String = line('YOU', me) + '\n' + line(rivalName.length > 0 ? rivalName.toUpperCase() : 'RIVAL', rival);
 		if(connected && rivalDoing != 'playing' && rivalDoing.length > 0) text += '  (' + doingText(rivalDoing) + ')';
-		if(!started && connected) text += '\nWaiting for ${rivalName} to load...';
+		if(!started && connected) text += startFn == null ? '' : goAt >= 0 ? '\nStarting together...' : rivalReady ? '\nStarting...' : '\nWaiting for ${rivalName} to load...\n(ESCAPE: leave)';
 		else if(!connected) text += '\n(disconnected)';
+		if(matchSpeed != settings.speed) text += '\nA Codename song: played at ${matchSpeed}x';
 		if(holdSince >= 0) text += '\nHOLD TO PAUSE: ' + Std.int(Math.min(PAUSE_HOLD, Sys.time() - holdSince) * 10) / 10 + ' / $PAUSE_HOLD';
 		if(rivalPausing) text += '\n${rivalName} is pausing...';
 		return text;
@@ -633,40 +851,69 @@ class Lan
 
 	static function songDoing():String
 	{
+		if(myFinal != null) return 'done';
 		var sub = FlxG.state.subState;
 		if(sub != null && Type.getClassName(Type.getClass(sub)).indexOf('GameOver') >= 0) return 'dead';
 		if(pausedNow) return 'paused';
 		return started ? 'playing' : 'waiting';
 	}
 
-	// ___ the song's clock, in whichever engine plays it ___
+	// ___ the song's clock, in whichever engine plays it: the same for both players, whatever their own note offset ___
 
 	static function rate():Float
 		return FlxG.state is states.PlayState ? cast(FlxG.state, states.PlayState).playbackRate : 1;
 
+	@:access(states.PlayState)
 	static function songRunning():Bool
 	{
 		if(FlxG.state is states.PlayState)
 		{
 			var game:states.PlayState = cast FlxG.state;
-			return !game.paused && !game.startingSong && !game.endingSong && FlxG.sound.music != null && FlxG.sound.music.playing;
+			return game.startedCountdown && !game.paused && !game.endingSong && (game.startingSong || FlxG.sound.music != null && FlxG.sound.music.playing);
 		}
 		#if CODENAME_ALLOWED
 		if(FlxG.state is funkin.game.PlayState)
 		{
 			var game:funkin.game.PlayState = cast FlxG.state;
-			return !game.paused && !game.startingSong && !game.endingSong && FlxG.sound.music != null && FlxG.sound.music.playing;
+			return game.startedCountdown && !game.paused && !game.endingSong && (game.startingSong || FlxG.sound.music != null && FlxG.sound.music.playing);
 		}
 		#end
 		return false;
 	}
 
-	static function songPos():Float
+	static function countingDown():Bool
 	{
-		#if CODENAME_ALLOWED if(FlxG.state is funkin.game.PlayState) return funkin.backend.system.Conductor.songPosition; #end
+		#if CODENAME_ALLOWED if(FlxG.state is funkin.game.PlayState) return cast(FlxG.state, funkin.game.PlayState).startingSong; #end
+		return FlxG.state is states.PlayState && cast(FlxG.state, states.PlayState).startingSong;
+	}
+
+	/** Where the song is, in its audio's time: Codename's songPosition takes the player's own note offset off, which isn't the song's **/
+	static function rawPos():Float
+	{
+		#if CODENAME_ALLOWED
+		if(FlxG.state is funkin.game.PlayState)
+		{
+			var pos:Float = funkin.backend.system.Conductor.songPosition; // its getter sets songOffset
+			return pos + funkin.backend.system.Conductor.songOffset;
+		}
+		#end
 		return Conductor.songPosition;
 	}
 
+	/** Moves the song's clock alone: in the countdown, or paused, before its audio plays from there **/
+	@:access(states.PlayState)
+	static function setPos(time:Float)
+	{
+		#if CODENAME_ALLOWED
+		if(FlxG.state is funkin.game.PlayState) { funkin.backend.system.Conductor.songPosition = time; return; } // sets it without the offset
+		#end
+		if(!(FlxG.state is states.PlayState)) return;
+		var game:states.PlayState = cast FlxG.state;
+		if(!game.startingSong && FlxG.sound.music != null) FlxG.sound.music.time = time - Conductor.offset;
+		Conductor.songPosition = time;
+	}
+
+	/** Jumps the playing song there: only for a drift too big to catch up on **/
 	static function seek(time:Float)
 	{
 		if(FlxG.state is states.PlayState) cast(FlxG.state, states.PlayState).setSongTime(time);
@@ -679,6 +926,64 @@ class Lan
 		#end
 	}
 
+	/** Plays the song's audio a little faster or slower (times its speed) **/
+	static function setPitch(to:Float)
+	{
+		if(to == pitch) return;
+		pitch = to;
+		var sounds:Array<flixel.sound.FlxSound> = [FlxG.sound.music];
+		if(FlxG.state is states.PlayState)
+		{
+			var game:states.PlayState = cast FlxG.state;
+			sounds = sounds.concat([game.vocals, game.opponentVocals]);
+		}
+		#if CODENAME_ALLOWED
+		else if(FlxG.state is funkin.game.PlayState)
+		{
+			var game:funkin.game.PlayState = cast FlxG.state;
+			sounds.push(game.vocals);
+			for (line in game.strumLines.members) if(line != null) sounds.push(line.vocals);
+		}
+		#end
+		#if FLX_PITCH for (sound in sounds) if(sound != null) sound.pitch = rate() * to; #end
+	}
+
+	/** Each frame, after the song's update: the host tells where its song is, the guest's follows **/
+	static function followHost()
+	{
+		if(!connected || !started || myFinal != null || !songRunning())
+		{
+			if(pitch != 1 && FlxG.sound.music != null) setPitch(1);
+			return;
+		}
+		var t:Float = now();
+		if(hosting)
+		{
+			if(t - lastPos > 0.25)
+			{
+				lastPos = t;
+				send(['pos', seq, t, rawPos()]);
+			}
+			return;
+		}
+		if(hostPos == null) return;
+		drift = hostPos.pos + (t - hostPos.at) * 1000 * rate() - rawPos();
+		#if SMOKE_TEST if(Math.floor(t) != Math.floor(t - FlxG.elapsed)) debug.SmokeTest.lanLog('SYNC drift ${Math.round(drift)} pitch $pitch countdown ${countingDown()}'); #end
+		if(countingDown()) // no audio yet: just its clock
+		{
+			if(Math.abs(drift) > LanProto.STILL_DRIFT) setPos(rawPos() + drift);
+			return;
+		}
+		if(Math.abs(drift) > LanProto.SEEK_DRIFT && t - lastSeek > 2)
+		{
+			lastSeek = t;
+			setPitch(1);
+			seek(rawPos() + drift);
+			return;
+		}
+		setPitch(LanProto.nudge(drift));
+	}
+
 	// ___ pausing ___
 
 	/** Each frame while the pause key could pause: true once it has been held long enough **/
@@ -686,14 +991,14 @@ class Lan
 	{
 		if(!held)
 		{
-			if(holdSince >= 0) send(['pausing', 0]);
+			if(holdSince >= 0) send(['pausing', seq, 0]);
 			holdSince = -1;
 			return false;
 		}
 		if(holdSince < 0)
 		{
 			holdSince = Sys.time();
-			send(['pausing', 1]);
+			send(['pausing', seq, 1]);
 		}
 		if(Sys.time() - holdSince < PAUSE_HOLD) return false;
 		holdSince = -1;
@@ -714,15 +1019,18 @@ class Lan
 		pausedNow = true;
 		pauseWanted = wantResume = false;
 		resumeAt = -1;
-		pausePos = songPos();
-		send(['pause', pausePos]);
+		resumePos = null;
+		hostPos = null;
+		setPitch(1);
+		pausePos = rawPos();
+		send(['pause', seq, pausePos]);
 	}
 
 	public static function readyToResume()
 	{
-		if(wantResume) return;
+		if(wantResume || !pausedNow) return; // not paused (any more): resumed this frame
 		wantResume = true;
-		send(['resume']);
+		send(['resume', seq]);
 		checkResume();
 	}
 
@@ -730,11 +1038,16 @@ class Lan
 	{
 		if(!pausedNow || !wantResume || resumeAt >= 0) return;
 		var alone:Bool = !connected || ['dead', 'done', 'menus', 'loading', ''].contains(rivalDoing);
-		if(alone) resumeAt = Sys.time() + 3;
-		else if(rivalWantsResume && hosting) // the host says when, so both count down together
+		if(alone)
 		{
-			send(['go3']);
-			resumeAt = Sys.time() + 3;
+			resumeAt = now() + 3;
+			resumePos = pausePos;
+		}
+		else if(rivalWantsResume && hosting) // the host says when and where, so both go on together from the earlier spot
+		{
+			resumePos = rivalPausePos != null && pausePos != null ? Math.min(pausePos, rivalPausePos) : pausePos;
+			resumeAt = now() + 3;
+			send(['go3', seq, resumeAt, resumePos]);
 		}
 	}
 
@@ -742,7 +1055,7 @@ class Lan
 	public static function resumeIn():Null<Float>
 	{
 		checkResume(); // the other player may have left meanwhile
-		return resumeAt < 0 ? null : resumeAt - Sys.time();
+		return resumeAt < 0 ? null : resumeAt - now();
 	}
 
 	/** What the pause menu says about the other player **/
@@ -753,22 +1066,23 @@ class Lan
 		return rivalWantsResume ? '$rivalName wants to resume' : 'Both games are paused';
 	}
 
-	/** The countdown ended and the pause menu closed: both go on from the same spot, the earlier of the two **/
+	/** The countdown ended: call before the pause menu closes, which plays the song on from where this puts it **/
 	public static function resumed()
 	{
-		var pos:Null<Float> = pausePos;
-		if(rivalPausePos != null && (pos == null || rivalPausePos < pos)) pos = rivalPausePos;
+		var pos:Null<Float> = resumePos != null ? resumePos : pausePos;
+		if(pos != null) setPos(pos + Math.max(0, now() - resumeAt) * 1000 * rate());
 		pausedNow = wantResume = rivalWantsResume = false;
-		pausePos = rivalPausePos = null;
+		pausePos = rivalPausePos = resumePos = null;
 		resumeAt = -1;
-		if(pos != null && pos > 0 && connected) seek(pos);
+		hostPos = null;
+		lastPos = -9;
 	}
 
 	/** One line for Freeplay **/
 	public static function summary():String
 	{
 		if(!hosting && !connected) return status;
-		var text:String = status;
+		var text:String = connected ? pickText() + '   ' + status : status;
 		var result:String = lastResult();
 		if(result != null) text += '   ' + result;
 		return text;
@@ -784,11 +1098,7 @@ class Lan
 
 	/** Whether I won the last song by the lobby's rule: null for a tie, or without one **/
 	public static function iWon():Null<Bool>
-	{
-		if(me == null || rival == null) return null;
-		function value(s:LanStats):Float return settings.winBy == 'accuracy' ? s.accuracy : settings.winBy == 'misses' ? -s.misses : s.score;
-		return value(me) == value(rival) ? null : value(me) > value(rival);
-	}
+		return me == null || rival == null ? null : LanProto.won(me, rival, settings.winBy);
 
 	/** The number the lobby's rule goes by **/
 	public static function showStat(s:LanStats):String

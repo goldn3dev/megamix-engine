@@ -899,6 +899,15 @@ class PlayState extends MusicBeatState
 		if (backend.Lan.connected) {
 			var board = backend.Lan.scoreboard(); board.cameras = [camHUD]; add(board);
 			canDie = canDadDie = false; // megamix LAN: nobody dies in a match (the opponent side dies by canDadDie)
+			// megamix LAN: each player's name over the character they play (the first of their side's), whichever that is by then
+			for (mine in [true, false]) {
+				var tag = new objects.LanNameTag(mine ? backend.Lan.myName() : backend.Lan.rivalName, mine ? 0xFFFFD84A : FlxColor.WHITE, function():FlxSprite {
+					for (line in strumLines.members)
+						if (line != null && line.data != null && line.data.type != 2 && line.cpu != mine && line.characters != null && line.characters.length > 0) return line.characters[0];
+					return null;
+				});
+				add(tag);
+			}
 			backend.Lan.leaveSong = function() { CoolUtil.playMenuSong(); FlxG.switchState(new FreeplayState()); }; // as the pause menu's Exit to menu
 		}
 
@@ -1166,7 +1175,8 @@ class PlayState extends MusicBeatState
 
 		inst.onComplete = endSong;
 
-		Conductor.songPosition = (chartingMode && Charter.startHere) ? Charter.startTime : 0.0;
+		var countedTo:Float = Conductor.songPosition + Conductor.songOffset; // megamix LAN: where the countdown got to, not up to a frame back
+		Conductor.songPosition = (chartingMode && Charter.startHere) ? Charter.startTime : backend.Lan.connected ? Math.max(0, countedTo) : 0.0;
 		resyncVocals();
 
 		updateDiscordPresence();
@@ -1623,7 +1633,7 @@ class PlayState extends MusicBeatState
 			updateCamZoom();
 
 		// RESET = Quick Game Over Screen
-		if (startedCountdown && controls.RESET)
+		if (startedCountdown && controls.RESET && !backend.Lan.connected) // megamix LAN: the game over's retry would restart the song for one player alone
 			gameOver();
 
 		if (health <= 0 && canDie)
@@ -2040,6 +2050,7 @@ class PlayState extends MusicBeatState
 	public function endSong():Void
 	{
 		if (gameAndCharsEvent("onSongEnd", new CancellableEvent()).cancelled) return;
+		backend.Lan.finish(); // megamix LAN: how it went, for both results screens
 		backend.MegaAchievements.codenameEnd(this);
 		endingSong = true;
 		canPause = false;

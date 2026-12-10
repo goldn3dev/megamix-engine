@@ -399,6 +399,7 @@ class PlayState extends MusicBeatState
 	public var camHUD:FlxCamera;
 	public var camGame:FlxCamera;
 	public var camOther:FlxCamera;
+	#if mobile public var camNotes:FlxCamera; public var camOpp:FlxCamera; #end // the phone layout's: your notes zoomed in, the opponent's out
 	public var cameraSpeed:Float = 1;
 
 	public var songScore:Int = 0;
@@ -480,7 +481,7 @@ class PlayState extends MusicBeatState
 		instance = this;
 
 		PauseSubState.songName = null; //Reset to default
-		playbackRate = backend.Lan.connected ? backend.Lan.settings.speed : ClientPrefs.getGameplaySetting('songspeed'); // LAN: the lobby's speed, the same for both
+		playbackRate = backend.Lan.connected ? backend.Lan.matchSpeed : ClientPrefs.getGameplaySetting('songspeed'); // LAN: the match's speed, the same for both
 
 		keysArray = [
 			'note_left',
@@ -493,11 +494,12 @@ class PlayState extends MusicBeatState
 			FlxG.sound.music.stop();
 
 		// Gameplay settings
-		healthGain = ClientPrefs.getGameplaySetting('healthgain');
-		healthLoss = ClientPrefs.getGameplaySetting('healthloss');
-		instakillOnMiss = ClientPrefs.getGameplaySetting('instakill');
-		practiceMode = backend.Lan.connected || ClientPrefs.getGameplaySetting('practice'); // LAN: nobody dies in a match, whatever takes their health
-		cpuControlled = ClientPrefs.getGameplaySetting('botplay');
+		var lan:Bool = backend.Lan.connected; // LAN: no gameplay changers in a match, and nobody dies, whatever takes their health
+		healthGain = lan ? 1 : ClientPrefs.getGameplaySetting('healthgain');
+		healthLoss = lan ? 1 : ClientPrefs.getGameplaySetting('healthloss');
+		instakillOnMiss = !lan && ClientPrefs.getGameplaySetting('instakill');
+		practiceMode = lan || ClientPrefs.getGameplaySetting('practice');
+		cpuControlled = !lan && ClientPrefs.getGameplaySetting('botplay');
 		opponentPlay = backend.Lan.connected ? backend.Lan.opponent : ClientPrefs.getGameplaySetting('opponentplay'); // LAN: the side picked in the lobby
 		opponentSide = opponentPlay && !ClientPrefs.data.middleScroll && (backend.Lan.connected || ClientPrefs.getGameplaySetting('opponentside') == true); // LAN: the opponent player's notes are on the left
 		noModcharts = ClientPrefs.getGameplaySetting('nomodcharts');
@@ -511,6 +513,17 @@ class PlayState extends MusicBeatState
 		camOther.bgColor.alpha = 0;
 
 		FlxG.cameras.add(camHUD, false);
+		#if mobile
+		if(ClientPrefs.data.middleScroll && ClientPrefs.data.downScroll) // the phone layout: see mobileStrum
+		{
+			camOpp = new FlxCamera();
+			camNotes = new FlxCamera();
+			camOpp.bgColor.alpha = 0;
+			camNotes.bgColor.alpha = 0;
+			FlxG.cameras.add(camOpp, false);
+			FlxG.cameras.add(camNotes, false);
+		}
+		#end
 		FlxG.cameras.add(camOther, false);
 
 		persistentUpdate = true;
@@ -723,14 +736,17 @@ class PlayState extends MusicBeatState
 		if(backend.Lan.connected)
 		{
 			uiGroup.add(backend.Lan.scoreboard());
-			backend.Lan.leaveSong = function() // as the pause menu's Exit to menu
+			// each player's name over the character they play, whichever that is by then
+			add(new objects.LanNameTag(backend.Lan.myName(), 0xFFFFD84A, () -> opponentPlay ? dad : boyfriend));
+			add(new objects.LanNameTag(backend.Lan.rivalName, FlxColor.WHITE, () -> opponentPlay ? boyfriend : dad));
+			backend.Lan.leaveSong = function() // as the pause menu's Exit to menu, but back to the lobby
 			{
 				#if DISCORD_ALLOWED DiscordClient.resetClientID(); #end
 				deathCounter = 0;
 				seenCutscene = false;
 				canResync = false;
 				Mods.loadTopMod();
-				MusicBeatState.switchState(new FreeplayState());
+				MusicBeatState.switchState(backend.Lan.connected || backend.Lan.hosting ? new LobbyState() : new FreeplayState());
 				FlxG.sound.playMusic(Paths.music('freakyMenu'));
 				changedDifficulty = false;
 				chartingMode = false;
@@ -796,10 +812,23 @@ class PlayState extends MusicBeatState
 		uiGroup.add(botplayTxt);
 		if(ClientPrefs.data.downScroll)
 			botplayTxt.y = healthBar.y + 70;
+		#if mobile
+		if(camNotes != null) // your notes take the bottom: the time goes on top, then the health bar, and the score under its right end
+		{
+			timeTxt.y -= FlxG.height - 63;
+			timeBar.y -= FlxG.height - 63;
+			healthBar.y = 125; // the icons (150 high, centred on it) clear the time bar
+			iconP1.y = iconP2.y = healthBar.y - 75;
+			scoreTxt.alignment = RIGHT;
+			scoreTxt.setPosition(healthBar.x + healthBar.width - scoreTxt.fieldWidth, healthBar.y + 78); // below the icons
+			botplayTxt.y = healthBar.y + 105;
+		}
+		#end
 
 		uiGroup.cameras = [camHUD];
 		noteGroup.cameras = [camHUD];
 		comboGroup.cameras = [camHUD];
+		#if mobile if(camNotes != null) grpNoteSplashes.cameras = [camNotes]; #end // splashes only come on your strums
 
 		startingSong = true;
 
@@ -1194,6 +1223,7 @@ class PlayState extends MusicBeatState
 		Paths.sound('introGo' + introSoundsSuffix);
 	}
 
+	var lanGo:Bool = false;
 	public function startCountdown()
 	{
 		if(startedCountdown) {
@@ -1203,8 +1233,9 @@ class PlayState extends MusicBeatState
 
 		seenCutscene = true;
 		inCutscene = false;
-		var ret:Dynamic = callOnScripts('onStartCountdown', null, true);
-		if(ret != LuaUtils.Function_Stop && backend.Lan.holdStart(() -> startCountdown())) return false; // LAN: until the other player has loaded too
+		var ret:Dynamic = lanGo ? null : callOnScripts('onStartCountdown', null, true); // LAN: the scripts were asked before it waited
+		lanGo = false;
+		if(ret != LuaUtils.Function_Stop && backend.Lan.holdStart(() -> { lanGo = true; startCountdown(); })) return false; // LAN: until both have loaded, and the host says go
 		if(ret != LuaUtils.Function_Stop) {
 			if (skipCountdown || startOnTime > 0) skipArrowStartTween = true;
 			#if sys
@@ -1453,7 +1484,7 @@ class PlayState extends MusicBeatState
 		#if FLX_PITCH FlxG.sound.music.pitch = playbackRate; #end
 		FlxG.sound.music.play();
 
-		if (Conductor.songPosition < vocals.length)
+		if (time - Conductor.offset < vocals.length)
 		{
 			vocals.time = time - Conductor.offset;
 			#if FLX_PITCH vocals.pitch = playbackRate; #end
@@ -1461,7 +1492,7 @@ class PlayState extends MusicBeatState
 		}
 		else vocals.pause();
 
-		if (Conductor.songPosition < opponentVocals.length)
+		if (time - Conductor.offset < opponentVocals.length)
 		{
 			opponentVocals.time = time - Conductor.offset;
 			#if FLX_PITCH opponentVocals.pitch = playbackRate; #end
@@ -1492,7 +1523,7 @@ class PlayState extends MusicBeatState
 		vocals.play();
 		opponentVocals.play();
 
-		setSongTime(Math.max(0, startOnTime - 500) + Conductor.offset);
+		setSongTime(Math.max(backend.Lan.connected && startOnTime <= 0 ? Math.max(0, Conductor.songPosition - Conductor.offset) : 0, startOnTime - 500) + Conductor.offset); // LAN: from where the countdown got to, not up to a frame back
 		startOnTime = 0;
 
 		if(paused) {
@@ -1827,8 +1858,48 @@ class PlayState extends MusicBeatState
 			strumLineNotes.add(babyArrow);
 			babyArrow.playerPosition();
 			if(opponentSide) babyArrow.x += FlxG.width / 2 * (player == 1 ? -1 : 1);
+			#if mobile if(camNotes != null) mobileStrum(babyArrow, player, i); #end
 		}
 	}
+
+	#if mobile
+	// Phone middlescroll, as in FNF's mobile port: your strums big along the bottom, each over its touch lane (a quarter
+	// of the screen: mobile.TouchControls), the opponent's small in the top left with their notes rising to them.
+	// Zoomed cameras size them, so the notes (put on the same cameras by mobileNote) move just as they always do.
+	static inline final NOTES_ZOOM:Float = 1.4;
+	static inline final OPP_ZOOM:Float = 0.5;
+	function mobileStrum(strum:StrumNote, player:Int, i:Int)
+	{
+		var zoom:Float = player == 1 ? NOTES_ZOOM : OPP_ZOOM;
+		var w:Float = strum.width * zoom, h:Float = strum.height * zoom; // as seen
+		var x:Float, y:Float; // its centre on screen
+		if(player == 1)
+		{
+			x = ((i + 0.5) * FlxG.stage.stageWidth / 4 - FlxG.game.x) / FlxG.scaleMode.scale.x;
+			x = FlxMath.bound(x, w / 2 + 4, FlxG.width - w / 2 - 4); // a screen wider than the game has its outer lanes' middles past its sides
+			y = FlxG.height - 12 - h / 2;
+		}
+		else
+		{
+			x = 12 + w / 2 + i * (w + 4);
+			y = 12 + h / 2;
+			strum.downScroll = false;
+		}
+		strum.cameras = [player == 1 ? camNotes : camOpp];
+		strum.x = FlxG.width / 2 + (x - FlxG.width / 2) / zoom - strum.width / 2; // a camera zooms about its middle
+		strum.y = FlxG.height / 2 + (y - FlxG.height / 2) / zoom - strum.height / 2;
+	}
+
+	function mobileNote(note:Note)
+	{
+		note.cameras = [note.mustPress ? camNotes : camOpp];
+		if(!note.mustPress && note.isSustainNote && note.parent != null) // the opponent's scroll up, so their holds are made as for upscroll
+		{
+			note.flipY = false;
+			note.correctionOffset = note.parent.height / 2;
+		}
+	}
+	#end
 
 	override function openSubState(SubState:FlxSubState)
 	{
@@ -2013,8 +2084,8 @@ class PlayState extends MusicBeatState
 			if (Conductor.songPosition >= Conductor.offset && skip == null)
 			{
 				Conductor.songPosition = FlxMath.lerp(FlxG.sound.music.time + Conductor.offset, Conductor.songPosition, Math.exp(-elapsed * 5));
-				var timeDiff:Float = Math.abs((FlxG.sound.music.time + Conductor.offset) - Conductor.songPosition);
-				if (timeDiff > 1000 * playbackRate)
+				var timeDiff:Float = (FlxG.sound.music.time + Conductor.offset) - Conductor.songPosition;
+				if (Math.abs(timeDiff) > 1000 * playbackRate)
 					Conductor.songPosition = Conductor.songPosition + 1000 * FlxMath.signOf(timeDiff);
 			}
 		}
@@ -2054,7 +2125,7 @@ class PlayState extends MusicBeatState
 		FlxG.watch.addQuick("stepShit", curStep);
 
 		// RESET = Quick Game Over Screen
-		if (!ClientPrefs.data.noReset && controls.RESET && canReset && !inCutscene && startedCountdown && !endingSong)
+		if (!ClientPrefs.data.noReset && controls.RESET && canReset && !backend.Lan.connected && !inCutscene && startedCountdown && !endingSong)
 		{
 			health = 0;
 			trace("RESET = True");
@@ -2072,6 +2143,7 @@ class PlayState extends MusicBeatState
 				var dunceNote:Note = unspawnNotes[0];
 				notes.insert(0, dunceNote);
 				dunceNote.spawned = true;
+				#if mobile if(camNotes != null) mobileNote(dunceNote); #end
 
 				callOnLuas('onSpawnNote', [notes.members.indexOf(dunceNote), dunceNote.noteData, dunceNote.noteType, dunceNote.isSustainNote, dunceNote.strumTime]);
 				callOnHScript('onSpawnNote', [dunceNote]);
@@ -2164,6 +2236,16 @@ class PlayState extends MusicBeatState
 		if(!noModcharts) modManager.update(this);
 		callOnScripts('onUpdatePost', [elapsed]);
 		if(noModcharts) holdStrums();
+		#if mobile
+		if(camNotes != null) // the notes' cameras do what the HUD's does: beat zooms, fades, hiding
+			for (cam in [camNotes, camOpp])
+			{
+				cam.zoom = camHUD.zoom * (cam == camNotes ? NOTES_ZOOM : OPP_ZOOM);
+				cam.angle = camHUD.angle;
+				cam.alpha = camHUD.alpha;
+				cam.visible = camHUD.visible;
+			}
+		#end
 	}
 
 	// "Disable modcharts": the strums stay where they were when the song started, upright and unscaled by scripts
@@ -2812,6 +2894,7 @@ class PlayState extends MusicBeatState
 		checkForAchievement([weekNoMiss, 'ur_bad', 'ur_good', 'hype', 'two_keys', 'toastie' #if BASE_GAME_FILES, 'debugger' #end]);
 		#end
 
+		backend.Lan.finish(); // LAN: how it went, for both results screens
 		var ret:Dynamic = callOnScripts('onEndSong', null, true);
 		if(ret != LuaUtils.Function_Stop && !transitioning)
 		{

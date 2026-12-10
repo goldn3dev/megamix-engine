@@ -102,7 +102,7 @@ class ResultsState extends MusicBeatState
 	/** The state to switch to after a song: this one, unless it had no notes. **/
 	public static function open(results:Results, next:Void->FlxState):FlxState
 	{
-		if(results.judged > 0)
+		if(results.judged > 0 || backend.Lan.connected) // LAN: the match's results, even with no notes of mine
 		{
 			FlxG.sound.music.stop();
 			return new ResultsState(results, next);
@@ -145,10 +145,9 @@ class ResultsState extends MusicBeatState
 		this.results = results;
 		this.next = next;
 
-		var accuracy:Float = FlxMath.bound(results.points / results.judged, 0, 1);
+		var accuracy:Float = results.judged > 0 ? FlxMath.bound(results.points / results.judged, 0, 1) : 0;
 		percentage = Math.floor(accuracy * 100);
 		rank = rankOf(accuracy, results.misses + hits('bad') + hits('shit') == 0);
-		if(versusOn() && backend.Lan.iWon() == false) rank = 'SHIT'; // multiplayer: the loser gets the loss
 	}
 
 	static function rankOf(accuracy:Float, clean:Bool):String
@@ -169,7 +168,20 @@ class ResultsState extends MusicBeatState
 		FlxTransitionableState.skipNextTransOut = true;
 		super.create();
 		persistentUpdate = true;
+		if(backend.Lan.awaitingFinal()) // multiplayer: the other player is still finishing the song; the winner is decided by both final results
+		{
+			waiting = new FlxText(0, FlxG.height / 2 - 30, FlxG.width, '', 32);
+			waiting.setFormat(Paths.font('vcr.ttf'), 32, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+			add(waiting);
+			return;
+		}
+		begin();
+	}
 
+	var waiting:FlxText = null;
+	function begin()
+	{
+		if(versusOn() && backend.Lan.iWon() == false) rank = 'SHIT'; // multiplayer: the loser gets the loss
 		try build() catch(e:haxe.Exception)
 		{
 			trace('The results screen: ${e.message}');
@@ -489,6 +501,15 @@ class ResultsState extends MusicBeatState
 	{
 		super.update(elapsed);
 		if(leaving) return;
+		if(waiting != null)
+		{
+			if(controls.BACK) return leave();
+			if(backend.Lan.awaitingFinal()) { waiting.text = 'Waiting for ${backend.Lan.rivalName} to finish the song...\n\nESCAPE: back to the lobby'; return; }
+			remove(waiting, true).destroy();
+			waiting = null;
+			begin();
+			return;
+		}
 
 		if(failed || controls.ACCEPT || controls.BACK || controls.PAUSE || FlxG.keys.justPressed.ENTER || FlxG.keys.justPressed.ESCAPE || FlxG.mouse.justPressed) return leave();
 

@@ -8,8 +8,8 @@ class LobbyState extends MusicBeatState
 {
 	static final SPEEDS:Array<Float> = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
 	static final WIN_BY:Array<String> = ['score', 'accuracy', 'misses'];
-	static final ROWS:Array<String> = ['icon', 'song', 'wheel', 'swap', 'speed', 'winBy', 'leave'];
-	static inline var FIRST_RULE:Int = 4;
+	static final ROWS:Array<String> = ['icon', 'song', 'wheel', 'pass', 'swap', 'speed', 'winBy', 'leave'];
+	static inline var FIRST_RULE:Int = 5;
 
 	static var icons:Array<String> = null; // every icon in the game and its mods, as mod|icon
 
@@ -46,8 +46,8 @@ class LobbyState extends MusicBeatState
 			playerInfo.push(label(220, y + 75, 380, 20, 0xFFBBBBBB, LEFT));
 		}
 		add(new FlxSprite(660, 150).makeGraphic(570, 450, 0x80000000));
-		for (i => row in ROWS) rows.push(label(680, 165 + i * 50 + (i >= FIRST_RULE ? 30 : 0), 530, 28, FlxColor.WHITE, LEFT));
-		rulesHeader = label(680, 165 + FIRST_RULE * 50 - 4, 530, 22, 0xFFFFD84A, LEFT);
+		for (i => row in ROWS) rows.push(label(680, 160 + i * 46 + (i >= FIRST_RULE ? 30 : 0), 530, 26, FlxColor.WHITE, LEFT));
+		rulesHeader = label(680, 160 + FIRST_RULE * 46 - 4, 530, 22, 0xFFFFD84A, LEFT);
 		info = label(0, FlxG.height - 95, FlxG.width, 20, 0xFFFFD84A, CENTER);
 		super.create();
 		select(0);
@@ -100,7 +100,9 @@ class LobbyState extends MusicBeatState
 	{
 		return switch(row)
 		{
-			case 'song' | 'wheel' | 'swap': Lan.connected;
+			case 'song' | 'wheel': Lan.canPick(); // the host's, or the guest's when handed the pick
+			case 'pass': Lan.hosting && Lan.connected && !Lan.guestPicks;
+			case 'swap': Lan.connected;
 			case 'speed' | 'winBy': Lan.hosting;
 			default: true;
 		}
@@ -182,6 +184,7 @@ class LobbyState extends MusicBeatState
 				case 'icon': 'Your icon: < ${iconName(Lan.myIcon())} >';
 				case 'song': 'Pick a song';
 				case 'wheel': 'Spin the song wheel';
+				case 'pass': Lan.hosting ? (Lan.guestPicks ? '${Lan.rivalName} picks the next song' : 'Let ${Lan.connected ? Lan.rivalName : "them"} pick the next song') : (Lan.guestPicks ? 'Your pick! (the next song)' : 'The host picks the songs');
 				case 'swap': 'Swap sides';
 				case 'speed': 'Song speed: ${rules.speed}x';
 				case 'winBy': 'Winner by: ' + rules.winBy.charAt(0).toUpperCase() + rules.winBy.substr(1);
@@ -200,7 +203,7 @@ class LobbyState extends MusicBeatState
 			default: 'ENTER: select';
 		}
 		var result:String = Lan.lastResult();
-		info.text = Lan.status + (result != null ? '\n' + result : '') + '\n' + hint + '   UP/DOWN: move';
+		info.text = Lan.pickText() + '   ' + Lan.status + (result != null ? '\n' + result : '') + '\n' + hint + '   UP/DOWN: move';
 
 		// controls
 		if(controls.UI_UP_P) select(-1);
@@ -233,6 +236,9 @@ class LobbyState extends MusicBeatState
 				case 'swap':
 					FlxG.sound.play(Paths.sound('confirmMenu'));
 					Lan.swapSides();
+				case 'pass':
+					FlxG.sound.play(Paths.sound('confirmMenu'));
+					Lan.passPick();
 				case 'leave':
 					leave();
 				default:

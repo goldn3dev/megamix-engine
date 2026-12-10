@@ -54,6 +54,7 @@ class CodenameRuntime
 		if(!FileSystem.exists('assets/codename/data'))
 		{
 			showError('The folder assets/codename is missing from the game, and Codename Engine mods need it.', 'Cannot start $mod');
+			Lan.cantLoad(song != null ? song.name : mod);
 			return;
 		}
 
@@ -144,6 +145,7 @@ class CodenameRuntime
 	@:allow(backend.CodenameSwitchState)
 	static function leave():FlxState
 	{
+		var what:String = song != null ? song.name : mod;
 		try
 		{
 			Options.save();
@@ -172,6 +174,7 @@ class CodenameRuntime
 
 		clearCaches();
 		Mods.loadTopMod();
+		Lan.cantLoad(what); // LAN: back before its song opened (an error, or no chart): the other player isn't left waiting
 		FlxG.sound.playMusic(Paths.music('freakyMenu'), 0.7);
 		if(resume == null) return results == null ? back() : states.ResultsState.open(results, back);
 		options.OptionsState.onPlayState = false;
