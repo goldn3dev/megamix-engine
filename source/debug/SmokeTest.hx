@@ -822,6 +822,13 @@ class SmokeTest
 			if(inSong == 0 && Sys.getEnv('SMOKE_LAN_STALL') != null && once('stall')) { log('stalls'); Sys.sleep(Std.parseFloat(Sys.getEnv('SMOKE_LAN_STALL'))); }
 			inSong += FlxG.elapsed;
 			lanFlags.remove('left$lanRound');
+			if(FlxG.state is states.PlayState && (cast FlxG.state:states.PlayState).psychDialogue != null && inSong > 3) // a mod's dialogue: as a player clicks through it
+			{
+				var game:states.PlayState = cast FlxG.state, dialogue = (cast FlxG.state:states.PlayState).psychDialogue;
+				log('skips dialogue');
+				game.remove(dialogue);
+				dialogue.finishThing();
+			}
 			var pos:Float = @:privateAccess backend.Lan.rawPos();
 			var started:Bool = @:privateAccess backend.Lan.started;
 			if(started && Sys.time() - lanLastPos > 0.5) { lanLastPos = Sys.time(); log('POS ${Sys.time()} $pos'); }

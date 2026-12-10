@@ -345,14 +345,14 @@ class Bot:
             self.log(f'{self.rival_name} picks the next song')
 
     def pick_song(self, spec):
-        parts = spec.strip().split('/')
+        parts = spec.strip().split('|' if '|' in spec else '/')  # | for a mod folder with / in it (Vs Sonic/packs/...)
         if len(parts) < 3 or not self.connected:
             self.status = 'A song is folder/Song/Difficulty, e.g. /Bopeebo/Hard (the folder is empty for the base game)'
             return False
         if not self.can_pick():
             self.status = 'Not yours to pick now'
             return False
-        folder, song, diff = parts[0], '/'.join(parts[1:-1]), parts[-1]
+        folder, song, diff = parts[0], ('|' if '|' in spec else '/').join(parts[1:-1]), parts[-1]
         chart = load_chart(self.game, folder, song, diff)
         self.seq += 1
         if not self.hosting:
