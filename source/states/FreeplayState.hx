@@ -557,7 +557,11 @@ class FreeplayState extends MusicBeatState
 				var song:SongMetadata = songs[index];
 				card.show(song.songName, song.songCharacter, song.folder, modName(song.folder), song.codename != null, multiplayerVerified.contains(favoriteKey(song)));
 				card.heading.text = headingOf(index);
+				card.charts = chartsOf(song);
+				card.codename = song.codename != null;
+				card.bump = backend.ChartRating.bump(song.folder, song.codename != null ? song.codename.id : song.songName);
 			}
+			card.showMeter(index == curSelected && Difficulty.list.length > 0 ? Paths.formatToSongPath(Difficulty.getString(curDifficulty, false)) : null);
 			card.place(SONG_X, TOP + 4 + tops[index] - songScroll);
 			card.showStar(isFavorite(songs[index]), elapsed);
 			card.highlight(index == curSelected);
@@ -1035,6 +1039,32 @@ class FreeplayState extends MusicBeatState
 			#end
 	}
 
+	// Every chart of a song, by difficulty, for the difficulty meter
+	static function chartsOf(song:SongMetadata):Array<{diff:String, path:String}>
+	{
+		var list:Array<{diff:String, path:String}> = [];
+		if(song.codename != null)
+		{
+			var dir:String = Paths.mods('${song.folder}/songs/${song.codename.id}/charts/');
+			if(FileSystem.exists(dir))
+				for (file in FileSystem.readDirectory(dir))
+					if(file.toLowerCase().endsWith('.json')) list.push({diff: file.substr(0, file.length - 5).toLowerCase(), path: dir + file});
+			return list;
+		}
+		Mods.currentModDirectory = song.folder;
+		var name:String = Paths.formatToSongPath(song.songName);
+		var dir:String = Paths.modFolders('data/$name');
+		if(!FileSystem.exists(dir)) dir = haxe.io.Path.directory(Paths.json('$name/$name'));
+		if(FileSystem.exists(dir) && FileSystem.isDirectory(dir))
+			for (file in FileSystem.readDirectory(dir))
+			{
+				var lower:String = file.toLowerCase();
+				if(lower == '$name.json') list.push({diff: 'normal', path: '$dir/$file'});
+				else if(lower.startsWith('$name-') && lower.endsWith('.json')) list.push({diff: lower.substring(name.length + 1, lower.length - 5), path: '$dir/$file'});
+			}
+		return list;
+	}
+
 	// Points the engine at the song's mod and lists only the difficulties it has a chart for
 	public static function loadDifficulties(song:SongMetadata)
 	{
@@ -1159,6 +1189,7 @@ class FreeplayState extends MusicBeatState
 	override function destroy():Void
 	{
 		super.destroy();
+		backend.ChartRating.save();
 
 		if(PsychUIInputText.focusOn == search) PsychUIInputText.focusOn = null;
 		ClientPrefs.toggleVolumeKeys(true);
@@ -1275,6 +1306,15 @@ class FreeplaySongCard extends FlxSpriteGroup
 	public var heading:FlxText; // over the card, if it's the first of a section
 	public var star:FlxSprite;
 	var h:Int;
+	// the difficulty meter: green to red, with a mark where the song is
+	static inline var METER_W:Int = 220;
+	static inline var METER_H:Int = 18;
+	var meterBar:FlxSprite;
+	var marker:FlxSprite;
+	var meterX:Float;
+	public var charts:Array<{diff:String, path:String}> = []; // the song's, for the meter
+	public var codename:Bool = false;
+	public var bump:Float = 0;
 
 	public function new(w:Int, h:Int)
 	{
@@ -1285,10 +1325,20 @@ class FreeplaySongCard extends FlxSpriteGroup
 		icon = new HealthIcon('bf');
 		icon.autoAdjustOffset = false;
 		add(icon);
-		title = ModDownloaderState.label(136, 24, w - 232, 32, FlxColor.WHITE);
+		meterX = w - 108 - METER_W;
+		title = ModDownloaderState.label(136, 24, meterX - 150, 32, FlxColor.WHITE);
 		add(title);
-		from = ModDownloaderState.label(138, 68, w - 232, 16, 0xFFBBBBBB);
+		from = ModDownloaderState.label(138, 68, meterX - 150, 16, 0xFFBBBBBB);
 		add(from);
+		var frame:FlxSprite = ModDownloaderState.box(METER_W + 8, METER_H + 8, 6, 0xFF000000, 0xFF000000);
+		frame.setPosition(meterX - 4, (h - METER_H) / 2 - 4);
+		add(frame);
+		meterBar = flixel.util.FlxGradient.createGradientFlxSprite(METER_W, METER_H, [0xFF2EE06A, 0xFFF2E33A, 0xFFFF8A2E, 0xFFFF2E4A], 1, 0);
+		meterBar.setPosition(meterX, (h - METER_H) / 2);
+		add(meterBar);
+		marker = new FlxSprite().makeGraphic(6, METER_H + 18, FlxColor.WHITE);
+		marker.y = (h - marker.height) / 2;
+		add(marker);
 		heading = ModDownloaderState.label(6, -33, w, 22, FlxColor.WHITE);
 		add(heading);
 		star = makeStar();
@@ -1309,6 +1359,8 @@ class FreeplaySongCard extends FlxSpriteGroup
 	public function show(song:String, character:String, folder:String, modName:String, codename:Bool, verified:Bool)
 	{
 		title.text = song;
+		title.size = 32;
+		while(title.textField.textWidth > title.fieldWidth - 4 && title.size > 14) title.size -= 2; // a long name gets smaller, not cut
 		from.color = codename ? ModRuntime.CODENAME_COLOR : 0xFFBBBBBB;
 		from.applyMarkup((codename ? '$modName - Codename Engine' : modName) + (verified ? '   #MULTIPLAYER VERIFIED#' : ''), [VERIFIED_TAG]);
 		Mods.currentModDirectory = folder; // the icon comes from the song's mod
@@ -1321,6 +1373,23 @@ class FreeplaySongCard extends FlxSpriteGroup
 
 	public function place(x:Float, y:Float)
 		setPosition(x, y);
+
+	/** Shows the rating of the picked difficulty, or of the hardest chart if none is picked; dim while it's being worked out **/
+	public function showMeter(difficulty:String)
+	{
+		var rating:Null<Float> = null;
+		var all:Bool = true;
+		for (chart in charts)
+		{
+			var r:Null<Float> = backend.ChartRating.get(chart.path, codename);
+			if(r == null) { all = false; continue; }
+			if(difficulty != null && chart.diff == difficulty) { rating = r; all = true; break; }
+			if(rating == null || r > rating) rating = r;
+		}
+		meterBar.alpha = rating != null && all ? 1 : 0.35;
+		marker.visible = rating != null;
+		if(rating != null) marker.x = x + meterX + Math.min(1, rating + bump) * METER_W - marker.width / 2;
+	}
 
 	public var starHovered:Bool = false;
 	public function showStar(on:Bool, elapsed:Float)

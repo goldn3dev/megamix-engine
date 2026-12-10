@@ -1,0 +1,5 @@
+# Freeplay's difficulty meter goes by the player's notes: how many come in the busiest 2 seconds, on average, the scroll speed
+# and the length. This adds to a song's for what its notes don't show, such as mechanics. The meter runs from 0 to 1.
+# A line is "song = amount" (any mod's song of that name) or "mod folder/song = amount".
+monochrome = 0.15 # Unown typing in the middle of the song
+expurgation = 0.1 # its notes to avoid
