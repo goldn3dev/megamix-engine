@@ -90,7 +90,7 @@ class ChartRating
 		try
 		{
 			var stat = FileSystem.stat(path);
-			return '$path|${stat.size}|${stat.mtime.getTime()}';
+			return '2|$path|${stat.size}|${stat.mtime.getTime()}'; // 2: the scale's version, so a changed scale rates again
 		}
 		catch(e:Dynamic) return null;
 	}
@@ -149,6 +149,7 @@ class ChartRating
 			if(i - first + 1 > peak) peak = i - first + 1;
 		}
 		function part(value:Float, easy:Float, hard:Float):Float return Math.max(0, Math.min(1, (value - easy) / (hard - easy)));
-		return 0.5 * part(peak / 2, 3, 14) + 0.25 * part(times.length / seconds, 1.5, 7) + 0.15 * part(speed, 1.5, 4) + 0.1 * part(seconds, 60, 360);
+		// the ends, from every chart in the pack: base game songs near 0, Erect's Nightmare about the middle, the hardest Voiid and Matt songs at 1
+		return 0.6 * part(peak / 2, 3, 22) + 0.3 * part(times.length / seconds, 1.5, 11) + 0.05 * part(speed, 1.5, 4) + 0.05 * part(seconds, 60, 360);
 	}
 }
