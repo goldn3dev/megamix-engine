@@ -332,7 +332,7 @@ class FreeplayState extends MusicBeatState
 
 	override function closeSubState()
 	{
-		changeSelection(0, false);
+		if(starting == null) changeSelection(0, false); // not as the fade to the song closes: that would load the selected row's mod (LAN: not the song picked)
 		persistentUpdate = true;
 		super.closeSubState();
 	}
@@ -566,7 +566,8 @@ class FreeplayState extends MusicBeatState
 			card.showStar(isFavorite(songs[index]), elapsed);
 			card.highlight(index == curSelected);
 		}
-		if(songs.length > 0) Mods.currentModDirectory = songs[curSelected].folder;
+		if(starting != null) Mods.currentModDirectory = starting.folder; // a song is loading: its mod, not the selected row's (LAN: the other player's pick)
+		else if(songs.length > 0) Mods.currentModDirectory = songs[curSelected].folder;
 	}
 
 	var instPlaying:Int = -1;
@@ -898,6 +899,7 @@ class FreeplayState extends MusicBeatState
 		lanPicked = false;
 	}
 	var lanPicked:Bool = false;
+	var starting:SongMetadata = null; // the song being started, whose mod must stay current until PlayState loads it
 
 	function isCodename():Bool
 		return songs.length > 0 && songs[curSelected].codename != null;
@@ -1042,6 +1044,7 @@ class FreeplayState extends MusicBeatState
 				trace('CHANGED MOD DIRECTORY, RELOADING STUFF');
 				Paths.freeGraphicsFromMemory();
 			}
+			starting = song;
 			LoadingState.prepareToSong();
 			LoadingState.loadAndSwitchState(new PlayState());
 			#if !SHOW_LOADING_SCREEN FlxG.sound.music.stop(); #end

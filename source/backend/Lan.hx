@@ -108,6 +108,10 @@ class Lan
 
 	// the guest's song follows the host's: small drifts by playing a little faster or slower, a hitch's by a jump
 	static var hostPos:{at:Float, pos:Float} = null; // the host's song position at a time of my clock
+	/** The other player is tools/lanbot: it runs no scripts (intros, cutscenes), so this game keeps the song's time even as the guest **/
+	public static var rivalIsBot(default, null):Bool = false;
+	static function leads():Bool
+		return hosting || rivalIsBot;
 	static var lastPos:Float = -9;
 	static var lastSeek:Float = -9;
 	static var pitch:Float = 1;
@@ -318,6 +322,7 @@ class Lan
 		rivalFavorites = [];
 		rivalSongs = null;
 		rivalIcon = '|face';
+		rivalIsBot = false;
 		doing = rivalDoing = '';
 		opponent = false;
 		seq = 0;
@@ -568,6 +573,7 @@ class Lan
 			case 'hello':
 				rivalName = m[1];
 				rivalIcon = m[3];
+				rivalIsBot = m[4] == 'bot';
 				if(hosting)
 				{
 					joined = true;
@@ -604,7 +610,7 @@ class Lan
 			case 'go':
 				if(!hosting) goAt = sync.known ? sync.toLocal(f(2)) : now() + START_LEAD; // no clock yet (no ping came back): as if it came at once
 			case 'pos':
-				if(!hosting && sync.known) hostPos = {at: sync.toLocal(f(2)), pos: f(3)};
+				if(!leads() && sync.known) hostPos = {at: sync.toLocal(f(2)), pos: f(3)};
 			case 's':
 				if(rivalFinal == null) rival = {score: n(2), misses: n(3), accuracy: f(4)};
 			case 'final':
@@ -948,7 +954,7 @@ class Lan
 		#if FLX_PITCH for (sound in sounds) if(sound != null) sound.pitch = rate() * to; #end
 	}
 
-	/** Each frame, after the song's update: the host tells where its song is, the guest's follows **/
+	/** Each frame, after the song's update: the host (or a game against the bot) tells where its song is, the other follows **/
 	static function followHost()
 	{
 		if(!connected || !started || myFinal != null || !songRunning())
@@ -957,7 +963,7 @@ class Lan
 			return;
 		}
 		var t:Float = now();
-		if(hosting)
+		if(leads())
 		{
 			if(t - lastPos > 0.25)
 			{

@@ -4,6 +4,7 @@ It speaks the protocol of source/backend/Lan.hx and LanProto.hx (TCP lines of ta
 plays no audio, and plays the song's real chart on a song clock: its side's notes, hit or missed, at their times, to the song's end.
 See README.md. test_lanbot.py tests it (and so the protocol) against a second bot."""
 import argparse, json, os, queue, random, re, socket, struct, threading, time
+import preview
 
 PORT, FIND_PORT, TAG = 7766, 7767, 'MEGAMIXLAN2'  # as Lan.hx and LanProto.hx
 SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2]  # as LobbyState.hx
@@ -92,7 +93,7 @@ def ogg_length_ms(path):
 
 
 def load_chart(game, folder, song, diff):
-    """The song's chart as the bot plays it: {bpm, notes: {'bf': [ms], 'dad': [ms]}, end (ms), codename}, or None if it isn't found"""
+    """The song's chart as the bot plays it: {bpm, notes: {'bf': [ms], 'dad': [ms]}, lanes and holds (ms) index for index with notes, end (ms), codename}, or None if it isn't found"""
     if not game:
         return None
     s, d = song_path(song), song_path(diff)
@@ -113,7 +114,8 @@ def load_chart(game, folder, song, diff):
             for line in data.get('strumLines') or []:
                 side = {0: 'dad', 1: 'bf'}.get(line.get('type'))
                 if side:
-                    notes[side] += [float(n['time']) for n in line.get('notes') or [] if 'time' in n]
+                    notes[side] += [(float(n['time']), int(n.get('id') or 0) % 4, float(n.get('sLen') or 0))
+                                    for n in line.get('notes') or [] if 'time' in n]
             audio = [os.path.join(base, 'song', f'Inst-{d}.ogg'), os.path.join(base, 'song', 'Inst.ogg')]
             return finish_chart(bpm, notes, audio, True)
     # a Psych song: data/<song>/<song>-<difficulty>.json (<song>.json for Normal), its audio in songs/<song>/
@@ -136,22 +138,28 @@ def load_chart(game, folder, song, diff):
                 if not 0 <= lane < 8:
                     continue
                 player = lane < 4 if v1 or section.get('mustHitSection') else lane >= 4
-                notes['bf' if player else 'dad'].append(t)
+                hold = float(n[2]) if len(n) > 2 and isinstance(n[2], (int, float)) else 0.0
+                notes['bf' if player else 'dad'].append((t, lane % 4, hold))
         audio = [os.path.join(root, 'songs', s, f'Inst-{d}.ogg'), os.path.join(root, 'songs', s, 'Inst.ogg')]
         return finish_chart(float(chart.get('bpm') or 100), notes, audio, False)
     return None
 
 
 def finish_chart(bpm, notes, audio, codename):
-    for side in notes:
-        notes[side].sort()
+    """notes: {side: [(ms, lane 0-3, hold ms)]}, split into the chart's notes, lanes and holds, sorted by time, index for index"""
+    chart = {'bpm': bpm, 'codename': codename, 'notes': {}, 'lanes': {}, 'holds': {}}
+    for side, ns in notes.items():
+        ns.sort()
+        chart['notes'][side], chart['lanes'][side], chart['holds'][side] = [[n[i] for n in ns] for i in range(3)]
     end = next((length for length in map(ogg_length_ms, [a for a in audio if os.path.isfile(a)]) if length), None)
     if end is None:  # no audio: a little after the last note
-        end = max([0.0] + notes['bf'] + notes['dad']) + 1500
-    return {'bpm': bpm, 'notes': notes, 'end': end, 'codename': codename}
+        end = max([0.0] + chart['notes']['bf'] + chart['notes']['dad']) + 1500
+    chart['end'] = end
+    return chart
 
 
 class Bot:
+    auto_pick = None  # --pick
     def __init__(self, name, game, auto=False, log=print, port=PORT, find_port=FIND_PORT):
         self.name, self.game, self.auto, self.log = name, game, auto, log
         self.port, self.find_port = port, find_port
@@ -173,6 +181,7 @@ class Bot:
         self.status = self.result = ''
         self.songs_played = 0
         self.quit = False
+        self.judged = []
         self.drifts = []  # as the joiner: how far its clock was from the host's, ms, each time it checked
         self.clear()
 
@@ -181,6 +190,7 @@ class Bot:
     def clear(self):
         self.connected = False
         self.rival_name, self.rival_icon, self.rival_doing, self.rival_stats = '', '|face', '', None
+        self.rival_is_bot = False
         self.opponent, self.doing, self.last_ping, self.last_announce = False, '', 0.0, 0.0
         self.clock_sync = Clock()
         self.seq, self.guest_picks, self.speed = 0, False, 1.0
@@ -274,7 +284,7 @@ class Bot:
     def say_hello(self):
         if not self.said_hello:
             self.said_hello = True
-            self.send('hello', self.name, self.version, self.icon)
+            self.send('hello', self.name, self.version, self.icon, 'bot')  # 'bot': the game keeps the song's time, even as the guest
 
     def lost(self, why=None):
         if self.sock:
@@ -376,6 +386,7 @@ class Bot:
         self.paused = self.want_resume = self.rival_wants_resume = self.rival_pausing = False
         self.pausing_since = self.resume_at = self.resume_pos = self.pause_pos = self.rival_pause_pos = None
         self.next_note, self.hit_value, self.score, self.misses = 0, 0.0, 0, 0
+        self.judged = []  # (note index, hit, rating) as play_notes judges them, for the preview
         self.my_final = self.rival_final = self.finished_at = None
         self.rival_stats, self.last_s, self.last_stats, self.last_pos = None, None, 0.0, 0.0
         self.result = ''
@@ -411,12 +422,15 @@ class Bot:
             if random.random() < self.miss_rate:
                 self.misses += 1
                 self.score -= 10
+                self.judged.append((self.next_note - 1, False, 'miss'))
             elif self.miss_rate == 0 or random.random() < 0.9:
                 self.score += 350
                 self.hit_value += 1
+                self.judged.append((self.next_note - 1, True, 'sick'))
             else:
                 self.score += 200
                 self.hit_value += 0.67
+                self.judged.append((self.next_note - 1, True, 'good'))
 
     def start_pause(self):
         """As holding the pause key: the other game shows it for 2 s, then both pause"""
@@ -518,6 +532,7 @@ class Bot:
         if k == 'hello':
             first = not self.rival_name
             self.rival_name, self.rival_icon = a[0], a[2] or '|face'
+            self.rival_is_bot = len(a) > 3 and a[3] == 'bot'
             if not self.said_hello:
                 self.version = a[1] or self.version
             self.opponent = not self.hosting
@@ -555,7 +570,7 @@ class Bot:
             if not self.hosting:
                 self.go_at = self.clock_sync.to_local(num(a[1])) if self.clock_sync.known else now() + START_LEAD
         elif k == 'pos':  # I'm the joiner: the host's clock is the song's
-            if not self.hosting and self.clock_sync.known:
+            if not self.leads() and self.clock_sync.known:  # the game's song is the clock, whoever hosts: it runs the intros and cutscenes the bot can't
                 self.host_pos = (self.clock_sync.to_local(num(a[1])), num(a[2]))
         elif k == 's':
             if not self.rival_final:
@@ -665,7 +680,7 @@ class Bot:
             else:
                 self.follow_host()
                 self.play_notes()
-                if self.hosting and self.chart and now() - self.last_pos > 0.25:  # no chart, no sure countdown: no pos, rather than jumps
+                if self.leads() and self.chart and now() - self.last_pos > 0.25:  # only against another bot: a game keeps the time
                     self.last_pos = now()
                     self.send('pos', self.seq, f'{self.last_pos:.6f}', f'{self.clock():.3f}')
                 if self.chart and self.clock() >= self.chart['end']:
@@ -695,22 +710,29 @@ class Bot:
         if self.go_at is not None and now() >= self.go_at:
             self.phase = 'playing'
             self.started_at = self.go_at
-            self.set_clock(-COUNTDOWN_BEATS * 60000 / self.bpm, True, at=self.go_at)  # the countdown is 5 beats, at the song's speed
+            # the countdown is 5 beats; held until the game's song tells where it is (a mod's intro can come first)
+            self.set_clock(-COUNTDOWN_BEATS * 60000 / self.bpm, self.leads(), at=self.go_at)
             self.set_doing('playing')
             self.log(f'Started together (late by {(now() - self.go_at) * 1000:.1f} ms)')
         elif not self.rival_ready and t - self.wait_since > LOAD_TIMEOUT:
             self.send('quit', self.seq)
             self.abort(f'{self.rival_name} took too long to load the song')
 
+    def leads(self):
+        """Whether this bot keeps the song's time: never against a game, as the host against another bot"""
+        return self.hosting and self.rival_is_bot
+
     def follow_host(self):
-        """As the joiner: the host's song position, sent with the time on its clock, says where mine should be now"""
-        if self.hosting or not self.host_pos:
+        """The game's song position, sent with the time on its clock, says where mine should be now"""
+        if not self.host_pos:
+            if not self.clock_running and self.go_at is not None and now() - self.go_at > 2:  # a game before 0.0.70-b5 sends none as the guest: from go, as then
+                self.set_clock(-COUNTDOWN_BEATS * 60000 / self.bpm, True, at=self.go_at)
             return
         at, pos = self.host_pos
         drift = pos + (now() - at) * 1000 * self.speed - self.clock()
         if now() - at < 0.3:  # a fresh one: what the game's sync would see
             self.drifts.append(drift)
-        if abs(drift) > STILL_DRIFT:  # no audio to keep smooth: just its clock
+        if abs(drift) > STILL_DRIFT or not self.clock_running:  # no audio to keep smooth: just its clock; the first one starts it
             self.set_clock(self.clock() + drift, True)
 
     def autoplay(self, t):
@@ -725,7 +747,7 @@ class Bot:
             self.set_settings(1.25, 'accuracy')
         elif self.auto_step == 2 and t - self.auto_time > 3:
             self.auto_step = 3
-            self.spin_wheel()
+            self.pick_song(self.auto_pick) if self.auto_pick else self.spin_wheel()
         elif self.auto_step == 3 and self.phase == 'playing' and t - self.started_at > 1:
             self.auto_step = 4
             self.start_pause()
@@ -803,6 +825,7 @@ def window(bot):
     ttk.Label(row, text='% of notes (0 = perfect)').pack(side='left')
     song_info = label(play, font=('Consolas', 10))
     _, (pause, resume, leave_song) = buttons(play, ('Pause (holds 2 s)', bot.start_pause), ('Ready to resume', bot.ready_to_resume), ('Leave the song', bot.leave_song))
+    buttons(play, ('Preview: what the bot sees', lambda: preview.open_preview(root, bot, now)))
     result = label(root)
     _, (kick, host, join) = buttons(root, ('Leave / kick', bot.kick), ('Host a lobby', bot.host), ('Join a lobby on this PC', bot.join))
 
@@ -874,12 +897,14 @@ def main():
     p.add_argument('--auto', action='store_true', help='no window: hosts, sets rules, spins the wheel, pauses once, readies to resume, quits after a song')
     p.add_argument('--port', type=int, default=PORT, help='the match port (lobby announcements use the next one); a test game takes it from MEGAMIX_LAN_PORT')
     p.add_argument('--seconds', type=float, default=180, help='with --auto: give up after this long')
+    p.add_argument('--pick', metavar='MOD/SONG/DIFFICULTY', help='with --auto: pick this song instead of spinning the wheel')
     args = p.parse_args()
 
     def log(text):
         print(time.strftime('%H:%M:%S ') + text, flush=True)
     bot = Bot(args.name, args.game if os.path.isdir(args.game) else None, args.auto, log, args.port, args.port + 1)
     bot.miss_rate = max(0, args.miss) / 100
+    bot.auto_pick = args.pick
     bot.join(args.join) if args.join else bot.host()
     if not args.auto:
         return window(bot)
