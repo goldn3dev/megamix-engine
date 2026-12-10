@@ -128,6 +128,7 @@ class SmokeTest
 		FlxG.autoPause = ClientPrefs.data.autoPause = false;
 		FlxG.sound.muted = true;
 		elapsed += FlxG.elapsed;
+		if(Sys.getEnv('SMOKE_STALL') != null && elapsed > 6 && !stalled) { stalled = true; stall(Std.parseFloat(Sys.getEnv('SMOKE_STALL'))); } // FreezeLog should name this
 		#if CODENAME_ALLOWED
 		if(Sys.getEnv('SMOKE_SETUP') != null) // with --first-boot: these keys one after another, a screenshot before each
 		{
@@ -991,6 +992,13 @@ class SmokeTest
 	}
 
 	static var retried:Bool = false;
+	static var stalled:Bool = false;
+
+	static function stall(seconds:Float)
+	{
+		var until:Float = Sys.time() + seconds, junk:Array<String> = [];
+		while(Sys.time() < until) { junk.push('x' + junk.length); if(junk.length > 10000) junk = []; }
+	}
 
 	// how far the song went in one frame at most, in milliseconds
 	static var jump:Float = 0;
