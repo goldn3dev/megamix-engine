@@ -188,9 +188,9 @@ class ResultsState extends MusicBeatState
 		back = layer();
 		back.camera.angle = -3.8;
 		middle = layer();
-		var who:String = results.character != null && results.character.toLowerCase().startsWith('pico') ? 'pico' : 'bf';
 		var lan:Bool = versusOn(); // multiplayer: both players, either side of a lightning bolt
-		if(lan) versus(who);
+		var who:String = !lan && results.character != null && results.character.toLowerCase().startsWith('pico') ? 'pico' : 'bf'; // multiplayer: BF's on both sides, Pico's don't fit
+		if(lan) versus();
 		names = layer(525); // is cut off on the left
 		front = layer();
 
@@ -303,6 +303,15 @@ class ResultsState extends MusicBeatState
 		}
 	}
 
+	// Multiplayer: the middle of BF's animation for each rank, and how much it shrinks to fit half the screen (measured at 0.5 zoom)
+	static final FIT:Map<String, {x:Float, y:Float, zoom:Float}> = [
+		'PERFECT' => {x: 920, y: 500, zoom: 0.8},
+		'EXCELLENT' => {x: 920, y: 520, zoom: 0.62},
+		'GREAT' => {x: 926, y: 354, zoom: 0.8},
+		'GOOD' => {x: 930, y: 444, zoom: 0.85},
+		'SHIT' => {x: 946, y: 440, zoom: 0.7}
+	];
+
 	// where the lightning bolt crosses the screen: x at its top and at its bottom
 	static inline var BOLT_TOP:Float = 760;
 	static inline var BOLT_BOTTOM:Float = 520;
@@ -311,26 +320,35 @@ class ResultsState extends MusicBeatState
 		Multiplayer: the opponent side's player on the left and the BF side's on the right, as they played, each with their own rank's animation
 		and scrolling rank (the loser gets the loss), a lightning bolt between them, and who won over each.
 	**/
-	function versus(who:String)
+	function versus()
 	{
 		var won:Null<Bool> = backend.Lan.iWon();
 		var rival = backend.Lan.rival;
 		var theirs:String = won == true ? 'SHIT' : rankOf(rival.accuracy / 100, rival.accuracy >= 100 && rival.misses == 0);
 		var meLeft:Bool = backend.Lan.opponent;
 		var sides:Array<{rank:String, who:String, name:String, stats:backend.Lan.LanStats, won:Null<Bool>}> = [
-			{rank: meLeft ? rank : theirs, who: who == 'pico' ? 'bf' : 'pico', name: meLeft ? backend.Lan.myName() : backend.Lan.rivalName, stats: meLeft ? backend.Lan.me : rival, won: won == null ? null : won == meLeft},
-			{rank: meLeft ? theirs : rank, who: who, name: meLeft ? backend.Lan.rivalName : backend.Lan.myName(), stats: meLeft ? rival : backend.Lan.me, won: won == null ? null : won != meLeft}
+			{rank: meLeft ? rank : theirs, who: 'bf', name: meLeft ? backend.Lan.myName() : backend.Lan.rivalName, stats: meLeft ? backend.Lan.me : rival, won: won == null ? null : won == meLeft},
+			{rank: meLeft ? theirs : rank, who: 'bf', name: meLeft ? backend.Lan.rivalName : backend.Lan.myName(), stats: meLeft ? rival : backend.Lan.me, won: won == null ? null : won != meLeft}
 		];
+		var raw:String = #if SMOKE_TEST Sys.getEnv('SMOKE_RESULTS_RAW') #else null #end; // the test measures one rank's animation where it's made to be
+		if(raw == '') raw = null;
+		if(raw != null && raw.contains(',')) { sides[0].rank = raw.split(',')[0]; sides[1].rank = raw.split(',')[1]; raw = null; } // or two ranks, as they're shown
+		if(raw != null) for (side in sides) side.rank = raw;
 		var top:FlxGroup = null;
 		for (i => side in sides)
 		{
+			if(raw != null && i == 1) continue;
+			var lines:FlxGroup = layer();
 			var group:FlxGroup = layer();
 			var camera:FlxCamera = group.camera;
-			camera.scroll.x = (side.rank == 'SHIT' ? 640 : 950) - (i == 0 ? 300 : 980); // the loss fills the screen, the rest are made for its right: each into its own half
+			var fit = FIT.get(side.rank);
+			camera.zoom = fit.zoom; // into the middle of its half, under the names
+			camera.focusOn(FlxPoint.weak(fit.x + (FlxG.width / 2 - (i == 0 ? 290 : 990)) / fit.zoom, fit.y + (FlxG.height / 2 - 500) / fit.zoom));
 			var mask:SideMask = new SideMask();
 			mask.side.value = [i == 0 ? 1.0 : -1.0];
 			mask.line.value = [BOLT_TOP / FlxG.width, BOLT_BOTTOM / FlxG.width];
-			camera.filters = [new openfl.filters.ShaderFilter(mask)];
+			if(raw == null) camera.filters = lines.camera.filters = [new openfl.filters.ShaderFilter(mask)];
+			else { camera.scroll.set(); camera.zoom = 0.5; }
 
 			var name:String = side.rank == 'SHIT' ? 'LOSS' : side.rank;
 			for (row in 0...12)
@@ -339,8 +357,8 @@ class ResultsState extends MusicBeatState
 				line.setPosition(0, 60 + 67.5 * row);
 				line.velocity.x = row % 2 == 0 ? -7 : 7;
 				line.visible = false;
-				group.add(line);
 				wait(TIMES.get(side.rank).flash, () -> line.visible = true);
+				lines.add(line);
 			}
 			addCharacter(group, side.who, side.rank);
 		}
