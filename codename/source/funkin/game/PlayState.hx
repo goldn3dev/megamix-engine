@@ -317,6 +317,7 @@ class PlayState extends MusicBeatState
 	 * Camera for the HUD (notes, misses).
 	 */
 	public var camHUD:HudCamera;
+	public var breakTimer:backend.BreakTimer;
 	/**
 	 * Camera for the game (stages, characters).
 	 */
@@ -892,6 +893,9 @@ class PlayState extends MusicBeatState
 
 		for(str in strumLines)
 			str.generate(str.data, (chartingMode && Charter.startHere) ? Charter.startTime : null);
+		// megamix: osu-style countdown in long breaks between the player's notes
+		add(breakTimer = new backend.BreakTimer([for (s in strumLines) if (!s.cpu) for (n in s.notes.members) if (n != null && !n.isSustainNote && !n.avoid) n.strumTime]));
+		breakTimer.cameras = [camHUD];
 
 		FlxG.camera.follow(camFollow, LOCKON, Flags.DEFAULT_CAMERA_FOLLOW_SPEED);
 		FlxG.camera.zoom = defaultCamZoom;
@@ -1545,6 +1549,7 @@ class PlayState extends MusicBeatState
 
 		if (updateRatingStuff != null)
 			updateRatingStuff();
+		if (breakTimer != null) breakTimer.tick(Conductor.songPosition, elapsed);
 
 		if (canAccessDebugMenus && chartingMode && controls.DEV_ACCESS)
 			FlxG.switchState(new funkin.editors.charter.Charter(SONG.meta.name, difficulty, variation, false));

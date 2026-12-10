@@ -111,6 +111,7 @@ class PlayState extends MusicBeatState
 	public var songSpeed(default, set):Float = 1;
 	public var songSpeedType:String = "multiplicative";
 	public var noteKillOffset:Float = 350;
+	public var breakTimer:backend.BreakTimer;
 
 	public var playbackRate(default, set):Float = 1;
 
@@ -716,6 +717,7 @@ class PlayState extends MusicBeatState
 		}
 
 		generateSong();
+		uiGroup.add(breakTimer = new backend.BreakTimer([for (note in unspawnNotes) if (note.mustPress && !note.isSustainNote && !note.ignoreNote) note.strumTime]));
 
 		noteGroup.add(grpNoteSplashes);
 
@@ -1937,6 +1939,7 @@ class PlayState extends MusicBeatState
 		// The middle of the game stays in the middle of the window, however wide a script makes that or wherever it moves the cameras
 		if(FlxG.scaleMode is NarrowScaleMode) FlxG.game.x = (FlxG.stage.window.width * FlxG.stage.window.scale - camGame.width * FlxG.scaleMode.scale.x) / 2 - camGame.x * FlxG.scaleMode.scale.x;
 
+		if(breakTimer != null) breakTimer.tick(Conductor.songPosition, elapsed);
 		if(!inCutscene && !paused && !freezeCamera) {
 			FlxG.camera.followLerp = 0.04 * cameraSpeed * playbackRate;
 			var idleAnim:Bool = (boyfriend.getAnimationName().startsWith('idle') || boyfriend.getAnimationName().startsWith('danceLeft') || boyfriend.getAnimationName().startsWith('danceRight'));
