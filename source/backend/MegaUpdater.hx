@@ -25,6 +25,7 @@ class MegaUpdater
 	{
 		cleanUp();
 		if(!ClientPrefs.data.checkForUpdates) return;
+		#if SMOKE_TEST if(Sys.args()[0] == '--smoke') return; #end // test runs would use up GitHub's 60 checks an hour that players on this network share
 		var request:HTTPRequest<String> = new HTTPRequest<String>('https://api.github.com/repos/$REPO/releases/latest');
 		request.userAgent = 'MegaMixEngine-Updater';
 		request.load().onComplete(function(body:String)
