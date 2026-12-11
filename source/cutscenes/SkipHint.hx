@@ -4,6 +4,32 @@ package cutscenes;
 class SkipHint
 {
 	static var text:FlxText;
+	static var voteText:FlxText;
+
+	/** Whether the cutscene skips now. In a LAN match both players must ask to; what the vote says is shown until then **/
+	public static function agreed(asked:Bool):Bool
+	{
+		if(backend.Lan.skip(asked)) return true;
+		var say:String = backend.Lan.skipText();
+		if(say == null || (voteText != null && voteText.exists && voteText.text == say)) return false;
+		hideVote();
+		voteText = add(say);
+		return false;
+	}
+
+	static function hideVote()
+	{
+		if(voteText != null) voteText.kill(); // its state destroys it
+		voteText = null;
+	}
+
+	/** The cutscene is over **/
+	public static function over()
+	{
+		hide();
+		hideVote();
+		backend.Lan.clearSkip();
+	}
 
 	public static function held():Bool
 	{
@@ -14,14 +40,21 @@ class SkipHint
 	static function show()
 	{
 		hide();
-		text = new FlxText(20, 0, 0, 'Hold SPACE to skip', 28);
+		if(voteText != null && voteText.exists) return; // it's said already
+		text = add('Hold SPACE to skip');
+		FlxTween.tween(text, {alpha: 0}, 0.5, {startDelay: 2});
+	}
+
+	static function add(say:String):FlxText
+	{
+		var text = new FlxText(20, 0, 0, say, 28);
 		text.setFormat(Paths.font('vcr.ttf'), 28, FlxColor.WHITE, LEFT, OUTLINE, FlxColor.BLACK);
 		text.borderSize = 2;
 		text.y = FlxG.height - text.height - 20;
 		text.scrollFactor.set();
 		text.cameras = [FlxG.cameras.list[FlxG.cameras.list.length - 1]];
 		(FlxG.state.subState == null ? FlxG.state : FlxG.state.subState).add(text);
-		FlxTween.tween(text, {alpha: 0}, 0.5, {startDelay: 2});
+		return text;
 	}
 
 	public static function hide()

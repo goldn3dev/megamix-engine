@@ -429,12 +429,9 @@ class Paths
 		#end
 	}
 
-	inline static public function formatToSongPath(path:String) {
-		final invalidChars = ~/[~&;:<>#\s]/g;
-		final hideChars = ~/[.,'"%?!]/g;
-
-		return hideChars.replace(invalidChars.replace(path, '-'), '').trim().toLowerCase();
-	}
+	// no regexes: menus call this every frame, and each regex made costs the garbage collector some 40 us to free (Freeplay hung for half a minute)
+	static public function formatToSongPath(path:String):String
+		return path == null ? '' : CoolUtil.swapAll(CoolUtil.swapAll(path, '~&;:<>#\u0020\t\n\r\x0B\x0C\u00A0', '-'), '.,\'"%?!', '').trim().toLowerCase();
 
 	public static var currentTrackedSounds:Map<String, Sound> = [];
 	public static var streamSounds:Bool = false; // rather than loading all of a song before it plays

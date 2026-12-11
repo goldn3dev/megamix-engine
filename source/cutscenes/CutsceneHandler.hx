@@ -82,9 +82,10 @@ class CutsceneHandler extends FlxBasic
 			updateSkipAlpha();
 		}
 
-		if(endTime <= cutsceneTime || holdingTime >= _timeToSkip)
+		var skipped:Bool = _canSkip && SkipHint.agreed(holdingTime >= _timeToSkip);
+		if(endTime <= cutsceneTime || skipped)
 		{
-			if(holdingTime >= _timeToSkip)
+			if(skipped)
 			{
 				trace('skipped cutscene');
 				if(skipCallback != null)
@@ -99,7 +100,7 @@ class CutsceneHandler extends FlxBasic
 				spr.destroy();
 			}
 			
-			SkipHint.hide();
+			SkipHint.over();
 			skipSprite = FlxDestroyUtil.destroy(skipSprite);
 			destroy();
 			PlayState.instance.remove(this);

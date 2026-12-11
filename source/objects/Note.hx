@@ -59,6 +59,7 @@ class Note extends FlxSprite
 	public var tooLate:Bool = false;
 
 	public var wasGoodHit:Bool = false;
+	public var lanMissed:Bool = false; // LAN: the other player missed it
 	public var missed:Bool = false;
 
 	public var ignoreNote:Bool = false;
@@ -529,13 +530,16 @@ class Note extends FlxSprite
 						strumTime < Conductor.songPosition + (Conductor.safeZoneOffset * earlyHitMult));
 
 			if (strumTime < Conductor.songPosition - Conductor.safeZoneOffset && !wasGoodHit)
+			{
+				if(!tooLate && !isSustainNote && !ignoreNote) backend.Lan.sendNote(false, strumTime, noteData); // LAN: now, as the other game still has it on screen
 				tooLate = true;
+			}
 		}
 		else
 		{
 			canBeHit = false;
 
-			if (!wasGoodHit && strumTime <= Conductor.songPosition)
+			if (!wasGoodHit && strumTime <= Conductor.songPosition && (!backend.Lan.watching || ignoreNote || (isSustainNote && !lanMissed))) // LAN: the other player hits their own
 			{
 				if(!isSustainNote || (prevNote.wasGoodHit && !ignoreNote))
 					wasGoodHit = true;

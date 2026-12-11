@@ -32,9 +32,20 @@ class Cutscene extends MusicBeatSubstate {
 		skippable = canSkip;
 	}
 
+	var __skipAsked:Bool = false; // megamix LAN: both players must ask to skip; holding Space, or the pause menu's Skip
+	var __skipHeld:Float = 0;
+
 	public override function update(elapsed:Float) {
 		super.update(elapsed);
 		if (pauseCheck()) pauseCutscene();
+		else if (skippable && backend.Lan.connected) {
+			__skipHeld = cutscenes.SkipHint.held() ? __skipHeld + elapsed : 0;
+			if (cutscenes.SkipHint.agreed(__skipAsked || __skipHeld >= 1)) {
+				__skipAsked = false;
+				__skipHeld = 0;
+				onSkipCutscene(funkin.backend.scripting.EventManager.get(NameEvent).recycle('Skip Cutscene'));
+			}
+		}
 	}
 
 	public function pauseCheck():Bool
@@ -66,7 +77,12 @@ class Cutscene extends MusicBeatSubstate {
 
 	public function selectPauseOption(event:NameEvent) {
 		switch(event.name) {
-			case 'Skip Cutscene': onSkipCutscene(event);
+			case 'Skip Cutscene':
+				if (backend.Lan.connected) { // megamix LAN: a vote, so the cutscene goes on
+					__skipAsked = true;
+					onResumeCutscene(event);
+				}
+				else onSkipCutscene(event);
 			case 'Restart Cutscene': onRestartCutscene(event);
 			case 'Resume Cutscene': onResumeCutscene(event);
 		}
@@ -76,6 +92,7 @@ class Cutscene extends MusicBeatSubstate {
 
 	public override function close() {
 		canOpenCustomTransition = false;
+		cutscenes.SkipHint.over();
 		__callback();
 		super.close();
 	}

@@ -117,6 +117,13 @@ class Lan
 	static var pitch:Float = 1;
 	public static var drift(default, null):Float = 0; // ms the guest's song is behind the host's
 
+	/** The other player's notes as they hit or miss them (hit, the note's time, its lane, its Codename strumline or -1): each PlayState sets its own **/
+	public static var onRivalNote:(Bool, Float, Int, Int)->Void = null;
+	/** Their notes are being told this song: their side waits for those instead of hitting everything by itself **/
+	public static var watching(default, null):Bool = false;
+	static var skipVoted:Bool = false; // this player wants to skip the cutscene
+	static var rivalSkip:Bool = false; // the other one does
+
 	// pausing: held for 2 seconds pauses both games; both resume together, 3 seconds after both said so, at the same spot
 	public static inline var PAUSE_HOLD:Float = 2;
 	static var holdSince:Float = -1;
@@ -410,6 +417,7 @@ class Lan
 		rivalDoing = '';
 		rivalPausing = false;
 		guestPicks = false;
+		watching = false;
 		setPitch(1);
 		if(hosting) status = '$who left. The lobby is still open'; // its thread accepts the next one
 		else status = 'Lost the connection to $who';
@@ -461,6 +469,7 @@ class Lan
 	static function clearMatch()
 	{
 		started = sentReady = rivalReady = aborted = false;
+		watching = skipVoted = rivalSkip = false;
 		startFn = null;
 		heldFrames = 0;
 		lastSent = '';
@@ -613,6 +622,11 @@ class Lan
 				if(!leads() && sync.known) hostPos = {at: sync.toLocal(f(2)), pos: f(3)};
 			case 's':
 				if(rivalFinal == null) rival = {score: n(2), misses: n(3), accuracy: f(4)};
+			case 'note':
+				watching = true;
+				if(onRivalNote != null) onRivalNote(m[2] == '1', f(3), n(4), m[5] == null ? -1 : n(5));
+			case 'skip':
+				rivalSkip = true;
 			case 'final':
 				rival = rivalFinal = {score: n(2), misses: n(3), accuracy: f(4)};
 			case 'doing':
@@ -743,6 +757,7 @@ class Lan
 			inSong = false;
 			board = null;
 			leaveSong = null;
+			onRivalNote = null;
 			startFn = null;
 			leaveNow = null;
 			pauseWanted = pausedNow = false;
@@ -989,6 +1004,34 @@ class Lan
 		}
 		setPitch(LanProto.nudge(drift));
 	}
+
+	/** This player hit or missed a note (its time, lane, and Codename strumline): the other game shows it **/
+	public static function sendNote(hit:Bool, time:Float, lane:Int, line:Int = -1)
+		if(connected && started) send(['note', seq, hit ? 1 : 0, Math.round(time * 100) / 100, lane, line]);
+
+	// ___ cutscenes: skipped only once both want to ___
+
+	/** Whether the cutscene that's on skips now: this player just asked to (or asked before), and so did the other, or they're past it **/
+	public static function skip(asked:Bool):Bool
+	{
+		if(!connected) return asked;
+		if(BotPlayer.on && rivalSkip) asked = true; // the bot has no opinion
+		if(asked && !skipVoted)
+		{
+			skipVoted = true;
+			send(['skip', seq]);
+		}
+		if(!skipVoted || !(rivalSkip || rivalIsBot || (started ? rivalFinal != null : rivalReady))) return false;
+		skipVoted = rivalSkip = false; // the next cutscene's another vote
+		return true;
+	}
+
+	/** What the vote says now, or null **/
+	public static function skipText():String
+		return !connected ? null : skipVoted ? 'Skip cutscene: 1/2 (waiting for $rivalName)' : rivalSkip ? '$rivalName wants to skip (1/2): hold SPACE' : null;
+
+	public static function clearSkip()
+		skipVoted = rivalSkip = false;
 
 	// ___ pausing ___
 

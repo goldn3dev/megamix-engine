@@ -35,6 +35,7 @@ class Note extends FlxSprite
 	public var canBeHit:Bool = false;
 	public var tooLate:Bool = false;
 	public var wasGoodHit:Bool = false;
+	public var lanMissed:Bool = false; // megamix LAN: the other player missed it
 
 	/**
 	 * Whenever that note should be avoided by Botplay.

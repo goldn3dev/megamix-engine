@@ -3,8 +3,7 @@
 It speaks the protocol of source/backend/Lan.hx and LanProto.hx (TCP lines of tab-separated fields; UDP lobby announcements),
 plays no audio, and plays the song's real chart on a song clock: its side's notes, hit or missed, at their times, to the song's end.
 See README.md. test_lanbot.py tests it (and so the protocol) against a second bot."""
-import argparse, json, os, queue, random, re, socket, struct, threading, time
-import preview
+import argparse, json, os, queue, random, re, socket, struct, subprocess, threading, time
 
 PORT, FIND_PORT, TAG = 7766, 7767, 'MEGAMIXLAN2'  # as Lan.hx and LanProto.hx
 SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2]  # as LobbyState.hx
@@ -20,7 +19,8 @@ now = time.perf_counter  # a clock that doesn't jump, as the game's Timer.stamp(
 # each message's fields after its name (LanProto.SHAPES): s text, i whole number, n number
 SHAPES = {'hello': 'sss', 'bye': '', 'ping': 'n', 'pong': 'nnn', 'library': 's', 'icon': 's', 'settings': 's', 'side': 's',
           'doing': 's', 'pick': '', 'wheel': 'iss', 'song': 'isssn', 'missing': 'is', 'cant': 'is', 'quit': 'i', 'ready': 'i',
-          'go': 'in', 'pos': 'inn', 's': 'iiin', 'final': 'iiin', 'pausing': 'ii', 'pause': 'in', 'resume': 'i', 'go3': 'inn'}
+          'go': 'in', 'pos': 'inn', 's': 'iiin', 'final': 'iiin', 'pausing': 'ii', 'pause': 'in', 'resume': 'i', 'go3': 'inn',
+          'note': 'iini', 'skip': 'i'}
 
 
 def valid(m):
@@ -429,7 +429,11 @@ class Bot:
             notes = [i * 400.0 for i in range(int(max(0, t) / 400) + 1)]
         while self.next_note < len(notes) and notes[self.next_note] <= t:
             self.next_note += 1
-            if random.random() < self.miss_rate:
+            hit = random.random() >= self.miss_rate
+            if self.chart:  # the game shows each as it's played
+                i = self.next_note - 1
+                self.send('note', self.seq, int(hit), f'{notes[i]:.2f}', self.chart['lanes']['dad' if self.opponent else 'bf'][i])
+            if not hit:
                 self.misses += 1
                 self.score -= 10
                 self.judged.append((self.next_note - 1, False, 'miss'))
@@ -791,6 +795,25 @@ def window(bot):
             out.append(b)
         return row, out
 
+    def watch():
+        """A second copy of the game takes this bot's place: BotPlayer.hx"""
+        exe = os.path.join(bot.game or '', 'MegaMixEngine.exe')
+        if not os.path.isfile(exe):
+            bot.status = 'There is no MegaMixEngine.exe in the game folder: start the bot with --game "<game folder>"'
+            return
+        with open(exe, 'rb') as h:
+            if b'MEGAMIX_BOT' not in h.read():  # it would start as an ordinary game, and save over the player's
+                bot.status = 'This game is too old to be the bot: update it first'
+                return
+        role = '1' if bot.hosting else 'join'
+        bot.disconnect()  # frees the port
+        subprocess.Popen([exe], cwd=bot.game, env={
+            **os.environ, 'MEGAMIX_BOT': role, 'MEGAMIX_BOT_MISS': str(bot.miss_rate * 100), 'MEGAMIX_LAN_NAME': bot.name,
+            'MEGAMIX_LAN_LOOPBACK': '1', 'MEGAMIX_LAN_PORT': str(bot.port), 'ALSOFT_DRIVERS': 'null',  # no sound
+            'SDL_WINDOW_ACTIVATE_WHEN_SHOWN': '0', 'SDL_WINDOW_ACTIVATE_WHEN_RAISED': '0'})  # doesn't take the keyboard from the player's game
+        bot.status = ('The bot plays in its own game window now. In yours: Multiplayer > Join Lobby' if role == '1' else
+                      'The bot plays in its own game window now, and joins your lobby') + '. Close that window, then Host or Join here, to have this bot back'
+
     status = label(root, foreground='#a06000')
     lobby = frame('Lobby')
     players = label(lobby, font=('Segoe UI', 10))
@@ -835,7 +858,7 @@ def window(bot):
     ttk.Label(row, text='% of notes (0 = perfect)').pack(side='left')
     song_info = label(play, font=('Consolas', 10))
     _, (pause, resume, leave_song) = buttons(play, ('Pause (holds 2 s)', bot.start_pause), ('Ready to resume', bot.ready_to_resume), ('Leave the song', bot.leave_song))
-    buttons(play, ('Preview: what the bot sees', lambda: preview.open_preview(root, bot, now)))
+    buttons(play, ('Watch as the real game', watch))
     result = label(root)
     _, (kick, host, join) = buttons(root, ('Leave / kick', bot.kick), ('Host a lobby', bot.host), ('Join a lobby on this PC', bot.join))
 

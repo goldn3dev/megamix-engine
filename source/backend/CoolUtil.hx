@@ -52,6 +52,13 @@ class CoolUtil
 		return daList != null ? listFromString(daList) : [];
 	}
 
+	/** The text with each of these characters replaced, without a regex **/
+	public static function swapAll(text:String, chars:String, with:String):String
+	{
+		for (i in 0...chars.length) if(text.indexOf(chars.charAt(i)) >= 0) text = text.split(chars.charAt(i)).join(with);
+		return text;
+	}
+
 	inline public static function colorFromString(color:String):FlxColor
 	{
 		var hideChars = ~/[\t\n\r]/;

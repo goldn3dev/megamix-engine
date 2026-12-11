@@ -12,6 +12,8 @@ class LanNameTag extends FlxText
 	var target:Void->FlxSprite;
 	var bounds:FlxRect = FlxRect.get();
 	var placed:Bool = false;
+	var normal:FlxColor;
+	var missLeft:Float = 0;
 
 	public function new(name:String, color:FlxColor, target:Void->FlxSprite)
 	{
@@ -20,11 +22,20 @@ class LanNameTag extends FlxText
 		borderSize = 2;
 		antialiasing = ClientPrefs.data.antialiasing;
 		this.target = target;
+		normal = color;
+	}
+
+	/** This player missed: their name flashes red **/
+	public function missed()
+	{
+		missLeft = 0.35;
+		color = FlxColor.RED;
 	}
 
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
+		if(missLeft > 0 && (missLeft -= elapsed) <= 0) color = normal;
 		var char:FlxSprite = target();
 		visible = char != null && char.exists && char.visible && char.alpha > 0.05;
 		if(!visible) return;

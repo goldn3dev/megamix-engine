@@ -738,7 +738,8 @@ class PlayState extends MusicBeatState
 			uiGroup.add(backend.Lan.scoreboard());
 			// each player's name over the character they play, whichever that is by then
 			add(new objects.LanNameTag(backend.Lan.myName(), 0xFFFFD84A, () -> opponentPlay ? dad : boyfriend));
-			add(new objects.LanNameTag(backend.Lan.rivalName, FlxColor.WHITE, () -> opponentPlay ? boyfriend : dad));
+			add(lanRivalTag = new objects.LanNameTag(backend.Lan.rivalName, FlxColor.WHITE, () -> opponentPlay ? boyfriend : dad));
+			backend.Lan.onRivalNote = lanRivalNote;
 			backend.Lan.leaveSong = function() // as the pause menu's Exit to menu, but back to the lobby
 			{
 				#if DISCORD_ALLOWED DiscordClient.resetClientID(); #end
@@ -1859,6 +1860,7 @@ class PlayState extends MusicBeatState
 			babyArrow.playerPosition();
 			if(opponentSide) babyArrow.x += FlxG.width / 2 * (player == 1 ? -1 : 1);
 			#if mobile if(camNotes != null) mobileStrum(babyArrow, player, i); #end
+			if(player == 1) lanHomes[i] = {x: babyArrow.x, y: babyArrow.y};
 		}
 	}
 
@@ -2152,6 +2154,8 @@ class PlayState extends MusicBeatState
 			}
 		}
 
+		if(backend.Lan.connected) lanKeepPlayable(); // before the notes follow the strums
+
 		if (generatedMusic)
 		{
 			if(!inCutscene)
@@ -2194,7 +2198,7 @@ class PlayState extends MusicBeatState
 							if(daNote.isSustainNote && strum.sustainReduce) daNote.clipToStrumNote(strum);
 
 							// Kill extremely late notes and cause misses
-							if (Conductor.songPosition - daNote.strumTime > noteKillOffset)
+							if (Conductor.songPosition - daNote.strumTime > noteKillOffset + (backend.Lan.watching && !daNote.mustPress && !daNote.hitByOpponent ? 300 * playbackRate : 0)) // LAN: the other player's miss comes a moment later, and is seen
 							{
 								if (daNote.mustPress && !cpuControlled && !daNote.ignoreNote && !endingSong && (daNote.tooLate || !daNote.wasGoodHit))
 									noteMiss(daNote);
@@ -2235,6 +2239,7 @@ class PlayState extends MusicBeatState
 		if(!noModcharts) modManager.update(this);
 		callOnScripts('onUpdatePost', [elapsed]);
 		if(noModcharts) holdStrums();
+		if(backend.Lan.connected) lanKeepPlayable(); // after the scripts, as it's drawn
 		#if mobile
 		if(camNotes != null) // the notes' cameras do what the HUD's does: beat zooms, fades, hiding
 			for (cam in [camNotes, camOpp])
@@ -2246,6 +2251,80 @@ class PlayState extends MusicBeatState
 			}
 		#end
 	}
+
+	// LAN: while this player has notes to hit, no script hides their arrows (Too Slow parks both sides' off the screen until each first sings)
+	// or takes their keys away. Anything else scripts do is left alone, and so is all of it in the breaks between their notes.
+	function lanKeepPlayable()
+	{
+		var next:Note = null;
+		for (note in notes.members)
+			if(note != null && note.exists && note.mustPress && !note.ignoreNote && !note.wasGoodHit && !note.tooLate && note.strumTime - Conductor.songPosition < 1500 * playbackRate)
+			{
+				next = note;
+				if(note.isSustainNote) continue;
+				note.visible = true;
+				if(note.alpha < 0.3) note.alpha = 0.3;
+			}
+		if(next == null) return;
+
+		cpuControlled = boyfriend.stunned = false;
+		canPress = true;
+		if(strumsBlocked.contains(true)) strumsBlocked = [];
+		noteGroup.visible = strumLineNotes.visible = notes.visible = true;
+		for (i => strum in playerStrums.members)
+		{
+			if(strum == null) continue;
+			for (cam in [camHUD, strum.camera])
+			{
+				if(cam == null || cam == camGame) continue;
+				cam.visible = true;
+				if(cam.alpha < 0.5) cam.alpha = 0.5;
+				if(Math.abs(cam.x) > FlxG.width / 2) cam.x = 0;
+				if(Math.abs(cam.y) > FlxG.height / 2) cam.y = 0;
+			}
+			strum.visible = true;
+			if(strum.alpha < 0.4) strum.alpha = 0.4;
+			var x:Float = strum.x + strum.width / 2, y:Float = strum.y + strum.height / 2;
+			if(i < lanHomes.length && (x < 0 || x > FlxG.width)) strum.x = lanHomes[i].x;
+			if(i < lanHomes.length && (y < 0 || y > FlxG.height)) strum.y = lanHomes[i].y;
+		}
+	}
+	var lanHomes:Array<{x:Float, y:Float}> = []; // where this player's strums started
+
+	// LAN: the other player hit or missed this note of theirs
+	function lanRivalNote(hit:Bool, time:Float, lane:Int, _:Int)
+	{
+		if(lane < 0 || lane >= singAnimations.length) return;
+		var found:Note = null;
+		for (note in notes.members)
+			if(note != null && note.exists && !note.mustPress && note.noteData == lane && Math.abs(note.strumTime - time) < 2 && (!hit || (!note.isSustainNote && !note.wasGoodHit)))
+			{
+				found = note;
+				if(!note.isSustainNote) break;
+			}
+		if(hit)
+		{
+			if(found != null) found.wasGoodHit = true; // and the notes' update plays it
+			return;
+		}
+		if(lanRivalTag != null) lanRivalTag.missed();
+		var char:Character = opponentChar();
+		if(found != null)
+		{
+			var head:Note = found.isSustainNote && found.parent != null ? found.parent : found;
+			for (note in [found].concat(head.tail))
+				if(note != null && note.exists)
+				{
+					note.lanMissed = true;
+					note.multAlpha = 0.3;
+				}
+			if(found.gfNote) char = gf;
+		}
+		if(char == null || !char.hasMissAnimations || (found != null && found.noMissAnimation)) return;
+		char.playAnim(char.singAnim(singAnimations[lane] + 'miss' + (found == null ? '' : found.animSuffix)), true);
+		char.holdTimer = 0;
+	}
+	var lanRivalTag:objects.LanNameTag;
 
 	// "Disable modcharts": the strums stay where they were when the song started, upright and unscaled by scripts
 	function holdStrums()
@@ -2833,7 +2912,7 @@ class PlayState extends MusicBeatState
 	public static function closeGame()
 	{
 		if(instance == null || FlxG.state != instance) return; // a late callback of a song that was already left
-		if(ClientPrefs.data.modsCanClose) Sys.exit(0);
+		if(ClientPrefs.data.modsCanClose && !backend.Lan.connected) Sys.exit(0);
 		if(instance.transitioning) return; // scripts may ask more than once
 
 		if(instance.songLength > 0 && instance.songLength - Conductor.songPosition < 15000 && !instance.endingSong && !instance.isDead) // it's how the song ends
@@ -2841,6 +2920,7 @@ class PlayState extends MusicBeatState
 			instance.endSong();
 			if(instance.transitioning || chartingMode) return;
 		}
+		if(backend.Lan.connected) return; // LAN: a mod doesn't end a match
 		instance.transitioning = true;
 		instance.persistentUpdate = false;
 		deathCounter = 0;
@@ -3174,7 +3254,7 @@ class PlayState extends MusicBeatState
 		if(cpuControlled || !canPress || paused || inCutscene || key < 0 || key >= playerStrums.length || !generatedMusic || endingSong || boyfriend.stunned) return;
 
 		var ret:Dynamic = callOnScripts('onKeyPressPre', [key]);
-		if(ret == LuaUtils.Function_Stop) return;
+		if(ret == LuaUtils.Function_Stop && !backend.Lan.connected) return; // LAN: a mod doesn't take the keys away
 
 		// more accurate hit time for the ratings?
 		var lastTime:Float = Conductor.songPosition;
@@ -3414,6 +3494,8 @@ class PlayState extends MusicBeatState
 		health -= subtract * healthLoss;
 		songScore -= 10;
 		if(!endingSong) songMisses++;
+		if(note != null && !endingSong && (note.isSustainNote || note.wasGoodHit)) backend.Lan.sendNote( // any other was told as it passed
+			false, note.strumTime, note.noteData);
 		totalPlayed++;
 		RecalculateRating(true);
 
@@ -3504,6 +3586,7 @@ class PlayState extends MusicBeatState
 		if(result == LuaUtils.Function_Stop) return;
 
 		note.wasGoodHit = true;
+		if(!note.isSustainNote) backend.Lan.sendNote(true, note.strumTime, note.noteData);
 
 		if (note.hitsoundVolume > 0 && !note.hitsoundDisabled)
 			FlxG.sound.play(Paths.sound(note.hitsound), note.hitsoundVolume);

@@ -284,6 +284,7 @@ class SmokeTest
 		{
 			var now:Float = Sys.time();
 			var menu:FreeplayState = Std.downcast(FlxG.state, FreeplayState);
+			if(Sys.getEnv('SMOKE_FREEZE') == 'favorites') FlxG.save.data.favorites = ['/bopeebo']; // Freeplay looks every card up
 			if(elapsed > 1 && !running) { running = true; lastFrame = now; MusicBeatState.switchState(new FreeplayState()); return; }
 			if(menu == null) return;
 			@:privateAccess

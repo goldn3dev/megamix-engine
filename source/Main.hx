@@ -94,11 +94,12 @@ class Main extends Sprite
 		Mods.pushGlobalMods();
 		#end
 		Mods.loadTopMod();
-		#if sys backend.MegaUpdater.fixMods(); #end
+		#if sys if(!backend.BotPlayer.on) backend.MegaUpdater.fixMods(); #end
 
 		// on iOS the app may only write inside its own folders, so the save sits in Application Support
 		backend.SaveFile.init(Path.normalize(#if ios lime.system.System.applicationStorageDirectory #else '${lime.system.System.applicationStorageDirectory}/../../../${CoolUtil.getSavePath()}' #end));
 		FlxG.save.bind('funkin', CoolUtil.getSavePath());
+		backend.BotPlayer.start();
 		Highscore.load();
 
 		#if HSCRIPT_ALLOWED
@@ -205,7 +206,7 @@ class Main extends Sprite
 		#end
 
 		// shader coords fix
-		backend.FreezeLog.start();
+		if(!backend.BotPlayer.on) backend.FreezeLog.start();
 
 		FlxG.signals.gameResized.add(function (w, h) {
 		     if (FlxG.cameras != null) {

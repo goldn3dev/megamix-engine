@@ -250,7 +250,9 @@ class StrumLine extends FlxTypedGroup<Strum> {
 				daNote.tooLate = true;
 		}
 
-		if (cpu && __updateNote_event.__autoCPUHit && !daNote.avoid && !daNote.wasGoodHit && daNote.strumTime < __updateNote_songPos) {
+		var lanWait:Bool = cpu && backend.Lan.watching && PlayState.instance != null && PlayState.instance.lanTheirs(this) // megamix LAN: the other player hits their own notes
+			&& (daNote.lanMissed || !daNote.isSustainNote || !daNote.sustainParent.wasGoodHit);
+		if (cpu && !lanWait && __updateNote_event.__autoCPUHit && !daNote.avoid && !daNote.wasGoodHit && daNote.strumTime < __updateNote_songPos) {
 			if (PlayState.instance != null) PlayState.instance.goodNoteHit(this, daNote);
 			else __dispatchOnHit(daNote);
 		}
@@ -260,7 +262,7 @@ class StrumLine extends FlxTypedGroup<Strum> {
 			return;
 		}
 
-		if (daNote.tooLate) {
+		if (daNote.tooLate && !(lanWait && daNote.strumTime > __updateNote_songPos - hitWindow - 500)) { // megamix LAN: they may have hit it, the word's on its way
 			if (cpu) deleteNote(daNote);
 			else {
 				if (PlayState.instance != null) PlayState.instance.noteMiss(this, daNote);
@@ -342,7 +344,7 @@ class StrumLine extends FlxTypedGroup<Strum> {
 
 		var event = EventManager.get(InputSystemEvent).recycle(__pressed, __justPressed, __justReleased, this, id);
 		if (PlayState.instance != null) PlayState.instance.gameAndCharsEvent("onInputUpdate", event);
-		if (event.cancelled) return;
+		if (event.cancelled && !backend.Lan.connected) return; // megamix LAN: a mod doesn't take the keys away
 
 		__pressed = CoolUtil.getDefault(event.pressed, []);
 		__justPressed = CoolUtil.getDefault(event.justPressed, []);

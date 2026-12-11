@@ -907,6 +907,7 @@ class PlayState extends MusicBeatState
 					return null;
 				});
 				add(tag);
+				if (!mine) backend.Lan.onRivalNote = lanRivalNote.bind(tag, _, _, _, _);
 			}
 			backend.Lan.leaveSong = function() { CoolUtil.playMenuSong(); FlxG.switchState(new FreeplayState()); }; // as the pause menu's Exit to menu
 		}
@@ -1428,6 +1429,27 @@ class PlayState extends MusicBeatState
 		for (line in strumLines.members) {
 			if (line == null || line.cpu) continue;
 			line.visible = true;
+			// while there are notes to hit: on the screen, and not faded away
+			var next:Note = null;
+			var n:Int = line.notes.members.length; // the next note's last
+			while (--n >= 0 && next == null) {
+				var note = line.notes.members[n];
+				if (note != null && note.exists && !note.wasGoodHit && !note.tooLate && !note.avoid) next = note;
+			}
+			if (next != null && next.strumTime - Conductor.songPosition < 1500) {
+				for (cam in line.cameras) if (cam != null && cam != camGame) {
+					cam.visible = true;
+					if (cam.alpha < 0.5) cam.alpha = 0.5;
+				}
+				for (i => mine in line.members) {
+					if (mine == null) continue;
+					mine.visible = true;
+					if (mine.alpha < 0.4) mine.alpha = 0.4;
+					var x = mine.x + mine.width / 2, y = mine.y + mine.height / 2;
+					if (x < 0 || x > FlxG.width) mine.x = line.startingPos.x + Note.swagWidth * line.strumScale * (line.data?.strumSpacing ?? 1) * i;
+					if (y < 0 || y > FlxG.height) mine.y = line.startingPos.y + Note.swagWidth * 0.5 - Note.swagWidth * line.strumScale * 0.5;
+				}
+			}
 			if (theirs == null || theirs == line) continue;
 			for (i in 0...line.members.length) {
 				var mine = line.members[i], other = theirs.members[i];
@@ -1436,6 +1458,32 @@ class PlayState extends MusicBeatState
 				if (mine.alpha < other.alpha) mine.alpha = other.alpha;
 				if (mine.x < -mine.width || mine.x > FlxG.width) mine.x = FlxG.width - other.x - other.width; // the other side's spot, mirrored
 			}
+		}
+	}
+
+	/** megamix LAN: whether a strumline is the other player's **/
+	public function lanTheirs(line:StrumLine):Bool
+		return line != null && line.cpu && line.data != null && line.data.type != 2;
+
+	/** megamix LAN: the other player hit or missed this note of theirs **/
+	function lanRivalNote(tag:objects.LanNameTag, hit:Bool, time:Float, lane:Int, lineID:Int) {
+		if (!hit) tag.missed();
+		for (id => line in strumLines.members) {
+			if (!lanTheirs(line) || (lineID >= 0 && id != lineID)) continue;
+			var found = false;
+			for (note in line.notes.members.copy()) {
+				if (note == null || !note.exists || note.strumID != lane) continue;
+				var head = note.sustainParent == null ? note : note.sustainParent;
+				if (Math.abs(head.strumTime - time) >= 2) continue;
+				found = true;
+				if (!hit) {
+					note.lanMissed = true;
+					note.alpha = 0.3;
+				}
+				else if (!note.isSustainNote) goodNoteHit(line, note);
+			}
+			if (!hit && (found || lineID >= 0) && line.characters != null)
+				for (char in line.characters) if (char != null) char.playSingAnim(lane, "", MISS, true);
 		}
 	}
 
@@ -1652,6 +1700,7 @@ class PlayState extends MusicBeatState
 		super.update(elapsed);
 
 		scripts.callOne("postUpdate", elapsed);
+		if (backend.Lan.connected) lanShowMyNotes(); // again: as it's drawn
 	}
 
 	override function draw() {
@@ -2205,6 +2254,7 @@ class PlayState extends MusicBeatState
 		songScore += event.score;
 		misses += event.misses;
 		if (hasNote && event.misses > 0) backend.MegaAchievements.miss(note.strumTime);
+		if (hasNote && event.misses > 0) backend.Lan.sendNote(false, note.sustainParent == null ? note.strumTime : note.sustainParent.strumTime, note.strumID, playerID);
 
 		if (event.playMissSound) FlxG.sound.play(event.missSound, event.missVolume);
 
@@ -2249,6 +2299,7 @@ class PlayState extends MusicBeatState
 		if(note == null || note.wasGoodHit) return;
 
 		note.wasGoodHit = true;
+		if (!note.isSustainNote && strumLine != null && !strumLine.cpu) backend.Lan.sendNote(true, note.strumTime, note.strumID, strumLines.members.indexOf(strumLine));
 
 		var noteDiff = Math.abs(Conductor.songPosition - note.strumTime), rating:Rating;
 		if (!Flags.USE_LEGACY_TIMING) rating = ratingManager.judgeNote(noteDiff);

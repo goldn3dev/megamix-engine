@@ -19,7 +19,8 @@ class LanProto
 		'side' => 's', 'doing' => 's', 'pick' => '', 'wheel' => 'iss',
 		// a song
 		'song' => 'isssn', 'missing' => 'is', 'cant' => 'is', 'quit' => 'i', 'ready' => 'i', 'go' => 'in', 'pos' => 'inn',
-		's' => 'iiin', 'final' => 'iiin', 'pausing' => 'ii', 'pause' => 'in', 'resume' => 'i', 'go3' => 'inn'
+		's' => 'iiin', 'final' => 'iiin', 'pausing' => 'ii', 'pause' => 'in', 'resume' => 'i', 'go3' => 'inn',
+		'note' => 'iini', 'skip' => 'i' // a note of theirs hit (1) or missed (0), at its time and lane; they want to skip the cutscene
 	];
 
 	/** Whether a message is one this game knows, with every field it needs **/

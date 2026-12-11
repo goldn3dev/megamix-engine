@@ -71,7 +71,8 @@ class ChartRating
 
 	public static function save()
 	{
-		if(!unsaved || cache == null) return;
+		keys.clear();
+		if(!unsaved || cache == null || BotPlayer.on) return;
 		unsaved = false;
 		try File.saveContent(CACHE, Json.stringify([for (key => value in cache) {k: key, r: value}]))
 		catch(e:Dynamic) trace('$CACHE: $e');
@@ -85,12 +86,15 @@ class ChartRating
 		catch(e:Dynamic) trace('$CACHE: $e');
 	}
 
+	static var keys:Map<String, String> = []; // path => key, until Freeplay closes: asking Windows for every chart every frame is slow
+
 	static function keyOf(path:String):String
 	{
+		if(keys.exists(path)) return keys.get(path);
 		try
 		{
 			var stat = FileSystem.stat(path);
-			return '2|$path|${stat.size}|${stat.mtime.getTime()}'; // 2: the scale's version, so a changed scale rates again
+			return keys[path] = '2|$path|${stat.size}|${stat.mtime.getTime()}'; // 2: the scale's version, so a changed scale rates again
 		}
 		catch(e:Dynamic) return null;
 	}

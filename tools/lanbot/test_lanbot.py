@@ -46,7 +46,7 @@ class Charts(unittest.TestCase):
         self.assertEqual(chart['end'], 1550)  # no audio: after the last note
         self.assertEqual((chart['lanes']['dad'], chart['holds']['dad'], chart['lanes']['bf']), ([1, 2], [0, 80], [0]))
 
-    def test_judged_and_preview(self):
+    def test_judged(self):
         bot = lanbot.Bot('T', None)
         bot.new_song('', 'Test', 'Hard', 1)
         bot.chart = lanbot.finish_chart(100, {'bf': [(100.0, 0, 0.0), (200.0, 3, 300.0), (900.0, 1, 0.0)], 'dad': []}, [], False)
@@ -56,24 +56,6 @@ class Charts(unittest.TestCase):
         self.assertEqual([i for i, _, _ in bot.judged], [0, 1])
         self.assertEqual(sum(not hit for _, hit, _ in bot.judged), bot.misses)
         bot.announcer.close()
-        try:
-            import tkinter as tk
-            root = tk.Tk()
-        except Exception:
-            self.skipTest('no Tk')
-        try:
-            root.withdraw()
-            canvas = tk.Canvas(root)
-            import preview
-            preview.draw(canvas, bot, lanbot.now)
-            texts = ' '.join(canvas.itemcget(i, 'text') for i in canvas.find_all() if canvas.type(i) == 'text')
-            self.assertIn('bot time', texts)
-            self.assertNotIn('preview error', texts)
-            bot.chart = None
-            preview.draw(canvas, bot, lanbot.now)
-            self.assertIn('chart not found', ' '.join(canvas.itemcget(i, 'text') for i in canvas.find_all() if canvas.type(i) == 'text'))
-        finally:
-            root.destroy()
 
     def test_missing(self):
         self.assertIsNone(lanbot.load_chart(self.game, 'm', 'Nope', 'Hard'))

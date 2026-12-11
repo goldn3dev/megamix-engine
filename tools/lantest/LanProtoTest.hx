@@ -33,6 +33,10 @@ class LanProtoTest
 		check(LanProto.valid(msg('pong\t1.5\t1000.25\t1000.26')), 'pong');
 		check(LanProto.line(['a\tb', 'c\nd', 2.5]) == 'a b\tc d\t2.5', 'fields lose their tabs and line breaks');
 
+		check(LanProto.valid(msg('note\t3\t0\t1234.5\t2\t-1')), 'a missed note');
+		check(!LanProto.valid(msg('note\t3\t0\t1234.5')), 'a note with no lane');
+		check(!LanProto.current(msg('skip\t3'), 4, true, false), 'a skip of the last song\'s cutscene');
+
 		// a song's messages: only the song that's on, only from who picks
 		check(LanProto.current(msg('ready\t4'), 4, true, false), 'ready for this song');
 		check(!LanProto.current(msg('ready\t3'), 4, true, false), 'ready for the last song');

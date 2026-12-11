@@ -166,7 +166,7 @@ class DialogueBoxPsych extends FlxSpriteGroup
 			bgFade.alpha += 0.5 * elapsed;
 			if(bgFade.alpha > 0.5) bgFade.alpha = 0.5;
 
-			var back:Bool = Controls.instance.BACK;
+			var back:Bool = SkipHint.agreed(Controls.instance.BACK);
 			if(Controls.instance.ACCEPT || back) {
 				if(!daText.finishedText && !back)
 				{
@@ -178,6 +178,7 @@ class DialogueBoxPsych extends FlxSpriteGroup
 				else if(back || currentText >= dialogueList.dialogue.length)
 				{
 					dialogueEnded = true;
+					SkipHint.over();
 					for (i in 0...textBoxTypes.length) {
 						var checkArray:Array<String> = ['', 'center-'];
 						var animName:String = box.animation.curAnim.name;

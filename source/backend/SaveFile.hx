@@ -49,7 +49,7 @@ class SaveFile
 
 	static function write(id:String, data:String)
 	{
-		if(sections[id] == data && !unsaved) return;
+		if(BotPlayer.on || sections[id] == data && !unsaved) return;
 		sections[id] = data;
 		unsaved = true;
 		try
