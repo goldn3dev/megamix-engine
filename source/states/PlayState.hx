@@ -334,6 +334,16 @@ class PlayState extends MusicBeatState
 		return new flixel.system.scaleModes.RatioScaleMode();
 	}
 
+	/** Before a song's end makes the window fullscreen again: the next song that leaves fullscreen gets the window's usual size, not this one's **/
+	public static function normalWindow()
+	{
+		var window = FlxG.stage.window;
+		if(window.fullscreen || window.maximized) return;
+		window.resize(FlxG.initialWidth, FlxG.initialHeight);
+		var bounds = window.display.bounds;
+		window.move(Std.int(bounds.x + (bounds.width - FlxG.initialWidth) / 2), Std.int(bounds.y + (bounds.height - FlxG.initialHeight) / 2));
+	}
+
 	static var windowResized:Bool = false;
 	// Songs may move, resize or rename the window, but not for the rest of the game
 	var windowBefore:{x:Int, y:Int, width:Int, height:Int, title:String, borderless:Bool, opacity:Float, fullscreen:Bool, maximized:Bool, scaleMode:flixel.system.scaleModes.BaseScaleMode};
@@ -350,6 +360,7 @@ class PlayState extends MusicBeatState
 		if(windowBefore.fullscreen && ClientPrefs.data.startFullscreen && !FlxG.fullscreen) windowResized = true;
 		if(windowResized)
 		{
+			if(windowBefore.fullscreen || windowBefore.maximized) normalWindow();
 			FlxG.fullscreen = windowBefore.fullscreen;
 			if(windowBefore.maximized && !windowBefore.fullscreen) window.maximized = true;
 			else if(!windowBefore.fullscreen)

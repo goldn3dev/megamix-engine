@@ -277,6 +277,7 @@ ${e.details()}', 'Codename Engine mod');
 			if(window.opacity != opacity) window.opacity = opacity;
 			if(window.borderless != borderless) window.borderless = borderless;
 			if(window.resizable != resizable) window.resizable = resizable;
+			if(fullscreen || maximized) states.PlayState.normalWindow();
 			if(window.fullscreen != fullscreen) window.fullscreen = fullscreen;
 			if(window.maximized != maximized) window.maximized = maximized;
 			if(!fullscreen && !maximized)
