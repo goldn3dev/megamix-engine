@@ -69,6 +69,20 @@ class ModDownloaderState extends MusicBeatState
 		this.replaceNow = replaceNow;
 	}
 
+	/** Every mod the list has, each folder on its own, with its download size **/
+	public static function catalogMods(catalog:Dynamic):Array<Dynamic>
+	{
+		var mods:Array<Dynamic> = (catalog.mods:Array<Dynamic>).copy();
+		if(catalog.extra != null) mods = mods.concat(catalog.extra); // ones not on our GitHub, which older versions can't download
+		for (mod in MORE) if(!Lambda.exists(mods, m -> m.folder == mod.folder)) mods.push(mod);
+		for (mod in mods)
+		{
+			var source = MegaUpdater.source(mod.folder);
+			if(source != null) mod.download = source.size;
+		}
+		return mods;
+	}
+
 	public static function label(x:Float, y:Float, width:Float, size:Int, color:FlxColor = 0xFFFFFFFF):FlxText
 	{
 		var t:FlxText = new FlxText(x, y, width, '', size);
@@ -142,14 +156,7 @@ class ModDownloaderState extends MusicBeatState
 			}
 			message.text = '';
 			catalog = data;
-			var mods:Array<Dynamic> = catalog.mods;
-			if(catalog.extra != null) mods = mods.concat(catalog.extra); // ones not on our GitHub, which older versions can't download
-			for (mod in MORE) if(!Lambda.exists(mods, m -> m.folder == mod.folder)) mods.push(mod);
-			for (mod in mods)
-			{
-				var source = MegaUpdater.source(mod.folder);
-				if(source != null) mod.download = source.size;
-			}
+			var mods:Array<Dynamic> = catalogMods(catalog);
 			for (mod in mods.copy()) // one card for a mod that comes in two folders
 			{
 				mod.title = Mods.withoutPort(mod.title);

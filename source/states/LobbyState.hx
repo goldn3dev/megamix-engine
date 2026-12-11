@@ -90,6 +90,7 @@ class LobbyState extends MusicBeatState
 	{
 		if(shownIcons[slot] == spec) return;
 		shownIcons[slot] = spec;
+		if(!iconChoices().contains(spec)) spec = '|face'; // the other player's: only an icon this game has
 		var parts:Array<String> = spec.split('|');
 		Mods.currentModDirectory = parts[0]; // the icon comes from its mod
 		@:privateAccess playerIcons[slot].char = '';
@@ -146,7 +147,7 @@ class LobbyState extends MusicBeatState
 			MusicBeatState.switchState(new MultiplayerState());
 			return;
 		}
-		if(Lan.pendingSong != null || Lan.pendingWheel != null) // the other player picked a song or spun the wheel: Freeplay starts or shows it
+		if(Lan.pendingSong != null || Lan.pendingWheel != null || (Lan.repick != null && Lan.canPick())) // the other player picked a song or spun the wheel (or got my song's mod): Freeplay starts or shows it
 		{
 			MusicBeatState.switchState(new FreeplayState());
 			return;

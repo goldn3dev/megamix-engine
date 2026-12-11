@@ -12,7 +12,7 @@ import sys.net.UdpSocket;
 import sys.thread.Deque;
 import sys.thread.Thread;
 
-typedef LanLobby = {name:String, ip:String, version:String, seen:Float}
+typedef LanLobby = {name:String, ip:String, version:String, seen:Float, ?port:Int} // port: one typed in (a tunnel such as playit.gg), else PORT
 typedef LanStats = {score:Int, misses:Int, accuracy:Float, ?exact:Null<Float>, ?rank:String} // exact: the accuracy with all its decimals; the rank: only at the song's end
 typedef LanSettings = {speed:Float, winBy:String} // winBy: one of LanProto.WIN_BY. Nobody dies in a match
 
@@ -55,6 +55,13 @@ class Lan
 	static var myKeys:Array<String> = null;
 	public static var rivalFavorites(default, null):Array<String> = [];
 	public static var rivalSongs(default, null):Array<String> = null;
+	/** The mod downloader's list (GitHub), to offer the mod of a song the other player picked. Only its folders come from them, never a link **/
+	public static var catalog(default, null):Dynamic = null;
+	/** My last pick, and the pick to make again once the other player has downloaded its mod: folder, song, difficulty **/
+	static var lastPick:Array<String> = null;
+	public static var repick:Array<String> = null;
+	/** This game is asked to download, or is downloading, the mod of the other player's song: they can't pick meanwhile **/
+	static var gettingModNow:Bool = false;
 
 	/** The host handed the next pick to the guest: one song, then the host picks again **/
 	public static var guestPicks(default, null):Bool = false;
@@ -119,7 +126,6 @@ class Lan
 	static function leads():Bool
 		return hosting || rivalIsBot;
 	static var lastPos:Float = -9;
-	static var lastSeek:Float = -9;
 	static var lastSync:Float = -99;
 	/** The games came apart: both pause, and go on together by themselves once both have **/
 	public static var syncing(default, null):Bool = false;
@@ -268,7 +274,7 @@ class Lan
 		hosting = true;
 		#if ACHIEVEMENTS_ALLOWED MegaAchievements.lobbyEntered(true); #end
 		lastAnnounce = -9;
-		status = 'Lobby open as "${myName()}", waiting for someone to join';
+		status = 'Lobby open as "${myName()}" on port $PORT, waiting for someone to join';
 		var s:Socket = server, g:Int = gen;
 		Thread.create(() -> {
 			while(true)
@@ -324,7 +330,7 @@ class Lan
 		var g:Int = gen;
 		Thread.create(() -> {
 			var s = new Socket();
-			try s.connect(new Host(lobby.ip), PORT)
+			try s.connect(new Host(lobby.ip), lobby.port != null ? lobby.port : PORT) // Host looks a name up, on this thread
 			catch(e:Dynamic)
 			{
 				inbox.add([g, 'failed', lobby.name]);
@@ -332,6 +338,15 @@ class Lan
 			}
 			inbox.add([g, 'connected', s]);
 		});
+	}
+
+	/** Joins a lobby over the internet, at an address typed in: a name or IP, and a port if it isn't PORT (playit.gg gives one). False if it isn't one **/
+	public static function joinAddress(text:String):Bool
+	{
+		var a:Array<String> = LanProto.address(text);
+		if(a == null) return false;
+		join({name: a.join(':'), ip: a[0], version: '', seen: 0, port: Std.parseInt(a[1])});
+		return true;
 	}
 
 	/** Leaves the match, or closes the lobby: nothing of it is left for the next one **/
@@ -352,6 +367,8 @@ class Lan
 		joined = spinOnOpen = librarySent = guestPicks = swapAsked = pickAsked = false;
 		rivalFavorites = [];
 		rivalSongs = null;
+		lastPick = repick = null;
+		gettingModNow = false;
 		rivalIcon = '|face';
 		rivalIsBot = false;
 		doing = rivalDoing = '';
@@ -419,13 +436,47 @@ class Lan
 			// when each line came in, on this thread: the game's frames, and a song loading, aren't in the pings' times
 			try while(true)
 			{
-				var line:String = s.input.readLine();
+				var line:String = readLine(s.input);
 				inbox.add([g, 'msg', line.split('\t'), s, now()]);
 			}
 			catch(e:Dynamic) inbox.add([g, 'lost', s]);
 		});
 		send(['hello', myName(), states.MainMenuState.megaMixVersion, myIcon()]);
+		withCatalog(() -> {});
 	}
+
+	/** Runs once the mod list is in (fetched once per game); not at all if it can't be **/
+	public static function withCatalog(then:Void->Void)
+	{
+		if(catalog != null) return then();
+		MegaUpdater.fetchCatalog(function(list, error)
+		{
+			if(error != null) return;
+			catalog = list;
+			then();
+		});
+	}
+
+	static inline var MAX_LINE:Int = 1 << 20; // bytes: a song list is a few dozen KB; a longer line is someone trying to fill the memory
+
+	/** A line from the other game, at most MAX_LINE long (a longer one ends the connection) **/
+	static function readLine(input:haxe.io.Input):String
+	{
+		var buf = new haxe.io.BytesBuffer();
+		while(true)
+		{
+			var c:Int = input.readByte();
+			if(c == 10) break;
+			if(buf.length >= MAX_LINE) throw 'a message too long';
+			buf.addByte(c);
+		}
+		var line:String = buf.getBytes().toString();
+		return StringTools.endsWith(line, '\r') ? line.substr(0, line.length - 1) : line;
+	}
+
+	/** Text from the other game that is only shown: one line, not too long **/
+	static function shown(text:String, max:Int = 100):String
+		return text == null ? '' : ~/[\x00-\x1F]/g.replace(text, ' ').substr(0, max);
 
 	static function lost()
 	{
@@ -487,7 +538,8 @@ class Lan
 		matchSpeed = codename ? 1 : settings.speed;
 		if(!hosting) guestPicks = false; // the guest's one pick
 		newSong();
-		send(['song', seq, folder, song, difficulty, matchSpeed]);
+		send(['song', seq, folder, song, difficulty, matchSpeed, codename ? 1 : 0]);
+		lastPick = [folder, song, difficulty];
 		return true;
 	}
 
@@ -513,7 +565,7 @@ class Lan
 		recorded = false;
 		behind = 0;
 		hostPos = null;
-		lastPos = lastSeek = -9;
+		lastPos = -9;
 		lastSync = -99;
 		syncing = false;
 		drift = 0;
@@ -529,6 +581,40 @@ class Lan
 		loadingSong = false;
 		note('this game does not have $song');
 		send(['missing', seq, song]);
+	}
+
+	/** The mods to download for a song the other player picked from a mod this game doesn't have: the folder's (and its other part's), from the mod list; null if it isn't there **/
+	public static function modsToGet(folder:String):Array<Dynamic>
+	{
+		if(catalog == null || folder == null || folder.length < 1 || MegaUpdater.modInstalled(folder)) return null;
+		var want:Array<String> = [folder, Mods.PARTS.get(folder)].concat([for (part => whole in Mods.PARTS) if(whole == folder) part]);
+		var found:Array<Dynamic> = [for (mod in states.ModDownloaderState.catalogMods(catalog)) if(want.contains(mod.folder) && !MegaUpdater.modInstalled(mod.folder)) mod];
+		return Lambda.exists(found, mod -> mod.folder == folder) ? found : null;
+	}
+
+	/** Whether the other player could download the mod of a song of mine: in the mod list, and none of its songs in theirs (Freeplay offers it) **/
+	public static function rivalCanGet(folder:String):Bool
+	{
+		if(catalog == null || rivalSongs == null || folder == null || folder.length < 1) return false;
+		if(!Lambda.exists(states.ModDownloaderState.catalogMods(catalog), mod -> mod.folder == folder)) return false;
+		return !Lambda.exists(rivalSongs, key -> StringTools.startsWith(key, folder + '/'));
+	}
+
+	/** Getting the mod of the other player's song: asking, downloading (progress 0 to 1), no, failed or done. They see it in their lobby **/
+	public static function gettingMod(what:String, progress:Float = 0)
+	{
+		#if SMOKE_TEST if(what != 'downloading') debug.SmokeTest.lanLog('GETMOD sends $what'); #end
+		gettingModNow = what == 'asking' || what == 'downloading';
+		if(!gettingModNow)
+		{
+			if(what == 'done')
+			{
+				myKeys = null; // the new songs go in the list they get
+				librarySent = false;
+			}
+			if(connected) setDoing('menus'); // before 'done': they pick again at once
+		}
+		send(['getmod', what, Math.floor(progress * 100)]);
 	}
 
 	/** This game couldn't load the song: the other one doesn't start it alone **/
@@ -636,15 +722,15 @@ class Lan
 		switch(m[0])
 		{
 			case 'hello':
-				rivalName = m[1];
-				rivalIcon = m[3];
+				rivalName = shown(m[1], 20);
+				rivalIcon = m[3]; // LobbyState only shows an icon this game has
 				rivalIsBot = m[4] == 'bot';
 				if(hosting)
 				{
 					joined = true;
 					send(['settings', haxe.Json.stringify(settings)]);
 				}
-				var version:String = m[2] != states.MainMenuState.megaMixVersion ? ' (they have v${m[2]}, you have v${states.MainMenuState.megaMixVersion})' : '';
+				var version:String = m[2] != states.MainMenuState.megaMixVersion ? ' (they have v${shown(m[2], 20)}, you have v${states.MainMenuState.megaMixVersion})' : '';
 				opponent = !hosting; // to start with
 				#if ACHIEVEMENTS_ALLOWED if(!hosting) MegaAchievements.lobbyEntered(false); #end
 				swapAsked = pickAsked = false;
@@ -665,12 +751,12 @@ class Lan
 				seq = n(1);
 				matchSpeed = Math.max(0.25, Math.min(4, f(5)));
 				newSong();
-				pendingSong = [m[2], m[3], m[4]];
+				pendingSong = [m[2], m[3], m[4], m[6] == '1' ? '1' : '0']; // the last: a Codename song in their game (which version of its mod to offer)
 				if(inSong) leaveNow = '$rivalName picked ${m[3]}'; // still in a song here: out of it, into theirs
 			case 'missing':
-				abort('$rivalName does not have ${m[2]}');
+				abort('$rivalName does not have ${shown(m[2])}');
 			case 'cant':
-				abort('$rivalName could not load ${m[2]}');
+				abort('$rivalName could not load ${shown(m[2])}');
 			case 'quit':
 				if(myFinal == null) abort('$rivalName left the song');
 			case 'ready':
@@ -733,6 +819,20 @@ class Lan
 				catch(e:Dynamic) {}
 			case 'icon':
 				rivalIcon = m[1];
+			case 'getmod': // they didn't have my song's mod: what they're doing about it
+				#if SMOKE_TEST if(m[1] != 'downloading') debug.SmokeTest.lanLog('GETMOD got ${m[1]}'); #end
+				var song:String = lastPick != null ? lastPick[1] : 'the song';
+				switch(m[1])
+				{
+					case 'asking': status = '$rivalName does not have $song: asking them to download its mod';
+					case 'downloading': status = '$rivalName is downloading the mod for $song: ${n(2)}%';
+					case 'no': status = '$rivalName did not want to download the mod for $song';
+					case 'failed': status = '$rivalName could not download the mod for $song';
+					case 'done':
+						status = '$rivalName got the mod: starting $song';
+						repick = lastPick; // LobbyState and Freeplay pick it again
+						lastPick = null;
+				}
 			case 'settings':
 				if(hosting) return; // the host's to set
 				try
@@ -789,7 +889,7 @@ class Lan
 
 		var live:LanStats = stats();
 		var over:Bool = (FlxG.state is states.ResultsState) || (myFinal != null && !(FlxG.state is states.LobbyState) && !(FlxG.state is states.FreeplayState));
-		if(connected) setDoing(live != null ? songDoing() : over ? 'done' : loadingSong ? 'loading' : 'menus');
+		if(connected) setDoing(gettingModNow ? 'downloading' : live != null ? songDoing() : over ? 'done' : loadingSong ? 'loading' : 'menus');
 		if(connected && FlxG.autoPause) // a game that stops when it isn't the focused window falls behind the other; unfocused it still drops to focusLostFramerate
 		{
 			autoPauseWas = true;
@@ -988,6 +1088,7 @@ class Lan
 			case 'dead': 'died';
 			case 'done': 'finished';
 			case 'menus': 'in the menus';
+			case 'downloading': 'getting a mod';
 			default: what;
 		}
 
@@ -1123,17 +1224,12 @@ class Lan
 			if(Math.abs(drift) > LanProto.STILL_DRIFT) setPos(rawPos() + drift);
 			return;
 		}
-		if(Math.abs(drift) > LanProto.SEEK_DRIFT && t - lastSeek > 2)
+		if(Math.abs(drift) > LanProto.PAUSE_DRIFT && t - lastSync > 10) // a freeze or a dropped connection: both pause and count back in
 		{
-			lastSeek = t;
+			lastSync = t;
 			setPitch(1);
-			if(t - lastSync > 10)
-			{
-				lastSync = t;
-				syncing = pauseWanted = true;
-				send(['desync', seq]);
-			}
-			else seek(rawPos() + drift);
+			syncing = pauseWanted = true;
+			send(['desync', seq]);
 			return;
 		}
 		setPitch(LanProto.nudge(drift));

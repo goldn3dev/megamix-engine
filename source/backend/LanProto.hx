@@ -21,6 +21,7 @@ class LanProto
 		'song' => 'isssn', 'missing' => 'is', 'cant' => 'is', 'quit' => 'i', 'ready' => 'i', 'go' => 'in', 'pos' => 'inn',
 		's' => 'iiin', 'final' => 'iiin', 'pausing' => 'ii', 'pause' => 'in', 'resume' => 'i', 'go3' => 'inn', 'desync' => 'i',
 		'note' => 'iini', 'skip' => 'i', // a note of theirs hit (1) or missed (0), at its time and lane; they want to skip the cutscene
+		'getmod' => 'si', // what they do about my song's mod they don't have: asking, downloading (and %), no, failed, done
 		'ring' => 'iin' // Triple Trouble: how many rings they have now, and the time of the one they just hit (-1 if none)
 	];
 
@@ -63,7 +64,7 @@ class LanProto
 		return (hosting ? !guestPicks : guestPicks) && !BUSY.contains(rivalDoing);
 
 	/** What the other player can be doing while a song isn't over for them **/
-	public static final BUSY:Array<String> = ['loading', 'waiting', 'playing', 'paused', 'dead', 'done'];
+	public static final BUSY:Array<String> = ['loading', 'waiting', 'playing', 'paused', 'dead', 'done', 'downloading'];
 
 	public static function finite(f:Float):Bool
 		return !Math.isNaN(f) && Math.isFinite(f);
@@ -87,12 +88,25 @@ class LanProto
 
 	// ___ correcting a drift: how far (ms) the joiner's song is behind the host's (negative: ahead) ___
 
-	public static inline var SEEK_DRIFT:Float = 200; // more than this is a jump, which can be heard: only after a hitch
+	public static inline var PAUSE_DRIFT:Float = 3000; // more than this pauses both (a freeze or a dropped connection); less is only nudged: a jump in the song is worse than a while off the beat
 	public static inline var STILL_DRIFT:Float = 8; // less than this is what measuring it wobbles by
 
 	/** The pitch, times the song's speed, that catches up a small drift without a jump: at most 2% faster or slower, which isn't heard **/
 	public static function nudge(drift:Float):Float
 		return Math.abs(drift) < STILL_DRIFT ? 1 : 1 + Math.max(-0.02, Math.min(0.02, drift / 2000));
+
+	/** A typed address as [host, port]: "name.ply.gg:12345", "1.2.3.4" (the game's port), "tcp://..." too; null if it isn't one **/
+	public static function address(text:String):Array<String>
+	{
+		var t:String = text == null ? '' : StringTools.trim(text);
+		if(t.indexOf('://') > -1) t = t.substr(t.indexOf('://') + 3);
+		if(StringTools.endsWith(t, "/")) t = t.substr(0, t.length - 1);
+		var colon:Int = t.lastIndexOf(':');
+		var host:String = colon > -1 ? t.substr(0, colon) : t;
+		var port:Null<Int> = colon > -1 ? Std.parseInt(t.substr(colon + 1)) : 7766;
+		if(host.length < 1 || ~/[^A-Za-z0-9.\-]/.match(host) || port == null || port < 1 || port > 65535 || (colon > -1 && Std.string(port) != t.substr(colon + 1))) return null;
+		return [host, Std.string(port)];
+	}
 
 	// ___ who won ___
 

@@ -20,7 +20,7 @@ now = time.perf_counter  # a clock that doesn't jump, as the game's Timer.stamp(
 SHAPES = {'hello': 'sss', 'bye': '', 'ping': 'n', 'pong': 'nnn', 'library': 's', 'icon': 's', 'settings': 's', 'side': 's', 'ask': 'ss',
           'doing': 's', 'pick': '', 'wheel': 'iss', 'song': 'isssn', 'missing': 'is', 'cant': 'is', 'quit': 'i', 'ready': 'i',
           'go': 'in', 'pos': 'inn', 's': 'iiin', 'final': 'iiin', 'pausing': 'ii', 'pause': 'in', 'resume': 'i', 'go3': 'inn', 'desync': 'i',
-          'note': 'iini', 'skip': 'i', 'ring': 'iin'}
+          'note': 'iini', 'skip': 'i', 'ring': 'iin', 'getmod': 'si'}
 
 
 def valid(m):
@@ -206,6 +206,9 @@ class Bot:
         self.rival_name, self.rival_icon, self.rival_doing, self.rival_stats = '', '|face', '', None
         self.rival_is_bot = False
         self.opponent, self.doing, self.last_ping, self.last_announce = False, '', 0.0, 0.0
+        self.getmod_steps = []
+        self.my_final = self.rival_final = self.finished_at = None  # no song yet (--getmod's first is never loaded)
+        self.rival_stats = None
         self.clock_sync = Clock()
         self.seq, self.guest_picks, self.speed = 0, False, 1.0
         self.phase = 'lobby'  # lobby, loading, waiting, playing, done
@@ -576,6 +579,13 @@ class Bot:
             self.guest_picks = True
             self.status = f'{self.rival_name} lets you pick the next song'
             self.auto_time = now()
+        elif k == 'song' and getattr(self, 'fake_getmod', False):  # --getmod: as a game without the song's mod, which downloads it and says so
+            self.fake_getmod = False
+            self.seq = int(a[0])
+            self.send('missing', self.seq, a[2])
+            t = now()
+            self.getmod_steps = [(t + 0.5, 'asking', 0), (t + 1.5, 'downloading', 50), (t + 3, 'done', 100)]
+            self.log(f'Pretends not to have {a[1]}: says missing, downloads, done')
         elif k == 'song':
             self.guest_picks = False
             self.seq = int(a[0])
@@ -631,6 +641,7 @@ class Bot:
                 songs = json.loads(a[0]).get('songs') or []
             except (ValueError, AttributeError):
                 songs = []
+            self.log(f'Their song list: {len(songs)} songs')
             self.send('library', json.dumps({'favorites': [], 'songs': songs}))
         elif k == 'wheel':
             try:
@@ -687,6 +698,10 @@ class Bot:
         if t - self.last_ping > 0.5:
             self.last_ping = now()
             self.send('ping', f'{self.last_ping:.6f}')
+        while self.getmod_steps and t >= self.getmod_steps[0][0]:
+            _, what, pct = self.getmod_steps.pop(0)
+            self.set_doing('downloading' if what != 'done' else 'menus')
+            self.send('getmod', what, pct)
         if self.wheel_at and t >= self.wheel_at:
             self.wheel_at = None
             self.pick_song(self.wheel_song)
@@ -970,6 +985,7 @@ def main():
     p.add_argument('--auto', action='store_true', help='no window: hosts, sets rules, spins the wheel, pauses once, readies to resume, quits after a song')
     p.add_argument('--port', type=int, default=PORT, help='the match port (lobby announcements use the next one); a test game takes it from MEGAMIX_LAN_PORT')
     p.add_argument('--seconds', type=float, default=180, help='with --auto: give up after this long')
+    p.add_argument('--getmod', action='store_true', help='tests: answer the first song picked as a game without its mod that downloads it')
     p.add_argument('--pick', metavar='MOD/SONG/DIFFICULTY', help='with --auto: pick this song instead of spinning the wheel')
     args = p.parse_args()
 
@@ -978,6 +994,7 @@ def main():
     bot = Bot(args.name, args.game if os.path.isdir(args.game) else None, args.auto, log, args.port, args.port + 1)
     bot.miss_rate = max(0, args.miss) / 100
     bot.auto_pick = args.pick
+    bot.fake_getmod = args.getmod
     bot.join(args.join) if args.join else bot.host()
     if not args.auto:
         return window(bot)

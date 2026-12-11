@@ -100,6 +100,13 @@ class LanProtoTest
 		check(LanProto.nudge(20) > 1 && LanProto.nudge(-20) < 1, 'behind plays faster, ahead slower');
 		check(LanProto.nudge(150) <= 1.02 && LanProto.nudge(-150) >= 0.98, 'at most 2% either way');
 
+		// an address typed in (Join by address)
+		check(LanProto.address('abc-def.gl.at.ply.gg:41234').join(':') == 'abc-def.gl.at.ply.gg:41234', 'a playit.gg address');
+		check(LanProto.address(' 192.168.1.5 ').join(':') == '192.168.1.5:7766', 'an IP alone: the default port');
+		check(LanProto.address('tcp://x.ply.gg:5/').join(':') == 'x.ply.gg:5', 'tcp:// and a slash dropped');
+		for (bad in ['', ':7766', 'host:', 'host:0', 'host:70000', 'host:12ab', 'ho st:1', 'a/b:1'])
+			check(LanProto.address(bad) == null, 'not an address: "$bad"');
+
 		// who won
 		var a = {score: 50000, misses: 3, accuracy: 91.5}, b = {score: 52000, misses: 9, accuracy: 88.0};
 		check(LanProto.won(a, b, 'score') == false, 'by score');

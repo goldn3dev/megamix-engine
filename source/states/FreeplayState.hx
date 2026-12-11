@@ -195,8 +195,8 @@ class FreeplayState extends MusicBeatState
 		}
 		#end
 		Mods.loadTopMod();
-		if(backend.Lan.connected && backend.Lan.rivalSongs != null) // LAN play: only the songs both players have
-			allSongs = [for (song in allSongs) if(backend.Lan.rivalSongs.contains(favoriteKey(song))) song];
+		if(backend.Lan.connected && backend.Lan.rivalSongs != null) // LAN play: only the songs both players have, and ones whose mod the other can download
+			allSongs = [for (song in allSongs) if(backend.Lan.rivalSongs.contains(favoriteKey(song)) || backend.Lan.rivalCanGet(song.folder)) song];
 		orderSongs();
 
 		for (song in allSongs)
@@ -834,6 +834,13 @@ class FreeplayState extends MusicBeatState
 			openSubState(new substates.WheelSubState(wheel.names, wheel.pick, wheel.from, null)); // their game starts the song it lands on
 		}
 		else if(backend.Lan.pendingSong != null && subState == null) lanSong();
+		else if(backend.Lan.repick != null && subState == null && backend.Lan.canPick()) // they downloaded my song's mod: it starts again
+		{
+			var again:Array<String> = backend.Lan.repick;
+			backend.Lan.repick = null;
+			var song:SongMetadata = Lambda.find(allSongs, s -> s.folder == again[0] && s.songName == again[1]);
+			if(song != null) playSong(song, again[2]);
+		}
 
 		placeRows(elapsed);
 		super.update(elapsed);
@@ -880,6 +887,18 @@ class FreeplayState extends MusicBeatState
 		{
 			backend.Lan.missing(picked[1]);
 			backend.Lan.status = 'They picked ${picked[1]}, which you do not have';
+			backend.Lan.withCatalog(function()
+			{
+				var mods:Array<Dynamic> = backend.Lan.modsToGet(picked[0]);
+				if(mods == null || FlxG.state != this || subState != null) return;
+				persistentUpdate = false; // a mod from the mod list: offer to download it
+				openSubState(new substates.ModOfferSubState(picked[1], picked[2], picked[3] == '1', mods, picked[0]));
+			});
+			return;
+		}
+		if(~/[\/\\]|\.\./.match(picked[2])) // a difficulty is a name, not a path
+		{
+			backend.Lan.cantLoad(picked[1], 'the difficulty "${picked[2]}" is not a name');
 			return;
 		}
 		if(player.playingMusic)

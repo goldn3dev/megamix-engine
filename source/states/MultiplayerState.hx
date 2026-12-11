@@ -11,7 +11,7 @@ class MultiplayerState extends MusicBeatState
 
 	var items:Array<Alphabet> = [];
 	var curSelected:Int = 0;
-	var mode:String = 'menu'; // menu, join or name
+	var mode:String = 'menu'; // menu, join, name or address (Join by address: over the internet, through a tunnel such as playit.gg)
 	var info:FlxText;
 	var panel:FlxText; // the lobby list, or the name prompt
 	var nameBox:PsychUIInputText;
@@ -64,8 +64,9 @@ class MultiplayerState extends MusicBeatState
 	{
 		mode = to;
 		for (item in items) item.visible = mode == 'menu';
-		nameBox.visible = nameBox.active = mode == 'name';
-		backButton.visible = #if mobile false #else mode == 'join' || (mode == 'name' && FlxG.save.data.lanName != null) #end;
+		nameBox.visible = nameBox.active = mode == 'name' || mode == 'address';
+		nameBox.maxLength = mode == 'address' ? 80 : 20;
+		backButton.visible = #if mobile false #else mode == 'join' || mode == 'address' || (mode == 'name' && FlxG.save.data.lanName != null) #end;
 		panel.text = '';
 		info.text = mode == 'menu' ? 'You are "${Lan.myName()}"' : '';
 		if(mode == 'name')
@@ -74,9 +75,15 @@ class MultiplayerState extends MusicBeatState
 			PsychUIInputText.focusOn = nameBox;
 			panel.text = 'PICK A USERNAME\nOthers see it in lobbies and songs';
 		}
+		else if(mode == 'address')
+		{
+			nameBox.text = FlxG.save.data.lanAddress != null ? FlxG.save.data.lanAddress : '';
+			PsychUIInputText.focusOn = nameBox;
+			panel.text = 'JOIN BY ADDRESS\nThe host\'s address and port, as playit.gg shows it\n(the host points a TCP tunnel at port ${Lan.PORT})';
+		}
 		else PsychUIInputText.focusOn = null;
-		ClientPrefs.toggleVolumeKeys(mode != 'name');
-		if(mode == 'join') Lan.find() else Lan.stopFinding();
+		ClientPrefs.toggleVolumeKeys(mode != 'name' && mode != 'address');
+		if(mode == 'join') Lan.find() else if(mode != 'address') Lan.stopFinding();
 		select(0);
 	}
 
@@ -114,25 +121,53 @@ class MultiplayerState extends MusicBeatState
 
 			case 'join':
 				var lobbies = Lan.lobbies;
-				joinSelected = Std.int(Math.max(0, Math.min(joinSelected, lobbies.length - 1)));
+				joinSelected = Std.int(Math.max(0, Math.min(joinSelected, lobbies.length))); // the last row: Join by address
 				var lines:Array<String> = ['LOBBIES ON YOUR NETWORK', ''];
-				if(lobbies.length < 1) lines.push('Looking...\n\n(the other game needs Create Lobby open)');
 				for (i => lobby in lobbies)
 					lines.push((i == joinSelected ? '> ' : '  ') + lobby.name + (lobby.version != MainMenuState.megaMixVersion ? ' (v${lobby.version})' : '') + (i == joinSelected ? ' <' : '  '));
+				lines.push((joinSelected == lobbies.length ? '> ' : '  ') + 'Join by address...' + (joinSelected == lobbies.length ? ' <' : '  '));
+				if(lobbies.length < 1) lines.push('\nLooking...\n(the other game needs Create Lobby open)');
 				panel.text = lines.join('\n');
-				info.text = (Lan.status.length > 0 ? Lan.status + '\n' : '') + (lobbies.length > 0 ? 'UP/DOWN: pick   ENTER: join   ' : '') + 'ESCAPE: back';
+				info.text = (Lan.status.length > 0 ? Lan.status + '\n' : '') + 'UP/DOWN: pick   ENTER: join   ESCAPE: back';
 				if(controls.UI_UP_P) joinSelected--;
 				if(controls.UI_DOWN_P) joinSelected++;
-				var line:Int = Math.floor((FlxG.mouse.y - panel.y) / (panel.height / lines.length)) - 2; // the lobby under the mouse
-				if(moved && line >= 0 && line < lobbies.length)
+				var line:Int = Math.floor((FlxG.mouse.y - panel.y) / (panel.height / panel.textField.numLines)) - 2; // the row under the mouse
+				if(moved && line >= 0 && line <= lobbies.length) // a lobby, or Join by address
 				{
 					if(line != joinSelected) FlxG.sound.play(Paths.sound('scrollMenu'));
 					joinSelected = line;
 					clicked = pressed;
 				}
-				if((controls.ACCEPT || clicked) && lobbies.length > 0) Lan.join(lobbies[joinSelected]);
+				if((controls.ACCEPT || clicked) && joinSelected == lobbies.length)
+				{
+					FlxG.sound.play(Paths.sound('confirmMenu'));
+					setMode('address');
+					return;
+				}
+				if(controls.ACCEPT || clicked) Lan.join(lobbies[joinSelected]);
 				if(Lan.connected) MusicBeatState.switchState(new LobbyState());
 				else if(controls.BACK || clickedBack) setMode('menu');
+
+			case 'address':
+				PsychUIInputText.focusOn = nameBox;
+				var typed:String = nameBox.text.trim();
+				if(Lan.connected) MusicBeatState.switchState(new LobbyState());
+				else if(FlxG.keys.justPressed.ENTER || (pressed && FlxG.mouse.overlaps(info)))
+				{
+					if(Lan.joinAddress(typed))
+					{
+						FlxG.save.data.lanAddress = typed;
+						FlxG.save.flush();
+						FlxG.sound.play(Paths.sound('confirmMenu'));
+					}
+					else Lan.status = 'That isn\'t an address: it looks like name.ply.gg:12345';
+				}
+				else if(FlxG.keys.justPressed.ESCAPE || clickedBack)
+				{
+					Lan.leave(); // stops a join still trying
+					setMode('join');
+				}
+				else info.text = (Lan.status.length > 0 ? Lan.status + '\n' : '') + (typed.length > 0 ? #if mobile 'ENTER: join' #else 'ENTER or click here: join' #end : 'Type the address');
 
 			default:
 				if(controls.UI_UP_P) select(-1);

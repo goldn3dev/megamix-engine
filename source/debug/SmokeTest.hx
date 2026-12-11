@@ -802,6 +802,11 @@ class SmokeTest
 			else @:privateAccess (cast FlxG.state:states.MultiplayerState).setMode('join');
 			log('started: ${backend.Lan.status}');
 		}
+		else if(shot == 1 && !host && Sys.getEnv('SMOKE_LAN_ADDRESS') != null) // Join by address, as over the internet
+		{
+			shot = 2;
+			log('joins by address ${Sys.getEnv('SMOKE_LAN_ADDRESS')}: ${backend.Lan.joinAddress(Sys.getEnv('SMOKE_LAN_ADDRESS'))}');
+		}
 		else if(shot == 1 && !host && backend.Lan.lobbies.length > 0)
 		{
 			shot = 2;
@@ -885,7 +890,7 @@ class SmokeTest
 			#if CODENAME_ALLOWED
 			if(host && lanRound == 1 && FlxG.state is funkin.game.PlayState && pos > 2500 && once('pause')) (cast FlxG.state:funkin.game.PlayState).pauseGame();
 			#end
-			if(!host && Sys.getEnv('SMOKE_LAN_DESYNC') != null && pos > 5000 && once('desync')) { log('jumps ahead'); @:privateAccess backend.Lan.seek(pos + 1500); } // out of step: both should pause by themselves
+			if(!host && Sys.getEnv('SMOKE_LAN_DESYNC') != null && pos > 5000 && once('desync')) { log('jumps ahead'); @:privateAccess backend.Lan.seek(pos + 3500); } // out of step: both should pause by themselves
 			var drop:Null<Float> = Sys.getEnv('SMOKE_LAN_DROP') == null ? null : Std.parseFloat(Sys.getEnv('SMOKE_LAN_DROP'));
 			if(drop != null && pos > drop && once('drop')) { log('drops out of the match'); backend.Lan.leave(); chaptersAt = elapsed; }
 			if(drop != null && lanFlags.exists('drop') && elapsed - chaptersAt > 5) { log('done'); Sys.exit(0); }
@@ -931,6 +936,9 @@ class SmokeTest
 	static var lanState:String = null;
 
 	/** Lan.hx's own lines, in tests **/
+	public static function picture(name:String)
+		save(name);
+
 	public static function lanLog(line:String)
 		write('$out/smoke.log', 'LAN ${backend.Lan.hosting ? "host" : "join"} $line');
 
