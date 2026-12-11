@@ -14,7 +14,7 @@ import sys.thread.Thread;
 
 typedef LanLobby = {name:String, ip:String, version:String, seen:Float}
 typedef LanStats = {score:Int, misses:Int, accuracy:Float, ?rank:String} // the rank: only at the song's end
-typedef LanSettings = {speed:Float, winBy:String} // winBy: score, accuracy or misses. Nobody dies in a match
+typedef LanSettings = {speed:Float, winBy:String} // winBy: one of LanProto.WIN_BY. Nobody dies in a match
 
 /**
 	LAN play, 1v1, as Psych Online plays. A player opens a lobby, which the games of the others on the network find by themselves
@@ -114,6 +114,9 @@ class Lan
 		return hosting || rivalIsBot;
 	static var lastPos:Float = -9;
 	static var lastSeek:Float = -9;
+	static var lastSync:Float = -99;
+	/** The games came apart: both pause, and go on together by themselves once both have **/
+	public static var syncing(default, null):Bool = false;
 	static var pitch:Float = 1;
 	public static var drift(default, null):Float = 0; // ms the guest's song is behind the host's
 
@@ -470,6 +473,7 @@ class Lan
 	{
 		started = sentReady = rivalReady = aborted = false;
 		watching = skipVoted = rivalSkip = false;
+		health = 1;
 		startFn = null;
 		heldFrames = 0;
 		lastSent = '';
@@ -477,6 +481,8 @@ class Lan
 		myFinal = rivalFinal = null;
 		hostPos = null;
 		lastPos = lastSeek = -9;
+		lastSync = -99;
+		syncing = false;
 		drift = 0;
 		leaveNow = null;
 		pauseWanted = pausedNow = wantResume = rivalWantsResume = rivalPausing = false;
@@ -624,7 +630,9 @@ class Lan
 				if(rivalFinal == null) rival = {score: n(2), misses: n(3), accuracy: f(4)};
 			case 'note':
 				watching = true;
-				if(onRivalNote != null) onRivalNote(m[2] == '1', f(3), n(4), m[5] == null ? -1 : n(5));
+				if(onRivalNote != null && stats() != null) onRivalNote(m[2] == '1', f(3), n(4), m[5] == null ? -1 : n(5)); // a note can outlast the song
+			case 'ring':
+				if(inSong && states.PlayState.instance != null) states.PlayState.instance.callOnLuas('onRivalRing', [n(2), f(3)]);
 			case 'skip':
 				rivalSkip = true;
 			case 'final':
@@ -642,6 +650,9 @@ class Lan
 					pauseWanted = true;
 					rivalWantsResume = false;
 				}
+			case 'desync':
+				syncing = true;
+				if(!pausedNow) pauseWanted = true;
 			case 'resume':
 				rivalWantsResume = true;
 				checkResume();
@@ -674,7 +685,7 @@ class Lan
 				{
 					var changed:Dynamic = haxe.Json.parse(m[1]);
 					var speed:Float = changed.speed, winBy:String = changed.winBy;
-					if(LanProto.finite(speed) && speed >= 0.25 && speed <= 4 && ['score', 'accuracy', 'misses'].contains(winBy)) settings = {speed: speed, winBy: winBy};
+					if(LanProto.finite(speed) && speed >= 0.25 && speed <= 4 && LanProto.WIN_BY.contains(winBy)) settings = {speed: speed, winBy: winBy};
 				}
 				catch(e:Dynamic) {}
 			case 'side':
@@ -733,6 +744,8 @@ class Lan
 		{
 			if(!inSong) playSeq = seq;
 			if(myFinal == null) me = live;
+			var winning:Float = me == null || rival == null ? 1 : 1 + 0.9 * LanProto.lead(me, rival, settings.winBy);
+			health += (winning - health) * (1 - Math.exp(-FlxG.elapsed * 4));
 			inSong = true;
 			loadingSong = false;
 			if(connected && myFinal == null && clock - lastStats > 0.25)
@@ -1013,7 +1026,13 @@ class Lan
 		{
 			lastSeek = t;
 			setPitch(1);
-			seek(rawPos() + drift);
+			if(t - lastSync > 10)
+			{
+				lastSync = t;
+				syncing = pauseWanted = true;
+				send(['desync', seq]);
+			}
+			else seek(rawPos() + drift);
 			return;
 		}
 		setPitch(LanProto.nudge(drift));
@@ -1022,6 +1041,10 @@ class Lan
 	/** This player hit or missed a note (its time, lane, and Codename strumline): the other game shows it **/
 	public static function sendNote(hit:Bool, time:Float, lane:Int, line:Int = -1)
 		if(connected && started) send(['note', seq, hit ? 1 : 0, Math.round(time * 100) / 100, lane, line]);
+
+	/** Called by Triple Trouble's ring script: how many this player has now, and the time of the one just hit (-1 if none) **/
+	public static function sendRing(rings:Int, time:Float)
+		if(connected && started) send(['ring', seq, rings, Math.round(time * 100) / 100]);
 
 	// ___ cutscenes: skipped only once both want to ___
 
@@ -1134,7 +1157,7 @@ class Lan
 	{
 		var pos:Null<Float> = resumePos != null ? resumePos : pausePos;
 		if(pos != null) setPos(pos + Math.max(0, now() - resumeAt) * 1000 * rate());
-		pausedNow = wantResume = rivalWantsResume = false;
+		pausedNow = wantResume = rivalWantsResume = syncing = false;
 		pausePos = rivalPausePos = resumePos = null;
 		resumeAt = -1;
 		hostPos = null;
@@ -1156,14 +1179,21 @@ class Lan
 	{
 		if(me == null || rival == null) return null;
 		var won:Null<Bool> = iWon();
-		return 'LAST SONG (by ${settings.winBy}): you ${showStat(me)}, $rivalName ${showStat(rival)}' + (won == true ? ' - YOU WON!' : won == false ? ' - they won' : ' - a tie');
+		return 'LAST SONG (by ${settings.winBy}): you ${showStat(me)}, $rivalName ${showStat(rival)}' + (won == true ? ' - YOU WON!' : won == false ? ' - they won' : ' - a tie') + (settings.winBy == 'competitive' ? ' ' + tally(me, rival) : '');
 	}
 
 	/** Whether I won the last song by the lobby's rule: null for a tie, or without one **/
 	public static function iWon():Null<Bool>
 		return me == null || rival == null ? null : LanProto.won(me, rival, settings.winBy);
 
-	/** The number the lobby's rule goes by **/
+	/** A match's health, which nobody dies of: who's winning by the lobby's rule, from 0 (the other player) to 2 (this one) **/
+	public static var health(default, null):Float = 1;
+
+	/** Competitive: the stats one player won and the other did, as 2-1 **/
+	public static function tally(a:LanStats, b:LanStats):String
+		return LanProto.points(a, b) + '-' + LanProto.points(b, a);
+
+	/** What the lobby's rule goes by **/
 	public static function showStat(s:LanStats):String
-		return settings.winBy == 'accuracy' ? '${s.accuracy}%' : settings.winBy == 'misses' ? '${s.misses} misses' : '${s.score}';
+		return settings.winBy == 'accuracy' ? '${s.accuracy}%' : settings.winBy == 'misses' ? '${s.misses} misses' : settings.winBy == 'competitive' ? '${s.score}  ${s.accuracy}%  ${s.misses} misses' : '${s.score}';
 }

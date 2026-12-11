@@ -1,0 +1,53 @@
+# ALL THE TEXT IN MEGALO STRIKE BACK
+#
+# Change what comes after "BF:" and "CHARA:".
+#   BF:     what you see playing as Boyfriend (and in single player)
+#   CHARA:  what you see playing as the opponent. Leave it empty to show the same as BF.
+#
+#   /          starts a new line with its own *
+#   |          waits a moment, then keeps typing on the same line
+#   [red]      makes what comes after it red. Also: [white] [purple] [yellow] [blue] [green] [orange]
+#
+# A box fits 3 lines of about 30 letters. Keep the numbers as they are.
+
+1. Intro
+BF: 
+CHARA: [red]I have a SOUL? I haven't felt this power in a long while. This'll be fun.
+
+2. First battle (on screen for under 2 seconds)
+BF: You sang MEGALOVANIA. / Chara's DEF dropped!
+CHARA: BF sang MEGALOVANIA. / Your DEF dropped. | [red]Pathetic attempt.
+
+3. After the save/load part (only with 20 health or more)
+BF: [red]Impressive. / Despite being from another world... | you are strong.
+CHARA:[red] ...What? How..
+
+4. Right before the second battle
+BF: [red]Let's see how long you'll be able to last.
+CHARA:[red]Kill him now. | This is taking too long.
+
+5. After the second battle
+BF: You called for Girlfriend... / [red]But nobody came.
+CHARA: BF called for Girlfriend... / [red]Nobody will come.
+
+6. Later in the hallway
+BF: Despite the circumstances, | you still have the will to keep FIGHTing.
+CHARA:[red]This is it. Finish the job.
+
+7. Before the last battle
+BF: You felt the need to [purple]persevere[white].
+CHARA: You need his [purple]SOUL[white].
+
+# Game over screen: one of these at random. Never in multiplayer, nobody dies there.  RESULTS SCREEN: show in the top middle after BF loses only, if opponent loses show nothing to both players
+
+8. Game over
+BF: [red]You can do better than THAT.
+CHARA: [red]Good. Keep doing that. I like you
+
+10. Game over
+BF: [red]Care to try again?
+CHARA:[red]Proceed.
+
+11. Game over
+BF: [red]What a pathetic showing.
+CHARA:[red]We could get along.

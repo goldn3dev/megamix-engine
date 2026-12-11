@@ -648,7 +648,7 @@ class PlayState extends MusicBeatState
 	}
 
 	private inline function set_health(v:Float)
-		return health = FlxMath.bound(v, 0, maxHealth);
+		return health = FlxMath.bound(backend.Lan.connected ? (opponentMode ? 2 - backend.Lan.health : backend.Lan.health) * maxHealth / 2 : v, 0, maxHealth); // megamix LAN: who's winning
 	private inline function set_maxHealth(v:Float) {
 		if (healthBar != null && healthBar.max == maxHealth) healthBar.setRange(healthBar.min, v);
 		maxHealth = v;
@@ -1684,6 +1684,7 @@ class PlayState extends MusicBeatState
 		if (startedCountdown && canPause && (backend.Lan.connected ? backend.Lan.holdToPause(controls.PAUSE_HOLD) || backend.Lan.takePause() : controls.PAUSE)) // megamix LAN: held 2 seconds, or the other player paused
 			pauseGame();
 		if (backend.Lan.connected || opponentMode) lanShowMyNotes();
+		if (backend.Lan.connected) health = health; // its setter follows who's winning
 
 		if (generatedMusic)
 			moveCamera();
@@ -1712,7 +1713,11 @@ class PlayState extends MusicBeatState
 
 		scripts.callOne("postUpdate", elapsed);
 		if (backend.Lan.connected || opponentMode) lanShowMyNotes(); // again: as it's drawn
-		if (camMine != null) camMine.copy(camHUD);
+		if (camMine != null) {
+			var mine = Lambda.find(strumLines.members, line -> line != null && !line.cpu), bfs = Lambda.find(strumLines.members, line -> line != null && line.cpu && line.data != null && line.data.type == 1);
+			if (mine == null || bfs == null) camMine.copy(camHUD);
+			else camMine.copy(camHUD, false, mine.members, bfs.members);
+		}
 	}
 
 	override function draw() {
@@ -1720,9 +1725,9 @@ class PlayState extends MusicBeatState
 		var e = scripts.event("draw", EventManager.get(DrawEvent).recycle());
 		if (!e.cancelled) {
 			// megamix: playing the opponent, while there are notes to hit: above everything, and without Boyfriend's where a mod has both in one place
-			var top = camMine != null && myNotesDue && subState == null, lines = top ? [for (line in strumLines.members) if (line != null) line] : [];
+			var top = camMine != null && (myNotesDue || camMine.moved) && subState == null, lines = top ? [for (line in strumLines.members) if (line != null) line] : [];
 			var mine = [for (line in lines) if (!line.cpu) line], were = [for (line in mine) line.cameras];
-			var hidden = [for (line in lines) if (line.cpu && line.visible && Lambda.exists(mine, my -> backend.NotesCamera.overlap(my.members, line.members))) line];
+			var hidden = [for (line in lines) if (line.cpu && line.visible && Lambda.exists(mine, my -> backend.NotesCamera.overlap(my.members, line.members, camMine.x - camHUD.x))) line];
 			for (line in mine) line.cameras = [camMine];
 			for (line in hidden) line.visible = false;
 			super.draw();

@@ -1,13 +1,13 @@
 package states;
 
 import backend.Lan;
+import backend.LanProto;
 import objects.HealthIcon;
 
 // A LAN lobby: its two players with their names, icons and sides, the rules (the host's to set), and picking the next song
 class LobbyState extends MusicBeatState
 {
 	static final SPEEDS:Array<Float> = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
-	static final WIN_BY:Array<String> = ['score', 'accuracy', 'misses'];
 	static final ROWS:Array<String> = ['icon', 'song', 'wheel', 'pass', 'swap', 'speed', 'winBy', 'leave'];
 	static inline var FIRST_RULE:Int = 5;
 
@@ -50,6 +50,7 @@ class LobbyState extends MusicBeatState
 		rulesHeader = label(680, 160 + FIRST_RULE * 46 - 4, 530, 22, 0xFFFFD84A, LEFT);
 		info = label(0, FlxG.height - 95, FlxG.width, 20, 0xFFFFD84A, CENTER);
 		super.create();
+		#if !mobile FlxG.mouse.visible = true; #end
 		#if DISCORD_ALLOWED DiscordClient.changePresence('In a Multiplayer Lobby'); #end
 		select(0);
 	}
@@ -129,7 +130,7 @@ class LobbyState extends MusicBeatState
 				var at:Int = SPEEDS.indexOf(rules.speed);
 				Lan.setSettings({speed: SPEEDS[Std.int(FlxMath.bound((at < 0 ? 2 : at) + dir, 0, SPEEDS.length - 1))], winBy: rules.winBy});
 			case 'winBy':
-				Lan.setSettings({speed: rules.speed, winBy: WIN_BY[FlxMath.wrap(WIN_BY.indexOf(rules.winBy) + dir, 0, WIN_BY.length - 1)]});
+				Lan.setSettings({speed: rules.speed, winBy: LanProto.WIN_BY[FlxMath.wrap(LanProto.WIN_BY.indexOf(rules.winBy) + dir, 0, LanProto.WIN_BY.length - 1)]});
 			default:
 				return;
 		}
@@ -180,15 +181,16 @@ class LobbyState extends MusicBeatState
 		var rules = Lan.settings;
 		for (i => row in ROWS)
 		{
+			var value:String->String = v -> enabled(row) ? '< $v >' : v;
 			var text:String = switch(row)
 			{
-				case 'icon': 'Your icon: < ${iconName(Lan.myIcon())} >';
+				case 'icon': 'Your icon: ' + value(iconName(Lan.myIcon()));
 				case 'song': 'Pick a song';
 				case 'wheel': 'Spin the song wheel';
 				case 'pass': Lan.hosting ? (Lan.guestPicks ? '${Lan.rivalName} picks the next song' : 'Let ${Lan.connected ? Lan.rivalName : "them"} pick the next song') : (Lan.guestPicks ? 'Your pick! (the next song)' : 'The host picks the songs');
 				case 'swap': 'Swap sides';
-				case 'speed': 'Song speed: ${rules.speed}x';
-				case 'winBy': 'Winner by: ' + rules.winBy.charAt(0).toUpperCase() + rules.winBy.substr(1);
+				case 'speed': 'Song speed: ' + value('${rules.speed}x');
+				case 'winBy': 'Winner by: ' + value(rules.winBy.charAt(0).toUpperCase() + rules.winBy.substr(1));
 				default: Lan.hosting ? 'Close the lobby' : 'Leave the lobby';
 			}
 			rows[i].text = (i == curSelected ? '> ' : '  ') + text;
@@ -200,7 +202,7 @@ class LobbyState extends MusicBeatState
 		var hint:String = switch(ROWS[curSelected])
 		{
 			case 'icon': 'LEFT/RIGHT: change your icon (hold to go faster)';
-			case 'speed' | 'winBy': 'LEFT/RIGHT or ENTER: change';
+			case 'speed' | 'winBy': (ROWS[curSelected] == 'winBy' && rules.winBy == 'competitive' ? 'Whoever wins 2 of score, accuracy and misses   ' : '') + 'LEFT/RIGHT or ENTER: change';
 			default: 'ENTER: select';
 		}
 		var result:String = Lan.lastResult();
@@ -216,6 +218,23 @@ class LobbyState extends MusicBeatState
 			held -= 0.05;
 			dir = controls.UI_LEFT ? -1 : 1;
 		}
+
+		// the mouse: rows with a value go back or forward by which of its < > is nearer, or with the wheel (a phone's taps are keys here already)
+		var clicked:Int = 0;
+		#if !mobile
+		for (i => row in rows)
+		{
+			if(!enabled(ROWS[i]) || !FlxG.mouse.overlaps(row)) continue;
+			if((FlxG.mouse.justMoved || FlxG.mouse.justPressed) && i != curSelected) select(i - curSelected);
+			if(i != curSelected) continue;
+			if(FlxG.mouse.wheel != 0) dir = FlxG.mouse.wheel > 0 ? 1 : -1;
+			if(FlxG.mouse.justPressed)
+			{
+				var middle:Float = (row.text.indexOf('<') + row.text.lastIndexOf('>') + 1) / 2 / row.text.length; // the font's letters are all as wide
+				clicked = FlxG.mouse.x < row.x + row.textField.textWidth * middle ? -1 : 1;
+			}
+		}
+		#end
 		if(dir != 0 && enabled(ROWS[curSelected])) change(dir);
 
 		if(controls.BACK)
@@ -223,7 +242,7 @@ class LobbyState extends MusicBeatState
 			if(ROWS[curSelected] != 'leave') curSelected = ROWS.indexOf('leave'); // one more to leave
 			else leave();
 		}
-		else if(controls.ACCEPT && enabled(ROWS[curSelected]))
+		else if((controls.ACCEPT || clicked != 0) && enabled(ROWS[curSelected]))
 		{
 			switch(ROWS[curSelected])
 			{
@@ -243,9 +262,15 @@ class LobbyState extends MusicBeatState
 				case 'leave':
 					leave();
 				default:
-					change(1);
+					change(clicked < 0 ? -1 : 1);
 			}
 		}
+	}
+
+	override function destroy()
+	{
+		FlxG.mouse.visible = false;
+		super.destroy();
 	}
 
 	function leave()

@@ -16,6 +16,10 @@ class LanPauseSubState extends FlxSubState
 	var title:FlxText;
 	var info:FlxText;
 	var count:FlxText;
+	var resume:FlxText;
+	var leave:FlxText;
+	var mouseWas:Bool;
+	var locked:Float = 1; // seconds its keys do nothing: the player is still holding the one that paused
 
 	override function create()
 	{
@@ -25,9 +29,14 @@ class LanPauseSubState extends FlxSubState
 		FlxG.cameras.add(cam, false);
 		cameras = [cam];
 		title = line(FlxG.height * 0.25, 64);
-		title.text = 'PAUSED';
+		title.text = Lan.syncing ? 'Desynced. Syncing....' : 'PAUSED';
 		info = line(FlxG.height * 0.45, 28);
 		count = line(FlxG.height * 0.62, 110);
+		resume = line(FlxG.height * 0.6, 28);
+		leave = line(FlxG.height * 0.67, 28);
+		leave.text = 'ESCAPE: leave the song';
+		mouseWas = FlxG.mouse.visible;
+		#if !mobile FlxG.mouse.visible = true; #end
 		Lan.onPaused();
 	}
 
@@ -48,6 +57,7 @@ class LanPauseSubState extends FlxSubState
 		if(left != null)
 		{
 			info.text = 'Resuming together';
+			resume.visible = leave.visible = false;
 			count.text = Std.string(Math.max(1, Math.ceil(left)));
 			if(left <= 0)
 			{
@@ -56,14 +66,34 @@ class LanPauseSubState extends FlxSubState
 			}
 			return;
 		}
-		info.text = Lan.pauseText() + '\n\n' + (Lan.wantResume ? 'Ready' : 'ENTER: ready to resume') + '\nESCAPE: leave the song';
+		info.text = Lan.syncing ? '' : Lan.pauseText();
+		leave.visible = true;
+		resume.visible = !Lan.syncing;
+		if(Lan.syncing)
+		{
+			title.text = 'Desynced. Syncing....';
+			if(locked <= 0) Lan.readyToResume(); // a second, to read it
+		}
+		resume.text = Lan.wantResume ? 'Ready' : 'ENTER: ready to resume';
+		var pressed:Bool = #if mobile false #else FlxG.mouse.justPressed #end; // a phone's taps are keys here already (mobile.TouchControls)
+		var overResume:Bool = resume.visible && !Lan.wantResume && over(resume), overLeave:Bool = over(leave);
+		locked -= elapsed;
+		if(locked > 0) return;
 		var controls = backend.Controls.instance;
-		if(FlxG.keys.justPressed.ENTER || (controls != null && controls.ACCEPT)) Lan.readyToResume();
-		else if((FlxG.keys.justPressed.ESCAPE || (controls != null && controls.BACK)) && Lan.leaveSong != null) Lan.leaveSong();
+		if(FlxG.keys.justPressed.ENTER || (pressed && overResume) || (controls != null && controls.ACCEPT)) Lan.readyToResume();
+		else if((FlxG.keys.justPressed.ESCAPE || (pressed && overLeave) || (controls != null && controls.BACK)) && Lan.leaveSong != null) Lan.leaveSong();
+	}
+
+	function over(text:FlxText):Bool
+	{
+		var is:Bool = FlxG.mouse.overlaps(text, cam);
+		text.color = is ? 0xFFFFD84A : FlxColor.WHITE;
+		return is;
 	}
 
 	override function destroy()
 	{
+		FlxG.mouse.visible = mouseWas;
 		if(FlxG.cameras.list.contains(cam)) FlxG.cameras.remove(cam);
 		super.destroy();
 	}

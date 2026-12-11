@@ -55,6 +55,16 @@ class LanProtoTest
 		check(!LanProto.current(msg('wheel\t0\t["A"]\tfavorites'), 4, false, true), 'the guest with the pick ignores the host\'s wheel');
 		check(!LanProto.current(msg('pick'), 4, true, false), 'nobody hands the host the pick');
 
+		// the health bar
+		var ahead = {score: 110000, misses: 5, accuracy: 95.0}, behind = {score: 99000, misses: 15, accuracy: 90.0}, idle = {score: 0, misses: 0, accuracy: 0.0};
+		for (rule in ['score', 'accuracy', 'misses'])
+		{
+			check(Math.abs(LanProto.lead(ahead, behind, rule) - 0.5) < 0.001, 'half ahead by $rule');
+			check(LanProto.lead(behind, ahead, rule) == -LanProto.lead(ahead, behind, rule), 'the other player sees the opposite by $rule');
+			check(LanProto.lead(idle, idle, rule) == 0, 'level by $rule');
+		}
+		check(LanProto.lead(ahead, idle, 'accuracy') == 0, 'nobody is behind on accuracy before their first note');
+
 		// who picks
 		check(LanProto.mayPick(true, false, 'menus'), 'the host picks');
 		check(!LanProto.mayPick(false, false, 'menus'), 'the guest does not');
@@ -93,6 +103,10 @@ class LanProtoTest
 		check(LanProto.won(a, b, 'accuracy') == true, 'by accuracy');
 		check(LanProto.won(a, b, 'misses') == true, 'by misses: fewer wins');
 		check(LanProto.won(a, a, 'score') == null, 'a tie');
+		check(LanProto.won(a, b, 'competitive') == true && LanProto.won(b, a, 'competitive') == false, 'competitive: two of the three');
+		check(LanProto.points(a, b) == 2 && LanProto.points(b, a) == 1, 'competitive: 2-1');
+		check(LanProto.won(a, {score: 60000, misses: 3, accuracy: 80.0}, 'competitive') == null, 'competitive: one each and one level');
+		check(LanProto.lead(a, b, 'competitive') > 0 && LanProto.lead(a, a, 'competitive') == 0, 'competitive: the health bar');
 
 		Sys.println('$passed passed, $failed failed');
 		Sys.exit(failed == 0 ? 0 : 1);

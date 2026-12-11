@@ -761,7 +761,7 @@ class SmokeTest
 		if(elapsed > 1 && !running)
 		{
 			running = true;
-			FlxG.save.data.favorites = host ? [Sys.getEnv('SMOKE_LAN_SONG') == null ? '/bopeebo' : Sys.getEnv('SMOKE_LAN_SONG')] : null; // the joiner has none: the wheel is the host's favorites
+			FlxG.save.data.favorites = Sys.getEnv('SMOKE_LAN_SONG') != null ? [Sys.getEnv('SMOKE_LAN_SONG')] : host ? ['/bopeebo'] : null; // the joiner has none: the wheel is the host's favorites
 			FlxG.save.data.lanName = null; // Multiplayer asks for one
 			FlxG.sound.playMusic(Paths.music('freakyMenu'), 0); // Freeplay expects the menu's music
 			MusicBeatState.switchState(new states.MultiplayerState());
@@ -854,6 +854,7 @@ class SmokeTest
 			#if CODENAME_ALLOWED
 			if(host && lanRound == 1 && FlxG.state is funkin.game.PlayState && pos > 2500 && once('pause')) (cast FlxG.state:funkin.game.PlayState).pauseGame();
 			#end
+			if(!host && Sys.getEnv('SMOKE_LAN_DESYNC') != null && pos > 5000 && once('desync')) { log('jumps ahead'); @:privateAccess backend.Lan.seek(pos + 1500); } // out of step: both should pause by themselves
 			var drop:Null<Float> = Sys.getEnv('SMOKE_LAN_DROP') == null ? null : Std.parseFloat(Sys.getEnv('SMOKE_LAN_DROP'));
 			if(drop != null && pos > drop && once('drop')) { log('drops out of the match'); backend.Lan.leave(); chaptersAt = elapsed; }
 			if(drop != null && lanFlags.exists('drop') && elapsed - chaptersAt > 5) { log('done'); Sys.exit(0); }
@@ -882,8 +883,8 @@ class SmokeTest
 			var waiting:Bool = @:privateAccess (cast FlxG.state:states.ResultsState).waiting != null;
 			if(waiting && once('waited$lanRound')) log('results wait for the other player');
 			if(!waiting && once('result$lanRound')) log('RESULT round $lanRound me ${haxe.Json.stringify(backend.Lan.me)} rival ${haxe.Json.stringify(backend.Lan.rival)} won ${backend.Lan.iWon()} after ${Math.round(lanResults * 10) / 10} s');
-			if(!waiting && lanResults > 5 && once('resultShot$lanRound')) save('lan_${role}_results$lanRound');
-			if(lanResults > 7 && once('leave$lanRound'))
+			for (at in [1.5, 4, 6.5, 7.5, 9, 15]) if(!waiting && lanResults > at && once('resultShot$lanRound$at')) save('lan_${role}_results${lanRound}_$at');
+			if(lanResults > 16 && once('leave$lanRound'))
 			{
 				if(lanRound >= rounds || !backend.Lan.connected) { log('done'); Sys.exit(0); }
 				lanRound++;
@@ -893,7 +894,7 @@ class SmokeTest
 			}
 		}
 		else if(lanResults > 0 && !playing) lanResults = 0;
-		if(elapsed > 170) { log('gave up'); Sys.exit(1); }
+		if(elapsed > (Sys.getEnv('SMOKE_LAN_FULL') == null ? 170 : 400)) { log('gave up'); Sys.exit(1); }
 	}
 
 	/** Lan.hx's own lines, in tests **/

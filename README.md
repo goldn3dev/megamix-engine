@@ -19,7 +19,7 @@ None of these mods are ours. All songs, art, charts and code belong to the peopl
 | Mod | Made by |
 |---|---|
 | [Animania](https://gamebanana.com/mods/563168) | KerSive, d4rkwinged and G (directors); naisonji, pursnake and simnstar (co-directors) and team |
-| [Bikini Horrors](https://gamebanana.com/mods/601739) | SPONGEPHANES (director) and team: Spongelord Xquarepants, Fatal Bob, Bubbletwister and others |
+| [Bikini Horrors](https://gamebanana.com/mods/601739) | ChezzarCat (director), alhambrito119, AlvaroChicote, AikaSoy, Yawk36, ShashiCandy, aaron_pkt, ug32t, JKBisms and CheezSomething |
 | [DeltaTune](https://github.com/Toastworth/deltatune) | Toastworth, with RealMCoded |
 | [Erect Mode](https://gamebanana.com/mods/546457) and [Pico Mix](https://gamebanana.com/mods/602865) (downloaded from GameBanana) | The Funkin' Crew (songs and art); Psych ports by Ledonic |
 | [FNF Doors](https://gamebanana.com/mods/615165) | Yosibu and Leetram (owners), Catimbas and Callu (directors), PurpleDerple, Puppet Master and team |

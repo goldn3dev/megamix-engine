@@ -223,13 +223,14 @@ class ModCompat
 
 /**
  * The note modifiers of NightmareVision's "modManager". Player 0 is Boyfriend, 1 the opponent.
- * shortcut: moves the receptors, which notes follow; perspective, scale and per-note modifiers are ignored. Upgrade if a song needs those.
+ * shortcut: only the modifiers Silly Billy needs (it's the one song with them). Upgrade if another song has more.
 **/
 class ModManager
 {
 	var values:Map<String, Array<Float>> = [];
 	var queue:Array<{start:Float, end:Float, name:String, value:Float, ease:Float->Float, player:Int, from:Array<Float>, func:Float->Float->Void}> = [];
 	var home:Array<FlxPoint> = null;
+	var homeScale:Float = 0.7;
 
 	public function new() {}
 
@@ -271,11 +272,16 @@ class ModManager
 
 		var strums:Array<Array<StrumNote>> = [game.playerStrums.members, game.opponentStrums.members];
 		if(!values.iterator().hasNext() || strums[0].length < 4 || strums[1].length < 4) return;
-		if(home == null) home = [for (side in strums) for (i in 0...4) FlxPoint.get(side[i].x, side[i].y)];
+		if(home == null)
+		{
+			home = [for (side in strums) for (i in 0...4) FlxPoint.get(side[i].x, side[i].y)];
+			homeScale = strums[1][0].scale.x;
+		}
 
 		var time:Float = Conductor.songPosition / 1000;
 		for (player in 0...2) for (lane in 0...4)
 		{
+			if(leavesAlone(game, player)) continue;
 			var strum:StrumNote = strums[player][lane];
 			var mine:FlxPoint = home[player * 4 + lane];
 			var flipped:FlxPoint = home[player * 4 + 3 - lane];
@@ -288,12 +294,67 @@ class ModManager
 				+ mod('tipsy') * Math.cos(time * 1.2 * (1 + mod('tipsySpeed')) + lane * 1.8) * 45;
 			strum.downScroll = ClientPrefs.data.downScroll != (mod('reverse') >= 0.5);
 			if(values.exists('alpha')) strum.alpha = 1 - mod('alpha');
+
+			var size:Float = perspective(player); // from the middle of the screen
+			strum.x = FlxG.width / 2 + (strum.x + strum.width / 2 - FlxG.width / 2) * size - strum.width / 2;
+			strum.y = FlxG.height / 2 + (strum.y + strum.height / 2 - FlxG.height / 2) * size - strum.height / 2;
+			if(size != 1) strum.scale.set(homeScale * size, homeScale * size);
+
+			// there, a side's camera is its arrows' too
+			var cams = @:privateAccess (player == 0 ? game.playerStrums : game.opponentStrums)._cameras;
+			if(cams != null) strum.cameras = cams;
 		}
+	}
+
+	// Play as Opponent: their arrows stay on the HUD, where they can be played
+	function leavesAlone(game:PlayState, player:Int):Bool
+		return player == 1 && @:privateAccess game.opponentPlay;
+
+	// how much bigger things look at this side's transformZ
+	function perspective(player:Int):Float
+		return 1 / (1 - Math.min(getValue('transformZ', player), 0.9));
+
+	// how far from its receptor a note looks, that'd be this far
+	function boosted(distance:Float, player:Int):Float
+	{
+		if(distance <= 0) return distance;
+		return distance + FlxMath.bound(getValue('boost', player) * (distance * 1.5 * 500 / (distance + 500 / 1.2) - distance), -400, 400);
+	}
+
+	/** After the note followed its strum, before a hold is clipped to it **/
+	public function placeNote(game:PlayState, note:objects.Note, strum:StrumNote)
+	{
+		var player:Int = note.mustPress ? 0 : 1;
+		var size:Float = perspective(player), sudden:Float = getValue('sudden', player);
+		if((size == 1 && sudden == 0 && getValue('boost', player) == 0) || leavesAlone(game, player)) return;
+
+		var base:FlxPoint = note.extraData.get('modScale');
+		if(base == null) note.extraData.set('modScale', base = FlxPoint.get(note.scale.x, note.scale.y));
+		var way:Int = strum.downScroll ? -1 : 1;
+		var distance:Float = note.distance * way;
+		note.y += (boosted(distance, player) * size - distance) * way;
+
+		if(note.isSustainNote)
+		{
+			var length:Float = note.frameHeight * base.y, was:Float = note.scale.y;
+			var stretch:Float = note.animation.curAnim != null && note.animation.curAnim.name.endsWith('end') ? 1 : (boosted(distance + length, player) - boosted(distance, player)) / length;
+			note.scale.set(base.x, base.y * size * stretch);
+			note.updateHitbox();
+			if(strum.downScroll) note.y += note.frameHeight * (was - note.scale.y);
+		}
+		else note.scale.y = base.y * size;
+		note.scale.x = base.x * size;
+
+		var appears:Float = FlxG.height / 2 * (1 + getValue('suddenOffset', player)); // fades in over 120 pixels
+		note.alpha *= FlxMath.bound((1 - sudden * FlxMath.bound((distance + 50 - appears) / 120, 0, 1)) * 2, 0, 1);
 	}
 
 	public static function selfTest()
 	{
 		var mods:ModManager = new ModManager();
+		mods.setValue('boost', 1, 1);
+		mods.setValue('transformZ', 0.25, 1);
+		if(mods.perspective(0) != 1 || Math.abs(mods.perspective(1) - 4 / 3) > 0.001 || mods.boosted(-5, 1) != -5 || mods.boosted(100, 0) != 100 || Math.abs(mods.boosted(1000 / 3, 1) - 1000 / 3) > 0.001) throw 'ModManager places';
 		mods.setValue('alpha', 1, 1);
 		if(mods.getValue('alpha', 0) != 0 || mods.getValue('alpha', 1) != 1 || mods.getValue('nothing', 0) != 0) throw 'ModManager values';
 	}

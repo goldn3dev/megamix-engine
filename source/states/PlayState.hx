@@ -391,7 +391,7 @@ class PlayState extends MusicBeatState
 
 	/**
 		Tells scripts and stages of a note, by whose it is and not by who plays them, as they're made for Boyfriend: 'Hit' is goodNoteHit for his and opponentNoteHit for
-		the opponent's, 'HitPre' the same, and 'Miss' is noteMiss for his (nothing for the opponent's). To them the health is his too.
+		the opponent's, 'HitPre' the same, and 'Miss' is noteMiss for his (opponentNoteMiss for the opponent's). To them the health is his too.
 		Custom ratings, combos and HUDs, going by their names, are told of this player's notes instead.
 	**/
 	function noteScripts(what:String, note:Note):Dynamic
@@ -404,8 +404,7 @@ class PlayState extends MusicBeatState
 
 		function tell(player:Bool, skip:Array<String>):Dynamic
 		{
-			var func:String = what == 'Miss' ? (player ? 'noteMiss' : null) : (player ? 'goodNote' : 'opponentNote') + what;
-			if(func == null) return null;
+			var func:String = what == 'Miss' ? (player ? 'noteMiss' : 'opponentNoteMiss') : (player ? 'goodNote' : 'opponentNote') + what;
 			var result:Dynamic = callOnLuas(func, args, false, skip);
 			if(result != LuaUtils.Function_Stop && result != LuaUtils.Function_StopHScript && result != LuaUtils.Function_StopAll) result = callOnHScript(func, [note], false, skip);
 			return result;
@@ -1262,6 +1261,7 @@ class PlayState extends MusicBeatState
 	}
 
 	var lanGo:Bool = false;
+	var madeArrows:Bool = false;
 	public function startCountdown()
 	{
 		if(startedCountdown) {
@@ -1273,16 +1273,10 @@ class PlayState extends MusicBeatState
 		inCutscene = false;
 		var ret:Dynamic = lanGo ? null : callOnScripts('onStartCountdown', null, true); // LAN: the scripts were asked before it waited
 		lanGo = false;
-		if(ret != LuaUtils.Function_Stop && backend.Lan.holdStart(() -> { lanGo = true; startCountdown(); })) return false; // LAN: until both have loaded, and the host says go
-		if(ret != LuaUtils.Function_Stop) {
+		if(ret != LuaUtils.Function_Stop && !madeArrows) // before LAN's wait: scripts move them in onCreatePost
+		{
+			madeArrows = true;
 			if (skipCountdown || startOnTime > 0) skipArrowStartTween = true;
-			#if sys
-			var list:String = 'assets/shared/data/megaNoCountdown.txt';
-			var song:String = '${Mods.currentModDirectory}/${Paths.formatToSongPath(SONG.song)}';
-			silentCountdown = FileSystem.exists(list) && Lambda.exists([for (line in File.getContent(list).split(String.fromCharCode(10))) line.trim()], line -> line == song || (line.endsWith('/*') && song.startsWith(line.substr(0, line.length - 1)))); // "mod/*": every song of that mod
-			#end
-
-			canPause = true;
 			generateStaticArrows(0);
 			generateStaticArrows(1);
 			for (i in 0...playerStrums.length) {
@@ -1294,7 +1288,16 @@ class PlayState extends MusicBeatState
 				setOnScripts('defaultOpponentStrumY' + i, opponentStrums.members[i].y);
 				//if(ClientPrefs.data.middleScroll) opponentStrums.members[i].visible = false;
 			}
+		}
+		if(ret != LuaUtils.Function_Stop && backend.Lan.holdStart(() -> { lanGo = true; startCountdown(); })) return false; // LAN: until both have loaded, and the host says go
+		if(ret != LuaUtils.Function_Stop) {
+			#if sys
+			var list:String = 'assets/shared/data/megaNoCountdown.txt';
+			var song:String = '${Mods.currentModDirectory}/${Paths.formatToSongPath(SONG.song)}';
+			silentCountdown = FileSystem.exists(list) && Lambda.exists([for (line in File.getContent(list).split(String.fromCharCode(10))) line.trim()], line -> line == song || (line.endsWith('/*') && song.startsWith(line.substr(0, line.length - 1)))); // "mod/*": every song of that mod
+			#end
 
+			canPause = true;
 			startedCountdown = true;
 			Conductor.songPosition = -Conductor.crochet * 5 + Conductor.offset;
 			setOnScripts('startedCountdown', true);
@@ -1311,7 +1314,7 @@ class PlayState extends MusicBeatState
 				setSongTime(0);
 				return true;
 			}
-			moveCameraSection();
+			if(!isCameraOnForcedPos) moveCameraSection(); // LAN's wait: a script may have put it somewhere meanwhile
 
 			startTimer = new FlxTimer().start(Conductor.crochet / 1000 / playbackRate, function(tmr:FlxTimer)
 			{
@@ -2101,6 +2104,7 @@ class PlayState extends MusicBeatState
 				openCharacterEditor();
 		}
 
+		if(backend.Lan.connected) health = backend.Lan.health;
 		if (healthBar.bounds.max != null && health > healthBar.bounds.max)
 			health = healthBar.bounds.max;
 
@@ -2214,6 +2218,7 @@ class PlayState extends MusicBeatState
 
 							var strum:StrumNote = strumGroup.members[daNote.noteData];
 							daNote.followStrumNote(strum, fakeCrochet, songSpeed / playbackRate);
+							if(!noModcharts) modManager.placeNote(this, daNote, strum);
 
 							if(daNote.mine)
 							{
@@ -2268,7 +2273,7 @@ class PlayState extends MusicBeatState
 		callOnScripts('onUpdatePost', [elapsed]);
 		if(noModcharts) holdStrums();
 		keepPlayable(); // after the scripts, as it's drawn
-		if(camMine != null) camMine.copy(camHUD);
+		if(camMine != null) camMine.copy(camHUD, myNotesDue, opponentStrums.members, playerStrums.members);
 		#if mobile
 		if(camNotes != null) // the notes' cameras do what the HUD's does: beat zooms, fades, hiding
 			for (cam in [camNotes, camOpp])
@@ -2288,6 +2293,18 @@ class PlayState extends MusicBeatState
 	{
 		myNotesDue = false;
 		if(!backend.Lan.connected && !opponentPlay) return;
+		if(!opponentPlay && songName == 'monochrome') // every Hypno's Lullaby's: Boyfriend's player doesn't see what's coming for the other
+		{
+			var duet:Bool = bloodPart(); // they sing it together
+			for (i => strum in opponentStrums.members)
+			{
+				strum.visible = duet;
+				if(!duet) continue;
+				strum.x = playerStrums.members[i].x - FlxG.width / 2; // the mod keeps them off the screen
+				strum.alpha = playerStrums.members[i].alpha;
+			}
+			for (note in notes.members) if(note != null && !note.mine) note.visible = duet;
+		}
 
 		var ownCameras:Bool = opponentPlay #if mobile && camNotes == null #end; // on top, whichever camera the mod put them on
 		for (note in notes.members)
@@ -2322,7 +2339,7 @@ class PlayState extends MusicBeatState
 				}
 				strum.cameras = null;
 			}
-			for (cam in [camHUD, ownCameras ? null : strum.camera])
+			if(!ownCameras) for (cam in [camHUD, strum.camera]) // the opponent's own camera stays by itself
 			{
 				if(cam == null || cam == camGame) continue;
 				cam.visible = true;
@@ -2335,24 +2352,30 @@ class PlayState extends MusicBeatState
 			if(strum.alpha < least) strum.alpha = least;
 			if(home == null) continue;
 			var x:Float = strum.x + strum.width / 2, y:Float = strum.y + strum.height / 2;
+			var cam:FlxCamera = ownCameras ? camMine : strum.camera;
+			if(cam != null && cam != camGame) x = backend.NotesCamera.screenX(cam, x);
 			if(x < 0 || x > FlxG.width) strum.x = home.x;
 			if(y < 0 || y > FlxG.height) strum.y = home.y;
 		}
 	}
 	var myNotesDue:Bool = false;
 
+	// Hypno's Lullaby REBOOT's Monochrome: its blood part, where a shader on the HUD finds the notes by the blue the mod gives them and colours them
+	inline function bloodPart():Bool
+		return songName == 'monochrome' && Conductor.songPosition > 297090 && Conductor.songPosition < 329709 && Mods.currentModDirectory == "Hypno's Lullaby REBOOT Demo";
+
 	// Playing the opponent, while there are notes to hit: above everything, and without Boyfriend's where a mod has both in one place
 	override function draw()
 	{
 		if(skip != null && skip.running()) return;
-		if(camMine == null || !myNotesDue || paused || subState is CustomFadeTransition) // a mod's own substate goes on with the song
+		if(camMine == null || (!myNotesDue && !camMine.moved) || paused || bloodPart() || subState is CustomFadeTransition) // a mod's own substate goes on with the song
 		{
 			super.draw();
 			return;
 		}
 
 		var hidden:Array<FlxSprite> = [];
-		if(backend.NotesCamera.overlap(opponentStrums.members, playerStrums.members))
+		if(camMine.moved || backend.NotesCamera.overlap(opponentStrums.members, playerStrums.members, camMine.x - camHUD.x))
 		{
 			for (strum in playerStrums.members) if(strum != null && strum.visible) hidden.push(strum);
 			for (note in notes.members) if(note != null && !note.mine && note.visible) hidden.push(note);
@@ -2445,6 +2468,7 @@ class PlayState extends MusicBeatState
 	var iconsAnimations:Bool = true;
 	function set_health(value:Float):Float // You can alter how icon animations work here
 	{
+		if(backend.Lan.connected) value = backend.Lan.health; // whatever the notes and scripts do
 		value = FlxMath.roundDecimal(value, 5); //Fix Float imprecision
 		if(!iconsAnimations || healthBar == null || !healthBar.enabled || healthBar.valueFunction == null)
 		{
@@ -3282,7 +3306,7 @@ class PlayState extends MusicBeatState
 			numScore.antialiasing = antialias;
 
 			//if (combo >= 10 || combo == 0)
-			if(showComboNum)
+			if(showComboNum && (!nightmareVision || showRating)) // that engine hides them together
 				comboGroup.add(numScore);
 
 			FlxTween.tween(numScore, {alpha: 0}, 0.2 / playbackRate, {

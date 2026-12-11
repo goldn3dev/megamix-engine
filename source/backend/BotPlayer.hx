@@ -147,14 +147,16 @@ class BotPlayer
 		for (note in game.notes)
 		{
 			var lane:Int = note == null ? -1 : note.noteData;
-			if(lane < 0 || lane > 3 || !note.alive || !note.mine || note.ignoreNote || note.hitCausesMiss || note.blockHit || game.strumsBlocked[lane]) continue;
+			var gem:Bool = note != null && note.noteType == 'emerald'; // Chaos: ignorable, yet he only goes super with all seven
+			if(note != null && note.noteType == 'Ring Note' && note.mine && note.active && note.strumTime <= pos && !misses(note.strumTime, lane)) press(SPACE); // Triple Trouble's
+			if(lane < 0 || lane > 3 || !note.alive || !note.mine || (note.ignoreNote && !gem) || note.hitCausesMiss || note.blockHit || game.strumsBlocked[lane]) continue;
 			if(note.isSustainNote)
 			{
 				if(note.parent != null && note.parent.wasGoodHit && note.strumTime < pos + 100 && note.strumTime + Conductor.stepCrochet > pos) hold[lane] = true;
 			}
 			else if(note.strumTime <= pos && note.canBeHit && !note.wasGoodHit && !note.tooLate)
 			{
-				if(misses(note.strumTime, lane)) note.blockHit = true; // so that the lane's next press doesn't hit it
+				if(!gem && misses(note.strumTime, lane)) note.blockHit = true; // so that the lane's next press doesn't hit it
 				else tap[lane] = true;
 			}
 		}

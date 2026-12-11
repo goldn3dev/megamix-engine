@@ -16,6 +16,7 @@ class MultiplayerState extends MusicBeatState
 	var panel:FlxText; // the lobby list, or the name prompt
 	var nameBox:PsychUIInputText;
 	var joinSelected:Int = 0;
+	var backButton:FlxText; // the mouse's way out of the lobby list and the name prompt
 
 	override function create()
 	{
@@ -49,7 +50,11 @@ class MultiplayerState extends MusicBeatState
 		info = new FlxText(0, FlxG.height - 60, FlxG.width, '', 20);
 		info.setFormat(Paths.font('vcr.ttf'), 20, 0xFFFFD84A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		add(info);
+		backButton = new FlxText(40, 40, 0, '< BACK', 30);
+		backButton.setFormat(Paths.font('vcr.ttf'), 30, FlxColor.WHITE, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		add(backButton);
 
+		#if !mobile FlxG.mouse.visible = true; #end
 		setMode(FlxG.save.data.lanName == null ? 'name' : 'menu'); // a name first, the first time
 		super.create();
 		#if DISCORD_ALLOWED DiscordClient.changePresence('In the Multiplayer Menu'); #end
@@ -60,6 +65,7 @@ class MultiplayerState extends MusicBeatState
 		mode = to;
 		for (item in items) item.visible = mode == 'menu';
 		nameBox.visible = nameBox.active = mode == 'name';
+		backButton.visible = #if mobile false #else mode == 'join' || (mode == 'name' && FlxG.save.data.lanName != null) #end;
 		panel.text = '';
 		info.text = mode == 'menu' ? 'You are "${Lan.myName()}"' : '';
 		if(mode == 'name')
@@ -88,18 +94,23 @@ class MultiplayerState extends MusicBeatState
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
+		var moved:Bool = #if mobile false #else FlxG.mouse.justMoved || FlxG.mouse.justPressed #end; // a phone's taps are keys here already (mobile.TouchControls)
+		var pressed:Bool = moved && FlxG.mouse.justPressed;
+		var clicked:Bool = false;
+		var clickedBack:Bool = pressed && backButton.visible && FlxG.mouse.overlaps(backButton);
+		backButton.color = backButton.visible && FlxG.mouse.overlaps(backButton) ? 0xFFFFD84A : FlxColor.WHITE;
 		switch(mode)
 		{
 			case 'name':
 				PsychUIInputText.focusOn = nameBox; // stays in the box until it's done
-				if(FlxG.keys.justPressed.ENTER && nameBox.text.trim().length > 0)
+				if((FlxG.keys.justPressed.ENTER || (pressed && FlxG.mouse.overlaps(info))) && nameBox.text.trim().length > 0)
 				{
 					Lan.setName(nameBox.text.trim());
 					FlxG.sound.play(Paths.sound('confirmMenu'));
 					setMode('menu');
 				}
-				else if(FlxG.keys.justPressed.ESCAPE && FlxG.save.data.lanName != null) setMode('menu');
-				else info.text = nameBox.text.trim().length > 0 ? 'ENTER: save' : 'Type a name';
+				else if((FlxG.keys.justPressed.ESCAPE || clickedBack) && FlxG.save.data.lanName != null) setMode('menu');
+				else info.text = nameBox.text.trim().length > 0 ? #if mobile 'ENTER: save' #else 'ENTER or click here: save' #end : 'Type a name';
 
 			case 'join':
 				var lobbies = Lan.lobbies;
@@ -112,15 +123,28 @@ class MultiplayerState extends MusicBeatState
 				info.text = (Lan.status.length > 0 ? Lan.status + '\n' : '') + (lobbies.length > 0 ? 'UP/DOWN: pick   ENTER: join   ' : '') + 'ESCAPE: back';
 				if(controls.UI_UP_P) joinSelected--;
 				if(controls.UI_DOWN_P) joinSelected++;
-				if(controls.ACCEPT && lobbies.length > 0) Lan.join(lobbies[joinSelected]);
+				var line:Int = Math.floor((FlxG.mouse.y - panel.y) / (panel.height / lines.length)) - 2; // the lobby under the mouse
+				if(moved && line >= 0 && line < lobbies.length)
+				{
+					if(line != joinSelected) FlxG.sound.play(Paths.sound('scrollMenu'));
+					joinSelected = line;
+					clicked = pressed;
+				}
+				if((controls.ACCEPT || clicked) && lobbies.length > 0) Lan.join(lobbies[joinSelected]);
 				if(Lan.connected) MusicBeatState.switchState(new LobbyState());
-				else if(controls.BACK) setMode('menu');
+				else if(controls.BACK || clickedBack) setMode('menu');
 
 			default:
 				if(controls.UI_UP_P) select(-1);
 				if(controls.UI_DOWN_P) select(1);
+				for (i => item in items)
+					if(moved && FlxG.mouse.overlaps(item))
+					{
+						if(i != curSelected) select(i - curSelected);
+						clicked = pressed;
+					}
 				if(controls.BACK) back();
-				else if(controls.ACCEPT)
+				else if(controls.ACCEPT || clicked)
 				{
 					FlxG.sound.play(Paths.sound('confirmMenu'));
 					switch(OPTIONS[curSelected])
@@ -149,6 +173,7 @@ class MultiplayerState extends MusicBeatState
 	override function destroy()
 	{
 		ClientPrefs.toggleVolumeKeys(true);
+		FlxG.mouse.visible = false;
 		super.destroy();
 	}
 }

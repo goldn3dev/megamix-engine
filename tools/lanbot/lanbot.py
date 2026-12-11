@@ -7,7 +7,7 @@ import argparse, json, os, queue, random, re, socket, struct, subprocess, thread
 
 PORT, FIND_PORT, TAG = 7766, 7767, 'MEGAMIXLAN2'  # as Lan.hx and LanProto.hx
 SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2]  # as LobbyState.hx
-WIN_BY = ['score', 'accuracy', 'misses']
+WIN_BY = ['score', 'accuracy', 'misses', 'competitive']
 BUSY = ('loading', 'waiting', 'playing', 'paused', 'dead', 'done')  # LanProto.BUSY: the other player is still in a song
 PAUSE_HOLD, RESUME_IN = 2, 3  # seconds, as Lan.hx
 START_LEAD, LOAD_TIMEOUT, FINAL_TIMEOUT = 0.4, 90, 20
@@ -19,8 +19,8 @@ now = time.perf_counter  # a clock that doesn't jump, as the game's Timer.stamp(
 # each message's fields after its name (LanProto.SHAPES): s text, i whole number, n number
 SHAPES = {'hello': 'sss', 'bye': '', 'ping': 'n', 'pong': 'nnn', 'library': 's', 'icon': 's', 'settings': 's', 'side': 's',
           'doing': 's', 'pick': '', 'wheel': 'iss', 'song': 'isssn', 'missing': 'is', 'cant': 'is', 'quit': 'i', 'ready': 'i',
-          'go': 'in', 'pos': 'inn', 's': 'iiin', 'final': 'iiin', 'pausing': 'ii', 'pause': 'in', 'resume': 'i', 'go3': 'inn',
-          'note': 'iini', 'skip': 'i'}
+          'go': 'in', 'pos': 'inn', 's': 'iiin', 'final': 'iiin', 'pausing': 'ii', 'pause': 'in', 'resume': 'i', 'go3': 'inn', 'desync': 'i',
+          'note': 'iini', 'skip': 'i', 'ring': 'iin'}
 
 
 def valid(m):
@@ -49,6 +49,10 @@ def song_path(name):  # Paths.formatToSongPath
 def stat_value(stats, win_by):  # LanProto.value
     score, misses, accuracy = stats
     return accuracy if win_by == 'accuracy' else -misses if win_by == 'misses' else score
+
+
+def points(a, b, win_by):  # how many of the stats the rule goes by that a beats b in
+    return sum(stat_value(a, w) > stat_value(b, w) for w in (WIN_BY[:3] if win_by == 'competitive' else [win_by]))
 
 
 class Clock:
@@ -512,9 +516,9 @@ class Bot:
         line = f'LAST SONG (by {self.settings["winBy"]}): {self.name} {me[0]} / {me[1]} miss / {me[2]}%'
         r = self.rival_final or self.rival_stats
         if r:
-            mine, theirs = stat_value(me, self.settings['winBy']), stat_value(r, self.settings['winBy'])
+            mine, theirs = points(me, r, self.settings['winBy']), points(r, me, self.settings['winBy'])
             line += f', {self.rival_name} {r[0]} / {r[1]} miss / {r[2]}%' + ('' if self.rival_final else ' (not their final)') + ' - ' + \
-                ('a tie' if mine == theirs else f'{self.name} won' if mine > theirs else f'{self.rival_name} won')
+                ('a tie' if mine == theirs else f'{self.name} won' if mine > theirs else f'{self.rival_name} won') + (f' {mine}-{theirs}' if self.settings['winBy'] == 'competitive' else '')
         self.result = line
         self.log('Results: ' + line)
 
@@ -771,12 +775,32 @@ class Bot:
             self.start_pause()
 
 
+def pin_windows(pid):
+    """Keeps a program's windows on top of the others, without giving them the keyboard (Windows only)"""
+    if os.name != 'nt':
+        return
+    import ctypes
+    from ctypes import wintypes as w
+    user32 = ctypes.windll.user32
+    user32.SetWindowPos.argtypes = [w.HWND, w.HWND, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, w.UINT]
+
+    @ctypes.WINFUNCTYPE(w.BOOL, w.HWND, w.LPARAM)
+    def each(window, _):
+        owner = w.DWORD()
+        user32.GetWindowThreadProcessId(w.HWND(window), ctypes.byref(owner))
+        if owner.value == pid and user32.IsWindowVisible(w.HWND(window)) and not user32.GetWindowLongW(w.HWND(window), -20) & 8:  # not yet topmost
+            user32.SetWindowPos(window, -1, 0, 0, 0, 0, 0x4013)  # no resize, move or focus; doesn't wait for a game that's loading
+        return True
+    user32.EnumWindows(each, 0)
+
+
 def window(bot):
     import tkinter as tk
     from tkinter import ttk
     root = tk.Tk()
     root.title(f'MegaMix LAN bot: {bot.name}')
     root.resizable(False, False)
+    root.attributes('-topmost', True)  # over the player's game
     pad = {'padx': 6, 'pady': 3}
 
     def frame(title):
@@ -799,6 +823,11 @@ def window(bot):
             out.append(b)
         return row, out
 
+    def pin(game):
+        if game.poll() is None:
+            pin_windows(game.pid)
+            root.after(1000, pin, game)  # its window isn't open yet, and fullscreen undoes it
+
     def watch():
         """A second copy of the game takes this bot's place: BotPlayer.hx"""
         exe = os.path.join(bot.game or '', 'MegaMixEngine.exe')
@@ -811,10 +840,11 @@ def window(bot):
                 return
         role = '1' if bot.hosting else 'join'
         bot.disconnect()  # frees the port
-        subprocess.Popen([exe], cwd=bot.game, env={
+        game = subprocess.Popen([exe], cwd=bot.game, env={
             **os.environ, 'MEGAMIX_BOT': role, 'MEGAMIX_BOT_MISS': str(bot.miss_rate * 100), 'MEGAMIX_LAN_NAME': bot.name,
             'MEGAMIX_LAN_LOOPBACK': '1', 'MEGAMIX_LAN_PORT': str(bot.port), 'ALSOFT_DRIVERS': 'null',  # no sound
             'SDL_WINDOW_ACTIVATE_WHEN_SHOWN': '0', 'SDL_WINDOW_ACTIVATE_WHEN_RAISED': '0'})  # doesn't take the keyboard from the player's game
+        pin(game)
         bot.status = ('The bot plays in its own game window now. In yours: Multiplayer > Join Lobby' if role == '1' else
                       'The bot plays in its own game window now, and joins your lobby') + '. Close that window, then Host or Join here, to have this bot back'
 
@@ -836,7 +866,7 @@ def window(bot):
     speed_box.pack(side='left', padx=4)
     speed_box.bind('<<ComboboxSelected>>', lambda e: bot.set_settings(speed=SPEEDS[speed_box.current()]))
     ttk.Label(row, text='   Winner by').pack(side='left')
-    win_box = ttk.Combobox(row, textvariable=win_by, values=WIN_BY, width=9, state='readonly')
+    win_box = ttk.Combobox(row, textvariable=win_by, values=WIN_BY, width=12, state='readonly')
     win_box.pack(side='left', padx=4)
     win_box.bind('<<ComboboxSelected>>', lambda e: bot.set_settings(win_by=win_by.get()))
 

@@ -139,6 +139,9 @@ class ResultsState extends MusicBeatState
 	var failed:Bool = false;
 	var leaving:Bool = false;
 
+	/** A song's script: multiplayer says one of these lines when Boyfriend's player loses that song **/
+	public static var bfLost:{song:String, font:String, color:FlxColor, lines:Array<String>} = null;
+
 	public function new(results:Results, next:Void->FlxState)
 	{
 		super();
@@ -185,12 +188,21 @@ class ResultsState extends MusicBeatState
 	}
 
 	var waiting:FlxText = null;
+	var roll:WinnerRoll = null; // multiplayer: who won, before the results
+	var rolled:Bool = false;
 	function begin()
 	{
 		if(versusOn())
 		{
+			if(!rolled)
+			{
+				rolled = true;
+				add(roll = new WinnerRoll());
+				return;
+			}
 			if(backend.Lan.me.rank != null) rank = backend.Lan.me.rank; // multiplayer: as the other player's screen shows it
 			if(backend.Lan.iWon() == false) rank = 'SHIT'; // the loser gets the loss
+			else if(backend.Lan.iWon() == null) rank = 'GOOD'; // and a tie, the same for both
 		}
 		try build() catch(e:haxe.Exception)
 		{
@@ -213,7 +225,7 @@ class ResultsState extends MusicBeatState
 		var lan:Bool = versusOn(); // multiplayer: both players, either side of a lightning bolt
 		var who:String = !lan && results.character != null && results.character.toLowerCase().startsWith('pico') ? 'pico' : 'bf'; // multiplayer: BF's on both sides, Pico's don't fit
 		if(lan) versus();
-		names = layer(525); // is cut off on the left
+		names = layer(lan ? 0 : 525); // is cut off on the left, where one player's categories are
 		front = layer();
 
 		bgFlash = FlxGradient.createGradientFlxSprite(FlxG.width, FlxG.height, [0xFFFFF1A6, 0xFFFFF1BE], 90);
@@ -346,7 +358,7 @@ class ResultsState extends MusicBeatState
 	{
 		var won:Null<Bool> = backend.Lan.iWon();
 		var rival = backend.Lan.rival;
-		var theirs:String = won == true ? 'SHIT' : rival.rank != null ? rival.rank : rankOf(rival.accuracy / 100, rival.accuracy >= 100 && rival.misses == 0); // an older game doesn't say
+		var theirs:String = won == true ? 'SHIT' : won == null ? 'GOOD' : rival.rank != null ? rival.rank : rankOf(rival.accuracy / 100, rival.accuracy >= 100 && rival.misses == 0); // an older game doesn't say
 		var meLeft:Bool = backend.Lan.opponent;
 		var sides:Array<{rank:String, who:String, name:String, stats:backend.Lan.LanStats, won:Null<Bool>}> = [
 			{rank: meLeft ? rank : theirs, who: 'bf', name: meLeft ? backend.Lan.myName() : backend.Lan.rivalName, stats: meLeft ? backend.Lan.me : rival, won: won == null ? null : won == meLeft},
@@ -403,10 +415,10 @@ class ResultsState extends MusicBeatState
 		for (i => side in sides)
 		{
 			var verdict:String = side.won == null ? 'TIE' : side.won ? 'WINNER' : 'LOSER';
-			var label:FlxText = new FlxText(i == 0 ? 30 : FlxG.width - 590, 190, 560, i == 0 ? '$verdict  ${side.name}' : '${side.name}  $verdict', 44);
+			var label:FlxText = new FlxText(i == 0 ? 30 : FlxG.width - 590, i == 0 ? 240 : 190, 560, i == 0 ? '$verdict  ${side.name}' : '${side.name}  $verdict', 44);
 			label.setFormat(Paths.font('vcr.ttf'), 44, side.won == true ? 0xFFFFD84A : FlxColor.WHITE, i == 0 ? LEFT : RIGHT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 			label.borderSize = 3;
-			var stat:FlxText = new FlxText(label.x, 242, 560, backend.Lan.showStat(side.stats) + ' (by ${backend.Lan.settings.winBy})', 26);
+			var stat:FlxText = new FlxText(label.x, label.y + 52, 560, backend.Lan.showStat(side.stats) + (backend.Lan.settings.winBy == 'competitive' ? '\n' + backend.Lan.tally(side.stats, sides[1 - i].stats) : '') + ' (by ${backend.Lan.settings.winBy})', 26);
 			stat.setFormat(Paths.font('vcr.ttf'), 26, FlxColor.WHITE, i == 0 ? LEFT : RIGHT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 			stat.borderSize = 2;
 			for (text in [label, stat])
@@ -416,6 +428,24 @@ class ResultsState extends MusicBeatState
 				top.add(text);
 			}
 		}
+
+		if(sides[1].won == false && bfLost != null && bfLost.song == results.title && bfLost.lines.length > 0)
+			wait(TIMES.get(sides[1].rank).character, taunt.bind(top, top.members.indexOf(bolt) + 1, FlxG.random.getObject(bfLost.lines)));
+	}
+
+	// Types a line in Undertale's box under the title, behind the names
+	function taunt(group:FlxGroup, at:Int, line:String)
+	{
+		var box:FlxSprite = new FlxSprite(380, 212).makeGraphic(520, 137, FlxColor.WHITE);
+		var bullet:FlxText = new FlxText(box.x + 27, box.y + 18, 0, '*', 24);
+		var text:FlxText = new FlxText(bullet.x + 29, bullet.y, 440, '', 24);
+		for (said in [bullet, text])
+		{
+			said.setFormat(bfLost.font, 24, bfLost.color);
+			said.antialiasing = false;
+		}
+		for (i => part in [box, new FlxSprite(box.x + 5, box.y + 5).makeGraphic(510, 127, FlxColor.BLACK), bullet, text]) group.insert(at + i, part);
+		FlxTween.num(0, line.length, line.length / 24, null, typed -> text.text = line.substr(0, Std.int(typed)));
 	}
 
 	function playSong(index:Int)
@@ -521,7 +551,16 @@ class ResultsState extends MusicBeatState
 			return;
 		}
 
-		if(failed || controls.ACCEPT || controls.BACK || controls.PAUSE || FlxG.keys.justPressed.ENTER || FlxG.keys.justPressed.ESCAPE || FlxG.mouse.justPressed) return leave();
+		var enter:Bool = controls.ACCEPT || controls.BACK || controls.PAUSE || FlxG.keys.justPressed.ENTER || FlxG.keys.justPressed.ESCAPE || FlxG.mouse.justPressed;
+		if(roll != null)
+		{
+			if(!roll.done && !enter) return;
+			remove(roll, true).destroy();
+			roll = null;
+			begin();
+			return;
+		}
+		if(failed || enter) return leave();
 
 		if(!scrolling) return;
 		var far:Float = elapsed * 190 * speed;
@@ -531,7 +570,14 @@ class ResultsState extends MusicBeatState
 			sprite.x -= Math.cos(angle) * far;
 			sprite.y -= Math.sin(angle) * far;
 		}
-		if(title.x + title.width < 100) dropNames(3, true);
+		if(title.x + title.width >= (versusOn() ? 0 : 100)) return;
+		if(!versusOn()) return dropNames(3, true);
+		var back:Float = FlxG.width - difficulty.x; // multiplayer: across the whole screen, back in on the right along the same line
+		for (sprite in [difficulty, percent, title])
+		{
+			sprite.x += back;
+			sprite.y += Math.tan(angle) * back;
+		}
 	}
 
 	function leave()
@@ -629,6 +675,151 @@ class ResultsState extends MusicBeatState
 		sprite.letterSpacing = spacing;
 		sprite.angle = -4.4;
 		return sprite;
+	}
+}
+
+/** Multiplayer: rolls what the lobby's rule goes by, a stat at a time, then the two names, slower and slower, onto who won. **/
+private class WinnerRoll extends FlxGroup
+{
+	static inline var ROW:Float = 1.2; // seconds a stat rolls for
+	static inline var NAMES:Float = 2.4; // and the names
+	static inline var FLIPS:Int = 18;
+
+	public var done:Bool = false;
+
+	var time:Float = -0.6;
+	var stats:Array<String>; // the rule's
+	var players:Array<backend.Lan.LanStats>; // the opponent's side is on the left, as on the results after this
+	var names:Array<FlxText> = [];
+	var values:Array<Array<FlxText>> = [];
+	var score:FlxText; // competitive: how many stats each won so far
+	var verdict:FlxText;
+	var winner:Int = -1; // none: a tie
+	var landed:Int = 0; // how many stats have
+	var step:Int = -1;
+	var over:Bool = false;
+
+	public function new()
+	{
+		super();
+		var me = backend.Lan.me, rival = backend.Lan.rival, rule:String = backend.Lan.settings.winBy, left:Bool = backend.Lan.opponent;
+		stats = rule == 'competitive' ? backend.LanProto.STATS : [rule];
+		players = left ? [me, rival] : [rival, me];
+		var won:Null<Bool> = backend.LanProto.won(players[0], players[1], rule);
+		if(won != null) winner = won ? 0 : 1;
+
+		add(FlxGradient.createGradientFlxSprite(FlxG.width, FlxG.height, [0xFF2B1B52, 0xFF0B0618], 90));
+		label(0, 50, FlxG.width, 40, 0xFFFFD84A).text = 'WHO WON?';
+		for (i in 0...2)
+		{
+			var name:FlxText = label(i == 0 ? 40 : 740, 150, 500, 40);
+			name.text = (i == 0) == left ? backend.Lan.myName() : backend.Lan.rivalName;
+			names.push(name);
+		}
+		score = label(540, 150, 200, 40);
+		score.text = rule == 'competitive' ? '0 - 0' : 'VS';
+		for (i => stat in stats)
+		{
+			var y:Float = stats.length == 1 ? 350 : 270 + i * 90;
+			label(480, y, 320, 30, 0xFFBBBBBB).text = stat.toUpperCase();
+			values.push([for (x in [40, 740]) label(x, y - 8, 500, 44)]);
+		}
+		verdict = label(0, 560, FlxG.width, 72, 0xFFFFD84A);
+		verdict.text = winner < 0 ? "IT'S A TIE!" : '${names[winner].text} WINS!' + (rule == 'competitive' ? '  ' + backend.Lan.tally(players[winner], players[1 - winner]) : '');
+		if(verdict.textField.textWidth > FlxG.width - 80) verdict.size = Std.int(72 * (FlxG.width - 80) / verdict.textField.textWidth); // a long name
+		verdict.visible = false;
+	}
+
+	function label(x:Float, y:Float, width:Float, size:Int, color:FlxColor = FlxColor.WHITE):FlxText
+	{
+		var text:FlxText = new FlxText(x, y, width, '', size);
+		text.setFormat(Paths.font('vcr.ttf'), size, color, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		text.borderSize = 3;
+		add(text);
+		return text;
+	}
+
+	function show(stat:String, value:Float):String
+		return stat == 'accuracy' ? '${FlxMath.roundDecimal(value, 2)}%' : '${Std.int(value)}';
+
+	override function update(elapsed:Float)
+	{
+		super.update(elapsed);
+		if(done) return;
+		time += elapsed;
+		var rowsEnd:Float = ROW * stats.length + 0.4;
+		if(time < 0) return;
+		if(landed < stats.length)
+		{
+			var stat:String = stats[landed];
+			if(time < ROW * (landed + 1))
+			{
+				var now:Int = Math.floor(time / 0.06); // a new number, and a tick
+				if(now == step) return;
+				step = now;
+				FlxG.sound.play(Paths.sound('scrollMenu'), 0.5);
+				for (text in values[landed])
+					text.text = show(stat, stat == 'accuracy' ? FlxG.random.float(50, 100) : FlxG.random.int(0, stat == 'misses' ? 99 : Std.int(Math.max(99999, Math.max(players[0].score, players[1].score)))));
+				return;
+			}
+			var won:Null<Bool> = backend.LanProto.won(players[0], players[1], stat);
+			for (i => text in values[landed])
+			{
+				text.text = show(stat, stat == 'accuracy' ? players[i].accuracy : stat == 'misses' ? players[i].misses : players[i].score);
+				text.color = won == null ? FlxColor.WHITE : won == (i == 0) ? 0xFFFFD84A : 0xFF888888;
+				pop(text);
+			}
+			landed++;
+			if(stats.length > 1)
+			{
+				var soFar:Array<Int> = [for (i in 0...2) [for (s in stats.slice(0, landed)) if(backend.LanProto.won(players[i], players[1 - i], s) == true) s].length];
+				score.text = '${soFar[0]} - ${soFar[1]}';
+				if(won != null) pop(score);
+			}
+			FlxG.sound.play(Paths.sound('clickText'));
+			step = -1;
+			return;
+		}
+		if(time < rowsEnd) return;
+
+		if(!over)
+		{
+			var at:Float = Math.min(1, (time - rowsEnd) / NAMES);
+			var now:Int = Math.floor(FLIPS * FlxEase.quadOut(at));
+			if(now != step)
+			{
+				step = now;
+				var lit:Int = (FLIPS - now + Std.int(Math.max(0, winner))) % 2; // the last flip is the winner's
+				for (i => name in names) name.color = i == lit ? 0xFFFFD84A : 0xFF666666;
+				FlxG.sound.play(Paths.sound('scrollMenu'), 0.7);
+			}
+			if(at < 1) return;
+
+			over = true;
+			for (i => name in names)
+			{
+				name.color = winner < 0 || i == winner ? 0xFFFFD84A : 0xFF666666;
+				if(winner < 0 || i == winner) pop(name);
+			}
+			verdict.visible = true;
+			pop(verdict);
+			FlxG.sound.play(Paths.sound('confirmMenu'));
+			if(ClientPrefs.data.flashing) FlxG.camera.flash(0x80FFFFFF, 0.5);
+		}
+		if(time > rowsEnd + NAMES + 1.8) done = true;
+	}
+
+	function pop(text:FlxText)
+	{
+		FlxTween.cancelTweensOf(text.scale);
+		text.scale.set(1.3, 1.3);
+		FlxTween.tween(text.scale, {x: 1, y: 1}, 0.4, {ease: FlxEase.backOut});
+	}
+
+	override function destroy()
+	{
+		for (text in members) if(Std.isOfType(text, FlxText)) FlxTween.cancelTweensOf(cast(text, FlxText).scale);
+		super.destroy();
 	}
 }
 

@@ -33,7 +33,7 @@ TITLES = {
 }
 # the "By ..." line on each card; the README has the full credits
 BY = {
-    'animania060': 'KerSive, d4rkwinged and G', 'bikini-horrors': 'SPONGEPHANES and team', 'catfight': 'The FNF Rivals team',
+    'animania060': 'KerSive, d4rkwinged and G', 'bikini-horrors': 'ChezzarCat and team', 'catfight': 'The FNF Rivals team',
     'CHARA': 'SnowTheFox and team', 'DELTATUNE': 'Toastworth', 'CAR': 'Churgney Gurgney and the Hit Single team', 'YOURSELF': 'Churgney Gurgney and the Hit Single team', 'topload': 'btoad, sire_kirbz and the RERUN team', 'fnf doors': 'Yosibu, Leetram and team',
     'friday_night_dashing_102': 'The Friday Night Dashing team', 'gorefield': 'Jloor, Zero Artist and BitfoxOriginal',
     'Halloween Mod': 'Rozebud', 'Hypnos Lullaby': "The Hypno's Lullaby team", 'Hypnos Lullaby V2': 'Psych port by Drawoon_',

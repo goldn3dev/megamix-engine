@@ -1,4 +1,9 @@
 {
+ "CHARA": {
+  "data/megalo-strike-back/megamix.hx": "ea9aefe78f634259a0203d3be044323cb4e1df01cb70169b3c40cf2e6131b60c",
+  "data/megalo-strike-back/text.txt": "47fbe80a2e152d92c98dfbec7d98b23a7be3154f9e63cdf96433362b43951b48",
+  "megamix-fixes.txt": "f1f4d8adba29204a0c30353c0383051365298030c34394ca426f7d0df2172a66"
+ },
  "Hypnos Lullaby V2": {
   "megamix-fixes.txt": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
   "pack.json": "3e7825ad3ef63bca5c9b3938a13c116e8fd58a5d2f1f2e868d292c8725e184c4"
@@ -71,6 +76,8 @@
   "custom_events/Set Cam Zoom.lua": "fdae77901670741ecdfe273821dd1d7677d1be3c3b86ad069344ec69b7f0d9a3",
   "data/abandoned/abandoned.json": "2c8cd0b085da0a7b26b20f8714ec1601fa6d63329cca72c638c211be291a1d27",
   "data/abandoned/script.lua": "2fe25ed905ee34ad88a74becca54868695d43b33f246bd59b2ee627811ae59c2",
+  "data/all-stars-old/lanNames.hx": "16ee67a3ab726455ec785a22161ac81e8fb22a3bad661a0570f93f9524a43d9f",
+  "data/all-stars/lanNames.hx": "16ee67a3ab726455ec785a22161ac81e8fb22a3bad661a0570f93f9524a43d9f",
   "data/all-stars/script.lua": "3c1e2cf38f3a7ce231d23138b6b3c4d37d4de95a12125c0bb4ef84315b725384",
   "data/alone/alone.json": "2407fde83fe4e8cfd0b66811e7ac93b862b7b875a3fa0c13122bfcb265543773",
   "data/alone/script.lua": "d617b59f216f66fc054b309bdfbf470cc663b2c6829d60f931d5b1fd4e4fab7b",
@@ -110,7 +117,7 @@
   "data/unbeatable/script.lua": "91f6f708a5547515b5e509549b7b40b71e643a5068e7ebd451a8475fa93979b9",
   "data/unbeatable/unbeatable.json": "19e76de3666f31aab83859e8db4ff0694f2639f75ae3604e2200fee6dbf699b0",
   "extra_scripts/loadingStage.lua": "f613f9fce80782fb3038056eb46725d1a6ba2ed72d5f3e27916583fa27ed56e9",
-  "megamix-fixes.txt": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+  "megamix-fixes.txt": "19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7",
   "megamix-gpu.txt": "96c7d4f77032f107ba060e614f10b7e7da0e6104e3e33faef778b1a6e4a01f09",
   "scripts/cameraMoviment.lua": "760efaa84a6e5b8c387277905b589a87def907dc0bf69d74f3ac5ca7d907ae4f",
   "scripts/optimization.lua": "bc3bef3de6f2d2f7ba1d2fb1a4911e129e19f235e44eb3b92d0cb9becf21e496",
@@ -122,10 +129,14 @@
   "megamix-fixes.txt": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
  },
  "Vs Sonic": {
-  "megamix-fixes.txt": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+  "megamix-fixes.txt": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
   "packs/FLEETWAY/data/chaos-2022/emeralds.hx": "f2e2d0ba6603fa79b00d962075dec45ca04ac668202dededf70f498d0e41a94f",
   "packs/FLEETWAY/data/chaos/chaos-2022.json": "cb706e2a6beef0884ce2da8299d5c1c0ea959e6860c68154f4549c301bdf2ae3",
   "packs/FLEETWAY/data/chaos/emeralds.hx": "4b0d6c3ed56c5fd6d4e003c567f24fc0f07a35ca5721cf48540b160294c7d34d",
+  "packs/STORY MODE/custom_notetypes/Phantom Note.lua": "ac0c66bbf99d74a13d33beb3399a4c62c37239b97455ea791c5e8137163feced",
+  "packs/STORY MODE/custom_notetypes/Static Note.lua": "a9d9586cd13dbcb101d097878cfae28420c17dd32d807777383c49e65f4ffec6",
+  "packs/STORY MODE/data/triple-trouble-2022/ringstrum.lua": "d2b6565ca0d6baefb77a276280efdbcbd61c620e4837fcd0e295f2073893ee64",
+  "packs/STORY MODE/data/triple-trouble/ringstrum.lua": "d2b6565ca0d6baefb77a276280efdbcbd61c620e4837fcd0e295f2073893ee64",
   "packs/STORY MODE/stages/triple-trouble.hx": "25d5efff86bdc80a05a828d6a6f4dafdd259aa3b47156e412aebf868c36de9fb"
  },
  "animania060": {

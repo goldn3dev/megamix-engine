@@ -19,8 +19,9 @@ class LanProto
 		'side' => 's', 'doing' => 's', 'pick' => '', 'wheel' => 'iss',
 		// a song
 		'song' => 'isssn', 'missing' => 'is', 'cant' => 'is', 'quit' => 'i', 'ready' => 'i', 'go' => 'in', 'pos' => 'inn',
-		's' => 'iiin', 'final' => 'iiin', 'pausing' => 'ii', 'pause' => 'in', 'resume' => 'i', 'go3' => 'inn',
-		'note' => 'iini', 'skip' => 'i' // a note of theirs hit (1) or missed (0), at its time and lane; they want to skip the cutscene
+		's' => 'iiin', 'final' => 'iiin', 'pausing' => 'ii', 'pause' => 'in', 'resume' => 'i', 'go3' => 'inn', 'desync' => 'i',
+		'note' => 'iini', 'skip' => 'i', // a note of theirs hit (1) or missed (0), at its time and lane; they want to skip the cutscene
+		'ring' => 'iin' // Triple Trouble: how many rings they have now, and the time of the one they just hit (-1 if none)
 	];
 
 	/** Whether a message is one this game knows, with every field it needs **/
@@ -88,14 +89,46 @@ class LanProto
 
 	// ___ who won ___
 
+	public static final STATS:Array<String> = ['score', 'accuracy', 'misses'];
+	/** What a lobby can decide the winner by: one stat, or competitive, the most of the three **/
+	public static final WIN_BY:Array<String> = STATS.concat(['competitive']);
+
 	public static function value(score:Int, misses:Int, accuracy:Float, winBy:String):Float
 		return winBy == 'accuracy' ? accuracy : winBy == 'misses' ? -misses : score;
 
 	/** Whether the first player won by the rule: null for a tie **/
 	public static function won(a:{score:Int, misses:Int, accuracy:Float}, b:{score:Int, misses:Int, accuracy:Float}, winBy:String):Null<Bool>
 	{
+		if(winBy == 'competitive')
+		{
+			var ours:Int = points(a, b), others:Int = points(b, a);
+			return ours == others ? null : ours > others;
+		}
 		var mine:Float = value(a.score, a.misses, a.accuracy, winBy), theirs:Float = value(b.score, b.misses, b.accuracy, winBy);
 		return mine == theirs ? null : mine > theirs;
+	}
+
+	/** How many of the three stats the first player won **/
+	public static function points(a:{score:Int, misses:Int, accuracy:Float}, b:{score:Int, misses:Int, accuracy:Float}):Int
+		return [for (stat in STATS) if(won(a, b, stat) == true) stat].length;
+
+	/** How far ahead the first player is by the rule, from -1 (far behind) to 1, for the health bar. Halfway is 10% of the score, 5% of accuracy or 10 misses **/
+	public static function lead(a:{score:Int, misses:Int, accuracy:Float}, b:{score:Int, misses:Int, accuracy:Float}, winBy:String):Float
+	{
+		if(winBy == 'competitive')
+		{
+			var all:Float = 0; // mostly how many stats they're ahead in; then how far
+			for (stat in STATS)
+			{
+				var one:Float = lead(a, b, stat);
+				all += (one > 0 ? 1 : one < 0 ? -1 : 0) + one / 3;
+			}
+			return all / 4;
+		}
+		if(winBy == 'accuracy') for (s in [a, b]) if(s.accuracy == 0 && s.misses == 0) return 0; // hasn't had a note yet
+		var by:Float = value(a.score, a.misses, a.accuracy, winBy) - value(b.score, b.misses, b.accuracy, winBy);
+		var half:Float = winBy == 'accuracy' ? 5 : winBy == 'misses' ? 10 : 0.1 * Math.max(10000, Math.max(Math.abs(a.score), Math.abs(b.score)));
+		return by / (Math.abs(by) + half);
 	}
 }
 
