@@ -22,7 +22,7 @@ class AchievementsMenuState extends MusicBeatState
 	static inline var ROW:Int = 104;
 	static inline var TAB_X:Int = 24;
 	static inline var TAB_W:Int = 246;
-	static inline var TAB_H:Int = 33;
+	static inline var TAB_H:Int = 31;
 	static inline var BAR:FlxColor = 0xFF15102A;
 
 	static final RARITIES:Map<Int, {name:String, color:FlxColor}> = [

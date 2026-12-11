@@ -13,7 +13,7 @@ import sys.thread.Deque;
 import sys.thread.Thread;
 
 typedef LanLobby = {name:String, ip:String, version:String, seen:Float}
-typedef LanStats = {score:Int, misses:Int, accuracy:Float, ?rank:String} // the rank: only at the song's end
+typedef LanStats = {score:Int, misses:Int, accuracy:Float, ?exact:Null<Float>, ?rank:String} // exact: the accuracy with all its decimals; the rank: only at the song's end
 typedef LanSettings = {speed:Float, winBy:String} // winBy: one of LanProto.WIN_BY. Nobody dies in a match
 
 /**
@@ -98,6 +98,12 @@ class Lan
 	static var myFinal:LanStats = null;
 	static var rivalFinal:LanStats = null;
 	static var finishedAt:Float = -1;
+
+	// for the achievements
+	static var recorded:Bool = false; // this match counted
+	static var behind:Float = 0; // how far my score was behind in the second half, at most: 0.2 is 20% of theirs
+	static var songLength:Float = 0;
+	static var longestCombo:Int = 0;
 
 	/** Leaves the song as the pause menu's exit does: each PlayState sets its own **/
 	public static var leaveSong:Void->Void = null;
@@ -260,6 +266,7 @@ class Lan
 			return;
 		}
 		hosting = true;
+		#if ACHIEVEMENTS_ALLOWED MegaAchievements.lobbyEntered(true); #end
 		lastAnnounce = -9;
 		status = 'Lobby open as "${myName()}", waiting for someone to join';
 		var s:Socket = server, g:Int = gen;
@@ -332,6 +339,7 @@ class Lan
 	{
 		if(connected) send(['bye']);
 		#if SMOKE_TEST flushDelayed(true); #end
+		#if ACHIEVEMENTS_ALLOWED MegaAchievements.lobbyLeft(); #end
 		gen++;
 		closeAll();
 		hosting = connected = false;
@@ -474,6 +482,7 @@ class Lan
 	public static function pickSong(folder:String, song:String, difficulty:String, codename:Bool):Bool
 	{
 		if(!canPick()) return false;
+		#if SMOKE_TEST debug.SmokeTest.lanLog('PICK $folder/$song/$difficulty codename=$codename'); #end
 		seq++;
 		matchSpeed = codename ? 1 : settings.speed;
 		if(!hosting) guestPicks = false; // the guest's one pick
@@ -501,6 +510,8 @@ class Lan
 		lastSent = '';
 		waitSince = bothReadySince = goAt = finishedAt = -1;
 		myFinal = rivalFinal = null;
+		recorded = false;
+		behind = 0;
 		hostPos = null;
 		lastPos = lastSeek = -9;
 		lastSync = -99;
@@ -516,22 +527,39 @@ class Lan
 	public static function missing(song:String)
 	{
 		loadingSong = false;
+		note('this game does not have $song');
 		send(['missing', seq, song]);
 	}
 
 	/** This game couldn't load the song: the other one doesn't start it alone **/
-	public static function cantLoad(song:String)
+	public static function cantLoad(song:String, error:String = '')
 	{
 		if(!loadingSong && startFn == null) return;
 		loadingSong = false;
 		aborted = true;
+		note('could not load $song $error');
 		send(['cant', seq, song]);
 		status = 'Could not load $song';
+	}
+
+	// why a song didn't go on, in crash/lan.txt: the lobby only shows the last one
+	static function note(why:String)
+	{
+		#if SMOKE_TEST debug.SmokeTest.lanLog('OUT $why'); #end
+		try
+		{
+			if(!sys.FileSystem.exists('crash')) sys.FileSystem.createDirectory('crash');
+			var file = sys.io.File.append('crash/lan.txt', false);
+			file.writeString('${Date.now()}: ${BotPlayer.on ? 'the bot' : 'player'}, song $seq: $why (${Type.getClassName(Type.getClass(FlxG.state))}, last: ${FreezeLog.note})\n');
+			file.close();
+		}
+		catch(e:Dynamic) {}
 	}
 
 	// the other game won't play this song: out of it
 	static function abort(why:String)
 	{
+		note(why);
 		status = why;
 		pendingSong = null;
 		loadingSong = false;
@@ -618,6 +646,7 @@ class Lan
 				}
 				var version:String = m[2] != states.MainMenuState.megaMixVersion ? ' (they have v${m[2]}, you have v${states.MainMenuState.megaMixVersion})' : '';
 				opponent = !hosting; // to start with
+				#if ACHIEVEMENTS_ALLOWED if(!hosting) MegaAchievements.lobbyEntered(false); #end
 				swapAsked = pickAsked = false;
 				librarySent = false;
 				rivalFavorites = [];
@@ -630,7 +659,7 @@ class Lan
 			case 'pick':
 				guestPicks = true;
 				pickAsked = false;
-				status = '$rivalName lets you pick the next song';
+				if(!aborted) status = '$rivalName lets you pick the next song'; // not over why the last song didn't go on (the lobby says who picks anyway)
 			case 'song':
 				guestPicks = false;
 				seq = n(1);
@@ -660,7 +689,8 @@ class Lan
 			case 'skip':
 				rivalSkip = true;
 			case 'final':
-				rival = rivalFinal = {score: n(2), misses: n(3), accuracy: f(4), rank: LanProto.rank(m)};
+				rival = rivalFinal = {score: n(2), misses: n(3), accuracy: f(4), exact: LanProto.exact(m), rank: LanProto.rank(m)};
+				record();
 			case 'doing':
 				rivalDoing = m[1];
 				if(m[1] != 'playing') rivalPausing = false;
@@ -771,12 +801,19 @@ class Lan
 			FlxG.autoPause = true;
 		}
 
+		#if ACHIEVEMENTS_ALLOWED
+		if(FlxG.state is states.ResultsState ? !(cast FlxG.state:states.ResultsState).secret : FlxG.state is states.LobbyState || FlxG.state is states.FreeplayState || FlxG.state is states.MainMenuState)
+			MegaAchievements.showEarned(); // not before the results tell who won
+		#end
+
 		if(live != null)
 		{
 			if(!inSong) playSeq = seq;
 			if(myFinal == null) me = live;
 			var winning:Float = me == null || rival == null ? 1 : 1 + 0.9 * LanProto.lead(me, rival, settings.winBy);
 			health += (winning - health) * (1 - Math.exp(-FlxG.elapsed * 4));
+			if(connected && started && myFinal == null && rival != null && rival.score > 0 && songEnd() > 0 && rawPos() >= songEnd() / 2)
+				behind = Math.max(behind, 1 - live.score / rival.score);
 			inSong = true;
 			loadingSong = false;
 			if(connected && myFinal == null && clock - lastStats > 0.25)
@@ -840,17 +877,18 @@ class Lan
 
 	static function stats():LanStats
 	{
+		function exact(f:Float):Float return Math.isNaN(f) || f < 0 ? 0 : f * 100;
 		function percent(f:Float):Float return Math.isNaN(f) || f < 0 ? 0 : Math.floor(f * 10000) / 100;
 		if(FlxG.state is states.PlayState)
 		{
 			var game:states.PlayState = cast FlxG.state;
-			return {score: game.songScore, misses: game.songMisses, accuracy: percent(game.ratingPercent)};
+			return {score: game.songScore, misses: game.songMisses, accuracy: percent(game.ratingPercent), exact: exact(game.ratingPercent)};
 		}
 		#if CODENAME_ALLOWED
 		if(FlxG.state is funkin.game.PlayState)
 		{
 			var game:funkin.game.PlayState = cast FlxG.state;
-			return {score: game.songScore, misses: game.misses, accuracy: percent(game.accuracy)};
+			return {score: game.songScore, misses: game.misses, accuracy: percent(game.accuracy), exact: exact(game.accuracy)};
 		}
 		#end
 		return null;
@@ -865,7 +903,39 @@ class Lan
 		done.rank = rank();
 		me = myFinal = done;
 		finishedAt = now();
-		send(['final', seq, done.score, done.misses, done.accuracy, done.rank]);
+		songLength = songEnd();
+		longestCombo = maxCombo();
+		send(['final', seq, done.score, done.misses, done.accuracy, done.rank, done.exact]);
+		record();
+	}
+
+	// both finished: the match counts, once, whatever happens after that
+	static function record()
+	{
+		if(recorded || myFinal == null || rivalFinal == null) return;
+		recorded = true;
+		#if ACHIEVEMENTS_ALLOWED
+		MegaAchievements.matchEnd({winBy: settings.winBy, me: myFinal, rival: rivalFinal, name: rivalName, song: null, length: songLength, behind: behind, combo: longestCombo, fair: matchSpeed >= 1});
+		#end
+	}
+
+	// how long the song is
+	static function songEnd():Float
+	{
+		#if CODENAME_ALLOWED
+		if(FlxG.state is funkin.game.PlayState)
+		{
+			var inst = cast(FlxG.state, funkin.game.PlayState).inst;
+			return inst == null ? 0 : inst.length;
+		}
+		#end
+		return @:privateAccess cast(FlxG.state, states.PlayState).songLength;
+	}
+
+	static function maxCombo():Int
+	{
+		#if CODENAME_ALLOWED if(FlxG.state is funkin.game.PlayState) return @:privateAccess cast(FlxG.state, funkin.game.PlayState).__maxCombo; #end
+		return cast(FlxG.state, states.PlayState).maxCombo;
 	}
 
 	// my rank, decided here once, so both results screens show the same

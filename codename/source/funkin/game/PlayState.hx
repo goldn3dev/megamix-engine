@@ -1006,6 +1006,7 @@ class PlayState extends MusicBeatState
 		for (s in introSounds) if (s != null) FlxSoundData.fromAssetKey(Paths.sound(s));
 
 		if (chartingMode) {
+			validScore = false; // megamix: a playtest isn't a score
 			if (Flags.CHANGE_WINDOW_TITLE_PLAYSTATE) {
 				WindowUtils.prefix = Charter.undos.unsaved ? Flags.UNDO_PREFIX : "";
 				WindowUtils.suffix = TU.translate("playtesting.chartPlaytesting");
@@ -1648,8 +1649,8 @@ class PlayState extends MusicBeatState
 			updateRatingStuff();
 		if (breakTimer != null) breakTimer.tick(Conductor.songPosition, elapsed);
 
-		if (canAccessDebugMenus && chartingMode && controls.DEV_ACCESS)
-			FlxG.switchState(new funkin.editors.charter.Charter(SONG.meta.name, difficulty, variation, false));
+		if (canAccessDebugMenus && !backend.Lan.connected && FlxG.keys.anyJustPressed(Options.P1_DEV_ACCESS)) // megamix: from any song, not only a playtest, and without developer mode
+			FlxG.switchState(new funkin.editors.charter.Charter(SONG.meta.name, difficulty, variation, !chartingMode));
 
 		if (Options.camZoomOnBeat && camZooming) {
 			var beat = Conductor.getBeats(camZoomingEvery, camZoomingInterval, camZoomingOffset);
@@ -2125,8 +2126,8 @@ class PlayState extends MusicBeatState
 	public function endSong():Void
 	{
 		if (gameAndCharsEvent("onSongEnd", new CancellableEvent()).cancelled) return;
-		backend.Lan.finish(); // megamix LAN: how it went, for both results screens
 		backend.MegaAchievements.codenameEnd(this);
+		backend.Lan.finish(); // megamix LAN: how it went, for both results screens
 		endingSong = true;
 		canPause = false;
 

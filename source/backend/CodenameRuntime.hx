@@ -139,7 +139,12 @@ class CodenameRuntime
 			});
 		#end
 		FlxG.signals.preStateSwitch.add(foxlite.FoxCache.cleanup); // Foxlite adds it only once
-		FlxG.signals.postUpdate.add(() -> if(FlxG.keys.checkStatus(EXIT_KEY, JUST_PRESSED)) stop());
+		FlxG.signals.postUpdate.add(function()
+		{
+			if(!FlxG.keys.checkStatus(EXIT_KEY, JUST_PRESSED)) return;
+			if(funkin.editors.SaveWarning.showWarning && FlxG.state.subState == null) funkin.editors.SaveWarning.triggerWarning(); // the chart editor, with changes; again to leave anyway
+			else stop();
+		});
 	}
 
 	@:allow(backend.CodenameSwitchState)
@@ -399,7 +404,8 @@ ${e.details()}', 'Codename Engine mod');
 		Options.antialiasing = data.antialiasing;
 		Options.lowMemoryMode = data.lowQuality;
 		Options.gameplayShaders = data.shaders;
-		Options.devMode = false; // its console and editors
+		Options.devMode = false; // its console and editors (but the chart editor)
+		Options.charterAutoSavesSeparateFolder = true; // it writes over the mod's chart every 5 minutes otherwise
 
 		var volume:Float = FlxG.sound.volume;
 		for (keys in [['note_left', 'NOTE_LEFT'], ['note_down', 'NOTE_DOWN'], ['note_up', 'NOTE_UP'], ['note_right', 'NOTE_RIGHT'],

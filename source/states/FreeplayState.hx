@@ -1029,7 +1029,7 @@ class FreeplayState extends MusicBeatState
 				if(errorStr.contains('There is no TEXT asset with an ID of')) errorStr = 'Missing file: ' + errorStr.substring(errorStr.indexOf(songLowercase), errorStr.length-1); //Missing chart
 				else errorStr += '\n\n' + e.stack;
 
-				if(backend.Lan.connected) backend.Lan.cantLoad(song.songName); // the other player isn't left waiting for it
+				if(backend.Lan.connected) backend.Lan.cantLoad(song.songName, errorStr); // the other player isn't left waiting for it
 				missingText.text = 'ERROR WHILE LOADING CHART:\n$errorStr';
 				missingText.screenCenter(Y);
 				missingText.visible = true;

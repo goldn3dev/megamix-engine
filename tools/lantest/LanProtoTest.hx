@@ -37,6 +37,9 @@ class LanProtoTest
 		check(LanProto.valid(msg('final\t3\t100\t0\t97.5')) && LanProto.rank(msg('final\t3\t100\t0\t97.5')) == null, 'an older game\'s final, with no rank');
 		check(LanProto.rank(msg('final\t3\t100\t0\t97.5\tNOPE')) == null, 'a rank there isn\'t');
 
+		check(LanProto.exact(msg('final\t3\t100\t0\t97.5\tPERFECT\t97.5049')) == 97.5049, 'the accuracy of a final, with all its decimals');
+		for (last in ['', '\tPERFECT', '\tPERFECT\tx', '\tPERFECT\t98.2']) check(LanProto.exact(msg('final\t3\t100\t0\t97.5' + last)) == null, 'no exact accuracy, or not of this one: $last');
+
 		check(LanProto.valid(msg('note\t3\t0\t1234.5\t2\t-1')), 'a missed note');
 		check(!LanProto.valid(msg('note\t3\t0\t1234.5')), 'a note with no lane');
 		check(!LanProto.current(msg('skip\t3'), 4, true, false), 'a skip of the last song\'s cutscene');

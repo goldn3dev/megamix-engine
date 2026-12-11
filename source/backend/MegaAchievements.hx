@@ -9,7 +9,8 @@ typedef MegaStats = {
 	mods:Array<String>, // ones that a song was played of
 	notes:Int, // hit in total
 	streak:Array<String>, // songs completed in a row
-	fcStreak:Array<String>
+	fcStreak:Array<String>,
+	?lan:LanRecord.LanStatsSaved // multiplayer
 }
 
 /**
@@ -43,12 +44,18 @@ class MegaAchievements
 	static var sessionMods:Array<String> = []; // ones with a full combo since the game was opened
 	static var freeplayTime:Float = 0;
 
+	// the multiplayer match's song, until the next one
+	static var matchSong:String = null;
+	static var matchFair:Bool = true;
+	static var inMatchEnd:Bool = false;
+	static var earned:Array<String> = []; // unlocked by a match, not shown yet
+
 	/** Whether the song being played counts. **/
 	public static var eligible(default, null):Bool = false;
 
 	/** The song being played doesn't count anymore: it was skipped through, or plays itself. **/
 	public static function disqualify()
-		eligible = false;
+		eligible = matchFair = false;
 
 	public static function init()
 	{
@@ -78,8 +85,10 @@ class MegaAchievements
 
 	static function stats():MegaStats
 	{
-		if(_stats == null && Achievements.saveSlot != null) _stats = Achievements.saveSlot.data.megaStats;
+		if(_stats != null) return _stats;
+		if(Achievements.saveSlot != null) _stats = Achievements.saveSlot.data.megaStats;
 		if(_stats == null) _stats = {clears: [], attempts: [], fails: [], restarts: [], mods: [], notes: 0, streak: [], fcStreak: []};
+		_stats.lan = LanRecord.load(_stats.lan);
 		return _stats;
 	}
 
@@ -115,6 +124,8 @@ class MegaAchievements
 	static function count(what:String):Float
 	{
 		var stats:MegaStats = stats();
+		if(what == 'lan:close') return Lambda.count(['mp_photo', 'mp_razor', 'mp_onenote'], Achievements.isUnlocked);
+		if(what.startsWith('lan:')) return LanRecord.count(stats.lan, what.substr(4));
 		if(what.startsWith('fails:'))
 		{
 			var total:Int = 0;
@@ -157,7 +168,7 @@ class MegaAchievements
 	static function give(id:String)
 	{
 		if(testing != null) testing.push(id);
-		else if(Achievements.exists(id)) Achievements.unlock(id); // a mod's own of the same name takes it along
+		else if(Achievements.exists(id) && Achievements.unlock(id, !inMatchEnd) != null && inMatchEnd) earned.push(id); // a mod's own of the same name takes it along
 	}
 
 	static inline function add(map:Map<String, Int>, key:String)
@@ -196,6 +207,8 @@ class MegaAchievements
 		if(version != null && version.length > 0) song += ':' + plain(version);
 		MegaAchievements.easy = easy;
 		eligible = counts;
+		matchSong = song;
+		matchFair = true;
 		hits = sicks = 0;
 		missed = lastNoteMissed = false;
 		lastNote = -1;
@@ -322,6 +335,42 @@ class MegaAchievements
 		flush();
 	}
 
+	// ___ multiplayer: see LanRecord ___
+
+	/** This player opened a lobby, or got into another's **/
+	public static function lobbyEntered(hosting:Bool)
+	{
+		if(BotPlayer.on) return;
+		if(hosting) stats().lan.hosted++;
+		else stats().lan.joined++;
+		checkCounts();
+		flush();
+	}
+
+	public static function lobbyLeft()
+		stats().lan.session = 0;
+
+	/** A match that both players finished: Lan calls it once for each **/
+	public static function matchEnd(match:LanRecord.LanMatch)
+	{
+		if(BotPlayer.on) return;
+		match.song = matchSong;
+		match.fair = match.fair && matchFair;
+		inMatchEnd = true;
+		for (id in LanRecord.add(stats().lan, match)) give(id);
+		checkCounts();
+		inMatchEnd = false;
+		flush();
+	}
+
+	/** Shows what the last match unlocked, as many at once as fit on the screen **/
+	public static function showEarned()
+	{
+		if(earned.length < 1 || Achievements.showingPopups) return;
+		FlxG.sound.play(Paths.sound('confirmMenu'), 0.5);
+		for (id in earned.splice(0, 4)) Achievements.startPopup(id);
+	}
+
 	public static function freeplayOpened()
 	{
 		freeplayTime = deaths = 0;
@@ -347,26 +396,27 @@ class MegaAchievements
 
 	public static function psychHit(game:PlayState, note:objects.Note)
 	{
-		if(game.practiceMode || (game.cpuControlled && !game.cpuAssist)) disqualify();
+		if(game.cpuControlled && !game.cpuAssist) disqualify();
+		if(game.practiceMode) eligible = false; // a match always is
 		if(!game.cpuControlled) noteHit(note.rating == 'sick' || note.ratingMod >= 1, game.combo, note.strumTime);
 	}
 
 	public static function psychMiss(game:PlayState, note:objects.Note)
 	{
-		if(game.practiceMode) disqualify();
+		if(game.practiceMode) eligible = false;
 		if(note.hitCausesMiss) missed = true;
 		else miss(note.strumTime);
 	}
 
 	public static function psychDeath(game:PlayState)
 	{
-		if(!psychCounts(game)) disqualify();
+		if(!psychCounts(game)) eligible = false;
 		death(game.songLength > 0 ? Conductor.songPosition / game.songLength : 0);
 	}
 
 	public static function psychEnd(game:PlayState)
 	{
-		if(!psychCounts(game)) disqualify();
+		if(!psychCounts(game)) eligible = false;
 		songEnd(game.songMisses, game.ratingPercent, game.health / 2, game.songLength);
 	}
 
@@ -401,7 +451,7 @@ class MegaAchievements
 		sessionMods = [];
 		function reset()
 		{
-			_stats = {clears: [], attempts: [], fails: [], restarts: [], mods: [], notes: 0, streak: [], fcStreak: []};
+			_stats = {clears: [], attempts: [], fails: [], restarts: [], mods: [], notes: 0, streak: [], fcStreak: [], lan: LanRecord.fresh()};
 			song = lastSong = null;
 			testing = [];
 		}
@@ -459,6 +509,21 @@ class MegaAchievements
 		miss(6);
 		songEnd(1, 0.8, 0.01, 700000);
 		for (id in ['mm_really', 'mm_onejob', 'mm_onemiss', 'mm_nosicks', 'mm_lowhealth', 'mm_marathon']) check(id, true);
+
+		reset(); // a match, with and without what doesn't count
+		function match(score:Int) matchEnd({winBy: 'score', me: {score: score, misses: 1, accuracy: 90}, rival: {score: 1000, misses: 0, accuracy: 95}, name: 'Ana', song: null, length: 1000, behind: 0, combo: 5, fair: true});
+		songStart('', 'fresh', null, false, false); // as Psych has it in a match, which is always in practice mode
+		match(2000);
+		for (id in ['mp_first', 'mp_win', 'mp_photo', 'mp_odds']) check(id, true);
+		check('mp_flawless', false);
+		songStart('', 'fresh', null, false, false);
+		disqualify();
+		match(2000);
+		if(_stats.lan.all.matches != 2 || _stats.lan.all.wins != 1 || _stats.lan.songs.join(' ') != 'base:fresh') throw 'MegaAchievements: matches';
+		lobbyEntered(true);
+		check('mp_host', true);
+		for (id in LanRecord.EARNED) if(!ids.contains(id)) throw 'MegaAchievements: no $id';
+		for (id in ids) progress(id); // everything that counts counts something
 
 		for (id in ids) // every song is one that can be
 			if(Achievements.get(id).songs != null)

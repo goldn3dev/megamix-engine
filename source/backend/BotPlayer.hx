@@ -89,7 +89,7 @@ class BotPlayer
 			else Lan.host();
 			return;
 		}
-		if(Lan.loadingSong) return;
+		if(Lan.loadingSong && !(FlxG.state is states.ResultsState)) return; // out of the results even when the player picks already
 
 		if(FlxG.state is states.ResultsState)
 		{

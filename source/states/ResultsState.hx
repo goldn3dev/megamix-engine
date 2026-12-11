@@ -190,6 +190,9 @@ class ResultsState extends MusicBeatState
 	var waiting:FlxText = null;
 	var roll:WinnerRoll = null; // multiplayer: who won, before the results
 	var rolled:Bool = false;
+	/** Multiplayer: it isn't told yet who won **/
+	public var secret(get, never):Bool;
+	function get_secret():Bool return waiting != null || roll != null;
 	function begin()
 	{
 		if(versusOn())
@@ -349,6 +352,7 @@ class ResultsState extends MusicBeatState
 	// where the lightning bolt crosses the screen: x at its top and at its bottom
 	static inline var BOLT_TOP:Float = 760;
 	static inline var BOLT_BOTTOM:Float = 520;
+	static final BOLT_ZIG:Array<Array<Float>> = [[0, 0], [0.3, 70], [0.33, -45], [0.63, 70], [0.66, -45], [1, 0]]; // down it: how far along, and a jog to the side (SideMask takes the four in between)
 
 	/**
 		Multiplayer: the opponent side's player on the left and the BF side's on the right, as they played, each with their own rank's animation
@@ -380,7 +384,10 @@ class ResultsState extends MusicBeatState
 			camera.focusOn(FlxPoint.weak(fit.x + (FlxG.width / 2 - (i == 0 ? 290 : 990)) / fit.zoom, fit.y + (FlxG.height / 2 - 500) / fit.zoom));
 			var mask:SideMask = new SideMask();
 			mask.side.value = [i == 0 ? 1.0 : -1.0];
-			mask.line.value = [BOLT_TOP / FlxG.width, BOLT_BOTTOM / FlxG.width];
+			mask.line.value = [BOLT_TOP, BOLT_BOTTOM];
+			mask.at.value = [for (z in BOLT_ZIG.slice(1, 5)) z[0]];
+			mask.jog.value = [for (z in BOLT_ZIG.slice(1, 5)) z[1]];
+			mask.screen.value = [FlxG.width, FlxG.height];
 			if(raw == null) camera.filters = lines.camera.filters = [new openfl.filters.ShaderFilter(mask)];
 			else { camera.scroll.set(); camera.zoom = 0.5; }
 
@@ -399,11 +406,10 @@ class ResultsState extends MusicBeatState
 
 		top = layer();
 		var bolt:FlxSprite = new FlxSprite(BOLT_BOTTOM - 120, -20).makeGraphic(Std.int(BOLT_TOP - BOLT_BOTTOM + 240), FlxG.height + 40, FlxColor.TRANSPARENT, true);
-		var zig:Array<Array<Float>> = [[0, 0], [0.3, 70], [0.33, -45], [0.63, 70], [0.66, -45], [1, 0]]; // down the line: how far along, and a jog to the side
 		var edge:Array<FlxPoint> = [];
 		for (w in [34, -34])
 		{
-			var points:Array<FlxPoint> = [for (z in zig) FlxPoint.get(FlxMath.lerp(BOLT_TOP, BOLT_BOTTOM, z[0]) + z[1] + w - bolt.x, z[0] * (FlxG.height + 40))];
+			var points:Array<FlxPoint> = [for (z in BOLT_ZIG) FlxPoint.get(FlxMath.lerp(BOLT_TOP, BOLT_BOTTOM, z[0]) + z[1] + w - bolt.x, z[0] * (FlxG.height + 40))];
 			if(w < 0) points.reverse();
 			edge = edge.concat(points);
 		}
@@ -929,18 +935,28 @@ private class ScoreDigit extends FlxSprite
 	}
 }
 
-// Multiplayer's results: a camera keeps only its side of the lightning bolt's line
+// Multiplayer's results: a camera keeps only its side of the lightning bolt, cut down the bolt's middle so the bolt covers the cut
 private class SideMask extends flixel.system.FlxAssets.FlxShader
 {
 	@:glFragmentSource('
 		#pragma header
 		uniform float side;
 		uniform vec2 line;
+		uniform vec4 at;
+		uniform vec4 jog;
+		uniform vec2 screen;
 
 		void main()
 		{
 			vec2 uv = openfl_TextureCoordv;
-			if((uv.x - mix(line.x, line.y, uv.y)) * side > 0.0) gl_FragColor = vec4(0.0);
+			float t = (uv.y * screen.y + 20.0) / (screen.y + 40.0); // the bolt goes 20 past the top and bottom
+			float x = mix(line.x, line.y, t);
+			if(t < at.x) x += jog.x * t / at.x;
+			else if(t < at.y) x += mix(jog.x, jog.y, (t - at.x) / (at.y - at.x));
+			else if(t < at.z) x += mix(jog.y, jog.z, (t - at.y) / (at.z - at.y));
+			else if(t < at.w) x += mix(jog.z, jog.w, (t - at.z) / (at.w - at.z));
+			else x += jog.w * (1.0 - t) / (1.0 - at.w);
+			if((uv.x * screen.x - x) * side > 0.0) gl_FragColor = vec4(0.0);
 			else gl_FragColor = flixel_texture2D(bitmap, uv);
 		}')
 	public function new()

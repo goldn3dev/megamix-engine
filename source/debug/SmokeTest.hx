@@ -147,7 +147,7 @@ class SmokeTest
 			var menu = Std.downcast(FlxG.state, states.AchievementsMenuState);
 			if(elapsed > 1 && !running) { running = true; Achievements.reloadList(); MusicBeatState.switchState(new states.AchievementsMenuState()); }
 			else if(elapsed > 5 && shot == 0) @:privateAccess { save('achievements_all'); shot = 1; for (i => entry in menu.all) entry.unlocked = i % 3 > 0; menu.refresh(); menu.select(60); menu.scrollTarget = menu.maxScroll() / 2; }
-			else if(elapsed > 8 && shot == 1) @:privateAccess { save('achievements_unlocked'); shot = 2; menu.pickTab(menu.categories.indexOf('Secret')); menu.select(4); }
+			else if(elapsed > 8 && shot == 1) @:privateAccess { save('achievements_unlocked'); shot = 2; menu.pickTab(menu.categories.indexOf(Sys.getEnv('SMOKE_TAB') ?? 'Secret')); menu.select(4); }
 			else if(elapsed > 10 && shot == 2) { save('achievements_secret'); Sys.exit(0); }
 			return;
 		}
@@ -599,6 +599,7 @@ class SmokeTest
 	static var codenameStep:Int = 0;
 	static var optionsStep:Int = Sys.getEnv('SMOKE_OPTIONS') == null ? -1 : 0;
 	static var optionsSince:Float = 0;
+	static var charterStep:Int = 0;
 
 	static function updateCodename()
 	{
@@ -657,6 +658,33 @@ class SmokeTest
 				ending = 'dead';
 				game.closeSubState();
 				game.gameOver();
+			}
+		}
+		else if(Sys.getEnv('SMOKE_CHARTER') != null && (charterStep > 0 || (FlxG.state == game && game != null && !game.startingSong))) // the chart editor with 7, saving, a playtest, the editor again, unsaved changes with F10
+		{
+			var charter:funkin.editors.charter.Charter = FlxG.state is funkin.editors.charter.Charter ? cast FlxG.state : null;
+			var there:Bool = charterStep == 0 || charterStep == 2 ? FlxG.state == game && !game.startingSong : charter != null;
+			if(!there)
+			{
+				optionsSince = elapsed;
+				if(elapsed > 120) result = 'STUCK at charter $charterStep in ${Type.getClassName(Type.getClass(FlxG.state))}';
+			}
+			else if(elapsed - optionsSince > 5)
+			{
+				save('charter$charterStep');
+				write('$out/smoke.log', 'CHARTER	$charterStep	${runtime()}	${funkin.game.PlayState.chartingMode}	${funkin.game.PlayState.SONG.meta.name}	notes ${[for (line in funkin.game.PlayState.SONG.strumLines) line.notes.length]}');
+				optionsSince = elapsed;
+				switch(charterStep++)
+				{
+					case 0 | 2: pressKey(SEVEN);
+					case 1:
+						funkin.editors.charter.Charter.saveEverything();
+						charter.playtestChart(0, false);
+					case 3:
+						funkin.editors.SaveWarning.showWarning = true;
+						pressKey(backend.CodenameRuntime.EXIT_KEY);
+					default: result = FlxG.state.subState == null ? 'NO WARNING' : 'OK';
+				}
 			}
 		}
 		else if(FlxG.state == game && game != null && Sys.getEnv('SMOKE_TIMESKIP') != null && timeSkip < 1e13 && !game.startingSong) // Skip Time to each of these seconds
@@ -796,6 +824,9 @@ class SmokeTest
 		}
 		else if(shot == 2 && !host && FlxG.state is states.LobbyState && backend.Lan.settings.speed == speed) { shot = 3; save('lan_join_lobby'); log('lobby: ${backend.Lan.status} rules ${haxe.Json.stringify(backend.Lan.settings)}'); }
 
+		var stateName:String = Type.getClassName(Type.getClass(FlxG.state));
+		if(stateName != lanState) log('STATE ${lanState = stateName}');
+
 		// only the one with the pick picks: the other's pick at the same moment is refused
 		if(FlxG.state.subState is substates.WheelSubState && once('wheel$lanRound'))
 		{
@@ -896,6 +927,8 @@ class SmokeTest
 		else if(lanResults > 0 && !playing) lanResults = 0;
 		if(elapsed > (Sys.getEnv('SMOKE_LAN_FULL') == null ? 170 : 400)) { log('gave up'); Sys.exit(1); }
 	}
+
+	static var lanState:String = null;
 
 	/** Lan.hx's own lines, in tests **/
 	public static function lanLog(line:String)

@@ -74,6 +74,13 @@ class LanProto
 	public static function rank(m:Array<String>):String
 		return RANKS.contains(m[5]) ? m[5] : null;
 
+	/** The accuracy at the end of a 'final' as it is, where the one the match is decided by has two decimals: null if it has none (games up to v0.0.70-b7-hf1) **/
+	public static function exact(m:Array<String>):Null<Float>
+	{
+		var f:Float = m.length > 6 ? Std.parseFloat(m[6]) : Math.NaN;
+		return finite(f) && Math.abs(f - Std.parseFloat(m[4])) < 0.011 ? f : null;
+	}
+
 	/** One line of a message: tab-separated fields, with no tabs or line breaks in them **/
 	public static function line(parts:Array<Dynamic>):String
 		return [for (p in parts) Std.string(p).split('\t').join(' ').split('\r').join(' ').split('\n').join(' ')].join('\t');
