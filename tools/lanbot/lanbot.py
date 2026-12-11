@@ -98,8 +98,18 @@ def load_chart(game, folder, song, diff):
         return None
     s, d = song_path(song), song_path(diff)
     root = os.path.join(game, 'mods', folder) if folder else os.path.join(game, 'assets')
-    # a Codename song: songs/<song>/charts/<difficulty>.json, its BPM in meta.json, its audio in song/
-    for name in dict.fromkeys([song, s]):
+    # a Codename song: songs/<song>/charts/<difficulty>.json, its BPM in meta.json, its audio in song/; its folder can differ from its name (broadcast-1 is SILENT KNIGHT)
+    named = []
+    if folder and os.path.isdir(os.path.join(root, 'songs')):
+        for f in sorted(os.listdir(os.path.join(root, 'songs'))):
+            try:
+                with open(os.path.join(root, 'songs', f, 'meta.json'), encoding='utf-8') as h:
+                    meta = json.load(h)
+                if song in (meta.get('name'), meta.get('displayName')):
+                    named.append(f)
+            except (OSError, ValueError, AttributeError):
+                pass
+    for name in dict.fromkeys([song, s] + named):
         base = os.path.join(root, 'songs', name)
         chart_file = os.path.join(base, 'charts', f'{d}.json')
         if folder and os.path.isfile(chart_file):

@@ -1442,7 +1442,7 @@ class PlayState extends MusicBeatState
 	public function pauseGame() {
 		if (__skip != null) return;
 		var e = gameAndCharsEvent("onGamePause", EventManager.get(PauseGameEvent).recycle([], allowGitaroo));
-		if (e.cancelled) return;
+		if (e.cancelled && !backend.Lan.connected) return; // megamix LAN: always the pause both share; a mod's own pause menu could never resume the match
 		backend.MegaAchievements.pause(Conductor.songPosition);
 
 		persistentUpdate = false;

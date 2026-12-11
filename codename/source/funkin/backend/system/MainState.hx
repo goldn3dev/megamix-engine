@@ -183,8 +183,8 @@ class MainState extends FlxState {
 		if (first != null) FlxG.switchState(first());
 		else if (song != null) {
 			PlayState.loadSong(song.name, song.difficulty, song.variation, backend.Lan.connected && backend.Lan.opponent); // megamix LAN: the side picked in the lobby
-			// megamix LAN: a missing chart comes back empty, rather than failing; the other player isn't left waiting for it (leave() says it couldn't load)
-			if (backend.Lan.connected && !Lambda.exists(PlayState.SONG.strumLines, line -> line.notes != null && line.notes.length > 0)) backend.CodenameRuntime.stop();
+			// megamix LAN: a missing chart comes back with no strum lines, rather than failing; the other player isn't left waiting for it (leave() says it couldn't load). A song with no notes (cucarachabob) still plays
+			if (backend.Lan.connected && (PlayState.SONG.strumLines == null || PlayState.SONG.strumLines.length < 1)) backend.CodenameRuntime.stop();
 			else FlxG.switchState(new PlayState());
 		}
 

@@ -2057,8 +2057,8 @@ class PlayState extends MusicBeatState
 
 		if (startedCountdown && canPause && skip == null && (backend.Lan.connected ? backend.Lan.holdToPause(controls.pressed('pause')) || backend.Lan.takePause() : controls.PAUSE)) // LAN: held 2 seconds, or the other player paused
 		{
-			var ret:Dynamic = backend.Lan.connected ? null : callOnScripts('onPause', null, true); // LAN: the pause both share; a mod's own pause menu (Hypno's) could never resume the match
-			if(ret != LuaUtils.Function_Stop) {
+			var ret:Dynamic = callOnScripts('onPause', null, true);
+			if(ret != LuaUtils.Function_Stop || backend.Lan.connected) { // LAN: always the pause both share; a mod's own pause menu (Hypno's) could never resume the match, and opening this one replaces it
 				openPauseMenu();
 			}
 		}

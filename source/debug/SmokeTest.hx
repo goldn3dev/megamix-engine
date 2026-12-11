@@ -829,6 +829,12 @@ class SmokeTest
 				game.remove(dialogue);
 				dialogue.finishThing();
 			}
+			if(FlxG.state is states.PlayState && !(cast FlxG.state:states.PlayState).startedCountdown && inSong > 4 && Math.floor(inSong / 1.5) != Math.floor((inSong - FlxG.elapsed) / 1.5)) // a mod's own dialogue or menu before the song: Enter, as a player would
+			{
+				log('presses Enter before the countdown');
+				FlxG.stage.window.onKeyDown.dispatch(RETURN, 0);
+				haxe.Timer.delay(() -> FlxG.stage.window.onKeyUp.dispatch(RETURN, 0), 100);
+			}
 			var pos:Float = @:privateAccess backend.Lan.rawPos();
 			var started:Bool = @:privateAccess backend.Lan.started;
 			if(started && Sys.time() - lanLastPos > 0.5) { lanLastPos = Sys.time(); log('POS ${Sys.time()} $pos'); }
