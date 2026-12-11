@@ -2107,7 +2107,7 @@ class PlayState extends MusicBeatState
 			}
 		}
 
-		if(!endingSong && !inCutscene && allowDebugKeys)
+		if(!endingSong && !inCutscene && allowDebugKeys && !backend.Lan.connected && !backend.Lan.hosting) // no editors in multiplayer
 		{
 			if (controls.justPressed('debug_1'))
 				openChartEditor();

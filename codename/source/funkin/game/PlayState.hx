@@ -1649,7 +1649,7 @@ class PlayState extends MusicBeatState
 			updateRatingStuff();
 		if (breakTimer != null) breakTimer.tick(Conductor.songPosition, elapsed);
 
-		if (canAccessDebugMenus && !backend.Lan.connected && FlxG.keys.anyJustPressed(Options.P1_DEV_ACCESS)) // megamix: from any song, not only a playtest, and without developer mode
+		if (canAccessDebugMenus && !backend.Lan.connected && !backend.Lan.hosting && FlxG.keys.anyJustPressed(Options.P1_DEV_ACCESS)) // megamix: from any song, not only a playtest, and without developer mode
 			FlxG.switchState(new funkin.editors.charter.Charter(SONG.meta.name, difficulty, variation, !chartingMode));
 
 		if (Options.camZoomOnBeat && camZooming) {
