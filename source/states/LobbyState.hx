@@ -23,7 +23,7 @@ class LobbyState extends MusicBeatState
 	var curSelected:Int = 1;
 	var shownIcons:Array<String> = [null, null];
 	var held:Float = 0;
-	var swapAsked:Bool = Lan.swapAsked;
+	var asked:Array<Bool> = [Lan.swapAsked, Lan.pickAsked];
 
 	override function create()
 	{
@@ -104,7 +104,7 @@ class LobbyState extends MusicBeatState
 		return switch(row)
 		{
 			case 'song' | 'wheel': Lan.canPick(); // the host's, or the guest's when handed the pick
-			case 'pass': Lan.hosting && Lan.connected && !Lan.guestPicks;
+			case 'pass': Lan.connected && !Lan.guestPicks;
 			case 'swap': Lan.connected;
 			case 'speed' | 'winBy': Lan.hosting;
 			default: true;
@@ -158,8 +158,8 @@ class LobbyState extends MusicBeatState
 			FlxG.sound.play(Paths.sound('confirmMenu'));
 		}
 
-		if(Lan.hosting && Lan.swapAsked && !swapAsked) FlxG.sound.play(Paths.sound('confirmMenu'));
-		swapAsked = Lan.swapAsked;
+		if(Lan.hosting && ((Lan.swapAsked && !asked[0]) || (Lan.pickAsked && !asked[1]))) FlxG.sound.play(Paths.sound('confirmMenu'));
+		asked = [Lan.swapAsked, Lan.pickAsked];
 
 		// players
 		var owner:String = Lan.hosting ? Lan.myName() : Lan.rivalName;
@@ -191,14 +191,14 @@ class LobbyState extends MusicBeatState
 				case 'icon': 'Your icon: ' + value(iconName(Lan.myIcon()));
 				case 'song': 'Pick a song';
 				case 'wheel': 'Spin the song wheel';
-				case 'pass': Lan.hosting ? (Lan.guestPicks ? '${Lan.rivalName} picks the next song' : 'Let ${Lan.connected ? Lan.rivalName : "them"} pick the next song') : (Lan.guestPicks ? 'Your pick! (the next song)' : 'The host picks the songs');
+				case 'pass': Lan.hosting ? (Lan.guestPicks ? '${Lan.rivalName} picks the next song' : 'Let ${Lan.connected ? Lan.rivalName : "them"} pick the next song') : Lan.guestPicks ? 'Your pick! (the next song)' : Lan.pickAsked ? 'Asked to pick the next song' : 'Ask to pick the next song';
 				case 'swap': Lan.hosting ? (Lan.swapAsked ? 'Swap sides (${Lan.rivalName} asks)' : 'Swap sides') : Lan.swapAsked ? 'Asked to swap sides' : 'Ask to swap sides';
 				case 'speed': 'Song speed: ' + value('${rules.speed}x');
 				case 'winBy': 'Winner by: ' + value(rules.winBy.charAt(0).toUpperCase() + rules.winBy.substr(1));
 				default: Lan.hosting ? 'Close the lobby' : 'Leave the lobby';
 			}
 			rows[i].text = (i == curSelected ? '> ' : '  ') + text;
-			rows[i].color = i == curSelected ? 0xFFFFD84A : row == 'swap' && Lan.swapAsked ? 0xFF7CFF7C : FlxColor.WHITE;
+			rows[i].color = i == curSelected ? 0xFFFFD84A : (row == 'swap' && Lan.swapAsked) || (row == 'pass' && Lan.pickAsked) ? 0xFF7CFF7C : FlxColor.WHITE;
 			rows[i].alpha = enabled(row) ? 1 : 0.4;
 		}
 		rulesHeader.text = Lan.hosting ? 'RULES (yours to set)' : 'RULES (the host sets them)';
@@ -208,6 +208,7 @@ class LobbyState extends MusicBeatState
 			case 'icon': 'LEFT/RIGHT: change your icon (hold to go faster)';
 			case 'speed' | 'winBy': (ROWS[curSelected] == 'winBy' && rules.winBy == 'competitive' ? 'Whoever wins 2 of score, accuracy and misses   ' : '') + 'LEFT/RIGHT or ENTER: change';
 			case 'swap' if(Lan.swapAsked): Lan.hosting ? 'ENTER: swap sides, as ${Lan.rivalName} asks' : 'ENTER: don\'t ask anymore';
+			case 'pass' if(Lan.pickAsked): Lan.hosting ? 'ENTER: let ${Lan.rivalName} pick, as they ask' : 'ENTER: don\'t ask anymore';
 			default: 'ENTER: select';
 		}
 		var result:String = Lan.lastResult();

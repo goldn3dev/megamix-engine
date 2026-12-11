@@ -152,6 +152,8 @@ class Lan
 
 	/** The guest wants to swap sides: the host does it, or doesn't **/
 	public static var swapAsked(default, null):Bool = false;
+	/** The guest wants to pick the next song: the same **/
+	public static var pickAsked(default, null):Bool = false;
 
 	/** Swaps both players' sides. The guest asks for it, or takes that back **/
 	public static function swapSides()
@@ -159,7 +161,7 @@ class Lan
 		if(!hosting)
 		{
 			swapAsked = !swapAsked;
-			send(['swap', swapAsked ? 'yes' : 'no']);
+			send(['ask', 'swap', swapAsked ? 'yes' : 'no']);
 			status = swapAsked ? 'Asked $rivalName to swap sides' : sideText();
 			return;
 		}
@@ -339,7 +341,7 @@ class Lan
 		pendingSong = null;
 		pendingWheel = null;
 		settings = {speed: 1, winBy: 'score'};
-		joined = spinOnOpen = librarySent = guestPicks = swapAsked = false;
+		joined = spinOnOpen = librarySent = guestPicks = swapAsked = pickAsked = false;
 		rivalFavorites = [];
 		rivalSongs = null;
 		rivalIcon = '|face';
@@ -430,7 +432,7 @@ class Lan
 		}
 		rivalDoing = '';
 		rivalPausing = false;
-		guestPicks = swapAsked = false;
+		guestPicks = swapAsked = pickAsked = false;
 		watching = false;
 		setPitch(1);
 		if(hosting) status = '$who left. The lobby is still open'; // its thread accepts the next one
@@ -451,10 +453,18 @@ class Lan
 		return guestPicks ? 'Your pick! You pick the next song' : '${rivalName} (the host) picks the song';
 	}
 
-	/** The host gives the next pick to the guest: that one song **/
+	/** The host gives the next pick to the guest: that one song. The guest asks for it, or takes that back **/
 	public static function passPick()
 	{
-		if(!hosting || !connected || guestPicks) return;
+		if(!connected || guestPicks) return;
+		if(!hosting)
+		{
+			pickAsked = !pickAsked;
+			send(['ask', 'pick', pickAsked ? 'yes' : 'no']);
+			status = pickAsked ? 'Asked $rivalName to pick the next song' : '';
+			return;
+		}
+		pickAsked = false;
 		guestPicks = true;
 		send(['pick']);
 		status = '$rivalName picks the next song';
@@ -476,7 +486,7 @@ class Lan
 	{
 		clearMatch();
 		loadingSong = true;
-		swapAsked = false;
+		swapAsked = pickAsked = false;
 		pendingWheel = null;
 		me = rival = null;
 	}
@@ -608,7 +618,7 @@ class Lan
 				}
 				var version:String = m[2] != states.MainMenuState.megaMixVersion ? ' (they have v${m[2]}, you have v${states.MainMenuState.megaMixVersion})' : '';
 				opponent = !hosting; // to start with
-				swapAsked = false;
+				swapAsked = pickAsked = false;
 				librarySent = false;
 				rivalFavorites = [];
 				rivalSongs = null;
@@ -619,6 +629,7 @@ class Lan
 				sync.add(f(1), f(2), f(3), arrived);
 			case 'pick':
 				guestPicks = true;
+				pickAsked = false;
 				status = '$rivalName lets you pick the next song';
 			case 'song':
 				guestPicks = false;
@@ -701,10 +712,12 @@ class Lan
 					if(LanProto.finite(speed) && speed >= 0.25 && speed <= 4 && LanProto.WIN_BY.contains(winBy)) settings = {speed: speed, winBy: winBy};
 				}
 				catch(e:Dynamic) {}
-			case 'swap':
+			case 'ask':
+				var yes:Bool = m[2] == 'yes';
 				if(!hosting) return;
-				swapAsked = m[1] == 'yes';
-				status = swapAsked ? '$rivalName wants to swap sides' : sideText();
+				if(m[1] == 'swap') swapAsked = yes;
+				else if(m[1] == 'pick') pickAsked = yes && !guestPicks;
+				status = !yes ? sideText() : m[1] == 'swap' ? '$rivalName wants to swap sides' : '$rivalName wants to pick the next song';
 			case 'side':
 				swapAsked = false;
 				opponent = m[1] == 'opponent';

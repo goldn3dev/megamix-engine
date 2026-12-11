@@ -16,7 +16,7 @@ class LanProto
 	static final SHAPES:Map<String, String> = [
 		// the lobby
 		'hello' => 'sss', 'bye' => '', 'ping' => 'n', 'pong' => 'nnn', 'library' => 's', 'icon' => 's', 'settings' => 's',
-		'side' => 's', 'swap' => 's', 'doing' => 's', 'pick' => '', 'wheel' => 'iss',
+		'side' => 's', 'ask' => 'ss', 'doing' => 's', 'pick' => '', 'wheel' => 'iss',
 		// a song
 		'song' => 'isssn', 'missing' => 'is', 'cant' => 'is', 'quit' => 'i', 'ready' => 'i', 'go' => 'in', 'pos' => 'inn',
 		's' => 'iiin', 'final' => 'iiin', 'pausing' => 'ii', 'pause' => 'in', 'resume' => 'i', 'go3' => 'inn', 'desync' => 'i',
