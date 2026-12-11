@@ -52,6 +52,7 @@ class MultiplayerState extends MusicBeatState
 
 		setMode(FlxG.save.data.lanName == null ? 'name' : 'menu'); // a name first, the first time
 		super.create();
+		#if DISCORD_ALLOWED DiscordClient.changePresence('In the Multiplayer Menu'); #end
 	}
 
 	function setMode(to:String)

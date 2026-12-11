@@ -400,7 +400,6 @@ class PauseSubState extends MusicBeatSubstate
 	override function closeSubState()
 	{
 		super.closeSubState();
-		if(asking) return restartSong();
 		grpMenuShit.visible = true;
 		if(modifiersBefore == null) return;
 		var before:Array<Dynamic> = modifiersBefore;
@@ -408,8 +407,7 @@ class PauseSubState extends MusicBeatSubstate
 		for (i => key in RESTART_MODIFIERS)
 			if(ClientPrefs.getGameplaySetting(key) != before[i])
 			{
-				if(key == 'opponentplay' && !before[i] && !ClientPrefs.data.middleScroll) askSide();
-				else restartSong();
+				restartSong();
 				return;
 			}
 
@@ -428,23 +426,6 @@ class PauseSubState extends MusicBeatSubstate
 		}
 		PlayState.changedDifficulty = true; // no score saved with changed modifiers
 	}
-
-	// Closing the question restarts the song, whatever the answer
-	function askSide()
-	{
-		ClientPrefs.data.gameplaySettings.set('opponentside', false);
-		var question:ChoiceSubState = new ChoiceSubState('Swap to the opponent\'s side?', 'Your notes will be on their side. This may break some songs.', ['No', 'Yes'],
-			function(num)
-			{
-				ClientPrefs.data.gameplaySettings.set('opponentside', num == 1);
-				ClientPrefs.saveSettings();
-			});
-		question.cameras = cameras;
-		grpMenuShit.visible = false;
-		asking = true;
-		openSubState(question);
-	}
-	var asking:Bool = false;
 
 	public static function restartSong(noTrans:Bool = false)
 	{

@@ -67,6 +67,12 @@ class LanProto
 	public static function finite(f:Float):Bool
 		return !Math.isNaN(f) && Math.isFinite(f);
 
+	static final RANKS:Array<String> = ['PERFECT', 'EXCELLENT', 'GREAT', 'GOOD', 'SHIT']; // the results screen's
+
+	/** The rank at the end of a 'final': null if it has none (games up to v0.0.70-b5), or none this game knows **/
+	public static function rank(m:Array<String>):String
+		return RANKS.contains(m[5]) ? m[5] : null;
+
 	/** One line of a message: tab-separated fields, with no tabs or line breaks in them **/
 	public static function line(parts:Array<Dynamic>):String
 		return [for (p in parts) Std.string(p).split('\t').join(' ').split('\r').join(' ').split('\n').join(' ')].join('\t');

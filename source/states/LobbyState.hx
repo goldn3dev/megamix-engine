@@ -50,6 +50,7 @@ class LobbyState extends MusicBeatState
 		rulesHeader = label(680, 160 + FIRST_RULE * 46 - 4, 530, 22, 0xFFFFD84A, LEFT);
 		info = label(0, FlxG.height - 95, FlxG.width, 20, 0xFFFFD84A, CENTER);
 		super.create();
+		#if DISCORD_ALLOWED DiscordClient.changePresence('In a Multiplayer Lobby'); #end
 		select(0);
 	}
 

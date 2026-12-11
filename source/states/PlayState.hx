@@ -379,14 +379,50 @@ class PlayState extends MusicBeatState
 
 	public var guitarHeroSustains:Bool = false;
 	public var instakillOnMiss:Bool = false;
-	public var opponentPlay:Bool = false; // gameplay modifier: the opponent's notes are yours, on your strums
+	public var opponentPlay(default, set):Bool = false; // gameplay modifier: the opponent's notes are yours. Scripts aren't told: playerStrums, mustPress and goodNoteHit stay Boyfriend's
+	function set_opponentPlay(value:Bool):Bool return opponentPlay = Note.opponentPlay = value;
 	public var opponentSide:Bool = false; // and the opponent's strums are where yours would be
 	public var noModcharts:Bool = false; // gameplay modifier: strums stay where the song put them when it started
 	var strumHome:Array<Array<Float>> = null;
 	public inline function playerChar():Character return opponentPlay ? dad : boyfriend;
 	public inline function opponentChar():Character return opponentPlay ? boyfriend : dad;
-	// whose note it was, as Psych Online passes it after the usual arguments: scripts that animate by callback would get it backwards in Play as Opponent
-	inline function charTag(player:Bool):String return player != opponentPlay ? 'boyfriend' : 'dad';
+	public inline function myStrums():FlxTypedGroup<StrumNote> return opponentPlay ? opponentStrums : playerStrums;
+	inline function myVocals():FlxSound return opponentPlay && opponentVocals.length > 0 ? opponentVocals : vocals; // the voice that goes quiet on a miss
+
+	/**
+		Tells scripts and stages of a note, by whose it is and not by who plays them, as they're made for Boyfriend: 'Hit' is goodNoteHit for his and opponentNoteHit for
+		the opponent's, 'HitPre' the same, and 'Miss' is noteMiss for his (nothing for the opponent's). To them the health is his too.
+		Custom ratings, combos and HUDs, going by their names, are told of this player's notes instead.
+	**/
+	function noteScripts(what:String, note:Note):Dynamic
+	{
+		if(what == 'Hit') stagesFunc(stage -> note.mustPress ? stage.goodNoteHit(note) : stage.opponentNoteHit(note));
+		else if(what == 'Miss' && note.mustPress) stagesFunc(stage -> stage.noteMiss(note));
+
+		var args:Array<Dynamic> = [notes.members.indexOf(note), Math.round(Math.abs(note.noteData)), note.noteType, note.isSustainNote];
+		if(what != 'HitPre') args.push(note.mustPress ? 'boyfriend' : 'dad'); // as Psych Online does
+
+		function tell(player:Bool, skip:Array<String>):Dynamic
+		{
+			var func:String = what == 'Miss' ? (player ? 'noteMiss' : null) : (player ? 'goodNote' : 'opponentNote') + what;
+			if(func == null) return null;
+			var result:Dynamic = callOnLuas(func, args, false, skip);
+			if(result != LuaUtils.Function_Stop && result != LuaUtils.Function_StopHScript && result != LuaUtils.Function_StopAll) result = callOnHScript(func, [note], false, skip);
+			return result;
+		}
+		if(!opponentPlay) return tell(note.mustPress, null);
+
+		var hud:Array<String> = [], others:Array<String> = [];
+		#if LUA_ALLOWED for (script in luaArray) (isHudScript(script.scriptName) ? hud : others).push(script.scriptName); #end
+		#if HSCRIPT_ALLOWED for (script in hscriptArray) if(script != null && script.origin != null) (isHudScript(script.origin) ? hud : others).push(script.origin); #end
+		health = 2 - health;
+		var result:Dynamic = tell(note.mustPress, hud);
+		health = 2 - health;
+		if(hud.length > 0) tell(note.mine, others);
+		return result;
+	}
+	static var hudScript:EReg = ~/(rating|combo|hud)[^\/]*$/i;
+	static function isHudScript(path:String):Bool return hudScript.match(path);
 	public var cpuControlled:Bool = false;
 	public var practiceMode:Bool = false;
 	public var pressMissDamage:Float = 0.05;
@@ -501,7 +537,7 @@ class PlayState extends MusicBeatState
 		practiceMode = lan || ClientPrefs.getGameplaySetting('practice');
 		cpuControlled = !lan && ClientPrefs.getGameplaySetting('botplay');
 		opponentPlay = backend.Lan.connected ? backend.Lan.opponent : ClientPrefs.getGameplaySetting('opponentplay'); // LAN: the side picked in the lobby
-		opponentSide = opponentPlay && !ClientPrefs.data.middleScroll && (backend.Lan.connected || ClientPrefs.getGameplaySetting('opponentside') == true); // LAN: the opponent player's notes are on the left
+		opponentSide = opponentPlay && !ClientPrefs.data.middleScroll; // their notes are on the left, or where the song has the opponent's
 		noModcharts = ClientPrefs.getGameplaySetting('nomodcharts');
 		guitarHeroSustains = ClientPrefs.data.guitarHeroSustains;
 
@@ -524,6 +560,7 @@ class PlayState extends MusicBeatState
 			FlxG.cameras.add(camNotes, false);
 		}
 		#end
+		if(opponentPlay #if mobile && camNotes == null #end) FlxG.cameras.add(camMine = new backend.NotesCamera(), false);
 		FlxG.cameras.add(camOther, false);
 
 		persistentUpdate = true;
@@ -732,7 +769,7 @@ class PlayState extends MusicBeatState
 		}
 
 		generateSong();
-		uiGroup.add(breakTimer = new backend.BreakTimer([for (note in unspawnNotes) if (note.mustPress && !note.isSustainNote && !note.ignoreNote) note.strumTime]));
+		uiGroup.add(breakTimer = new backend.BreakTimer([for (note in unspawnNotes) if (note.mine && !note.isSustainNote && !note.ignoreNote) note.strumTime]));
 		if(backend.Lan.connected)
 		{
 			uiGroup.add(backend.Lan.scoreboard());
@@ -1316,11 +1353,11 @@ class PlayState extends MusicBeatState
 				if(!skipArrowStartTween)
 				{
 					notes.forEachAlive(function(note:Note) {
-						if(ClientPrefs.data.opponentStrums || note.mustPress)
+						if(ClientPrefs.data.opponentStrums || note.mine)
 						{
 							note.copyAlpha = false;
 							note.alpha = note.multAlpha;
-							if(ClientPrefs.data.middleScroll && !note.mustPress)
+							if(ClientPrefs.data.middleScroll && !note.mine)
 								note.alpha *= 0.35;
 						}
 					});
@@ -1587,12 +1624,6 @@ class PlayState extends MusicBeatState
 		}
 		catch (e:Dynamic) {}
 
-		if(opponentPlay && opponentVocals.length > 0) // your voice is the one that goes quiet on a miss
-		{
-			var mine:FlxSound = opponentVocals;
-			opponentVocals = vocals;
-			vocals = mine;
-		}
 		#if FLX_PITCH
 		vocals.pitch = playbackRate;
 		opponentVocals.pitch = playbackRate;
@@ -1642,8 +1673,9 @@ class PlayState extends MusicBeatState
 				if (Math.isNaN(holdLength))
 					holdLength = 0.0;
 
-				var chartPlayer:Bool = (songNotes[1] < totalColumns);
-				var gottaHitNote:Bool = chartPlayer != opponentPlay;
+				var gottaHitNote:Bool = (songNotes[1] < totalColumns);
+				var mine:Bool = gottaHitNote != opponentPlay;
+				var right:Bool = opponentSide ? gottaHitNote : mine;
 
 				if (i != 0) {
 					// CLEAR ANY POSSIBLE GHOST NOTES
@@ -1664,9 +1696,9 @@ class PlayState extends MusicBeatState
 					}
 				}
 
-				var swagNote:Note = new Note(spawnTime, noteColumn, oldNote, false, false, null, gottaHitNote);
-				var isAlt: Bool = section.altAnim && !chartPlayer;
-				swagNote.gfNote = (section.gfSection && chartPlayer == section.mustHitSection);
+				var swagNote:Note = new Note(spawnTime, noteColumn, oldNote, false, false, null, mine);
+				var isAlt: Bool = section.altAnim && !gottaHitNote;
+				swagNote.gfNote = (section.gfSection && gottaHitNote == section.mustHitSection);
 				swagNote.animSuffix = isAlt ? "-alt" : "";
 				swagNote.mustPress = gottaHitNote;
 				swagNote.sustainLength = holdLength;
@@ -1683,7 +1715,7 @@ class PlayState extends MusicBeatState
 					{
 						oldNote = unspawnNotes[Std.int(unspawnNotes.length - 1)];
 
-						var sustainNote:Note = new Note(spawnTime + (curStepCrochet * susNote), noteColumn, oldNote, true, false, null, gottaHitNote);
+						var sustainNote:Note = new Note(spawnTime + (curStepCrochet * susNote), noteColumn, oldNote, true, false, null, mine);
 						sustainNote.animSuffix = swagNote.animSuffix;
 						sustainNote.mustPress = swagNote.mustPress;
 						sustainNote.gfNote = swagNote.gfNote;
@@ -1712,7 +1744,7 @@ class PlayState extends MusicBeatState
 							oldNote.resizeByRatio(curStepCrochet / Conductor.stepCrochet);
 						}
 
-						if (sustainNote.mustPress) sustainNote.x += FlxG.width / 2; // general offset
+						if (right) sustainNote.x += FlxG.width / 2; // general offset
 						else if(ClientPrefs.data.middleScroll)
 						{
 							sustainNote.x += 310;
@@ -1722,7 +1754,7 @@ class PlayState extends MusicBeatState
 					}
 				}
 
-				if (swagNote.mustPress)
+				if (right)
 				{
 					swagNote.x += FlxG.width / 2; // general offset
 				}
@@ -1821,6 +1853,8 @@ class PlayState extends MusicBeatState
 	{
 		var strumLineX:Float = ClientPrefs.data.middleScroll ? STRUM_X_MIDDLESCROLL : STRUM_X;
 		var strumLineY:Float = ClientPrefs.data.downScroll ? (FlxG.height - 150) : 50;
+		var bf:Bool = player == 1; // whose strums these are; from here on 'player' is whether they're this player's
+		player = bf != opponentPlay ? 1 : 0;
 		if(closeOpponentStrumGap && !ClientPrefs.data.middleScroll) strumLineX = -34; // both fit on a 4:3 screen
 		for (i in 0...4)
 		{
@@ -1842,25 +1876,20 @@ class PlayState extends MusicBeatState
 			}
 			else babyArrow.alpha = targetAlpha;
 
-			if (player == 1)
-				playerStrums.add(babyArrow);
-			else
+			if (player != 1 && ClientPrefs.data.middleScroll)
 			{
-				if(ClientPrefs.data.middleScroll)
-				{
-					babyArrow.x += 310;
-					if(i > 1) { //Up and Right
-						babyArrow.x += FlxG.width / 2 + 25;
-					}
+				babyArrow.x += 310;
+				if(i > 1) { //Up and Right
+					babyArrow.x += FlxG.width / 2 + 25;
 				}
-				opponentStrums.add(babyArrow);
 			}
+			(bf ? playerStrums : opponentStrums).add(babyArrow);
 
 			strumLineNotes.add(babyArrow);
 			babyArrow.playerPosition();
 			if(opponentSide) babyArrow.x += FlxG.width / 2 * (player == 1 ? -1 : 1);
 			#if mobile if(camNotes != null) mobileStrum(babyArrow, player, i); #end
-			if(player == 1) lanHomes[i] = {x: babyArrow.x, y: babyArrow.y};
+			if(player == 1) lanHomes[i] = {x: babyArrow.x, y: babyArrow.y, scale: babyArrow.scale.x};
 		}
 	}
 
@@ -1893,8 +1922,8 @@ class PlayState extends MusicBeatState
 
 	function mobileNote(note:Note)
 	{
-		note.cameras = [note.mustPress ? camNotes : camOpp];
-		if(!note.mustPress && note.isSustainNote && note.parent != null) // the opponent's scroll up, so their holds are made as for upscroll
+		note.cameras = [note.mine ? camNotes : camOpp];
+		if(!note.mine && note.isSustainNote && note.parent != null) // the opponent's scroll up, so their holds are made as for upscroll
 		{
 			note.flipY = false;
 			note.correctionOffset = note.parent.height / 2;
@@ -2024,7 +2053,6 @@ class PlayState extends MusicBeatState
 
 	function updateOnce(elapsed:Float) super.tryUpdate(elapsed);
 
-	override function draw() if(skip == null || !skip.running()) super.draw();
 
 	override public function update(elapsed:Float)
 	{
@@ -2154,7 +2182,7 @@ class PlayState extends MusicBeatState
 			}
 		}
 
-		if(backend.Lan.connected) lanKeepPlayable(); // before the notes follow the strums
+		keepPlayable(); // before the notes follow the strums
 
 		if (generatedMusic)
 		{
@@ -2187,7 +2215,7 @@ class PlayState extends MusicBeatState
 							var strum:StrumNote = strumGroup.members[daNote.noteData];
 							daNote.followStrumNote(strum, fakeCrochet, songSpeed / playbackRate);
 
-							if(daNote.mustPress)
+							if(daNote.mine)
 							{
 								if(cpuControlled && !daNote.blockHit && daNote.canBeHit && (daNote.isSustainNote || daNote.strumTime <= Conductor.songPosition))
 									goodNoteHit(daNote);
@@ -2198,9 +2226,9 @@ class PlayState extends MusicBeatState
 							if(daNote.isSustainNote && strum.sustainReduce) daNote.clipToStrumNote(strum);
 
 							// Kill extremely late notes and cause misses
-							if (Conductor.songPosition - daNote.strumTime > noteKillOffset + (backend.Lan.watching && !daNote.mustPress && !daNote.hitByOpponent ? 300 * playbackRate : 0)) // LAN: the other player's miss comes a moment later, and is seen
+							if (Conductor.songPosition - daNote.strumTime > noteKillOffset + (backend.Lan.watching && !daNote.mine && !daNote.hitByOpponent ? 300 * playbackRate : 0)) // LAN: the other player's miss comes a moment later, and is seen
 							{
-								if (daNote.mustPress && !cpuControlled && !daNote.ignoreNote && !endingSong && (daNote.tooLate || !daNote.wasGoodHit))
+								if (daNote.mine && !cpuControlled && !daNote.ignoreNote && !endingSong && (daNote.tooLate || !daNote.wasGoodHit))
 									noteMiss(daNote);
 
 								daNote.active = daNote.visible = false;
@@ -2239,7 +2267,8 @@ class PlayState extends MusicBeatState
 		if(!noModcharts) modManager.update(this);
 		callOnScripts('onUpdatePost', [elapsed]);
 		if(noModcharts) holdStrums();
-		if(backend.Lan.connected) lanKeepPlayable(); // after the scripts, as it's drawn
+		keepPlayable(); // after the scripts, as it's drawn
+		if(camMine != null) camMine.copy(camHUD);
 		#if mobile
 		if(camNotes != null) // the notes' cameras do what the HUD's does: beat zooms, fades, hiding
 			for (cam in [camNotes, camOpp])
@@ -2252,29 +2281,48 @@ class PlayState extends MusicBeatState
 		#end
 	}
 
-	// LAN: while this player has notes to hit, no script hides their arrows (Too Slow parks both sides' off the screen until each first sings)
-	// or takes their keys away. Anything else scripts do is left alone, and so is all of it in the breaks between their notes.
-	function lanKeepPlayable()
+	// While this player has notes to hit, no script hides their arrows (Too Slow parks both sides' off the screen until each first sings)
+	// or takes their keys away: in LAN, and in Play as Opponent, as mods often hide the opponent's. Anything else scripts do is left alone,
+	// and so is all of it in the breaks between their notes.
+	function keepPlayable()
 	{
-		var next:Note = null;
-		for (note in notes.members)
-			if(note != null && note.exists && note.mustPress && !note.ignoreNote && !note.wasGoodHit && !note.tooLate && note.strumTime - Conductor.songPosition < 1500 * playbackRate)
-			{
-				next = note;
-				if(note.isSustainNote) continue;
-				note.visible = true;
-				if(note.alpha < 0.3) note.alpha = 0.3;
-			}
-		if(next == null) return;
+		myNotesDue = false;
+		if(!backend.Lan.connected && !opponentPlay) return;
 
-		cpuControlled = boyfriend.stunned = false;
+		var ownCameras:Bool = opponentPlay #if mobile && camNotes == null #end; // on top, whichever camera the mod put them on
+		for (note in notes.members)
+			if(note != null && note.exists && note.mine && (!note.ignoreNote || (opponentPlay && (note.noteType == null || note.noteType == ''))) && !note.wasGoodHit && !note.tooLate && note.strumTime - Conductor.songPosition < 1500 * playbackRate)
+			{
+				myNotesDue = true;
+				note.visible = true;
+				var least:Float = note.isSustainNote ? (opponentPlay ? 0.5 : 0.2) : (opponentPlay ? 0.8 : 0.3);
+				if(note.alpha < least) note.alpha = least;
+				if(ownCameras) note.cameras = null;
+			}
+		if(!myNotesDue) return;
+
+		if(backend.Lan.connected) cpuControlled = false;
+		boyfriend.stunned = false;
 		canPress = true;
 		if(strumsBlocked.contains(true)) strumsBlocked = [];
 		noteGroup.visible = strumLineNotes.visible = notes.visible = true;
-		for (i => strum in playerStrums.members)
+		if(ownCameras) strumLineNotes.cameras = notes.cameras = null;
+		for (i => strum in myStrums().members)
 		{
 			if(strum == null) continue;
-			for (cam in [camHUD, strum.camera])
+			var home = lanHomes[i];
+			if(ownCameras)
+			{
+				if(home != null && strum.camera != camHUD && strum.camera != camOther && @:privateAccess strum._cameras != null) // in the mod's scene
+				{
+					strum.setPosition(home.x, home.y);
+					strum.scale.set(home.scale, home.scale);
+					strum.direction = 90;
+					strum.downScroll = ClientPrefs.data.downScroll;
+				}
+				strum.cameras = null;
+			}
+			for (cam in [camHUD, ownCameras ? null : strum.camera])
 			{
 				if(cam == null || cam == camGame) continue;
 				cam.visible = true;
@@ -2283,13 +2331,42 @@ class PlayState extends MusicBeatState
 				if(Math.abs(cam.y) > FlxG.height / 2) cam.y = 0;
 			}
 			strum.visible = true;
-			if(strum.alpha < 0.4) strum.alpha = 0.4;
+			var least:Float = opponentPlay ? 0.8 : 0.4;
+			if(strum.alpha < least) strum.alpha = least;
+			if(home == null) continue;
 			var x:Float = strum.x + strum.width / 2, y:Float = strum.y + strum.height / 2;
-			if(i < lanHomes.length && (x < 0 || x > FlxG.width)) strum.x = lanHomes[i].x;
-			if(i < lanHomes.length && (y < 0 || y > FlxG.height)) strum.y = lanHomes[i].y;
+			if(x < 0 || x > FlxG.width) strum.x = home.x;
+			if(y < 0 || y > FlxG.height) strum.y = home.y;
 		}
 	}
-	var lanHomes:Array<{x:Float, y:Float}> = []; // where this player's strums started
+	var myNotesDue:Bool = false;
+
+	// Playing the opponent, while there are notes to hit: above everything, and without Boyfriend's where a mod has both in one place
+	override function draw()
+	{
+		if(skip != null && skip.running()) return;
+		if(camMine == null || !myNotesDue || paused || subState is CustomFadeTransition) // a mod's own substate goes on with the song
+		{
+			super.draw();
+			return;
+		}
+
+		var hidden:Array<FlxSprite> = [];
+		if(backend.NotesCamera.overlap(opponentStrums.members, playerStrums.members))
+		{
+			for (strum in playerStrums.members) if(strum != null && strum.visible) hidden.push(strum);
+			for (note in notes.members) if(note != null && !note.mine && note.visible) hidden.push(note);
+		}
+		for (spr in hidden) spr.visible = false;
+		var was = @:privateAccess noteGroup._cameras;
+		noteGroup.cameras = [camMine];
+		super.draw();
+		noteGroup.cameras = was;
+		for (spr in hidden) spr.visible = true;
+	}
+	var camMine:backend.NotesCamera = null;
+
+	var lanHomes:Array<{x:Float, y:Float, scale:Float}> = []; // where this player's strums started
 
 	// LAN: the other player hit or missed this note of theirs
 	function lanRivalNote(hit:Bool, time:Float, lane:Int, _:Int)
@@ -2297,14 +2374,16 @@ class PlayState extends MusicBeatState
 		if(lane < 0 || lane >= singAnimations.length) return;
 		var found:Note = null;
 		for (note in notes.members)
-			if(note != null && note.exists && !note.mustPress && note.noteData == lane && Math.abs(note.strumTime - time) < 2 && (!hit || (!note.isSustainNote && !note.wasGoodHit)))
+			if(note != null && note.exists && !note.mine && note.noteData == lane && Math.abs(note.strumTime - time) < 2 && (!hit || (!note.isSustainNote && !note.hitByOpponent)))
 			{
 				found = note;
 				if(!note.isSustainNote) break;
 			}
 		if(hit)
 		{
-			if(found != null) found.wasGoodHit = true; // and the notes' update plays it
+			if(found == null) return;
+			found.wasGoodHit = true; // and the notes' update plays it
+			if(found.ignoreNote) opponentNoteHit(found); // except the ones a computer would leave
 			return;
 		}
 		if(lanRivalTag != null) lanRivalTag.missed();
@@ -2319,6 +2398,7 @@ class PlayState extends MusicBeatState
 					note.multAlpha = 0.3;
 				}
 			if(found.gfNote) char = gf;
+			noteScripts('Miss', found);
 		}
 		if(char == null || !char.hasMissAnimations || (found != null && found.noMissAnimation)) return;
 		char.playAnim(char.singAnim(singAnimations[lane] + 'miss' + (found == null ? '' : found.animSuffix)), true);
@@ -2416,7 +2496,7 @@ class PlayState extends MusicBeatState
 		}
 		if(!cpuControlled)
 		{
-			for (note in playerStrums)
+			for (note in myStrums())
 				if(note.animation.curAnim != null && note.animation.curAnim.name != 'static')
 				{
 					note.playAnim('static');
@@ -3262,7 +3342,7 @@ class PlayState extends MusicBeatState
 
 		// obtain notes that the player can hit
 		var plrInputNotes:Array<Note> = notes.members.filter(function(n:Note):Bool {
-			var canHit:Bool = n != null && !strumsBlocked[n.noteData] && n.canBeHit && n.mustPress && !n.tooLate && !n.wasGoodHit && !n.blockHit;
+			var canHit:Bool = n != null && !strumsBlocked[n.noteData] && n.canBeHit && n.mine && !n.tooLate && !n.wasGoodHit && !n.blockHit;
 			return canHit && !n.isSustainNote && n.noteData == key;
 		});
 		plrInputNotes.sort(sortHitNotes);
@@ -3301,7 +3381,7 @@ class PlayState extends MusicBeatState
 		//more accurate hit time for the ratings? part 2 (Now that the calculations are done, go back to the time it was before for not causing a note stutter)
 		Conductor.songPosition = lastTime;
 
-		var spr:StrumNote = playerStrums.members[key];
+		var spr:StrumNote = myStrums().members[key];
 		if(strumsBlocked[key] != true && spr != null && spr.animation.curAnim.name != 'confirm')
 		{
 			spr.playAnim('pressed');
@@ -3334,7 +3414,7 @@ class PlayState extends MusicBeatState
 		var ret:Dynamic = callOnScripts('onKeyReleasePre', [key]);
 		if(ret == LuaUtils.Function_Stop) return;
 
-		var spr:StrumNote = playerStrums.members[key];
+		var spr:StrumNote = myStrums().members[key];
 		if(spr != null)
 		{
 			spr.playAnim('static');
@@ -3383,7 +3463,7 @@ class PlayState extends MusicBeatState
 			if (notes.length > 0) {
 				for (n in notes) { // I can't do a filter here, that's kinda awesome
 					var canHit:Bool = (n != null && !strumsBlocked[n.noteData] && n.canBeHit
-						&& n.mustPress && !n.tooLate && !n.wasGoodHit && !n.blockHit);
+						&& n.mine && !n.tooLate && !n.wasGoodHit && !n.blockHit);
 
 					if (guitarHeroSustains)
 						canHit = canHit && n.parent != null && n.parent.wasGoodHit;
@@ -3415,15 +3495,14 @@ class PlayState extends MusicBeatState
 	function noteMiss(daNote:Note):Void { //You didn't hit the key and let it go offscreen, also used by Hurt Notes
 		//Dupe note remove
 		notes.forEachAlive(function(note:Note) {
-			if (daNote != note && daNote.mustPress && daNote.noteData == note.noteData && daNote.isSustainNote == note.isSustainNote && Math.abs(daNote.strumTime - note.strumTime) < 1)
+			if (daNote != note && note.mine && daNote.noteData == note.noteData && daNote.isSustainNote == note.isSustainNote && Math.abs(daNote.strumTime - note.strumTime) < 1)
 				invalidateNote(note);
 		});
 
+		if(!endingSong && !daNote.isSustainNote && (daNote.wasGoodHit || !daNote.tooLate)) backend.Lan.sendNote(false, daNote.strumTime, daNote.noteData); // a fast song's notes go before they're too late; any other was told as it passed
 		noteMissCommon(daNote.noteData, daNote);
 		MegaAchievements.psychMiss(this, daNote);
-		stagesFunc(function(stage:BaseStage) stage.noteMiss(daNote));
-		var result:Dynamic = callOnLuas('noteMiss', [notes.members.indexOf(daNote), daNote.noteData, daNote.noteType, daNote.isSustainNote, charTag(true)]);
-		if(result != LuaUtils.Function_Stop && result != LuaUtils.Function_StopHScript && result != LuaUtils.Function_StopAll) callOnHScript('noteMiss', [daNote]);
+		noteScripts('Miss', daNote);
 	}
 
 	function noteMissPress(direction:Int = 1):Void //You pressed a key when there was no notes to press for this key
@@ -3432,6 +3511,7 @@ class PlayState extends MusicBeatState
 
 		noteMissCommon(direction);
 		FlxG.sound.play(Paths.soundRandom('missnote', 1, 3), FlxG.random.float(0.1, 0.2));
+		if(opponentPlay) return; // the rest play Boyfriend's miss
 		stagesFunc(function(stage:BaseStage) stage.noteMissPress(direction));
 		callOnScripts('noteMissPress', [direction]);
 	}
@@ -3494,8 +3574,7 @@ class PlayState extends MusicBeatState
 		health -= subtract * healthLoss;
 		songScore -= 10;
 		if(!endingSong) songMisses++;
-		if(note != null && !endingSong && (note.isSustainNote || note.wasGoodHit)) backend.Lan.sendNote( // any other was told as it passed
-			false, note.strumTime, note.noteData);
+		if(note != null && !endingSong && note.isSustainNote) backend.Lan.sendNote(false, note.strumTime, note.noteData);
 		totalPlayed++;
 		RecalculateRating(true);
 
@@ -3518,15 +3597,12 @@ class PlayState extends MusicBeatState
 				gf.specialAnim = true;
 			}
 		}
-		vocals.volume = 0;
+		myVocals().volume = 0;
 	}
 
 	function opponentNoteHit(note:Note):Void
 	{
-		var result:Dynamic = callOnLuas('opponentNoteHitPre', [notes.members.indexOf(note), Math.abs(note.noteData), note.noteType, note.isSustainNote]);
-		if(result != LuaUtils.Function_Stop && result != LuaUtils.Function_StopHScript && result != LuaUtils.Function_StopAll) result = callOnHScript('opponentNoteHitPre', [note]);
-
-		if(result == LuaUtils.Function_Stop) return;
+		if(noteScripts('HitPre', note) == LuaUtils.Function_Stop) return;
 
 		if (songName != 'tutorial')
 			camZooming = true;
@@ -3560,12 +3636,10 @@ class PlayState extends MusicBeatState
 		}
 
 		if(opponentVocals.length <= 0) vocals.volume = 1;
-		strumPlayAnim(true, Std.int(Math.abs(note.noteData)), Conductor.stepCrochet * 1.25 / 1000 / playbackRate);
+		strumPlayAnim(!note.mustPress, Std.int(Math.abs(note.noteData)), Conductor.stepCrochet * 1.25 / 1000 / playbackRate);
 		note.hitByOpponent = true;
 		
-		stagesFunc(function(stage:BaseStage) stage.opponentNoteHit(note));
-		var result:Dynamic = callOnLuas('opponentNoteHit', [notes.members.indexOf(note), Math.abs(note.noteData), note.noteType, note.isSustainNote, charTag(false)]);
-		if(result != LuaUtils.Function_Stop && result != LuaUtils.Function_StopHScript && result != LuaUtils.Function_StopAll) callOnHScript('opponentNoteHit', [note]);
+		noteScripts('Hit', note);
 
 		if (!note.isSustainNote) invalidateNote(note);
 	}
@@ -3576,14 +3650,7 @@ class PlayState extends MusicBeatState
 		if(cpuControlled && note.ignoreNote) return;
 		if(!note.isSustainNote && !cpuControlled) backend.Haptics.noteHit();
 
-		var isSus:Bool = note.isSustainNote; //GET OUT OF MY HEAD, GET OUT OF MY HEAD, GET OUT OF MY HEAD
-		var leData:Int = Math.round(Math.abs(note.noteData));
-		var leType:String = note.noteType;
-
-		var result:Dynamic = callOnLuas('goodNoteHitPre', [notes.members.indexOf(note), leData, leType, isSus]);
-		if(result != LuaUtils.Function_Stop && result != LuaUtils.Function_StopHScript && result != LuaUtils.Function_StopAll) result = callOnHScript('goodNoteHitPre', [note]);
-
-		if(result == LuaUtils.Function_Stop) return;
+		if(noteScripts('HitPre', note) == LuaUtils.Function_Stop) return;
 
 		note.wasGoodHit = true;
 		if(!note.isSustainNote) backend.Lan.sendNote(true, note.strumTime, note.noteData);
@@ -3633,11 +3700,11 @@ class PlayState extends MusicBeatState
 
 			if(!cpuControlled)
 			{
-				var spr = playerStrums.members[note.noteData];
+				var spr = myStrums().members[note.noteData];
 				if(spr != null) spr.playAnim('confirm', true);
 			}
-			else strumPlayAnim(false, Std.int(Math.abs(note.noteData)), Conductor.stepCrochet * 1.25 / 1000 / playbackRate);
-			vocals.volume = 1;
+			else strumPlayAnim(!note.mustPress, Std.int(Math.abs(note.noteData)), Conductor.stepCrochet * 1.25 / 1000 / playbackRate);
+			myVocals().volume = 1;
 
 			if (!note.isSustainNote)
 			{
@@ -3671,9 +3738,7 @@ class PlayState extends MusicBeatState
 			if(!note.noteSplashData.disabled && !note.isSustainNote) spawnNoteSplashOnNote(note);
 		}
 
-		stagesFunc(function(stage:BaseStage) stage.goodNoteHit(note));
-		var result:Dynamic = callOnLuas('goodNoteHit', [notes.members.indexOf(note), leData, leType, isSus, charTag(true)]);
-		if(result != LuaUtils.Function_Stop && result != LuaUtils.Function_StopHScript && result != LuaUtils.Function_StopAll) callOnHScript('goodNoteHit', [note]);
+		noteScripts('Hit', note);
 		if(!note.isSustainNote) invalidateNote(note);
 	}
 
@@ -3685,7 +3750,7 @@ class PlayState extends MusicBeatState
 
 	public function spawnNoteSplashOnNote(note:Note) {
 		if(note != null) {
-			var strum:StrumNote = playerStrums.members[note.noteData];
+			var strum:StrumNote = (note.mustPress ? playerStrums : opponentStrums).members[note.noteData];
 			if(strum != null)
 				spawnNoteSplash(strum.x, strum.y, note.noteData, note, strum);
 		}
@@ -3699,6 +3764,7 @@ class PlayState extends MusicBeatState
 	}
 
 	override function destroy() {
+		Note.opponentPlay = false; // the editors' notes
 		if(skip != null) skip.stop();
 		if (psychlua.CustomSubstate.instance != null)
 		{

@@ -768,6 +768,7 @@ class FunkinLua {
 			Mods.loadTopMod();
 			return true;
 		});
+		if(PlayState.instance?.opponentPlay == true) Lua_helper.add_callback(lua, "playsAsBF", function() return false); // the same, as Hypno's Lullaby REBOOT asks it: it hides the opponent's notes from anyone else
 		Lua_helper.add_callback(lua, "getPlaysAsBF", function() return !PlayState.instance.opponentPlay); // Psych Online's: ports made for it ask which side you play
 		Lua_helper.add_callback(lua, "getSongPosition", function() {
 			return Conductor.songPosition;

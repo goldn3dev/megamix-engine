@@ -106,12 +106,12 @@ function onMoveCamera(who)
 }
 
 function goodNoteHit(note)
-	if (!silent(note) && (focus == (game.opponentPlay ? 'dad' : 'boyfriend') || focus == 'gf')) nudgeCamera(note.noteData);
+	if (!silent(note) && (focus == 'boyfriend' || focus == 'gf')) nudgeCamera(note.noteData);
 
 function opponentNoteHit(note)
 {
 	if (silent(note)) return;
-	if (focus == (game.opponentPlay ? 'boyfriend' : 'dad') || focus == 'gf') nudgeCamera(note.noteData);
+	if (focus == 'dad' || focus == 'gf') nudgeCamera(note.noteData);
 	if (!FlxG.random.bool(60)) return;
 
 	if (game.health > 0.4) game.health -= 0.017;

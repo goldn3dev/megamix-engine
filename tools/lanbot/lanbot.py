@@ -422,6 +422,10 @@ class Bot:
         notes = self.next_note
         return int(self.hit_value / notes * 10000) / 100 if notes else 0
 
+    def rank(self):  # ResultsState.rankFor (it gets no bads or shits)
+        a = self.hit_value / self.next_note if self.next_note else 0
+        return 'PERFECT' if self.misses == 0 else 'EXCELLENT' if a >= 0.9 else 'GREAT' if a >= 0.8 else 'GOOD' if a >= 0.6 else 'SHIT'
+
     def play_notes(self):
         """Its side's notes as the song clock passes them: hits (mostly sicks), and a miss now and then"""
         notes, t = self.my_notes(), self.clock()
@@ -495,7 +499,7 @@ class Bot:
         self.phase, self.finished_at = 'done', now()
         self.songs_played += 1
         self.my_final = (self.score, self.misses, self.accuracy())
-        self.send('final', self.seq, *self.my_final)
+        self.send('final', self.seq, *self.my_final, self.rank())
         self.set_doing('done')
         if self.drifts:
             d = sorted(abs(x) for x in self.drifts)

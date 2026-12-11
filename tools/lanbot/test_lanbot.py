@@ -57,6 +57,17 @@ class Charts(unittest.TestCase):
         self.assertEqual(sum(not hit for _, hit, _ in bot.judged), bot.misses)
         bot.announcer.close()
 
+    def test_final_rank(self):
+        bot = lanbot.Bot('T', None)
+        bot.new_song('', 'Test', 'Hard', 1)
+        for misses, value, rank in (0, 8.5, 'PERFECT'), (1, 9.0, 'EXCELLENT'), (4, 5.9, 'SHIT'):
+            sent = []
+            bot.send = lambda *parts: sent.append(parts)
+            bot.next_note, bot.misses, bot.hit_value = 10, misses, value
+            bot.finish()
+            self.assertEqual((sent[0][0], sent[0][-1]), ('final', rank))
+        bot.announcer.close()
+
     def test_missing(self):
         self.assertIsNone(lanbot.load_chart(self.game, 'm', 'Nope', 'Hard'))
 

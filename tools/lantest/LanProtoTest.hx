@@ -33,6 +33,10 @@ class LanProtoTest
 		check(LanProto.valid(msg('pong\t1.5\t1000.25\t1000.26')), 'pong');
 		check(LanProto.line(['a\tb', 'c\nd', 2.5]) == 'a b\tc d\t2.5', 'fields lose their tabs and line breaks');
 
+		check(LanProto.rank(msg('final\t3\t100\t0\t97.5\tPERFECT')) == 'PERFECT', 'the rank in a final');
+		check(LanProto.valid(msg('final\t3\t100\t0\t97.5')) && LanProto.rank(msg('final\t3\t100\t0\t97.5')) == null, 'an older game\'s final, with no rank');
+		check(LanProto.rank(msg('final\t3\t100\t0\t97.5\tNOPE')) == null, 'a rank there isn\'t');
+
 		check(LanProto.valid(msg('note\t3\t0\t1234.5\t2\t-1')), 'a missed note');
 		check(!LanProto.valid(msg('note\t3\t0\t1234.5')), 'a note with no lane');
 		check(!LanProto.current(msg('skip\t3'), 4, true, false), 'a skip of the last song\'s cutscene');

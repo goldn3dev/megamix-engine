@@ -10,7 +10,7 @@ function onCreatePost()
 {
 	for (char in [game.boyfriend, game.dad]) setUp(char);
 
-	var char = game.playerChar();
+	var char = game.boyfriend;
 	for (note in game.unspawnNotes)
 		if(note.mustPress && note.noteType == 'fresh' && char.hasAnimation('singLEFTmiss-fresh')) note.animSuffix = '-fresh'; // for misses
 
@@ -46,8 +46,8 @@ function special(char, anim:String)
 	char.specialAnim = true;
 }
 
-function goodNoteHitPre(note) sing(game.playerChar(), note);
-function opponentNoteHitPre(note) sing(game.opponentChar(), note);
+function goodNoteHitPre(note) sing(game.boyfriend, note);
+function opponentNoteHitPre(note) sing(game.dad, note);
 
 function sing(char, note)
 {
@@ -101,7 +101,7 @@ function goodNoteHit(note)
 function noteMiss(note)
 {
 	drop();
-	var char = game.playerChar();
+	var char = game.boyfriend;
 	var anim:String = game.singAnimations[note.noteData] + 'miss' + char.idleSuffix;
 	if(char.idleSuffix != '' && note.animSuffix == '' && !note.noMissAnimation && !note.gfNote && char.hasAnimation(anim)) char.playAnim(anim, true);
 }

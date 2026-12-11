@@ -125,7 +125,8 @@
   "megamix-fixes.txt": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
   "packs/FLEETWAY/data/chaos-2022/emeralds.hx": "f2e2d0ba6603fa79b00d962075dec45ca04ac668202dededf70f498d0e41a94f",
   "packs/FLEETWAY/data/chaos/chaos-2022.json": "cb706e2a6beef0884ce2da8299d5c1c0ea959e6860c68154f4549c301bdf2ae3",
-  "packs/FLEETWAY/data/chaos/emeralds.hx": "4b0d6c3ed56c5fd6d4e003c567f24fc0f07a35ca5721cf48540b160294c7d34d"
+  "packs/FLEETWAY/data/chaos/emeralds.hx": "4b0d6c3ed56c5fd6d4e003c567f24fc0f07a35ca5721cf48540b160294c7d34d",
+  "packs/STORY MODE/stages/triple-trouble.hx": "25d5efff86bdc80a05a828d6a6f4dafdd259aa3b47156e412aebf868c36de9fb"
  },
  "animania060": {
   "characters/bf-christmas.json": "ee88278d8b373ce7ec4bd17bc8b480ac55179ab4cce0d55dd27173c74b3988a8",
@@ -149,7 +150,7 @@
   "data/cocoa/effects.hx": "99ad050015ca228ead2416c31150a88c0292fa7d42cfd5754627e078d4493490",
   "data/cocoa/events.json": "b3cf86d258d5ccde5f14758526e458c7e23210d7d68f712cc2c37a5c9c4f1e30",
   "data/cocoa/vslice-events.json": "bfa7e61a2196f83a34c64037ddfa0e9697ad4dc6d10c752b8d5dda0bf227a4fd",
-  "data/dadbattle/effects.hx": "cdbdc1e57eefd6d609120dcf7ca8416dea1db03712695ca7090d11efa60a9ee0",
+  "data/dadbattle/effects.hx": "4fc415ede43c987e96aa8794cdbdf2252009af12cf4f67ee9ba56a1e8990277f",
   "data/eggnog/effects.hx": "bdeedddc0d58c785746672f6ce6a84c56708b2a1a3fc082ba5793ae9d8740cfe",
   "data/eggnog/events.json": "b3cf86d258d5ccde5f14758526e458c7e23210d7d68f712cc2c37a5c9c4f1e30",
   "data/eggnog/vslice-events.json": "37c78d15255f3ff96e887bcbd5c7727c44ca7ac255fef2cc72f12b51aeab2ffe",
@@ -175,8 +176,8 @@
   "images/ui/notes/solotimenotes/solotime_SPLASHES.json": "937308ee9c6f571849fb0892742d53d59755eb272855f6ee17edefcb8ccdf78c",
   "megamix-fixes.txt": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
   "pack.json": "68441dc854085d34e49c6ad9e22bc30a9a76bad20fd34b6ebf7a87db9653d390",
-  "scripts/animaniaCharacters.hx": "741c86ccc86eed965ded5353223871563bff93005388432ec0c45d6bb511000d",
-  "scripts/animaniaFeel.hx": "84bb02e4d9ff6d3a0675352e62c04440a8e1a6f6752fe6c72544cb983b98c4fb",
+  "scripts/animaniaCharacters.hx": "64396242d5d64ff2f36d667ac3dc8acc79ee45d9bb1f50d82005ad90bcbc9969",
+  "scripts/animaniaFeel.hx": "a40c2bca51f230d86ba2686ec9702a6bae79e91d99a87d3282492005da60df36",
   "scripts/animaniaHud.hx": "2c45fe2a51008814bfd6a1f3706716c10293c1024f3017badebe2ef64a5e12ac",
   "scripts/originalEvents.hx": "9d7549c9651f79135e0ac63a57926d90afb8c406fee9ac2a2d3b2b9d612a7f17",
   "scripts/soloTime.hx": "8425dfb9735efd44e53e5585f719017ee89a7855cf6e41eb141e6bbd5326883a",

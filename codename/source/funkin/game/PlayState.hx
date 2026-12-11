@@ -317,6 +317,8 @@ class PlayState extends MusicBeatState
 	 * Camera for the HUD (notes, misses).
 	 */
 	public var camHUD:HudCamera;
+	var camMine:backend.NotesCamera = null; // megamix
+	var myNotesDue:Bool = false; // megamix: there are notes to hit
 	public var breakTimer:backend.BreakTimer;
 	/**
 	 * Camera for the game (stages, characters).
@@ -723,6 +725,7 @@ class PlayState extends MusicBeatState
 		camGame = camera;
 		FlxG.cameras.add(camHUD = new HudCamera(), false);
 		camHUD.bgColor.alpha = 0;
+		if (opponentMode) FlxG.cameras.insert(camMine = new backend.NotesCamera(), 1, false); // megamix
 
 		downscroll = Options.downscroll;
 
@@ -1420,11 +1423,12 @@ class PlayState extends MusicBeatState
 	 * Pauses the game.
 	 */
 	/**
-	 * megamix LAN: your notes always show, as with Psych's Play as Opponent. A script that hides the opponent's notes
+	 * megamix: in LAN and as the opponent, your notes always show, as with Psych's Play as Opponent. A script that hides the opponent's notes
 	 * (fades them more than the other side's, or moves them off the screen) is undone for the player who plays them.
 	 */
 	function lanShowMyNotes() {
 		var theirs:StrumLine = null;
+		myNotesDue = false;
 		for (line in strumLines.members) if (line != null && line.cpu && line.data != null && line.data.type != 2) theirs = line;
 		for (line in strumLines.members) {
 			if (line == null || line.cpu) continue;
@@ -1432,11 +1436,18 @@ class PlayState extends MusicBeatState
 			// while there are notes to hit: on the screen, and not faded away
 			var next:Note = null;
 			var n:Int = line.notes.members.length; // the next note's last
-			while (--n >= 0 && next == null) {
+			while (--n >= 0) {
 				var note = line.notes.members[n];
-				if (note != null && note.exists && !note.wasGoodHit && !note.tooLate && !note.avoid) next = note;
+				if (note != null && note.exists && !note.wasGoodHit && !note.tooLate && !note.avoid) {
+					if (note.strumTime - Conductor.songPosition >= 1500) break;
+					if (next == null) next = note;
+					note.visible = true;
+					var least = note.isSustainNote ? (opponentMode ? 0.5 : 0.2) : (opponentMode ? 0.8 : 0.3);
+					if (note.alpha < least) note.alpha = least;
+				}
 			}
-			if (next != null && next.strumTime - Conductor.songPosition < 1500) {
+			if (next != null) {
+				myNotesDue = true;
 				for (cam in line.cameras) if (cam != null && cam != camGame) {
 					cam.visible = true;
 					if (cam.alpha < 0.5) cam.alpha = 0.5;
@@ -1444,7 +1455,7 @@ class PlayState extends MusicBeatState
 				for (i => mine in line.members) {
 					if (mine == null) continue;
 					mine.visible = true;
-					if (mine.alpha < 0.4) mine.alpha = 0.4;
+					if (mine.alpha < (opponentMode ? 0.8 : 0.4)) mine.alpha = opponentMode ? 0.8 : 0.4;
 					var x = mine.x + mine.width / 2, y = mine.y + mine.height / 2;
 					if (x < 0 || x > FlxG.width) mine.x = line.startingPos.x + Note.swagWidth * line.strumScale * (line.data?.strumSpacing ?? 1) * i;
 					if (y < 0 || y > FlxG.height) mine.y = line.startingPos.y + Note.swagWidth * 0.5 - Note.swagWidth * line.strumScale * 0.5;
@@ -1672,7 +1683,7 @@ class PlayState extends MusicBeatState
 
 		if (startedCountdown && canPause && (backend.Lan.connected ? backend.Lan.holdToPause(controls.PAUSE_HOLD) || backend.Lan.takePause() : controls.PAUSE)) // megamix LAN: held 2 seconds, or the other player paused
 			pauseGame();
-		if (backend.Lan.connected) lanShowMyNotes();
+		if (backend.Lan.connected || opponentMode) lanShowMyNotes();
 
 		if (generatedMusic)
 			moveCamera();
@@ -1700,14 +1711,24 @@ class PlayState extends MusicBeatState
 		super.update(elapsed);
 
 		scripts.callOne("postUpdate", elapsed);
-		if (backend.Lan.connected) lanShowMyNotes(); // again: as it's drawn
+		if (backend.Lan.connected || opponentMode) lanShowMyNotes(); // again: as it's drawn
+		if (camMine != null) camMine.copy(camHUD);
 	}
 
 	override function draw() {
 		if (__skip != null && __skip.running()) return;
 		var e = scripts.event("draw", EventManager.get(DrawEvent).recycle());
-		if (!e.cancelled)
+		if (!e.cancelled) {
+			// megamix: playing the opponent, while there are notes to hit: above everything, and without Boyfriend's where a mod has both in one place
+			var top = camMine != null && myNotesDue && subState == null, lines = top ? [for (line in strumLines.members) if (line != null) line] : [];
+			var mine = [for (line in lines) if (!line.cpu) line], were = [for (line in mine) line.cameras];
+			var hidden = [for (line in lines) if (line.cpu && line.visible && Lambda.exists(mine, my -> backend.NotesCamera.overlap(my.members, line.members))) line];
+			for (line in mine) line.cameras = [camMine];
+			for (line in hidden) line.visible = false;
 			super.draw();
+			for (i => line in mine) line.cameras = were[i];
+			for (line in hidden) line.visible = true;
+		}
 		scripts.event("postDraw", e);
 	}
 

@@ -108,6 +108,9 @@ class DiscordClient
 		if (hasStartTimestamp) startTimestamp = Date.now().getTime();
 		if (endTimestamp > 0) endTimestamp = startTimestamp + endTimestamp;
 
+		if (Lan.connected && details != null && !details.contains('Multiplayer')) // whichever menu, song or mod it's from
+			details = details == 'In the Menus' ? 'In a Multiplayer Lobby' : details.contains('Freeplay') ? details.replace('Freeplay', 'Multiplayer') : 'Multiplayer - $details';
+
 		presence.state = state;
 		presence.details = details;
 		presence.smallImageKey = smallImageKey;

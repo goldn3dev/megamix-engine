@@ -147,7 +147,7 @@ class BotPlayer
 		for (note in game.notes)
 		{
 			var lane:Int = note == null ? -1 : note.noteData;
-			if(lane < 0 || lane > 3 || !note.alive || !note.mustPress || note.ignoreNote || note.hitCausesMiss || note.blockHit || game.strumsBlocked[lane]) continue;
+			if(lane < 0 || lane > 3 || !note.alive || !note.mine || note.ignoreNote || note.hitCausesMiss || note.blockHit || game.strumsBlocked[lane]) continue;
 			if(note.isSustainNote)
 			{
 				if(note.parent != null && note.parent.wasGoodHit && note.strumTime < pos + 100 && note.strumTime + Conductor.stepCrochet > pos) hold[lane] = true;

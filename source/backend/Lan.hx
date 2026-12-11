@@ -13,7 +13,7 @@ import sys.thread.Deque;
 import sys.thread.Thread;
 
 typedef LanLobby = {name:String, ip:String, version:String, seen:Float}
-typedef LanStats = {score:Int, misses:Int, accuracy:Float}
+typedef LanStats = {score:Int, misses:Int, accuracy:Float, ?rank:String} // the rank: only at the song's end
 typedef LanSettings = {speed:Float, winBy:String} // winBy: score, accuracy or misses. Nobody dies in a match
 
 /**
@@ -628,7 +628,7 @@ class Lan
 			case 'skip':
 				rivalSkip = true;
 			case 'final':
-				rival = rivalFinal = {score: n(2), misses: n(3), accuracy: f(4)};
+				rival = rivalFinal = {score: n(2), misses: n(3), accuracy: f(4), rank: LanProto.rank(m)};
 			case 'doing':
 				rivalDoing = m[1];
 				if(m[1] != 'playing') rivalPausing = false;
@@ -818,9 +818,23 @@ class Lan
 		if(!connected || myFinal != null || !started) return;
 		var done:LanStats = stats();
 		if(done == null) return;
+		done.rank = rank();
 		me = myFinal = done;
 		finishedAt = now();
-		send(['final', seq, done.score, done.misses, done.accuracy]);
+		send(['final', seq, done.score, done.misses, done.accuracy, done.rank]);
+	}
+
+	// my rank, decided here once, so both results screens show the same
+	static function rank():String
+	{
+		#if CODENAME_ALLOWED
+		if(FlxG.state is funkin.game.PlayState)
+		{
+			var game:funkin.game.PlayState = cast FlxG.state;
+			return states.ResultsState.rankFor({hits: game.hits, misses: game.misses, points: game.totalAccuracyAmount, judged: game.accuracyPressedNotes});
+		}
+		#end
+		return states.ResultsState.rankFor(states.ResultsState.fromSong(cast FlxG.state));
 	}
 
 	/** The results wait for the other player's, while they're still playing **/

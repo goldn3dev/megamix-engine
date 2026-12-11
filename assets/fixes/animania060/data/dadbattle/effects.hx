@@ -326,11 +326,11 @@ function movePlayerNotes()
 	var wild = lightAt < 0 ? 0 : along(lightAt + 1.5, 19.5, 'circOut');
 	var pulse = beat < 284 ? 1 : 1.1 - 0.15 * along(Math.floor(beat / 2) * 2, 1, 'sineOut');
 	var time = Conductor.songPosition / 1000;
-	if(strumScale == null) strumScale = [for (strum in game.playerStrums.members) strum.scale.x];
+	if(strumScale == null) strumScale = [for (strum in game.myStrums().members) strum.scale.x];
 
-	for (i in 0...game.playerStrums.members.length)
+	for (i in 0...game.myStrums().members.length)
 	{
-		var strum = game.playerStrums.members[i];
+		var strum = game.myStrums().members[i];
 		if(game.opponentPlay && beat < 384) strum.alpha = 1; // Dad's notes come when Boyfriend's strums would be hidden
 		else if(beat < 223) strum.alpha = along(37 + 0.2 * i, 1, 'quadOut');
 		else if(beat < 284) strum.alpha = 1 - along(223, 1, 'circOut');

@@ -145,10 +145,16 @@ class ResultsState extends MusicBeatState
 		this.results = results;
 		this.next = next;
 
-		var accuracy:Float = results.judged > 0 ? FlxMath.bound(results.points / results.judged, 0, 1) : 0;
-		percentage = Math.floor(accuracy * 100);
-		rank = rankOf(accuracy, results.misses + hits('bad') + hits('shit') == 0);
+		percentage = Math.floor(accuracyOf(results) * 100);
+		rank = rankFor(results);
 	}
+
+	static function accuracyOf(song:{points:Float, judged:Float}):Float
+		return song.judged > 0 ? FlxMath.bound(song.points / song.judged, 0, 1) : 0;
+
+	/** The rank of a song that went like this **/
+	public static function rankFor(song:{hits:Map<String, Int>, misses:Int, points:Float, judged:Float}):String
+		return rankOf(accuracyOf(song), song.misses + (song.hits.get('bad') ?? 0) + (song.hits.get('shit') ?? 0) == 0);
 
 	static function rankOf(accuracy:Float, clean:Bool):String
 		return accuracy == 1 || clean ? 'PERFECT' : accuracy >= 0.9 ? 'EXCELLENT' : accuracy >= 0.8 ? 'GREAT' : accuracy >= 0.6 ? 'GOOD' : 'SHIT';
@@ -181,7 +187,11 @@ class ResultsState extends MusicBeatState
 	var waiting:FlxText = null;
 	function begin()
 	{
-		if(versusOn() && backend.Lan.iWon() == false) rank = 'SHIT'; // multiplayer: the loser gets the loss
+		if(versusOn())
+		{
+			if(backend.Lan.me.rank != null) rank = backend.Lan.me.rank; // multiplayer: as the other player's screen shows it
+			if(backend.Lan.iWon() == false) rank = 'SHIT'; // the loser gets the loss
+		}
 		try build() catch(e:haxe.Exception)
 		{
 			trace('The results screen: ${e.message}');
@@ -336,7 +346,7 @@ class ResultsState extends MusicBeatState
 	{
 		var won:Null<Bool> = backend.Lan.iWon();
 		var rival = backend.Lan.rival;
-		var theirs:String = won == true ? 'SHIT' : rankOf(rival.accuracy / 100, rival.accuracy >= 100 && rival.misses == 0);
+		var theirs:String = won == true ? 'SHIT' : rival.rank != null ? rival.rank : rankOf(rival.accuracy / 100, rival.accuracy >= 100 && rival.misses == 0); // an older game doesn't say
 		var meLeft:Bool = backend.Lan.opponent;
 		var sides:Array<{rank:String, who:String, name:String, stats:backend.Lan.LanStats, won:Null<Bool>}> = [
 			{rank: meLeft ? rank : theirs, who: 'bf', name: meLeft ? backend.Lan.myName() : backend.Lan.rivalName, stats: meLeft ? backend.Lan.me : rival, won: won == null ? null : won == meLeft},
