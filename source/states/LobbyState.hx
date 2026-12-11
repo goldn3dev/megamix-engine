@@ -23,6 +23,7 @@ class LobbyState extends MusicBeatState
 	var curSelected:Int = 1;
 	var shownIcons:Array<String> = [null, null];
 	var held:Float = 0;
+	var swapAsked:Bool = Lan.swapAsked;
 
 	override function create()
 	{
@@ -157,6 +158,9 @@ class LobbyState extends MusicBeatState
 			FlxG.sound.play(Paths.sound('confirmMenu'));
 		}
 
+		if(Lan.hosting && Lan.swapAsked && !swapAsked) FlxG.sound.play(Paths.sound('confirmMenu'));
+		swapAsked = Lan.swapAsked;
+
 		// players
 		var owner:String = Lan.hosting ? Lan.myName() : Lan.rivalName;
 		title.text = '${owner.toUpperCase()}\'S LOBBY';
@@ -188,13 +192,13 @@ class LobbyState extends MusicBeatState
 				case 'song': 'Pick a song';
 				case 'wheel': 'Spin the song wheel';
 				case 'pass': Lan.hosting ? (Lan.guestPicks ? '${Lan.rivalName} picks the next song' : 'Let ${Lan.connected ? Lan.rivalName : "them"} pick the next song') : (Lan.guestPicks ? 'Your pick! (the next song)' : 'The host picks the songs');
-				case 'swap': 'Swap sides';
+				case 'swap': Lan.hosting ? (Lan.swapAsked ? 'Swap sides (${Lan.rivalName} asks)' : 'Swap sides') : Lan.swapAsked ? 'Asked to swap sides' : 'Ask to swap sides';
 				case 'speed': 'Song speed: ' + value('${rules.speed}x');
 				case 'winBy': 'Winner by: ' + value(rules.winBy.charAt(0).toUpperCase() + rules.winBy.substr(1));
 				default: Lan.hosting ? 'Close the lobby' : 'Leave the lobby';
 			}
 			rows[i].text = (i == curSelected ? '> ' : '  ') + text;
-			rows[i].color = i == curSelected ? 0xFFFFD84A : FlxColor.WHITE;
+			rows[i].color = i == curSelected ? 0xFFFFD84A : row == 'swap' && Lan.swapAsked ? 0xFF7CFF7C : FlxColor.WHITE;
 			rows[i].alpha = enabled(row) ? 1 : 0.4;
 		}
 		rulesHeader.text = Lan.hosting ? 'RULES (yours to set)' : 'RULES (the host sets them)';
@@ -203,6 +207,7 @@ class LobbyState extends MusicBeatState
 		{
 			case 'icon': 'LEFT/RIGHT: change your icon (hold to go faster)';
 			case 'speed' | 'winBy': (ROWS[curSelected] == 'winBy' && rules.winBy == 'competitive' ? 'Whoever wins 2 of score, accuracy and misses   ' : '') + 'LEFT/RIGHT or ENTER: change';
+			case 'swap' if(Lan.swapAsked): Lan.hosting ? 'ENTER: swap sides, as ${Lan.rivalName} asks' : 'ENTER: don\'t ask anymore';
 			default: 'ENTER: select';
 		}
 		var result:String = Lan.lastResult();

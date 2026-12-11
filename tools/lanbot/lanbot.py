@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 now = time.perf_counter  # a clock that doesn't jump, as the game's Timer.stamp()
 
 # each message's fields after its name (LanProto.SHAPES): s text, i whole number, n number
-SHAPES = {'hello': 'sss', 'bye': '', 'ping': 'n', 'pong': 'nnn', 'library': 's', 'icon': 's', 'settings': 's', 'side': 's',
+SHAPES = {'hello': 'sss', 'bye': '', 'ping': 'n', 'pong': 'nnn', 'library': 's', 'icon': 's', 'settings': 's', 'side': 's', 'swap': 's',
           'doing': 's', 'pick': '', 'wheel': 'iss', 'song': 'isssn', 'missing': 'is', 'cant': 'is', 'quit': 'i', 'ready': 'i',
           'go': 'in', 'pos': 'inn', 's': 'iiin', 'final': 'iiin', 'pausing': 'ii', 'pause': 'in', 'resume': 'i', 'go3': 'inn', 'desync': 'i',
           'note': 'iini', 'skip': 'i', 'ring': 'iin'}
@@ -331,6 +331,9 @@ class Bot:
     # ___ lobby buttons ___
 
     def swap_sides(self):
+        if not self.hosting:
+            self.send('swap', 'yes')  # the host decides
+            return
         self.opponent = not self.opponent
         self.send('side', 'bf' if self.opponent else 'opponent')  # theirs
 
@@ -643,6 +646,9 @@ class Bot:
                     self.settings = {'speed': float(s['speed']), 'winBy': s['winBy']}
             except (ValueError, KeyError, TypeError):
                 pass
+        elif k == 'swap':
+            if self.hosting and a[0] == 'yes':
+                self.swap_sides()
         elif k == 'side':
             self.opponent = a[0] == 'opponent'
         elif k == 'bye':

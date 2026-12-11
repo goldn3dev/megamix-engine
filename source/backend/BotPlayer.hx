@@ -104,6 +104,7 @@ class BotPlayer
 			if(FlxG.state.subState == null && Lan.pendingSong == null && Lan.pendingWheel == null) MusicBeatState.switchState(new states.LobbyState());
 		}
 		else if(!(FlxG.state is states.LobbyState)) MusicBeatState.switchState(new states.LobbyState());
+		else if(Lan.hosting && Lan.swapAsked) Lan.swapSides();
 		else if(Lan.canPick())
 		{
 			if(Lan.hosting) return Lan.passPick(); // the player picks
