@@ -89,7 +89,7 @@
   "data/dark-forest/script.lua": "2a7b6e7399f0976572e6571e945a779140d5b4277f748afc8116aeacbe86e483",
   "data/day-out/day-out.json": "bc4750fe6a8b4b85b4ad0b0f6f679dbb7419d98b5f7fc2ea9df3d901748e83ab",
   "data/day-out/script.lua": "f2e8830d68928cc67d9f51a6712d09b8bc97847d28e928988f377f89adbe7ef6",
-  "data/demise/demise.json": "e3069411ef5d89808ca85efcac81d81fd242cfdf0e21fc784e17b98cf1bbc780",
+  "data/demise/demise.json": "42d768be6fe07b91c2db6e57f6db0a75729f4f60187dc4bcc40c981157b2ad3b",
   "data/demise/script.lua": "2debc773c9c61bad08917db185648605637115bef953da6b44128cea0ade86c1",
   "data/dictator/script.lua": "8251ef36198ab5ddb391b70a67f50337ada0bd4218f8bd1e2ab4249c26ed562b",
   "data/i-hate-you/i-hate-you.json": "a7fcbd6c2eb44cef4ee42d8d1e505beab354d9427f0dbaec7722099634f53a42",
@@ -122,6 +122,7 @@
   "scripts/cameraMoviment.lua": "760efaa84a6e5b8c387277905b589a87def907dc0bf69d74f3ac5ca7d907ae4f",
   "scripts/optimization.lua": "bc3bef3de6f2d2f7ba1d2fb1a4911e129e19f235e44eb3b92d0cb9becf21e496",
   "stages/allfinal.lua": "dcffc24bcb1e77d3d16ae0512aeb6c6e514ddc909fb0af0a496c761043e8acfe",
+  "stages/piracy.lua": "c25e78f6768de8b96395ed2c84e2fb822d19631088c4e0ef809fd5bd38c260f7",
   "weeks/megapack-extra.json": "105f1e182b3405dd1dc52f612f9c167c18aed19045c66dc1ba4444153d1bd88c"
  },
  "Voiid Chronicles": {
