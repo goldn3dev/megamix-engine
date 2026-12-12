@@ -45,10 +45,39 @@ class BotPlayer
 		window.title = 'MegaMix bot: ' + Lan.myName();
 		window.resize(640, 360);
 		if(window.display != null) window.move(Std.int(window.display.bounds.right) - 660, Std.int(window.display.bounds.bottom) - 440);
+		spot = seen = place();
+		FlxG.signals.preUpdate.add(() -> if(place() != seen) spot = place()); // moved between frames: by the player
+		FlxG.signals.postUpdate.add(keepPlace);
+		FlxG.signals.postDraw.add(keepPlace);
 		#end
 		openfl.Lib.current.addEventListener(openfl.events.Event.ENTER_FRAME, _ -> FlxG.autoPause = false); // it plays on while the player's own game is the window in use
 		FlxG.signals.preUpdate.add(update);
 	}
+
+	#if desktop
+	static var spot:String; // where the player put the window
+	static var seen:String; // where it was at the end of the last frame
+
+	static function place():String
+	{
+		var w = lime.app.Application.current.window;
+		return '${w.x} ${w.y} ${w.width} ${w.height}';
+	}
+
+	/** Songs' scripts move, resize and fullscreen the window: the bot's stays where the player put it **/
+	static function keepPlace()
+	{
+		var w = lime.app.Application.current.window;
+		if(w.fullscreen) w.fullscreen = false;
+		if(place() != spot)
+		{
+			var at:Array<Int> = [for (n in spot.split(' ')) Std.parseInt(n)];
+			if(w.width != at[2] || w.height != at[3]) w.resize(at[2], at[3]);
+			if(w.x != at[0] || w.y != at[1]) w.move(at[0], at[1]);
+		}
+		seen = place();
+	}
+	#end
 
 	static function update()
 	{
