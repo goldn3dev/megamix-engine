@@ -14,7 +14,7 @@
   {
    "folder": "bikini-horrors",
    "title": "Bikini Horrors",
-   "by": "ChezzarCat and team",
+   "by": "SPONGEPHANES and team",
    "size": 2977180633,
    "hash": "a3ac8a1629d3d33ca7f82510e5b3e9a6c6283661",
    "cover": "bikini-horrors.cover.jpg",
@@ -199,6 +199,19 @@
    "cover": "Voiid-Chronicles.cover.jpg",
    "parts": [],
    "download": 669417530
+  },
+  {
+   "folder": "Vs Rewrite",
+   "title": "Vs Rewrite",
+   "by": "Springless, JasperCat and team",
+   "size": 563629160,
+   "hash": "45d2b265cd8b7fa4f3704d87e5736ad54f12bc18",
+   "cover": "Vs-Rewrite.cover.jpg",
+   "parts": [
+    "Vs-Rewrite.1.zip",
+    "Vs-Rewrite.2.zip"
+   ],
+   "download": 559229987
   },
   {
    "folder": "Vs Sonic",

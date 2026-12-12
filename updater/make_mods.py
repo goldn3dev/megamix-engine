@@ -27,7 +27,7 @@ TITLES = {
     'MCM (DEMO) Psych Engine Port': 'Mistful Crimson Morning (Psych demo port)', 'me n noah mod': 'Me n Noah', 'mid-fight masses': 'Mid-Fight Masses',
     'OFFICIAL BLAMMED ERECT (revamped sections)': 'Blammed Erect (fan chart)', 'OFFICIAL HIGH ERECT FANCHART': 'High Erect (fan chart)',
     'Snoopy mod': "Funkin' Peanuts", 'Sonic': 'SONIC', 'TENNATUNES': 'TENNATUNES', 'topload': 'Topload', 'Tricky': 'Tricky One Shot',
-    'tricky erect': 'Tricky Erect', 'Tricky Clowned Out': 'Tricky: Clowned Out', 'Voiid Chronicles': 'Voiid Chronicles', 'Vs Sonic': 'Vs Sonic.exe', 'VS Zardy': 'VS Zardy',
+    'tricky erect': 'Tricky Erect', 'Tricky Clowned Out': 'Tricky: Clowned Out', 'Voiid Chronicles': 'Voiid Chronicles', 'Vs Sonic': 'Vs Sonic.exe', 'Vs Rewrite': 'Vs Rewrite', 'VS Zardy': 'VS Zardy',
     'Vs Tabi Revival V-Slice Port': 'Vs Tabi Revival', "Wii Funkin' - VS Matt": "Wii Funkin' (VS Matt V2)", 'wiik3-v100-05x': 'Vs Matt Wiik3',
     'YOURSELF': 'Silly Billy (Hit Single)', 'CAR': "Car's Little Song (Hit Single)",
 }
@@ -38,7 +38,7 @@ BY = {
     'friday_night_dashing_102': 'The Friday Night Dashing team', 'gorefield': 'Jloor, Zero Artist and BitfoxOriginal',
     'Halloween Mod': 'Rozebud', 'Hypnos Lullaby': "The Hypno's Lullaby team", 'Hypnos Lullaby V2': 'Psych port by Drawoon_',
     'Marios Madness': 'Marco Antonio and team', 'MCM': 'Stonesteve and VanillaaVani', 'mid-fight masses': 'kuroao-anomal and team',
-    'TENNATUNES': 'MiracleWeaver and Vibreee', 'Tricky Clowned Out': 'Marc Cea, Rozebud, JADS and team', 'Vs Sonic': 'RightBurstUltra, Treno and team', 'Vs Tabi Revival V-Slice Port': 'Port by SangMareZG',
+    'TENNATUNES': 'MiracleWeaver and Vibreee', 'Tricky Clowned Out': 'Marc Cea, Rozebud, JADS and team', 'Vs Sonic': 'RightBurstUltra, Treno and team', 'Vs Rewrite': 'Springless, JasperCat and team', 'Vs Tabi Revival V-Slice Port': 'Port by SangMareZG',
     'Voiid Chronicles': 'LordVoiid and team', 'VS Zardy': 'SwankyBox, Rozebud and KadeDev', "Wii Funkin' - VS Matt": 'TheOnlyVolume and team',
 }
 COVERS = os.path.join(HERE, 'covers')
