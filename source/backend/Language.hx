@@ -3,6 +3,13 @@ package backend;
 class Language
 {
 	public static var defaultLangName:String = 'English (US)'; //en-US
+
+	/** Vs Sonic's: the system's language as "en-US" **/
+	public static function getSystemLanguage():String
+	{
+		var locale:String = lime.system.Locale.currentLocale;
+		return locale == null ? 'en-US' : locale.replace('_', '-');
+	}
 	#if TRANSLATIONS_ALLOWED
 	private static var phrases:Map<String, String> = [];
 	#end

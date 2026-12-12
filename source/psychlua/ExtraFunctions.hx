@@ -9,6 +9,20 @@ import openfl.utils.Assets;
 
 class ExtraFunctions
 {
+	/** Vs Sonic's: a song's data/(song)/lyrics.json, by language **/
+	public static function getLyricsData(song:String, ?pack:String):Dynamic
+	{
+		var file:String = Paths.getTextFromFile('data/${Paths.formatToSongPath(song)}/lyrics.json');
+		try return file == null ? null : haxe.Json.parse(file) catch(e:Dynamic) return null;
+	}
+
+	public static function resolveLyricsLangData(data:Dynamic, lang:String):Dynamic
+	{
+		if(data == null) return {};
+		var found:Dynamic = Reflect.field(data, lang);
+		return found != null ? found : Reflect.field(data, 'en-US') ?? {};
+	}
+
 	public static function implement(funk:FunkinLua)
 	{
 		var lua:State = funk.lua;

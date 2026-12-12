@@ -431,6 +431,16 @@ class WiiText extends FlxText
 		return super.set_size(value < 8 ? value * 24 : value);
 }
 
+/** FlxSound with Vs Sonic's engine's load(), which its game overs call **/
+class Sound extends flixel.sound.FlxSound
+{
+	public function load(asset:flixel.system.FlxAssets.FlxSoundAsset, looped:Bool = false, autoDestroy:Bool = false, ?onComplete:Void->Void):Sound
+	{
+		loadEmbedded(asset, looped, autoDestroy, onComplete);
+		return this;
+	}
+}
+
 /** Psych Engine 0.6's class of the player **/
 class Boyfriend extends objects.Character
 {

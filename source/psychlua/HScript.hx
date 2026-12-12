@@ -175,7 +175,7 @@ class HScript extends Iris
 		#end
 		set('Character', Character);
 		set('Boyfriend', psychlua.ModCompat.Boyfriend);
-		set('FlxSound', flixel.sound.FlxSound);
+		set('FlxSound', psychlua.ModCompat.Sound);
 		set('Alphabet', Alphabet);
 		set('Note', objects.Note);
 		set('CustomSubstate', CustomSubstate);
@@ -585,6 +585,7 @@ class CustomInterp extends crowplexus.hscript.Interp
 	// Classes moved into packages in Psych Engine 0.7 ("import PlayState;"), found the way Lua finds them
 	override public function getOrImportClass(name:String):Dynamic
 	{
+		if(name == 'flixel.sound.FlxSound' || name == 'flixel.system.FlxSound') return psychlua.ModCompat.Sound;
 		var found:Dynamic = super.getOrImportClass(name);
 		return found != null ? found : LuaUtils.resolveClass(name);
 	}

@@ -403,7 +403,6 @@ class GameplayCam
 			case 'triple-trouble' if(xenoZoom): {OGZoom: mine ? 0.75 : 0.6};
 			case 'exe': {OGZoom: mine ? 0.65 : 0.45, MiddleZoom: mine ? 0.6 : 0.5, OverrideZoom: false};
 			case 'god': {OGZoom: mine ? 0.6 : 0.45, OverrideZoom: false};
-			case 'deception' if(stepNow() >= 128): {OGZoom: mine ? 0.9 : 1.5, OverrideZoom: false};
 			case 'forestall': {OGZoom: mine ? 0.55 : 0.67, OverrideZoom: false};
 			case 'ncd' if(stepNow() >= 160): {MiddleZoom: 0.75, MiddleX: 950, MiddleY: 570, OverrideZoom: false};
 			default: null;

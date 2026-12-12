@@ -13,6 +13,7 @@ import states.FreeplayState;
 class GameOverSubstate extends MusicBeatSubstate
 {
 	public var boyfriend:Character;
+	public var canRestart:Bool = true; // Vs Sonic's game overs turn retrying and leaving off for a while
 	var camFollow:FlxObject;
 
 	var stagePostfix:String = "";
@@ -152,11 +153,11 @@ class GameOverSubstate extends MusicBeatSubstate
 
 		if(!isEnding)
 		{
-			if (controls.ACCEPT)
+			if (canRestart && controls.ACCEPT)
 			{
 				endBullshit();
 			}
-			else if (controls.BACK)
+			else if (canRestart && controls.BACK)
 			{
 				#if DISCORD_ALLOWED DiscordClient.resetClientID(); #end
 				FlxG.camera.visible = false;
