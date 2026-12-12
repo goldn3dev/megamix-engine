@@ -49,7 +49,7 @@ class Lan
 	public static var librarySent:Bool = false;
 	public static var icon(default, null):String = null; // mine, as mod|icon ('' for the game's own)
 	public static var rivalIcon(default, null):String = '|face';
-	public static var settings:LanSettings = {speed: 1, winBy: 'score'}; // the host's to change
+	public static var settings:LanSettings = {speed: 1, winBy: 'competitive'}; // the host's to change
 	public static var joined:Bool = false; // someone just joined my lobby: it asks for the rules
 	public static var spinOnOpen:Bool = false; // Freeplay spins the wheel as it opens
 	static var myKeys:Array<String> = null;
@@ -363,7 +363,7 @@ class Lan
 		me = rival = null;
 		pendingSong = null;
 		pendingWheel = null;
-		settings = {speed: 1, winBy: 'score'};
+		settings = {speed: 1, winBy: 'competitive'};
 		joined = spinOnOpen = librarySent = guestPicks = swapAsked = pickAsked = false;
 		rivalFavorites = [];
 		rivalSongs = null;

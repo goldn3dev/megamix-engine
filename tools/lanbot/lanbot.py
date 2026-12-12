@@ -183,7 +183,7 @@ class Bot:
         except OSError:
             self.version = 'development'
         self.icon = '|icon-dad'
-        self.settings = {'speed': 1, 'winBy': 'score'}
+        self.settings = {'speed': 1, 'winBy': 'competitive'}
         self.miss_rate = 0.03
         self.load_time = 1.0  # seconds it pretends to take to load a song
         self.known = ['/Bopeebo/Hard']  # folder/Song/Difficulty: songs the game can start; the human's picks join it
