@@ -365,7 +365,7 @@ class LanFiles
 		{
 			case 'offer': offer(m[1], m[2], m[3], m[4], m[5], m[6]);
 			case 'progress':
-				Lan.status = 'Receiving the song from $who: ${Math.floor(m[1] * 100)}%';
+				Lan.status = 'Receiving the song from $who ' + Lan.bar(m[1] * 100);
 				if(haxe.Timer.stamp() - lastProgress >= 1)
 				{
 					lastProgress = haxe.Timer.stamp();

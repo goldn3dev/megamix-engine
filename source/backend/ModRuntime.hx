@@ -17,11 +17,15 @@ typedef CodenameSong = {id:String, name:String, icon:String, color:FlxColor, dif
 /** Which engine a mod is for. **/
 class ModRuntime
 {
+	/** In a LAN match: the engine the other player's game plays a mod with, which this game follows (Lan clears it) **/
+	public static var lan:Map<String, Runtime> = [];
+
 	public static inline var CODENAME_COLOR:FlxColor = 0xFFC9A0FF; // of the labels in the menus
 
 	/** The engine to play a mod with: the one picked by hand, or else the one it looks like it's for. **/
 	public static function of(folder:String):Runtime
 	{
+		if(lan.exists(folder)) return lan.get(folder);
 		var picked:Null<String> = overrides().get(folder);
 		if(picked != null) return cast picked;
 		return FileSystem.exists(Paths.mods('$folder/pack.json')) ? PSYCH : detect(Paths.mods(folder)).runtime;

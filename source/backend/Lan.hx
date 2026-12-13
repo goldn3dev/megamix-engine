@@ -371,6 +371,7 @@ class Lan
 		joined = spinOnOpen = librarySent = guestPicks = swapAsked = pickAsked = false;
 		rivalFavorites = [];
 		rivalSongs = null;
+		ModRuntime.lan.clear();
 		lastPick = repick = null;
 		gettingModNow = rivalTakesFiles = false;
 		LanFiles.stop();
@@ -766,6 +767,7 @@ class Lan
 				seq = n(1);
 				matchSpeed = Math.max(0.25, Math.min(4, f(5)));
 				newSong();
+				if(Std.string(m[6]) == '1') ModRuntime.lan.set(m[2], CODENAME); // a mod with both engines' files that their game plays with Codename: so does this one, or its song isn't found
 				pendingSong = [m[2], m[3], m[4], m[6] == '1' ? '1' : '0', m[7]]; // a Codename song in their game (which version of its mod to offer); its files (LanFiles)
 				if(inSong) leaveNow = '$rivalName picked ${m[3]}'; // still in a song here: out of it, into theirs
 			case 'missing':
@@ -843,14 +845,14 @@ class Lan
 				if(LanFiles.sending) switch(m[1]) // they asked this game for its song's files
 				{
 					case 'asking': status = '$rivalName does not have your copy of $song: offering to send it';
-					case 'downloading': status = 'Sending $song to $rivalName: ${n(2)}%';
+					case 'downloading': status = 'Sending $song to $rivalName ' + bar(n(2));
 					case 'no': status = '$rivalName did not take your copy of $song';
 					case 'failed': status = 'Could not send $song to $rivalName';
 				}
 				else switch(m[1])
 				{
 					case 'asking': status = '$rivalName does not have $song: asking them to download its mod';
-					case 'downloading': status = '$rivalName is downloading the mod for $song: ${n(2)}%';
+					case 'downloading': status = '$rivalName is downloading the mod for $song ' + bar(n(2));
 					case 'no': status = '$rivalName did not want to download the mod for $song';
 					case 'failed': status = '$rivalName could not download the mod for $song';
 				}
@@ -1109,6 +1111,13 @@ class Lan
 		if(holdSince >= 0) text += '\nHOLD TO PAUSE: ' + Std.int(Math.min(PAUSE_HOLD, Sys.time() - holdSince) * 10) / 10 + ' / $PAUSE_HOLD';
 		if(rivalPausing) text += '\n${rivalName} is pausing...';
 		return text;
+	}
+
+	/** A progress bar for the status line: [#####-----] 50% **/
+	public static function bar(percent:Float):String
+	{
+		var filled:Int = Std.int(Math.max(0, Math.min(20, percent / 5)));
+		return '[' + StringTools.lpad('', '#', filled) + StringTools.lpad('', '-', 20 - filled) + '] ${Std.int(percent)}%';
 	}
 
 	static function doingText(what:String):String
