@@ -187,7 +187,7 @@ class ModDownloaderState extends MusicBeatState
 	function refreshHint()
 	{
 		hint.text = busy ? 'Please keep this screen open while mods download.'
-			: 'Click a button or press ENTER   DELETE: uninstall   ARROWS / WHEEL: move   ESCAPE: ' + (firstBoot ? 'skip for now' : 'back');
+			: 'Click a button or press ENTER   DELETE: uninstall   ARROWS / WHEEL: move   ' + (firstBoot ? 'ESCAPE: skip for now' : 'TAB: installed mods   ESCAPE: back');
 	}
 
 	function select(i:Int)
@@ -227,6 +227,14 @@ class ModDownloaderState extends MusicBeatState
 			return openSubState(new substates.OutdatedSubState());
 		}
 		#end
+
+		if(FlxG.keys.justPressed.TAB && !firstBoot && !busy && !leaving) // turning mods on and off, and which engine plays each
+		{
+			leaving = true;
+			FlxG.save.flush();
+			MusicBeatState.switchState(new ModsMenuState());
+			return;
+		}
 
 		if(catalog == null)
 		{

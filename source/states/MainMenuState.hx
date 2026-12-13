@@ -44,7 +44,6 @@ class MainMenuState extends MusicBeatState
 		'story_mode',
 		'freeplay',
 		#if MODS_ALLOWED 'mods', #end
-		#if (sys && !ios) 'downloads', #end // it downloads with Windows' curl; on iOS mods are copied in with Finder or Files
 		'credits'
 	];
 
@@ -148,13 +147,6 @@ class MainMenuState extends MusicBeatState
 
 	function createMenuItem(name:String, x:Float, y:Float):FlxSprite
 	{
-		if(name == 'downloads') // no menu art for it, so it is written out
-		{
-			var label:Alphabet = new Alphabet(x, y + 40, 'Download Mods', true);
-			label.scrollFactor.set();
-			menuItems.add(label);
-			return label;
-		}
 		var menuItem:FlxSprite = new FlxSprite(x, y);
 		menuItem.frames = Paths.getSparrowAtlas('mainmenu/menu_$name');
 		menuItem.animation.addByPrefix('idle', '$name idle', 24, true);
@@ -372,15 +364,13 @@ class MainMenuState extends MusicBeatState
 							MusicBeatState.switchState(new FreeplayState());
 
 						#if MODS_ALLOWED
-						case 'mods':
-							MusicBeatState.switchState(new ModsMenuState());
+						case 'mods': // the mod list to download from; it opens the installed mods' menu with TAB. iOS can't download: mods are copied in with Finder or Files
+							MusicBeatState.switchState(#if (sys && !ios) new ModDownloaderState() #else new ModsMenuState() #end);
 						#end
 
 						#if sys
 						case 'multiplayer':
 							MusicBeatState.switchState(new MultiplayerState());
-						case 'downloads':
-							MusicBeatState.switchState(new ModDownloaderState());
 						#end
 
 						#if ACHIEVEMENTS_ALLOWED
