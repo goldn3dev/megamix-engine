@@ -404,6 +404,7 @@ class LanFiles
 			+ '\nThey are removed when the match ends.';
 		var choices:Array<String> = have ? ['Use theirs', 'Play my own copy', 'No'] : ['Yes', 'No'];
 		var picks:Array<Int> = have ? [0, 1, -1] : [0, -1];
+		if(BotPlayer.on) return answers.add(0); // the bot game takes theirs: nobody is there to answer, and it's put back after the match
 		Lan.status = '$who wants to send you $song';
 		FlxG.state.persistentUpdate = false;
 		var ask = new substates.ChoiceSubState('$who wants to send you $song', question, choices, i -> answers.add(picks[i]), () -> answers.add(-1));

@@ -193,7 +193,7 @@ class MainMenuState extends MusicBeatState
 			showOutdatedWarning = false;
 			openSubState(new substates.OutdatedSubState());
 		}
-		else if (!outdatedModsChecked && !selectedSomethin && subState == null) {
+		else if (!outdatedModsChecked && !selectedSomethin && subState == null && !backend.BotPlayer.on) { // the bot game has nobody to answer it
 			outdatedModsChecked = true;
 			var old:Array<String> = backend.MegaUpdater.outdatedMods();
 			if (old.length > 0) {
