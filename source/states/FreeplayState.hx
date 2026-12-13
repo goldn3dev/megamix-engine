@@ -195,8 +195,8 @@ class FreeplayState extends MusicBeatState
 		}
 		#end
 		Mods.loadTopMod();
-		if(backend.Lan.connected && backend.Lan.rivalSongs != null) // LAN play: only the songs both players have, and ones whose mod the other can download
-			allSongs = [for (song in allSongs) if(backend.Lan.rivalSongs.contains(favoriteKey(song)) || backend.Lan.rivalCanGet(song.folder)) song];
+		if(backend.Lan.connected && backend.Lan.rivalSongs != null) // LAN play: only the songs both players have, ones whose mod the other can download, and ones this game can send it
+			allSongs = [for (song in allSongs) if(backend.Lan.rivalSongs.contains(favoriteKey(song)) || backend.Lan.rivalCanGet(song.folder) || backend.Lan.rivalTakes(song.folder)) song];
 		orderSongs();
 
 		for (song in allSongs)
@@ -850,7 +850,7 @@ class FreeplayState extends MusicBeatState
 	function spinWheel()
 	{
 		function both(s:SongMetadata):Bool return backend.Lan.rivalSongs == null || backend.Lan.rivalSongs.contains(favoriteKey(s));
-		var pool:Array<SongMetadata> = [for (s in allSongs) if((isFavorite(s) || backend.Lan.rivalFavorites.contains(favoriteKey(s))) && both(s)) s];
+		var pool:Array<SongMetadata> = [for (s in allSongs) if((isFavorite(s) || backend.Lan.rivalFavorites.contains(favoriteKey(s))) && (both(s) || backend.Lan.rivalTakes(s.folder))) s];
 		var from:String = 'favorites';
 		if(pool.length < 1)
 		{
@@ -883,10 +883,13 @@ class FreeplayState extends MusicBeatState
 		var picked:Array<String> = backend.Lan.pendingSong;
 		backend.Lan.pendingSong = null;
 		var song:SongMetadata = Lambda.find(allSongs, s -> s.folder == picked[0] && s.songName == picked[1]);
-		if(song == null)
+		var canGet:Bool = backend.LanFiles.canGet(picked[0], picked[4]); // their game can send it, over the LAN
+		var other:Bool = song != null && canGet && backend.LanFiles.differs(picked[0], picked[1], picked[4]); // theirs isn't my copy: older, or their own cover
+		if(song == null || other)
 		{
 			backend.Lan.missing(picked[1]);
-			backend.Lan.status = 'They picked ${picked[1]}, which you do not have';
+			backend.Lan.status = other ? 'They picked ${picked[1]}: their copy is not the same as yours' : 'They picked ${picked[1]}, which you do not have';
+			if(canGet && (other || backend.Lan.modsToGet(picked[0]) == null)) return backend.LanFiles.get(picked[0], picked[1], other); // a mod from the mod list comes from its maker
 			backend.Lan.withCatalog(function()
 			{
 				var mods:Array<Dynamic> = backend.Lan.modsToGet(picked[0]);

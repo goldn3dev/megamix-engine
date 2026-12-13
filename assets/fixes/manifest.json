@@ -5,8 +5,12 @@
   "megamix-fixes.txt": "f1f4d8adba29204a0c30353c0383051365298030c34394ca426f7d0df2172a66"
  },
  "Hypnos Lullaby V2": {
+  "data/pasta-night/PastaNightStrum.lua": "508540a2c4287a2c93fda78561183f9e313576ed7453fe4e6c50842a3faa29ff",
   "megamix-fixes.txt": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
-  "pack.json": "3e7825ad3ef63bca5c9b3938a13c116e8fd58a5d2f1f2e868d292c8725e184c4"
+  "music/LullabyPause.ogg": "908198dc6d59de6a18fe49c9e6a01a7f27efa1e2d45f70dd7244701764a79e3e",
+  "pack.json": "3e7825ad3ef63bca5c9b3938a13c116e8fd58a5d2f1f2e868d292c8725e184c4",
+  "scripts/Mechanics/Thermometer.lua": "e16bae4f264bbfefd39afbb071d50d45aa4445e99e57835415c2c38843b9aa1e",
+  "scripts/Stuff/HypnosPauseState.lua": "c6fb9b2660115cca7f80ae060f076072a98c822a996071daab6f8755025dc43a"
  },
  "Marios Madness": {
   "characters/badmario.json": "8d86bb5200cb0d3045c0ba0fdc33f92f6783156a146b36d26f73d17a61359070",
@@ -136,8 +140,8 @@
   "packs/FLEETWAY/data/chaos/emeralds.hx": "4b0d6c3ed56c5fd6d4e003c567f24fc0f07a35ca5721cf48540b160294c7d34d",
   "packs/STORY MODE/custom_notetypes/Phantom Note.lua": "ac0c66bbf99d74a13d33beb3399a4c62c37239b97455ea791c5e8137163feced",
   "packs/STORY MODE/custom_notetypes/Static Note.lua": "a9d9586cd13dbcb101d097878cfae28420c17dd32d807777383c49e65f4ffec6",
-  "packs/STORY MODE/data/triple-trouble-2022/ringstrum.lua": "d2b6565ca0d6baefb77a276280efdbcbd61c620e4837fcd0e295f2073893ee64",
-  "packs/STORY MODE/data/triple-trouble/ringstrum.lua": "d2b6565ca0d6baefb77a276280efdbcbd61c620e4837fcd0e295f2073893ee64",
+  "packs/STORY MODE/data/triple-trouble-2022/ringstrum.lua": "da5611bae76c071d65034ec4763cc2d093e00c101c4d0e5900e331a50cba5208",
+  "packs/STORY MODE/data/triple-trouble/ringstrum.lua": "da5611bae76c071d65034ec4763cc2d093e00c101c4d0e5900e331a50cba5208",
   "packs/STORY MODE/stages/triple-trouble.hx": "25d5efff86bdc80a05a828d6a6f4dafdd259aa3b47156e412aebf868c36de9fb"
  },
  "animania060": {

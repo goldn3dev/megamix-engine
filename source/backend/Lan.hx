@@ -62,6 +62,9 @@ class Lan
 	public static var repick:Array<String> = null;
 	/** This game is asked to download, or is downloading, the mod of the other player's song: they can't pick meanwhile **/
 	static var gettingModNow:Bool = false;
+	/** The other game can take a song's files over the LAN (LanFiles): Freeplay lists the songs it doesn't have too **/
+	public static var rivalTakesFiles(default, null):Bool = false;
+	static var joinPort:Int = PORT; // the host's, for LanFiles' second connection
 
 	/** The host handed the next pick to the guest: one song, then the host picks again **/
 	public static var guestPicks(default, null):Bool = false;
@@ -327,6 +330,7 @@ class Lan
 		leave();
 		hook();
 		status = 'Joining ${lobby.name}...';
+		joinPort = lobby.port != null ? lobby.port : PORT;
 		var g:Int = gen;
 		Thread.create(() -> {
 			var s = new Socket();
@@ -368,7 +372,8 @@ class Lan
 		rivalFavorites = [];
 		rivalSongs = null;
 		lastPick = repick = null;
-		gettingModNow = false;
+		gettingModNow = rivalTakesFiles = false;
+		LanFiles.stop();
 		rivalIcon = '|face';
 		rivalIsBot = false;
 		doing = rivalDoing = '';
@@ -493,6 +498,7 @@ class Lan
 		rivalPausing = false;
 		guestPicks = swapAsked = pickAsked = false;
 		watching = false;
+		LanFiles.stop();
 		setPitch(1);
 		if(hosting) status = '$who left. The lobby is still open'; // its thread accepts the next one
 		else status = 'Lost the connection to $who';
@@ -537,9 +543,10 @@ class Lan
 		seq++;
 		matchSpeed = codename ? 1 : settings.speed;
 		if(!hosting) guestPicks = false; // the guest's one pick
+		LanFiles.sending = false;
 		newSong();
-		send(['song', seq, folder, song, difficulty, matchSpeed, codename ? 1 : 0]);
-		lastPick = [folder, song, difficulty];
+		send(['song', seq, folder, song, difficulty, matchSpeed, codename ? 1 : 0, LanFiles.songList(folder, song, codename)]); // the last: for the other game to see whether its copy is the same
+		lastPick = [folder, song, difficulty, codename ? '1' : '0'];
 		return true;
 	}
 
@@ -591,6 +598,10 @@ class Lan
 		var found:Array<Dynamic> = [for (mod in states.ModDownloaderState.catalogMods(catalog)) if(want.contains(mod.folder) && !MegaUpdater.modInstalled(mod.folder)) mod];
 		return Lambda.exists(found, mod -> mod.folder == folder) ? found : null;
 	}
+
+	/** Whether the other game could take a song of mine over the LAN, from a mod (not the game's own) **/
+	public static function rivalTakes(folder:String):Bool
+		return rivalTakesFiles && folder != null && folder.length > 0 && LanFiles.onLan();
 
 	/** Whether the other player could download the mod of a song of mine: in the mod list, and none of its songs in theirs (Freeplay offers it) **/
 	public static function rivalCanGet(folder:String):Bool
@@ -699,6 +710,7 @@ class Lan
 				if(lobby == null) lobbies.push(lobby = {name: parts[1], ip: m[3], version: parts[2], seen: 0});
 				lobby.seen = clock;
 			case 'accepted':
+				if(connected && LanFiles.accepted(m[2])) return; // the other game's second connection, for a song's files
 				if(connected || inSong || loadingSong) try cast(m[2], Socket).close() catch(e:Dynamic) {} // 1v1, and not into a song that's on
 				else start(m[2]);
 			case 'connected':
@@ -710,6 +722,8 @@ class Lan
 				if(m[2] == socket) lost();
 			case 'msg':
 				if(m[3] == socket && LanProto.valid(m[2])) message(m[2], m[4]); // anything else is dropped
+			case 'files':
+				LanFiles.handle(m[2]);
 		}
 	}
 
@@ -737,6 +751,7 @@ class Lan
 				librarySent = false;
 				rivalFavorites = [];
 				rivalSongs = null;
+				rivalTakesFiles = false;
 				status = sideText() + version;
 			case 'ping':
 				send(['pong', m[1], arrived, now()]);
@@ -751,7 +766,7 @@ class Lan
 				seq = n(1);
 				matchSpeed = Math.max(0.25, Math.min(4, f(5)));
 				newSong();
-				pendingSong = [m[2], m[3], m[4], m[6] == '1' ? '1' : '0']; // the last: a Codename song in their game (which version of its mod to offer)
+				pendingSong = [m[2], m[3], m[4], m[6] == '1' ? '1' : '0', m[7]]; // a Codename song in their game (which version of its mod to offer); its files (LanFiles)
 				if(inSong) leaveNow = '$rivalName picked ${m[3]}'; // still in a song here: out of it, into theirs
 			case 'missing':
 				abort('$rivalName does not have ${shown(m[2])}');
@@ -772,6 +787,8 @@ class Lan
 				if(onRivalNote != null && stats() != null) onRivalNote(m[2] == '1', f(3), n(4), m[5] == null ? -1 : n(5)); // a note can outlast the song
 			case 'ring':
 				if(inSong && states.PlayState.instance != null) states.PlayState.instance.callOnLuas('onRivalRing', [n(2), f(3)]);
+			case 'value':
+				if(inSong && states.PlayState.instance != null) states.PlayState.instance.callOnScripts('onRivalValue', [m[2], f(3)]);
 			case 'skip':
 				rivalSkip = true;
 			case 'final':
@@ -808,6 +825,7 @@ class Lan
 					var library:Dynamic = haxe.Json.parse(m[1]);
 					rivalFavorites = [for (key in (library.favorites:Array<Dynamic>)) Std.string(key)];
 					rivalSongs = [for (key in (library.songs:Array<Dynamic>)) Std.string(key)];
+					rivalTakesFiles = library.files == 1;
 				}
 				catch(e:Dynamic) {}
 			case 'wheel':
@@ -822,16 +840,25 @@ class Lan
 			case 'getmod': // they didn't have my song's mod: what they're doing about it
 				#if SMOKE_TEST if(m[1] != 'downloading') debug.SmokeTest.lanLog('GETMOD got ${m[1]}'); #end
 				var song:String = lastPick != null ? lastPick[1] : 'the song';
-				switch(m[1])
+				if(LanFiles.sending) switch(m[1]) // they asked this game for its song's files
+				{
+					case 'asking': status = '$rivalName does not have your copy of $song: offering to send it';
+					case 'downloading': status = 'Sending $song to $rivalName: ${n(2)}%';
+					case 'no': status = '$rivalName did not take your copy of $song';
+					case 'failed': status = 'Could not send $song to $rivalName';
+				}
+				else switch(m[1])
 				{
 					case 'asking': status = '$rivalName does not have $song: asking them to download its mod';
 					case 'downloading': status = '$rivalName is downloading the mod for $song: ${n(2)}%';
 					case 'no': status = '$rivalName did not want to download the mod for $song';
 					case 'failed': status = '$rivalName could not download the mod for $song';
-					case 'done':
-						status = '$rivalName got the mod: starting $song';
-						repick = lastPick; // LobbyState and Freeplay pick it again
-						lastPick = null;
+				}
+				if(m[1] == 'done')
+				{
+					status = LanFiles.sending ? '$rivalName has $song: starting it' : '$rivalName got the mod: starting $song';
+					repick = lastPick; // LobbyState and Freeplay pick it again
+					lastPick = null;
 				}
 			case 'settings':
 				if(hosting) return; // the host's to set
@@ -848,6 +875,10 @@ class Lan
 				if(m[1] == 'swap') swapAsked = yes;
 				else if(m[1] == 'pick') pickAsked = yes && !guestPicks;
 				status = !yes ? sideText() : m[1] == 'swap' ? '$rivalName wants to swap sides' : '$rivalName wants to pick the next song';
+			case 'sendme':
+				LanFiles.asked(m[2], m[3], m[4]);
+			case 'filesgo':
+				LanFiles.go(m[1]);
 			case 'side':
 				swapAsked = false;
 				opponent = m[1] == 'opponent';
@@ -874,11 +905,12 @@ class Lan
 			try announcer.sendTo(bytes, 0, bytes.length, to) catch(e:Dynamic) {}
 		}
 		lobbies = [for (l in lobbies) if(clock - l.seen < 5) l];
+		if(LanFiles.swapped && !connected && !inSong && !loadingSong) LanFiles.restore(); // the match is over: another game's files leave my mods
 		if(connected && rivalName.length > 0 && !librarySent) // what I have, for the songs both can play and the wheel
 		{
 			librarySent = true;
 			var favorites:Array<String> = FlxG.save.data.favorites;
-			send(['library', haxe.Json.stringify({favorites: favorites == null ? [] : favorites, songs: songKeys()})]);
+			send(['library', haxe.Json.stringify({favorites: favorites == null ? [] : favorites, songs: songKeys(), files: 1})]); // files: it takes a song's files (LanFiles)
 		}
 
 		if(connected && now() - lastPing > 0.5) // tiny, and often: the clock between the two stays right
@@ -1242,6 +1274,10 @@ class Lan
 	/** Called by Triple Trouble's ring script: how many this player has now, and the time of the one just hit (-1 if none) **/
 	public static function sendRing(rings:Int, time:Float)
 		if(connected && started) send(['ring', seq, rings, Math.round(time * 100) / 100]);
+
+	/** Called by a song's script: a number of this player's that the other game's scripts get in onRivalValue(name, value) **/
+	public static function sendValue(name:String, value:Float)
+		if(connected && started) send(['value', seq, name, value]);
 
 	// ___ cutscenes: skipped only once both want to ___
 

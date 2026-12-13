@@ -94,7 +94,13 @@ class Main extends Sprite
 		Mods.pushGlobalMods();
 		#end
 		Mods.loadTopMod();
-		#if sys if(!backend.BotPlayer.on) backend.MegaUpdater.fixMods(); #end
+		#if sys
+		if(!backend.BotPlayer.on)
+		{
+			backend.LanFiles.restore(); // files another game sent in a LAN match that didn't end (a crash): before the fixes look at the mods
+			backend.MegaUpdater.fixMods();
+		}
+		#end
 
 		// on iOS the app may only write inside its own folders, so the save sits in Application Support
 		backend.SaveFile.init(Path.normalize(#if ios lime.system.System.applicationStorageDirectory #else '${lime.system.System.applicationStorageDirectory}/../../../${CoolUtil.getSavePath()}' #end));

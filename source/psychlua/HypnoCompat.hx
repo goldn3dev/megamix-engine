@@ -27,7 +27,10 @@ class HypnoCompat extends FlxBasic
 
 	/** Before PlayState makes the characters. **/
 	public static function start(game:PlayState)
+	{
 		current = Mods.currentModDirectory == FOLDER ? new HypnoCompat(game) : null;
+		if(current != null) substates.PauseSubState.songName = 'LullabyPause'; // the mod's pause music, in MegaMix's pause menu
+	}
 
 	/** The scripts' PlayState, whether they want the class or its instance. **/
 	public var state:Dynamic;

@@ -6,21 +6,23 @@ class ChoiceSubState extends MusicBeatSubstate
 	var options:Array<FlxText> = [];
 	var curSelected:Int = 0;
 	var onPick:Int->Void;
+	var onCancel:Void->Void;
 
-	public function new(title:String, question:String, choices:Array<String>, onPick:Int->Void)
+	public function new(title:String, question:String, choices:Array<String>, onPick:Int->Void, ?onCancel:Void->Void)
 	{
 		super();
 		this.onPick = onPick;
+		this.onCancel = onCancel;
 
 		var bg:FlxSprite = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, FlxColor.BLACK);
 		bg.alpha = 0.9;
 		bg.scrollFactor.set();
 		add(bg);
 
-		addLine(120, title, 40);
-		addLine(175, question, 28);
-		for (i => choice in choices)
-			options.push(addLine(260 + i * 50, choice, 32));
+		var top:FlxText = addLine(120, title, 40);
+		var asked:FlxText = addLine(Math.max(175, top.y + top.height + 15), question, 28);
+		for (i => choice in choices) // below however many lines those take
+			options.push(addLine(Math.max(260, asked.y + asked.height + 35) + i * 50, choice, 32));
 		changeSelection();
 	}
 
@@ -51,6 +53,7 @@ class ChoiceSubState extends MusicBeatSubstate
 		{
 			FlxG.sound.play(Paths.sound('cancelMenu'));
 			close();
+			if(onCancel != null) onCancel();
 		}
 		else if(controls.ACCEPT || clicked)
 		{

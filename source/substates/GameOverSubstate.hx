@@ -14,6 +14,7 @@ class GameOverSubstate extends MusicBeatSubstate
 {
 	public var boyfriend:Character;
 	public var canRestart:Bool = true; // Vs Sonic's game overs turn retrying and leaving off for a while
+	public var canSkip:Bool = true; // Vs Sonic's Personel game over sets it (and never sets it back): nothing reads it
 	var camFollow:FlxObject;
 
 	var stagePostfix:String = "";

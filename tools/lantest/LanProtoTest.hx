@@ -107,6 +107,21 @@ class LanProtoTest
 		for (bad in ['', ':7766', 'host:', 'host:0', 'host:70000', 'host:12ab', 'ho st:1', 'a/b:1'])
 			check(LanProto.address(bad) == null, 'not an address: "$bad"');
 
+		// a song's files from the other game (LanFiles): only inside the mod, no programs, only over the LAN
+		for (good in ['data/my-cover/my-cover-hard.json', 'songs/my-cover/Inst.ogg', 'scripts/a b.lua', 'images/characters/BF.png', 'Vs Sonic/packs/STORY MODE'])
+			check(LanProto.safePath(good), 'a path to take: $good');
+		for (bad in ['', '/etc/x', 'C:/x.txt', 'a/../../x.json', '../x', './x', 'a//b', 'a\\b.json', 'x.exe', 'lib/x.DLL', 'lime.ndll', 'run.bat', 'x.ps1', 'x.exe.', 'x.exe ',
+			'data/con.json', 'NUL', 'a/b:stream', 'a\nb', 'evil.js', 'x.lnk'])
+			check(!LanProto.safePath(bad), 'a path to refuse: "$bad"');
+		for (ip in ['10.0.0.2', '172.16.5.1', '172.31.255.255', '192.168.1.20', '169.254.3.4'])
+			check(LanProto.lanAddress(ip, false), 'on the LAN: $ip');
+		for (ip in ['8.8.8.8', '172.32.0.1', '172.15.0.1', '100.64.1.1', '192.169.0.1', '127.0.0.1', '', null, '1.2.3', 'a.b.c.d'])
+			check(!LanProto.lanAddress(ip, false), 'not on the LAN: $ip');
+		check(LanProto.lanAddress('127.0.0.1', true), 'loopback, in tests on one PC');
+		check(LanProto.isText('data/x/x-hard.JSON') && !LanProto.isText('songs/x/Inst.ogg') && LanProto.isScript('scripts/a.hx'), 'text files are compared by content');
+		check(LanProto.valid(msg('sendme\t3\tMy Mod\tMy Cover\tabcd')) && LanProto.valid(msg('filesgo\tabcd')), 'sendme, filesgo');
+		check(LanProto.valid(msg('song\t3\tMy Mod\tMy Cover\tHard\t1\t0\t[["data/a.json",5,"0A0B0C0D"]]')), 'a song with its files');
+
 		// who won
 		var a = {score: 50000, misses: 3, accuracy: 91.5}, b = {score: 52000, misses: 9, accuracy: 88.0};
 		check(LanProto.won(a, b, 'score') == false, 'by score');

@@ -293,15 +293,15 @@ class PlayState extends MusicBeatState
 		if(instance == null) return;
 		if(narrow)
 		{
+			var mode:flixel.system.scaleModes.BaseScaleMode = resize ? getCroppedScaleMode() : new flixel.system.scaleModes.RatioScaleMode(); // first: a new scale mode puts FlxG.width back to 1280
 			@:privateAccess FlxG.width = 960;
+			FlxG.scaleMode = mode;
 			if(resize)
 			{
-				FlxG.scaleMode = getCroppedScaleMode();
 				FlxG.resizeWindow(960, 720);
 				var window = FlxG.stage.window;
 				window.move(Std.int(window.display.bounds.x + (window.display.bounds.width - 960) / 2), Std.int(window.display.bounds.y + (window.display.bounds.height - 720) / 2));
 			}
-			else FlxG.scaleMode = new flixel.system.scaleModes.RatioScaleMode();
 		}
 		else instance.restoreWindow();
 
@@ -940,6 +940,7 @@ class PlayState extends MusicBeatState
 
 		stagesFunc(function(stage:BaseStage) stage.createPost());
 		if(psychlua.HypnoCompat.current != null) psychlua.HypnoCompat.current.ready();
+		if((isLetterboxedAspectRatio || isFixedAspectRatio) && FlxG.width == FlxG.initialWidth) makeNarrow(true, isFixedAspectRatio); // a 4:3 song's script asked before this could take it
 		callOnScripts('onCreatePost');
 		
 		var splash:NoteSplash = new NoteSplash();
@@ -3961,7 +3962,8 @@ class PlayState extends MusicBeatState
 		super.sectionHit();
 
 		setOnScripts('curSection', curSection);
-		callOnScripts('onSectionHit');
+		if(gameplayCam.sonicEngine) { callOnLuas('onSectionHit'); callOnHScript('onSectionHit', [SONG.notes[curSection]]); } // Vs Sonic's engine hands its stage scripts the section
+		else callOnScripts('onSectionHit');
 	}
 
 	#if LUA_ALLOWED

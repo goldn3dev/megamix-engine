@@ -18,6 +18,8 @@ local hasBeenPressed = false --why is keyboardReleased so evil...
 local swapped = false
 local notPressedAny = true
 local isMobileLayout = false
+--a retry skips the cutscene, so the countdown starts before onCreatePost: the rings wait for it
+local createdPost, ringsWaiting = false, false
 function onCreatePost()
 	isMobileLayout = getPropertyFromClass('flixel.FlxG', 'onMobile')
 	lan = getPropertyFromClass('backend.Lan', 'connected') == true
@@ -46,6 +48,9 @@ function onCreatePost()
 			game.unspawnNotes.sort(PlayState.sortByTime);
 		]])
 	end
+
+	createdPost = true
+	if ringsWaiting then onCountdownStarted() end
 
 	callMethod('comboGroup.setPosition', {-((screenWidth - 275) / 2), ((downscroll or isMobileLayout) and (-(screenHeight - 200)) or (screenHeight - 200))})
 end
@@ -90,6 +95,7 @@ function placeLane(side, where)
 end
 
 function onCountdownStarted()
+	if not createdPost then ringsWaiting = true return end
 	makeRing('bf')
 	makeRing('dad')
 end

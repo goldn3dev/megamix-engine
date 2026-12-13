@@ -22,7 +22,10 @@ class LanProto
 		's' => 'iiin', 'final' => 'iiin', 'pausing' => 'ii', 'pause' => 'in', 'resume' => 'i', 'go3' => 'inn', 'desync' => 'i',
 		'note' => 'iini', 'skip' => 'i', // a note of theirs hit (1) or missed (0), at its time and lane; they want to skip the cutscene
 		'getmod' => 'si', // what they do about my song's mod they don't have: asking, downloading (and %), no, failed, done
-		'ring' => 'iin' // Triple Trouble: how many rings they have now, and the time of the one they just hit (-1 if none)
+		'ring' => 'iin', // Triple Trouble: how many rings they have now, and the time of the one they just hit (-1 if none)
+		'value' => 'isn', // a song's script: a named number of theirs that this game shows too (Frostbite's cold)
+		'sendme' => 'isss', // LanFiles: send me your song's files (folder, song, a token my game's second connection gives)
+		'filesgo' => 's' // LanFiles: the host is ready to send: the guest connects with this token
 	];
 
 	/** Whether a message is one this game knows, with every field it needs **/
@@ -106,6 +109,43 @@ class LanProto
 		var port:Null<Int> = colon > -1 ? Std.parseInt(t.substr(colon + 1)) : 7766;
 		if(host.length < 1 || ~/[^A-Za-z0-9.\-]/.match(host) || port == null || port < 1 || port > 65535 || (colon > -1 && Std.string(port) != t.substr(colon + 1))) return null;
 		return [host, Std.string(port)];
+	}
+
+	// ___ sending a song's files to the other game (LanFiles): only over the LAN, and nothing that runs outside the game ___
+
+	public static inline var MAX_SEND:Float = 4e9; // bytes in one sending: a whole big mod
+	public static inline var MAX_FILES:Int = 50000;
+	static final PROGRAMS:Array<String> = ['exe', 'dll', 'ndll', 'so', 'dylib', 'bat', 'cmd', 'com', 'scr', 'pif', 'ps1', 'psm1', 'psd1', 'vbs', 'vbe',
+		'js', 'jse', 'wsf', 'wsh', 'hta', 'msi', 'msp', 'cpl', 'lnk', 'url', 'reg', 'jar', 'sh', 'sys', 'drv', 'ocx', 'inf', 'scf', 'msc', 'appref-ms', 'application', 'gadget'];
+	static final TEXT:Array<String> = ['json', 'lua', 'hx', 'hxs', 'hsc', 'hscript', 'txt', 'xml', 'frag', 'vert', 'glsl', 'ini', 'cfg', 'csv', 'yaml', 'yml'];
+	static final SCRIPTS:Array<String> = ['lua', 'hx', 'hxs', 'hsc', 'hscript'];
+
+	static function ext(path:String):String
+	{
+		var name:String = path.substr(path.lastIndexOf('/') + 1);
+		return name.indexOf('.') < 0 ? '' : name.substr(name.lastIndexOf('.') + 1).toLowerCase();
+	}
+
+	/** A file compared by its content's hash; any other (images, audio, video), by its size **/
+	public static function isText(path:String):Bool return TEXT.contains(ext(path));
+	/** Code that runs in the game: the receiver is told how many come **/
+	public static function isScript(path:String):Bool return SCRIPTS.contains(ext(path));
+
+	/** Whether a path from the other game is one to write inside a mod's folder: relative, with no way out of it, and not a program or library **/
+	public static function safePath(path:String):Bool
+	{
+		if(path == null || path.length < 1 || path.length > 240 || ~/[\x00-\x1F\\:*?"<>|]/.match(path)) return false;
+		for (part in path.split('/')) // Windows drops a name's last dots and spaces ("x.exe." is x.exe) and has device names
+			if(part.length < 1 || part == '.' || part == '..' || StringTools.endsWith(part, '.') || StringTools.endsWith(part, ' ') || ~/^(con|prn|aux|nul|com[0-9]|lpt[0-9])(\.|$)/i.match(part)) return false;
+		return !PROGRAMS.contains(ext(path));
+	}
+
+	/** Whether an IPv4 address is on this network, not the internet: 10/8, 172.16/12, 192.168/16, 169.254/16; 127/8 only for tests on one PC, since a tunnel (playit.gg) comes in from there **/
+	public static function lanAddress(ip:String, loopback:Bool):Bool
+	{
+		var b:Array<Null<Int>> = [for (part in (ip == null ? '' : ip).split('.')) Std.parseInt(part)];
+		if(b.length != 4 || b.contains(null)) return false;
+		return b[0] == 10 || (b[0] == 172 && b[1] >= 16 && b[1] <= 31) || (b[0] == 192 && b[1] == 168) || (b[0] == 169 && b[1] == 254) || (loopback && b[0] == 127);
 	}
 
 	// ___ who won ___

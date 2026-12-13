@@ -285,12 +285,12 @@ class GameplayCam
 	public function new(game:PlayState)
 	{
 		this.game = game;
-		settings.OGZoom = settings.MiddleZoom = overrideZoomValue = game.defaultCamZoom;
+		settings.OGZoom = settings.MiddleZoom = game.defaultCamZoom;
+		overrideZoomValue = 1; // the original's always starts at 1
 		sonicEngine = SonicCompat.made(Paths.mods(Mods.currentModDirectory + '/'));
 		var file:String = sonicEngine ? Paths.getTextFromFile('data/${game.songName}/cameraSettings.json') : null;
 		customCameraEnabled = file != null && game.songName != 'prey';
 		if(file != null) apply(haxe.Json.parse(file));
-		if(settings.OverrideZoom == true) overrideZoomValue = settings.OGZoom; // it has no other to start with
 	}
 
 	function apply(values:Dynamic)
@@ -357,6 +357,7 @@ class GameplayCam
 			case 'camSnapToTarget': snap();
 			case 'OverrideZoom': settings.OverrideZoom = key == 'true';
 			default:
+				if(name == 'BGchange' && key == 'jajaja') { deceptionRun = true; lastMine = null; }
 				if(name == 'tripletroublebgchange')
 				{
 					settings.OverrideZoom = false;
@@ -368,6 +369,8 @@ class GameplayCam
 	}
 
 	var xenoZoom:Bool = false;
+	var deceptionRun:Bool = false;
+	var lastMine:Null<Bool> = null; // the original applies these rules when the side changes, not every section
 
 	public function songStart()
 	{
@@ -398,13 +401,15 @@ class GameplayCam
 	{
 		if(!customCameraEnabled || PlayState.SONG.notes[sectionNow()] == null) return;
 		var mine:Bool = PlayState.SONG.notes[sectionNow()].mustHitSection;
+		var flip:Bool = mine != lastMine;
+		lastMine = mine;
 		var values:Dynamic = switch(PlayState.curStage)
 		{
 			case 'triple-trouble' if(xenoZoom): {OGZoom: mine ? 0.75 : 0.6};
 			case 'exe': {OGZoom: mine ? 0.65 : 0.45, MiddleZoom: mine ? 0.6 : 0.5, OverrideZoom: false};
-			case 'god': {OGZoom: mine ? 0.6 : 0.45, OverrideZoom: false};
-			case 'forestall': {OGZoom: mine ? 0.55 : 0.67, OverrideZoom: false};
-			case 'ncd' if(stepNow() >= 160): {MiddleZoom: 0.75, MiddleX: 950, MiddleY: 570, OverrideZoom: false};
+			case 'god' if(flip): {OGZoom: mine ? 0.6 : 0.45, OverrideZoom: false};
+			case 'forestall': {OGZoom: mine ? 0.55 : 0.67};
+			case 'deception' if(deceptionRun && flip): {OGZoom: mine ? 0.9 : 1.5, OverrideZoom: false};
 			default: null;
 		};
 		if(values != null) apply(values);
@@ -412,21 +417,22 @@ class GameplayCam
 
 	static final EVENTS:Map<String, Dynamic> = [
 		'BGchange:blackin' => {BFx: 1400, BFy: 1000, DADx: 2100, DADy: 650, GFx: 1400, GFy: 1000},
-		'BGchange:jajaja' => {OGZoom: 0.83, BFx: 1100, BFy: 1250, DADx: 1400, DADy: 1050},
+		'BGchange:jajaja' => {BFx: 1100, BFy: 1250, DADx: 1400, DADy: 1050},
 		'fateEvents:part2' => {BFx: 2100, BFy: 1300, DADx: 1650, DADy: 1300, MiddleX: 1830, MiddleY: 1230, OGZoom: 0.5, MiddleZoom: 0.45, OffsetsBF: 25, OffsetsDAD: 25},
 		'fateEvents:sad' => {BFx: 2250, BFy: 1450, DADx: 1450, DADy: 1250},
 		'fateEvents:part4' => {BFx: 1400, BFy: 800, DADx: 850, DADy: 500, MiddleX: 1200, MiddleY: 720, OGZoom: 0.7, MiddleZoom: 0.58, OffsetsBF: 25, OffsetsDAD: 25},
 		'hellbentEvents:changebg' => {BFx: -80, BFy: 1100, DADx: -80, DADy: 1100, MiddleY: 1000, OGZoom: 0.75},
 		'sexxxxxx:newbg' => {DADy: 110, MiddleY: 305},
 		'slashchangeBG:' => {BFx: 330, BFy: 250, DADx: 330, DADy: 250, OGZoom: 0.71},
-		'tripletroublebgchange:egg' => {BFx: 1200, BFy: 850, DADx: 650, DADy: 850},
+		'tripletroublebgchange:egg' => {BFx: 1200, BFy: 850, DADx: 700, DADy: 850},
 		'tripletroublebgchange:knux' => {BFx: 650, BFy: 850},
-		'tripletroublebgchange:xeno' => {BFx: 650, BFy: 1000},
-		'tripletroublebgchange:xeno2' => {BFx: 650, BFy: 1000},
+		'tripletroublebgchange:xeno' => {BFx: 1250, BFy: 1000, DADx: 850, DADy: 850},
+		'tripletroublebgchange:xeno2' => {BFx: 650, BFy: 1000, DADx: 1200},
 		'tripletroublebgchange:xeno3' => {BFx: 1250, BFy: 1000, DADx: 850, DADy: 850},
 		'yourselfEvents:changemiddlepos' => {MiddleX: 1730, MiddleY: 1100, DADx: 1350, DADy: 1000, BFx: 2200, BFy: 1150, OGZoom: 1},
 		'yourselfEvents:showoffnewstage' => {MiddleX: 1730, MiddleY: 950, DADx: 1350, DADy: 890, BFx: 2090, BFy: 1200, OGZoom: 1.05},
-		'yourselfEvents:yourselftime' => {DADx: 1350, DADy: 1000, BFx: 2200, BFy: 1150, OffsetsBF: 0, OffsetsDAD: 0, OffsetsGF: 0}
+		'yourselfEvents:yourselftime' => {DADx: 1350, DADy: 1000, BFx: 2200, BFy: 1150, OffsetsBF: 10, OffsetsDAD: 10, OffsetsGF: 0},
+		'soullesEvents:startcam' => {MiddleY: 480}
 	];
 
 	/** Steps at which the camera jumps to its target. **/
@@ -443,7 +449,9 @@ class GameplayCam
 			'yourself:768' => {OGZoom: 0.65},
 			'yourself:1344' => {BFy: 1250},
 			'yourself:1472' => {BFx: 2090, BFy: 1190},
+			'yourself:1984' => {DADx: 1584.425, DADy: 1264.05}, // the original's own camera code works these out
 			'yourself:2048' => {DADx: 1350, DADy: 1150},
+			'ncd:160' => {MiddleZoom: 0.75, MiddleX: 950, MiddleY: 570, OverrideZoom: false},
 			'hollow:2104' => {BFx: 2270, BFy: 1250, DADx: 2270, DADy: 1250, OverrideZoom: false},
 			'hollow:2112' => {DADx: 1450, DADy: 1190, OverrideZoom: false}
 		];
@@ -534,6 +542,7 @@ class SonicAnimate extends FlxAnimate
 class SonicAnim extends FlxAnim
 {
 	public var curAnim:{name:String, looped:Bool, finished:Bool};
+	public var onFinish:flixel.util.FlxSignal.FlxTypedSignal<String->Void> = new flixel.util.FlxSignal.FlxTypedSignal<String->Void>(); // the original engine's: the name of the animation that finished
 	var owner:SonicAnimate;
 	var adding:Bool = false;
 
@@ -544,6 +553,7 @@ class SonicAnim extends FlxAnim
 		onComplete.add(() -> {
 			if(curAnim != null) curAnim.finished = finished;
 			if(finished && owner.animation.finishCallback != null && curAnim != null) owner.animation.finishCallback(curAnim.name);
+			if(finished && curAnim != null) onFinish.dispatch(curAnim.name);
 		});
 	}
 
@@ -591,6 +601,7 @@ class SonicVideo extends hxvlc.flixel.FlxVideoSprite
 	public static final ARG_DROP_LATE:String = ':drop-late-frames';
 	public static final ARG_SKIP_FRAMES:String = ':skip-frames';
 
+	public var canSkip:Bool = false; // scripts set it; these videos are never skipped anyway
 	public var video(get, never):SonicVideo;
 	function get_video() return this;
 
