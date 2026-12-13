@@ -96,6 +96,7 @@ class ModOfferSubState extends MusicBeatSubstate
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
+		if(state == 'asking' && backend.BotPlayer.on) return answerNo(); // the bot game has nobody to answer, and won't download a mod
 		#if SMOKE_TEST // SMOKE_GETMOD=yes|no answers it, after a picture of it
 		shown += elapsed;
 		if(state == 'asking' && Sys.getEnv('SMOKE_GETMOD') != null && shown > 2)
