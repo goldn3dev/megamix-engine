@@ -240,6 +240,7 @@ final class DiscordUtil
 
 		var dp:DiscordRichPresence = DiscordRichPresence.create();
 		// TODO: make this use a reflection-like macro
+		Utils.safeSetWrapper(dp.name, 'MegaMix Engine', fixString); // megamix: the game's name on Discord, as Psych's side shows it
 		Utils.safeSetWrapper(dp.state, data.state, fixString);
 		Utils.safeSetWrapper(dp.details, data.details, fixString);
 		Utils.safeSet(dp.startTimestamp, data.startTimestamp);

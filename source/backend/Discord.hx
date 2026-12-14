@@ -189,7 +189,7 @@ private final class DiscordPresence
 	function new()
 	{
 		__presence = DiscordRichPresence.create();
-		__presence.name = 'FNF MegaMix';
+		__presence.name = 'MegaMix Engine';
 	}
 
 	public function toString():String

@@ -151,6 +151,11 @@ class PlayState extends MusicBeatState
 	 */
 	public var downscroll(get, set):Bool;
 
+	/** megamix: Psych's time bar, as Psych's Time Bar option sets it (null when it's Disabled) **/
+	public var timeBar:FlxBar;
+	public var timeBarBG:FlxSprite;
+	public var timeTxt:FunkinText;
+
 	private inline function set_downscroll(v:Bool) return camHUD.downscroll = v;
 	private inline function get_downscroll():Bool return camHUD.downscroll;
 
@@ -997,6 +1002,27 @@ class PlayState extends MusicBeatState
 
 		for(e in [healthBar, healthBarBG, iconP1, iconP2, scoreTxt, missesTxt, accuracyTxt])
 			e.cameras = [camHUD];
+
+		var timeType:String = backend.ClientPrefs.data.timeBarType; // megamix: Psych's time bar (downscroll moves it down, as the camera flips Y)
+		if (timeType != 'Disabled') {
+			var named:Bool = timeType == 'Song Name';
+			timeTxt = new FunkinText(0, named ? 22 : 19, 400, named ? (SONG.meta.displayName != null ? SONG.meta.displayName : SONG.meta.name) : '', named ? 24 : 32);
+			timeTxt.font = Paths.font('vcr.ttf');
+			timeTxt.alignment = CENTER;
+			timeTxt.borderSize = 2;
+			timeTxt.screenCenter(X);
+			timeBarBG = new FlxSprite(0, (named ? 19 : timeTxt.y) + timeTxt.height / 4).makeGraphic(400, 19, 0xFF000000);
+			timeBarBG.screenCenter(X);
+			timeBar = new FlxBar(timeBarBG.x + 3, timeBarBG.y + 3, LEFT_TO_RIGHT, 394, 13, null, '', 0, 1);
+			timeBar.createFilledBar(0xFF000000, 0xFFFFFFFF);
+			timeBar.numDivisions = 800;
+			for (e in [timeBarBG, timeBar, timeTxt]) {
+				e.scrollFactor.set();
+				e.alpha = 0;
+				e.cameras = [camHUD];
+				add(e);
+			}
+		}
 		#end
 
 		startingSong = true;
@@ -1176,6 +1202,7 @@ class PlayState extends MusicBeatState
 	@:dox(hide) function startSong():Void
 	{
 		gameAndCharsCall("onSongStart");
+		if (timeBar != null) for (e in [timeBarBG, timeBar, timeTxt]) FlxTween.tween(e, {alpha: 1}, 0.5, {ease: flixel.tweens.FlxEase.circOut}); // megamix: as Psych's
 		backend.MegaAchievements.codenameStart(this);
 		startingSong = false;
 
@@ -1687,6 +1714,12 @@ class PlayState extends MusicBeatState
 			pauseGame();
 		if (backend.Lan.connected || opponentMode) lanShowMyNotes();
 		if (backend.Lan.connected) health = health; // its setter follows who's winning
+		if (timeBar != null && !startingSong && inst != null && inst.length > 0) { // megamix: Psych's time bar
+			var cur:Float = FlxMath.bound(Conductor.songPosition, 0, inst.length);
+			timeBar.value = cur / inst.length;
+			if (backend.ClientPrefs.data.timeBarType != 'Song Name')
+				timeTxt.text = flixel.util.FlxStringUtil.formatTime(Math.floor((backend.ClientPrefs.data.timeBarType == 'Time Elapsed' ? cur : inst.length - cur) / 1000), false);
+		}
 
 		if (generatedMusic)
 			moveCamera();
@@ -2129,6 +2162,7 @@ class PlayState extends MusicBeatState
 		if (gameAndCharsEvent("onSongEnd", new CancellableEvent()).cancelled) return;
 		backend.MegaAchievements.codenameEnd(this);
 		backend.Lan.finish(); // megamix LAN: how it went, for both results screens
+		if (timeBar != null) for (e in [timeBarBG, timeBar, timeTxt]) e.visible = false; // megamix: as Psych's
 		endingSong = true;
 		canPause = false;
 
