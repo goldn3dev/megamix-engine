@@ -2472,7 +2472,7 @@ class PlayState extends MusicBeatState
 			for (slot in 0...3)
 			{
 				var mine:Bool = backend.Lan.part == backend.LanProto.TRIO_PARTS[slot] && !backend.Lan.spectating;
-				add(lanTrioTags[slot] = new objects.LanNameTag(backend.Lan.sideNames(slot), mine ? 0xFFFFD84A : FlxColor.WHITE, () -> trioChar(slot)));
+				add(lanTrioTags[slot] = new objects.LanNameTag(backend.Lan.cpuPart == backend.LanProto.TRIO_PARTS[slot] ? 'CPU' : backend.Lan.sideNames(slot), mine ? 0xFFFFD84A : FlxColor.WHITE, () -> trioChar(slot)));
 			}
 		var mySlot:Int = backend.LanProto.TRIO_PARTS.indexOf(backend.Lan.part);
 		var order:Array<Int> = [for (slot in [1, 0, 2]) if(slot != mySlot) slot].concat([mySlot]);
@@ -2495,16 +2495,18 @@ class PlayState extends MusicBeatState
 		for (slot in order)
 		{
 			var seg:FlxSprite = lanTrioSegs[slot], char:Character = trioChar(slot);
-			var width:Float = healthBar.barWidth * (total > 0 ? shares[slot] / total : 1 / 3);
+			var cpu:Bool = backend.Lan.cpuPart == backend.LanProto.TRIO_PARTS[slot]; // the computer's part has no share: its icon waits left of the bar
+			var width:Float = cpu ? 0 : healthBar.barWidth * (total > 0 ? shares[slot] / total : 1 / 3);
+			seg.visible = !cpu;
 			seg.scale.set(Math.max(1, width), healthBar.barHeight);
 			seg.setPosition(x, healthBar.y + healthBar.barOffset.y);
 			seg.color = FlxColor.fromRGB(char.healthColorArray[0], char.healthColorArray[1], char.healthColorArray[2]);
 			for (icon in icons)
 				if(icon != null && icon.getCharacter() == char.healthIcon)
 				{
-					icon.x = x + width / 2 - icon.width / 2;
+					icon.x = cpu ? healthBar.x - icon.width - 40 : x + width / 2 - icon.width / 2;
 					icon.y = healthBar.y + healthBar.height / 2 - icon.height / 2;
-					if(icon.animation.curAnim != null && icon.animation.curAnim.numFrames > 1) icon.animation.curAnim.curFrame = shares[slot] / total < 0.2 ? 1 : 0;
+					if(icon.animation.curAnim != null && icon.animation.curAnim.numFrames > 1) icon.animation.curAnim.curFrame = !cpu && shares[slot] / total < 0.2 ? 1 : 0;
 				}
 			x += width;
 		}

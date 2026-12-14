@@ -5,7 +5,7 @@ plays no audio, and plays the song's real chart on a song clock: its side's note
 See README.md. test_lanbot.py tests it (and so the protocol) against a second bot."""
 import argparse, json, os, queue, random, re, socket, struct, subprocess, threading, time
 
-PORT, FIND_PORT, TAG = 7766, 7767, 'MEGAMIXLAN3'  # as Lan.hx and LanProto.hx
+PORT, FIND_PORT, TAG = 7766, 7767, 'MEGAMIXLAN4'  # as Lan.hx and LanProto.hx
 SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2]  # as LobbyState.hx
 WIN_BY = ['score', 'accuracy', 'misses', 'competitive']
 BUSY = ('loading', 'waiting', 'playing', 'paused', 'dead', 'done')  # LanProto.BUSY: the other player is still in a song

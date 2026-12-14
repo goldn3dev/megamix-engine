@@ -189,8 +189,10 @@ class Lan
 	/** My side: the opponent's **/
 	public static var opponent(get, never):Bool;
 	static function get_opponent():Bool return slotNow() == 1 && !trio;
-	/** This song is three players' at once (LanProto.trio): each plays their part on their own strumline, as the BF's side **/
+	/** This song has three parts, each on their own strumline (LanProto.trio): each player picks one and plays it as the BF's side; with two, the computer plays the third **/
 	public static var trio(default, null):Bool = false;
+	/** Then the part nobody picked, which the computer plays the same on every game ('' if none) **/
+	public static var cpuPart(default, null):String = '';
 	/** Then the part this game plays, or watches (Lord X's), once everyone picked theirs: its script reads it **/
 	public static var part(default, null):String = '';
 
@@ -238,6 +240,8 @@ class Lan
 		selectList = 'PICKING ORDER\n' + [for (i => id in selectTurns) '${i + 1}. ${nameOf(id)}' + (i < turn ? ': ' + LanProto.TRIO_NAMES[chosen[i]] : i == turn ? ' (picking)' : '')].join('\n');
 		if(!selectDone || !trio) return;
 		for (i => id in selectTurns) Lambda.find(match, p -> p.id == id).slot = chosen[i];
+		var left:Array<Int> = [for (index in 0...3) if(!chosen.contains(index)) index];
+		cpuPart = left.length == 0 ? '' : LanProto.TRIO_PARTS[left[0]];
 		playSlot = slotIn(myId);
 		part = LanProto.TRIO_PARTS[Std.int(Math.max(0, playSlot))];
 		#if SMOKE_TEST debug.SmokeTest.lanLog('PICKED ' + [for (p in match) '${p.name}:${LanProto.TRIO_PARTS[p.slot]}'].join(' ') + ' me $part'); #end
@@ -323,9 +327,13 @@ class Lan
 	/** The results' sides: the opponent's on the left, BF's on the right (a 3-way song's third after them); null until all have stats **/
 	public static function resultSides():Array<{name:String, stats:LanStats, won:Null<Bool>}>
 	{
-		var sides = [for (slot in (trio ? [1, 0, 2] : [1, 0])) {name: sideNames(slot), stats: sideStats(slot), won: sideWon(slot)}];
+		var sides = [for (slot in resultSlots()) {name: sideNames(slot), stats: sideStats(slot), won: sideWon(slot)}];
 		return Lambda.exists(sides, side -> side.stats == null) ? null : sides;
 	}
+
+	/** The sides resultSides gives, in order: a 3-way song's parts that someone played (the opponent's, BF's, then the third) **/
+	public static function resultSlots():Array<Int>
+		return trio ? [for (slot in [1, 0, 2]) if(Lambda.exists(match, p -> p.slot == slot)) slot] : [1, 0];
 
 	static function get_rival():LanStats
 		return slotNow() < 0 ? sideStats(1) : sideStats(slotNow(), true);
@@ -944,14 +952,15 @@ class Lan
 		askedPick = -1;
 		pendingWheel = null;
 		me = null;
-		trio = people.length >= 3 && LanProto.trio(folder, song, codename);
+		trio = LanProto.trio(folder, song, codename);
+		cpuPart = '';
 		var slots:Array<Int> = trio ? LanProto.trioSlots([for (p in people) p.slot]) : [for (p in people) p.slot];
 		match = [for (i => p in people) if(slots[i] >= 0) { var q:LanPerson = Reflect.copy(p); q.slot = slots[i]; q; }]; // the lobby can change before the song is over
 		inSongIds = [for (p in people) p.id];
 		playSlot = trio ? slotIn(myId) : mySlot();
 		part = '';
 		shares = [1 / 3, 1 / 3, 1 / 3];
-		selectTurns = trio ? [for (slot in LanProto.TRIO_TURNS) Lambda.find(match, p -> p.slot == slot).id] : [];
+		selectTurns = trio ? [for (slot in LanProto.TRIO_TURNS) for (p in match) if(p.slot == slot) p.id] : [];
 		chosen = [];
 		selectHovered = '';
 		showSelect();
@@ -1287,6 +1296,7 @@ class Lan
 				pausingOf.remove(from);
 				resumeOf.remove(from);
 				if(!pausedNow) pauseWanted = true;
+				#if SMOKE_TEST debug.SmokeTest.lanLog('PAUSE from ${nameOf(from)}'); #end
 			case 'desync':
 				syncing = true;
 				if(!pausedNow) pauseWanted = true;
@@ -1428,10 +1438,13 @@ class Lan
 		{
 			if(!inSong) playSeq = seq;
 			if(myFinal == null) me = live;
-			if(trio) // each part's share of the bar: by how far ahead it is of the other two, on average
+			if(trio && selectDone) // each player's share of the bar: by how far ahead they are of the others, on average; the computer's part has none
 			{
-				var all:Array<LanStats> = [for (slot in 0...3) sideStats(slot)];
-				var aims:Array<Float> = [for (a in all) a == null || Lambda.exists(all, b -> b == null) ? 1 / 3 : (1 + 0.45 * Lambda.fold(all, (b, sum:Float) -> sum + (b == a ? 0 : LanProto.lead(a, b, settings.winBy)), 0.0)) / 3];
+				var all:Array<LanStats> = [for (slot in 0...3) Lambda.exists(match, p -> p.slot == slot) ? sideStats(slot) : null];
+				var players:Array<LanStats> = [for (a in all) if(a != null) a];
+				var even:Bool = players.length != match.length || players.length < 2; // not everyone's stats yet
+				var aims:Array<Float> = [for (slot in 0...3) !Lambda.exists(match, p -> p.slot == slot) ? 0 : even ? 1 / match.length
+					: (1 + 0.9 * Lambda.fold(players, (b, sum:Float) -> sum + (b == all[slot] ? 0 : LanProto.lead(all[slot], b, settings.winBy)), 0.0) / (players.length - 1)) / players.length];
 				for (i in 0...3) shares[i] += (aims[i] - shares[i]) * (1 - Math.exp(-FlxG.elapsed * 4));
 			}
 			var view:Int = Std.int(Math.max(0, slotNow())); // one watching sees BF's side as theirs
@@ -1556,7 +1569,7 @@ class Lan
 		var mine:Int = slotNow();
 		#if ACHIEVEMENTS_ALLOWED
 		if(match.length == 2 && mine >= 0 && myFinal != null) // the achievements are 1v1's: a team's match, or one watched, doesn't count
-			MegaAchievements.matchEnd({winBy: settings.winBy, me: myFinal, rival: sideStats(mine, true), name: sideNames(1 - mine), song: null, length: songLength, behind: behind, combo: longestCombo, fair: matchSpeed >= 1});
+			MegaAchievements.matchEnd({winBy: settings.winBy, me: myFinal, rival: sideStats(mine, true), name: [for (p in match) if(p.slot != mine) p.name].join(' & '), song: null, length: songLength, behind: behind, combo: longestCombo, fair: matchSpeed >= 1});
 		#end
 		if(hosting) kingOfTheHill();
 	}
@@ -1901,12 +1914,14 @@ class Lan
 		setPitch(1);
 		pausePos = rawPos();
 		send(['pause', seq, pausePos]);
+		#if SMOKE_TEST debug.SmokeTest.lanLog('PAUSED at $pausePos'); #end
 		if(spectating) readyToResume(); // the players decide
 	}
 
 	public static function readyToResume()
 	{
 		if(wantResume || !pausedNow) return; // not paused (any more): resumed this frame
+		#if SMOKE_TEST debug.SmokeTest.lanLog('RESUME wanted'); #end
 		wantResume = true;
 		send(['resume', seq]);
 		checkResume();

@@ -440,13 +440,13 @@ class ResultsState extends MusicBeatState
 	{
 		var top:FlxGroup = layer();
 		var sides = backend.Lan.resultSides(), rule:String = backend.Lan.settings.winBy;
-		var parts:Array<String> = ['MX', 'Lord X', 'Hypno']; // resultSides' order: the opponent's, BF's, the third
-		var order:Array<Int> = [0, 1, 2];
+		var parts:Array<String> = [for (slot in backend.Lan.resultSlots()) backend.LanProto.TRIO_NAMES[slot]]; // the parts someone played, as resultSides has them
+		var order:Array<Int> = [for (i in 0...sides.length) i];
 		order.sort((a, b) -> { var won:Null<Bool> = backend.LanProto.won(sides[a].stats, sides[b].stats, rule); won == true ? -1 : won == false ? 1 : a - b; });
 		for (row => i in order)
 		{
 			var side = sides[i];
-			var verdict:String = side.won == true ? 'WINNER' : side.won == null ? 'TIE' : '${row + 1}${row == 1 ? "ND" : "RD"}';
+			var verdict:String = side.won == true ? 'WINNER' : side.won == null ? 'TIE' : sides.length == 2 ? 'LOSER' : '${row + 1}${row == 1 ? "ND" : "RD"}';
 			var label:FlxText = new FlxText(60, 250 + row * 130, FlxG.width - 120, '$verdict  ${side.name} (${parts[i]})', 44);
 			label.setFormat(Paths.font('vcr.ttf'), 44, side.won == true ? 0xFFFFD84A : FlxColor.WHITE, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 			label.borderSize = 3;

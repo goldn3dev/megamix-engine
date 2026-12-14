@@ -960,7 +960,7 @@ class SmokeTest
 			}
 		}
 		else if(lanResults > 0 && !playing) lanResults = 0;
-		if(elapsed > (Sys.getEnv('SMOKE_LAN_FULL') == null ? 170 : 400)) { log('gave up'); Sys.exit(1); }
+		if(elapsed > (Sys.getEnv('SMOKE_LAN_FULL') == null ? 170 + (Sys.getEnv('SMOKE_LAN_END') == null ? 0 : Std.parseFloat(Sys.getEnv('SMOKE_LAN_END')) / 1000) : 400)) { log('gave up'); Sys.exit(1); } // a later end: that much longer
 	}
 
 	static var lanState:String = null;

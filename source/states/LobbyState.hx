@@ -41,6 +41,7 @@ class LobbyState extends MusicBeatState
 			var y:Float = 150 + slot * 112;
 			add(new FlxSprite(50, y - 5).makeGraphic(560, 102, 0x80000000));
 			var icon:HealthIcon = new HealthIcon('face');
+			icon.autoAdjustOffset = false; // its offsets are for the 150-px health bar size, not this one
 			icon.setPosition(60, y);
 			playerIcons.push(icon);
 			add(icon);
@@ -99,6 +100,7 @@ class LobbyState extends MusicBeatState
 		Mods.currentModDirectory = '';
 		playerIcons[slot].setGraphicSize(0, 90);
 		playerIcons[slot].updateHitbox();
+		playerIcons[slot].setPosition(55 + (110 - playerIcons[slot].width) / 2, 150 + slot * 112 + 1); // centred on its card's left end
 	}
 
 	function enabled(row:String):Bool

@@ -7,7 +7,7 @@ package backend;
 **/
 class LanProto
 {
-	public static inline var TAG:String = 'MEGAMIXLAN3'; // lobby announcements and the end of 'hello'; a protocol change changes it, so older games don't find newer lobbies, and a game that joins by address is turned away
+	public static inline var TAG:String = 'MEGAMIXLAN4'; // lobby announcements and the end of 'hello'; a protocol change changes it, so older games don't find newer lobbies, and a game that joins by address is turned away
 	public static inline var MAX_PEOPLE:Int = 4; // in a lobby: who plays and up to two watching
 
 	/**
@@ -185,7 +185,7 @@ class LanProto
 		return waiting.length == 0 ? [loser, king] : [waiting[0], king].concat(waiting.slice(1)).concat([loser]);
 	}
 
-	/** A song three play at once, each on their own strumline (Hypno's Lullaby V2's Pasta Night): its parts by slot, 0 BF's, 1 the opponent's **/
+	/** A song of three parts, each on their own strumline (Hypno's Lullaby V2's Pasta Night), that two or three play (with two, the computer plays the third): its parts **/
 	public static final TRIO_PARTS:Array<String> = ['LordX', 'MX', 'Hypno'];
 	public static final TRIO_NAMES:Array<String> = ['Lord X', 'MX', 'Hypno'];
 	/** Who picks their part first on its character select, by lobby side: the third player, BF, then the opponent **/
