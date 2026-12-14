@@ -901,11 +901,10 @@ class FreeplayState extends MusicBeatState
 					Mods.pushGlobalMods();
 					Mods.loadTopMod();
 					backend.Lan.status = 'Added MegaMix\'s fixes to ${picked[0]}, which has ${picked[1]}';
-					if(backend.Lan.duo()) backend.Lan.gettingMod('done'); // their game picks it again
+					backend.Lan.gettingMod('done'); // the picker's game picks it again
 					return MusicBeatState.switchState(new states.LobbyState()); // Freeplay's list is from before: the lobby opens a new one with their pick
 				}
 			}
-			if(!backend.Lan.duo()) return; // more than two in the lobby: the others play it without this game
 			if(canGet && (other || backend.BotPlayer.on || backend.Lan.modsToGet(picked[0]) == null)) return backend.LanFiles.get(picked[0], picked[1], other); // a mod from the mod list comes from its maker; the bot game takes the LAN copy, as nobody answers its offers
 			backend.Lan.withCatalog(function()
 			{
@@ -914,7 +913,7 @@ class FreeplayState extends MusicBeatState
 				if(mods == null) // nothing to offer: say why, rather than nothing
 				{
 					if(why == 'song') backend.Lan.status += '. Your ${picked[0]} has no such song: is your MegaMix up to date?';
-					else if(picked[4] != null && picked[4].length > 0 && !canGet) backend.Lan.status += '. Their game can send it only over a home network, with two in the lobby';
+					else if(picked[4] != null && picked[4].length > 0 && !canGet) backend.Lan.status += '. Their game can send it only over a home network';
 					return;
 				}
 				persistentUpdate = false; // a mod from the mod list (or a newer version of it): offer to download it

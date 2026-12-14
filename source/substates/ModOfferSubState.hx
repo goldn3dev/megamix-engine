@@ -50,7 +50,7 @@ class ModOfferSubState extends MusicBeatSubstate
 		bg.scrollFactor.set();
 		add(bg);
 
-		addLine(40, '${Lan.rivalName} wants to play $song - $difficulty\nfrom the mod $title', 30);
+		addLine(40, '${Lan.songFrom} wants to play $song - $difficulty\nfrom the mod $title', 30);
 		cover = new FlxSprite((FlxG.width - COVER_W) / 2, 130).makeGraphic(COVER_W, COVER_H, 0xFF222222);
 		cover.scrollFactor.set();
 		add(cover);
@@ -157,7 +157,7 @@ class ModOfferSubState extends MusicBeatSubstate
 			Mods.loadTopMod();
 			Lan.gettingMod('done');
 			if(gone) return;
-			question.text = '$title is installed! ${Lan.rivalName}\'s game starts the song';
+			question.text = '$title is installed! ${Lan.songFrom}\'s game starts the song';
 			MusicBeatState.switchState(new states.LobbyState()); // Freeplay's list is from before the mod: the lobby opens a new one with their pick
 		}
 		#if (windows && CODENAME_ALLOWED)

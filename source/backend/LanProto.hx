@@ -29,7 +29,7 @@ class LanProto
 		'value' => 'isn', // a song's script: a named number of theirs that this game shows too (Frostbite's cold)
 		'select' => 'iii', // a 3-way song's character select: the part the one picking now is on (LanProto.TRIO_PARTS), and 1 if they picked it
 		'sendme' => 'isss', // LanFiles: send me your song's files (folder, song, a token my game's second connection gives)
-		'filesgo' => 's', // LanFiles: the host is ready to send: the guest connects with this token
+		'filesgo' => 'si', // LanFiles: the picker's answer to this token: 1 ready (a guest end connects to the host), 0 it can't send (not on this network)
 		// more than two in a lobby: the guests talk through the host
 		'roster' => 'si', // the host: who's in the lobby and on which side (JSON), and which of them this guest is
 		'from' => 'is' // the host passes on a guest's message: that guest's id, then the message itself

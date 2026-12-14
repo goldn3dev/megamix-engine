@@ -119,7 +119,7 @@ class LanProtoTest
 			check(!LanProto.lanAddress(ip, false), 'not on the LAN: $ip');
 		check(LanProto.lanAddress('127.0.0.1', true), 'loopback, in tests on one PC');
 		check(LanProto.isText('data/x/x-hard.JSON') && !LanProto.isText('songs/x/Inst.ogg') && LanProto.isScript('scripts/a.hx'), 'text files are compared by content');
-		check(LanProto.valid(msg('sendme\t3\tMy Mod\tMy Cover\tabcd')) && LanProto.valid(msg('filesgo\tabcd')), 'sendme, filesgo');
+		check(LanProto.valid(msg('sendme\t3\tMy Mod\tMy Cover\tabcd')) && LanProto.valid(msg('filesgo\tabcd\t1')) && !LanProto.valid(msg('filesgo\tabcd')), 'sendme, filesgo');
 		check(LanProto.valid(msg('song\t3\tMy Mod\tMy Cover\tHard\t1\t0\t[["data/a.json",5,"0A0B0C0D"]]')), 'a song with its files');
 
 		// who won

@@ -75,6 +75,7 @@ class Lan
 	public static var catalog(default, null):Dynamic = null;
 	/** My last pick, and the pick to make again once the other player has downloaded its mod: folder, song, difficulty **/
 	static var lastPick:Array<String> = null;
+	static var pickedBy:Int = 0; // who picked the song on now: a guest's pick goes back to them when a missing song stops it, so they can start it again
 	public static var repick:Array<String> = null;
 	/** This game is asked to download, or is downloading, the mod of the other player's song: they can't pick meanwhile **/
 	static var gettingModNow:Bool = false;
@@ -117,6 +118,9 @@ class Lan
 	static var finalOf:Map<Int, LanStats> = [];
 	static var readyOf:Map<Int, Bool> = [];
 	static var outOf:Map<Int, Bool> = []; // won't play it: don't have it, couldn't load it, left it
+	static var waitOn:Map<Int, Bool> = []; // players whose missing song stopped it: it starts again once they all got it
+	/** Who picked the song this game was sent last **/
+	public static var songFrom(default, null):String = '';
 	static var skipOf:Map<Int, Bool> = [];
 	static var resumeOf:Map<Int, Bool> = [];
 	static var pauseAt:Map<Int, Float> = [];
@@ -277,14 +281,6 @@ class Lan
 	static function slotNow():Int
 		return playSlot != null ? playSlot : mySlot();
 
-	/** Two in the lobby: what only works between two games (a song's files over the LAN, offering a mod's download) is on **/
-	public static function duo():Bool
-		return people.length <= 2;
-
-	/** The other game's connection when there are two: the guest's to the host, or the host's to its one guest **/
-	static function duoSocket():Socket
-		return !duo() ? null : hosting ? (links.length == 1 ? links[0].socket : null) : socket;
-
 	static function linkOf(id:Int):LanLink
 	{
 		for (l in links) if(l.id == id) return l;
@@ -439,11 +435,11 @@ class Lan
 		mergeLibraries();
 	}
 
-	/** What the others all have: the songs everyone has, anyone's favorites; a song's files go over the LAN only between two **/
+	/** What the others all have: the songs everyone has, anyone's favorites **/
 	static function mergeLibraries()
 	{
 		var lists:Array<Array<String>> = [];
-		var favorites:Array<String> = [], stale:Array<String> = [], files:Bool = duo();
+		var favorites:Array<String> = [], stale:Array<String> = [], files:Bool = true;
 		for (p in people)
 		{
 			if(p.id == myId) continue;
@@ -463,7 +459,7 @@ class Lan
 		}
 		rivalFavorites = favorites;
 		rivalStale = stale;
-		rivalTakesFiles = lists != null && lists.length == 1 && files;
+		rivalTakesFiles = lists != null && lists.length > 0 && files;
 		if(lists == null || lists.length == 0)
 		{
 			rivalSongs = null;
@@ -570,6 +566,14 @@ class Lan
 		#end
 		Mods.loadTopMod();
 		return myKeys = keys;
+	}
+
+	/** Rebuilds my song list (back in the lobby, mods may have been added, fixed or turned off meanwhile): the others get it again if it changed **/
+	public static function refreshSongs()
+	{
+		var before:Array<String> = myKeys;
+		myKeys = null;
+		if(before != null && before.join('\n') != songKeys().join('\n')) librarySent = false;
 	}
 
 	static function hook()
@@ -981,6 +985,7 @@ class Lan
 		newSong(folder, song, codename);
 		send(['song', seq, folder, song, difficulty, matchSpeed, codename ? 1 : 0, LanFiles.songList(folder, song, codename)]); // the last: for the other game to see whether its copy is the same
 		lastPick = [folder, song, difficulty, codename ? '1' : '0'];
+		pickedBy = myId;
 		return true;
 	}
 
@@ -1010,7 +1015,7 @@ class Lan
 	{
 		started = sentReady = aborted = false;
 		watching = skipVoted = false;
-		liveOf.clear(); finalOf.clear(); readyOf.clear(); outOf.clear(); skipOf.clear(); resumeOf.clear(); pauseAt.clear(); pausingOf.clear();
+		liveOf.clear(); finalOf.clear(); readyOf.clear(); outOf.clear(); waitOn.clear(); skipOf.clear(); resumeOf.clear(); pauseAt.clear(); pausingOf.clear();
 		health = 1;
 		startFn = null;
 		heldFrames = 0;
@@ -1034,6 +1039,7 @@ class Lan
 	public static function missing(song:String, why:String = '', folder:String = '')
 	{
 		loadingSong = false;
+		if(slotIn(myId) >= 0 && pickedBy != 0) picker = pickedBy; // it stops for me: the guest who picked it starts it again
 		note('this game does not have $song ($why)');
 		send(['missing', seq, song, why, folder]);
 	}
@@ -1072,10 +1078,10 @@ class Lan
 	public static function rivalTakes(folder:String):Bool
 		return rivalTakesFiles && folder != null && folder.length > 0 && LanFiles.onLan();
 
-	/** Whether the other player could download the mod of a song of mine: in the mod list, and none of its songs in theirs (Freeplay offers it) **/
+	/** Whether the others could download the mod of a song of mine: in the mod list, and none of its songs in what they all have (Freeplay offers it) **/
 	public static function rivalCanGet(folder:String):Bool
 	{
-		if(catalog == null || rivalSongs == null || folder == null || folder.length < 1 || !duo()) return false; // a mod's download is offered between two
+		if(catalog == null || rivalSongs == null || folder == null || folder.length < 1) return false;
 		if(!Lambda.exists(states.ModDownloaderState.catalogMods(catalog), mod -> mod.folder == folder)) return false;
 		return !Lambda.exists(rivalSongs, key -> StringTools.startsWith(key, folder + '/'));
 	}
@@ -1127,7 +1133,8 @@ class Lan
 	{
 		note(why);
 		status = why;
-		pendingSong = null;
+		if(pendingSong == null || pendingSong[3] == '1' || myKeys == null || myKeys.contains(pendingSong[0] + '/' + Paths.formatToSongPath(pendingSong[1])))
+			pendingSong = null; // else Freeplay still asks for it (its mod, its files), so this game has it when the song starts again
 		loadingSong = false;
 		aborted = true;
 		if(inSong || startFn != null) leaveNow = why; // still loading: holdStart leaves once it's there
@@ -1211,7 +1218,7 @@ class Lan
 
 	/** What the host passes on from one guest to the others **/
 	static final RELAYED:Array<String> = ['library', 'doing', 'wheel', 'song', 'missing', 'cant', 'quit', 'ready', 's', 'final', 'pausing', 'pause', 'resume', 'desync',
-		'note', 'skip', 'ring', 'value', 'select', 'iconask', 'iconpng'];
+		'note', 'skip', 'ring', 'value', 'select', 'iconask', 'iconpng', 'getmod', 'sendme', 'filesgo'];
 	/** What only the host says **/
 	static final HOST_ONLY:Array<String> = ['go', 'go3', 'pos', 'settings', 'side', 'roster', 'pick'];
 
@@ -1307,10 +1314,14 @@ class Lan
 				matchSpeed = Math.max(0.25, Math.min(4, f(5)));
 				newSong(m[2], m[3], m[6] == '1');
 				if(Std.string(m[6]) == '1') ModRuntime.lan.set(m[2], CODENAME); // a mod with both engines' files that their game plays with Codename: so does this one, or its song isn't found
+				songFrom = nameOf(from);
+				pickedBy = from;
 				pendingSong = [m[2], m[3], m[4], m[6] == '1' ? '1' : '0', m[7]]; // a Codename song in their game (which version of its mod to offer); its files (LanFiles)
 				if(inSong) leaveNow = '${nameOf(from)} picked ${m[3]}'; // still in a song here: out of it, into theirs
 			case 'missing':
 				outOf.set(from, true);
+				if(slotIn(from) >= 0) waitOn.set(from, true);
+				if(slotIn(from) >= 0 && pickedBy != 0) picker = pickedBy; // a guest's pick: theirs again, to start it once the others have it
 				if(slotIn(from) >= 0) abort(missingText(nameOf(from), shown(m[2]), m.length > 4 ? shown(m[3]) : '', m.length > 4 ? shown(m[4]) : '')); // one watching just doesn't
 			case 'cant':
 				outOf.set(from, true);
@@ -1394,7 +1405,7 @@ class Lan
 					iconPics.set(from, {spec: m[1], pic: pic}); // null if it didn't decode: LobbyState shows 'face'
 					#if SMOKE_TEST debug.SmokeTest.lanLog('ICON from ${nameOf(from)}: ${m[1]} ${pic == null ? "did not decode" : pic.width + "x" + pic.height}'); #end
 				}
-			case 'getmod': // they didn't have my song's mod: what they're doing about it (only between two)
+			case 'getmod': // they didn't have the picked song's mod: what they're doing about it
 				#if SMOKE_TEST if(m[1] != 'downloading') debug.SmokeTest.lanLog('GETMOD got ${m[1]}'); #end
 				var song:String = lastPick != null ? lastPick[1] : 'the song';
 				var who:String = nameOf(from);
@@ -1412,12 +1423,16 @@ class Lan
 					case 'no': status = '$who did not want to download the mod for $song';
 					case 'failed': status = '$who could not download the mod for $song';
 				}
-				if(m[1] == 'done')
+				var stopped:Bool = (m[1] == 'done' || m[1] == 'no' || m[1] == 'failed') && waitOn.remove(from); // once they're through ('asking' and 'downloading' come first); one watching gets it for later: the song isn't held for them
+				if(m[1] == 'done' && stopped && lastPick != null && waitOn.keys().hasNext())
+					status = '$who got the mod for $song: waiting for the others';
+				else if(m[1] == 'done' && stopped && lastPick != null)
 				{
 					status = LanFiles.sending ? '$who has $song: starting it' : '$who got the mod: starting $song';
 					repick = lastPick; // LobbyState and Freeplay pick it again
 					lastPick = null;
 				}
+				else if((m[1] == 'no' || m[1] == 'failed') && stopped) lastPick = null; // it can't go on with them: another's 'done' doesn't start it
 			case 'settings':
 				try
 				{
@@ -1437,10 +1452,11 @@ class Lan
 					askedPick = pickAsked ? from : -1;
 				}
 				status = !yes ? sideText() : m[1] == 'swap' ? '${nameOf(from)} wants to swap sides' : '${nameOf(from)} wants to pick the next song';
-			case 'sendme':
+			case 'sendme': // passed on to all: the picker's game answers
+				if(hosting) LanFiles.seen(m[4]);
 				LanFiles.asked(m[2], m[3], m[4]);
 			case 'filesgo':
-				LanFiles.go(m[1]);
+				LanFiles.go(m[1], Std.string(m[2]) != '0');
 			case 'side': // tools/lanbot as the host
 				swapAsked = false;
 				if(!rosterSeen && person(myId) != null)

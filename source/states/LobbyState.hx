@@ -29,6 +29,7 @@ class LobbyState extends MusicBeatState
 	override function create()
 	{
 		Mods.currentModDirectory = '';
+		Lan.refreshSongs(); // a mod installed while away from the lobby shows up without restarting
 		var bg:FlxSprite = new FlxSprite().loadGraphic(Paths.image('menuDesat'));
 		bg.color = 0xFF3D5BA6;
 		bg.antialiasing = ClientPrefs.data.antialiasing;

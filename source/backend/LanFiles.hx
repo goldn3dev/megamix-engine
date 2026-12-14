@@ -24,9 +24,10 @@ typedef LanWait = {token:String, send:Bool, folder:String, song:String, codename
 	lan/originals, and once the match is over (or when the game next starts, after a crash) the originals go back and the new files are
 	deleted, as lan/received.json lists them. Main restores them before MegaUpdater.fixMods, so the fixes see the mods as they are.
 
-	The files go over a second connection, from the guest to the host's port (the one it joined: no other port needs the firewall). The
-	match's messages: 'sendme' (the receiver: folder, song, token), 'filesgo' (the host, when it sends: token). On that connection: the guest's
-	"MEGAMIXFILES <token>" line; the sender's file list ([path, size, crc, or '' for a file compared by its size]); the receiver's list of the
+	The files go over a second connection to the host's port (the one guests joined: no other port needs the firewall). Each guest end connects
+	there; between two guests, the host joins their two connections and passes the bytes on. The host takes them only from this network.
+	The match's messages: 'sendme' (the receiver: folder, song, token), 'filesgo' (the picker, ready: token, 1; or 0: it can't send). On that
+	connection: a guest's "MEGAMIXFILES <token>" line; the sender's file list ([path, size, crc, or '' for a file compared by its size]); the receiver's list of the
 	paths it wants (none: no); then each file: its size, its bytes, its crc.
 **/
 @:access(backend.Lan)
@@ -42,8 +43,11 @@ class LanFiles
 	/** Files of another game's are in my mods now, to put back once the match is over **/
 	public static var swapped(default, null):Bool = false;
 	static var ownCopy:Array<String> = []; // folder/song: this player plays their own copy of the other's song
-	static var expected:LanWait = null; // the host: the guest's connection to take; the guest: the host's 'filesgo' to wait for
-	static var link:Socket = null; // the second connection, closed when the match ends
+	static var expected:LanWait = null; // the receiver's: the song it asked for, until its connection is made
+	static var sends:Map<String, LanWait> = []; // the picker's: one per game that asked for its song, by token
+	static var tokens:Map<String, Bool> = []; // the host's: the asks it passed on: the only connections it takes for files
+	static var pending:Map<String, Socket> = []; // the host's: one guest's end, until the other guest's comes
+	static var open:Array<Socket> = []; // the second connections, closed when the match ends
 	static var answers:Deque<Int> = new Deque(); // the receiving player's: 0 yes, 1 play my own copy, -1 no
 	static var lastProgress:Float = 0;
 
@@ -56,9 +60,9 @@ class LanFiles
 		try return Json.stringify(list(folder, song, codename, false)) catch(e:Dynamic) return '';
 	}
 
-	/** Whether the other game could send me its song: it gave its list, and the match is over this network **/
+	/** Whether the picker's game could send me its song: it gave its list, and the match is over this network **/
 	public static function canGet(folder:String, files:String):Bool
-		return files != null && files.length > 0 && LanProto.safePath(folder) && peer() != null;
+		return files != null && files.length > 0 && LanProto.safePath(folder) && onLan();
 
 	/** Whether the picker's copy of its song isn't this game's: a file of its own missing here, or not the same **/
 	public static function differs(folder:String, song:String, files:String):Bool
@@ -67,15 +71,15 @@ class LanFiles
 		try return toGet(folder, Json.parse(files)).length > 0 catch(e:Dynamic) return false;
 	}
 
-	/** The other game's address, if the match's connection is on this network (never the internet); else null **/
-	static function peer():String
+	/** The host's address, if my connection to it is on this network (never the internet); else null. The host checks each connection that comes **/
+	static function hostAddress():String
 	{
-		var ip:String = try Lan.duoSocket().peer().host.toString() catch(e:Dynamic) null; // only between two games
+		var ip:String = try Lan.socket.peer().host.toString() catch(e:Dynamic) null;
 		return LanProto.lanAddress(ip, Lan.loopback) ? ip : null;
 	}
 
 	public static function onLan():Bool
-		return Lan.connected && peer() != null;
+		return Lan.connected && (Lan.hosting || hostAddress() != null);
 
 	// ___ the receiver ___
 
@@ -85,15 +89,34 @@ class LanFiles
 		while(answers.pop(false) != null) {}
 		var token:String = [for (_ in 0...4) StringTools.hex(Std.random(0x10000), 4)].join('');
 		expected = {token: token, send: false, folder: folder, song: song, codename: false, have: have};
+		if(Lan.hosting) seen(token);
 		Lan.send(['sendme', Lan.seq, folder, song, token]); // before 'getmod', so their lobby says what it is
 		Lan.gettingMod('asking');
-		Lan.status = 'Asking ${Lan.rivalName} for $song...';
+		Lan.status = 'Asking ${Lan.songFrom} for $song...';
+		var g:Int = Lan.gen;
+		haxe.Timer.delay(function() if(g == Lan.gen && expected != null && expected.token == token) { expected = null; handle(['failed', 'their game did not send it']); }, 60000);
 		#if SMOKE_TEST debug.SmokeTest.lanLog('FILES asks for $folder/$song (have another copy: $have)'); #end
 	}
 
-	/** 'filesgo': the host is ready to send **/
-	public static function go(token:String)
-		if(!Lan.hosting && expected != null && expected.token == token) connect();
+	/** 'filesgo': the picker is ready to send (or can't: not on this network). A guest connects to the host; the host waits for the picker's **/
+	public static function go(token:String, ok:Bool)
+	{
+		if(expected == null || expected.token != token) return;
+		if(!ok)
+		{
+			expected = null;
+			return handle(['failed', 'their game can send it only over a home network']);
+		}
+		if(!Lan.hosting) connect(expected);
+	}
+
+	/** The host: an ask it passed on, whose connections it takes for a while **/
+	public static function seen(token:String)
+	{
+		tokens.set(token, true);
+		var g:Int = Lan.gen;
+		haxe.Timer.delay(function() if(g == Lan.gen && tokens.remove(token) && pending.exists(token)) { close(pending.get(token)); pending.remove(token); }, 90000);
+	}
 
 	static function receive(s:Socket, folder:String, song:String, have:Bool, g:Int)
 	{
@@ -180,12 +203,14 @@ class LanFiles
 	public static function asked(folder:String, song:String, token:String)
 	{
 		var pick:Array<String> = Lan.lastPick;
-		if(pick == null || pick[0] != folder || pick[1] != song || !LanProto.safePath(folder) || peer() == null) return;
+		if(pick == null || pick[0] != folder || pick[1] != song || !LanProto.safePath(folder)) return;
+		if(!onLan()) return Lan.send(['filesgo', token, 0]);
 		#if SMOKE_TEST debug.SmokeTest.lanLog('FILES sends $folder/$song'); #end
 		sending = true;
-		expected = {token: token, send: true, folder: folder, song: song, codename: pick[3] == '1', have: false};
-		if(Lan.hosting) Lan.send(['filesgo', token]);
-		else connect();
+		var e:LanWait = {token: token, send: true, folder: folder, song: song, codename: pick[3] == '1', have: false};
+		sends.set(token, e);
+		Lan.send(['filesgo', token, 1]);
+		if(!Lan.hosting) connect(e);
 	}
 
 	static function send(s:Socket, folder:String, song:String, codename:Bool)
@@ -268,13 +293,18 @@ class LanFiles
 
 	// ___ the second connection ___
 
-	/** The guest connects to the host, at the address of the match's connection: the receiver's or sender's side, as expected says **/
-	static function connect()
+	/** A guest connects to the host, at the address of the match's connection: the receiver's or sender's side, as e says **/
+	static function connect(e:LanWait)
 	{
-		var e:LanWait = expected, ip:String = peer(), port:Int = Lan.joinPort, g:Int = Lan.gen;
-		expected = null;
-		if(e == null || ip == null) return;
-		var s:Socket = link = new Socket();
+		var ip:String = hostAddress(), port:Int = Lan.joinPort, g:Int = Lan.gen;
+		if(e.send) sends.remove(e.token) else expected = null;
+		if(ip == null)
+		{
+			if(!e.send) handle(['failed', 'not on this network']);
+			return;
+		}
+		var s:Socket = new Socket();
+		open.push(s);
 		Thread.create(() -> {
 			try
 			{
@@ -292,27 +322,62 @@ class LanFiles
 		});
 	}
 
-	/** The host got a connection in a match: the other game's second one, if one is expected, after its token. True if it's taken here **/
+	/** The host got a connection while files are asked for: a game's second one, from this network, after its token. True if it's taken here **/
 	public static function accepted(s:Socket):Bool
 	{
-		var e:LanWait = expected, ip:String = peer(), g:Int = Lan.gen;
-		if(e == null || ip == null) return false;
+		if(!Lan.hosting || !tokens.keys().hasNext()) return false;
+		var g:Int = Lan.gen;
 		Thread.create(() -> {
 			try
 			{
 				s.setTimeout(10);
-				if(s.peer().host.toString() != ip || Lan.readLine(s.input) != '$HELLO\t${e.token}') throw 'not the other game';
+				var ip:String = s.peer().host.toString(), line:String = Lan.readLine(s.input);
+				if(!LanProto.lanAddress(ip, Lan.loopback) || !StringTools.startsWith(line, '$HELLO\t')) throw 'not a game on this network';
 				s.setTimeout(3600); // the receiving player may take a while to say yes
+				post(g, ['conn', line.substr(HELLO.length + 1), s]);
 			}
-			catch(err:Dynamic)
-			{
-				close(s);
-				return;
-			}
-			link = s;
-			run(s, e, g);
+			catch(err:Dynamic) close(s);
 		});
 		return true;
+	}
+
+	/** The host, on the game's thread: a connection for files goes to this game's end, or joins the other guest's **/
+	static function route(token:String, s:Socket)
+	{
+		var g:Int = Lan.gen, e:LanWait = expected != null && expected.token == token ? expected : sends.get(token);
+		open.push(s);
+		if(e != null)
+		{
+			if(e.send) sends.remove(token) else expected = null;
+			tokens.remove(token);
+			Thread.create(() -> run(s, e, g));
+		}
+		else if(pending.exists(token))
+		{
+			var other:Socket = pending.get(token);
+			pending.remove(token);
+			tokens.remove(token);
+			Thread.create(() -> pump(other, s));
+			Thread.create(() -> pump(s, other));
+		}
+		else if(tokens.exists(token)) pending.set(token, s);
+		else close(s);
+	}
+
+	/** Between two guests: what one sends goes on to the other, until either closes **/
+	static function pump(from:Socket, to:Socket)
+	{
+		var buf:Bytes = Bytes.alloc(CHUNK);
+		try while(true)
+		{
+			var n:Int = from.input.readBytes(buf, 0, CHUNK);
+			if(n <= 0) break;
+			to.output.writeFullBytes(buf, 0, n);
+			to.output.flush();
+		}
+		catch(e:Dynamic) {}
+		close(from);
+		close(to);
 	}
 
 	static function run(s:Socket, e:LanWait, g:Int)
@@ -343,11 +408,15 @@ class LanFiles
 	public static function stop()
 	{
 		expected = null;
+		sends.clear();
+		tokens.clear();
+		for (s in pending) close(s);
+		pending.clear();
 		sending = false;
 		ownCopy = [];
 		answers.add(-1);
-		if(link != null) close(link);
-		link = null;
+		for (s in open) close(s);
+		open = [];
 	}
 
 	// ___ on the game's thread: what the threads say ___
@@ -356,13 +425,15 @@ class LanFiles
 	{
 		if(!Lan.connected) // gone meanwhile
 		{
+			if(m[0] == 'conn') close(m[2]);
 			if(m[0] == 'received') for (f in (m[3]:Array<Dynamic>)) try FileSystem.deleteFile(f.temp) catch(e:Dynamic) {}
 			return;
 		}
 		#if SMOKE_TEST if(m[0] != 'progress') debug.SmokeTest.lanLog('FILES ${m[0]} ${[for (i in 1...m.length) m[i] is Array ? '${(m[i]:Array<Dynamic>).length} files' : Std.string(m[i])].join(" ")}'); #end
-		var who:String = Lan.rivalName;
+		var who:String = Lan.songFrom;
 		switch(m[0])
 		{
+			case 'conn': route(m[1], m[2]);
 			case 'offer': offer(m[1], m[2], m[3], m[4], m[5], m[6]);
 			case 'progress':
 				Lan.status = 'Receiving the song from $who ' + Lan.bar(m[1] * 100);
@@ -397,7 +468,7 @@ class LanFiles
 
 	static function offer(folder:String, song:String, have:Bool, count:Int, bytes:Float, scripts:Int)
 	{
-		var who:String = Lan.rivalName;
+		var who:String = Lan.songFrom;
 		var size:String = bytes >= 1e9 ? '${Math.round(bytes / 1e7) / 100} GB' : '${Math.max(0.1, Math.round(bytes / 1e5) / 10)} MB';
 		var question:String = '$count file${count == 1 ? '' : 's'} ($size) of their copy of the mod $folder' + (have ? ', which is not the same as yours' : '') + '.'
 			+ (scripts > 0 ? '\n$scripts ${scripts == 1 ? 'is a script' : 'are scripts'}: code from $who that runs while you play.' : '')
