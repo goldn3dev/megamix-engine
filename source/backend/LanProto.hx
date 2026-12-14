@@ -184,6 +184,21 @@ class LanProto
 		return waiting.length == 0 ? [loser, king] : [waiting[0], king].concat(waiting.slice(1)).concat([loser]);
 	}
 
+	/** A song three play at once, each on their own strumline (Hypno's Lullaby V2's Pasta Night): its parts by slot, 0 BF's, 1 the opponent's **/
+	public static final TRIO_PARTS:Array<String> = ['LordX', 'MX', 'Hypno'];
+
+	public static function trio(folder:String, song:String, codename:Bool):Bool
+		return !codename && folder == 'Hypnos Lullaby V2' && song != null && StringTools.replace(song.toLowerCase(), ' ', '-') == 'pasta-night';
+
+	/** Its sides, from the lobby's (in its order): the first opponent and the first BF keep theirs, whoever's next of the rest plays the third, the others watch **/
+	public static function trioSlots(slots:Array<Int>):Array<Int>
+	{
+		var out:Array<Int> = [for (s in slots) -1];
+		for (side in [1, 0]) for (i => s in slots) if(s == side) { out[i] = side; break; }
+		for (side in [1, 0, 2]) if(!out.contains(side)) for (i in 0...slots.length) if(out[i] < 0) { out[i] = side; break; }
+		return out;
+	}
+
 	/** A side's result: its best player's by the rule; null if nobody's **/
 	public static function best<T:{score:Int, misses:Int, accuracy:Float}>(team:Array<T>, winBy:String):Null<T>
 	{

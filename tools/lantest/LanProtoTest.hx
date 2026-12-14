@@ -144,6 +144,11 @@ class LanProtoTest
 		check(LanProto.arrange([0, 0, 1, 1], '1v1').join(',') == '0,-1,1,-1', 'back to 1v1: the extras wait');
 		check(LanProto.kingOfTheHill([1, 2, 3, 4], 2, 1).join(',') == '3,2,4,1', 'King of the Hill: who waited longest plays BF, the king the opponent, the loser waits last');
 		check(LanProto.needs('2v2') == 4 && LanProto.needs('1v2') == 3 && LanProto.needs('1v1') == 2, 'how many a mode needs');
+		check(LanProto.trioSlots([0, 1, -1, -1]).join(',') == '0,1,2,-1', 'Pasta Night: BF, the opponent, the first waiting plays the third');
+		check(LanProto.trioSlots([0, 0, 1, 1]).join(',') == '0,2,1,-1', 'Pasta Night from 2v2: the second BF plays the third');
+		check(LanProto.trioSlots([-1, 1, 0]).join(',') == '2,1,0', 'Pasta Night: everyone plays');
+		check(LanProto.trioSlots([0, 1, 1]).join(',') == '0,1,2', 'Pasta Night from 1v2');
+		check(LanProto.trio('Hypnos Lullaby V2', 'Pasta Night', false) && LanProto.trio('Hypnos Lullaby V2', 'pasta-night', false) && !LanProto.trio('Hypnos Lullaby', 'pasta-night', false) && !LanProto.trio('Hypnos Lullaby V2', 'pasta-night', true), 'which song is three players');
 
 		Sys.println('$passed passed, $failed failed');
 		Sys.exit(failed == 0 ? 0 : 1);

@@ -898,7 +898,16 @@ class SmokeTest
 			if(drop != null && pos > drop && once('drop')) { log('drops out of the match'); backend.Lan.leave(); chaptersAt = elapsed; }
 			if(drop != null && lanFlags.exists('drop') && elapsed - chaptersAt > 5) { log('done'); Sys.exit(0); }
 			if(pos > 4000 && once('shot$lanRound')) save('lan_${role}_song$lanRound');
-			if(Sys.getEnv('SMOKE_LAN_FULL') == null && pos > 7000) // made-up results each frame (hits recount them), different each round: the host wins by accuracy
+			var end:Float = Sys.getEnv('SMOKE_LAN_END') == null ? 9000 : Std.parseFloat(Sys.getEnv('SMOKE_LAN_END')); // a later end: as far as a song's mechanic (Pasta Night's first slam is at 19.2 s)
+			var shotAt:Null<Float> = Sys.getEnv('SMOKE_LAN_SHOT') == null ? null : Std.parseFloat(Sys.getEnv('SMOKE_LAN_SHOT'));
+			if(started && once('trio$lanRound')) log('TRIO ${backend.Lan.trio} part ${backend.Lan.part} watching ${backend.Lan.spectating}');
+			if(shotAt != null && pos > shotAt && FlxG.state is states.PlayState && once('extraShot$lanRound'))
+			{
+				var game:states.PlayState = cast FlxG.state;
+				save('lan_${role}_at${Std.int(shotAt)}');
+				log('strums at ${Math.round(pos)} (D: flipped down): ' + [for (strum in game.strumLineNotes.members) strum == null ? '-' : (strum.downScroll ? 'D' : 'U') + Math.round(strum.x)].join(' ') + ' shares ${backend.Lan.shares}');
+			}
+			if(Sys.getEnv('SMOKE_LAN_FULL') == null && pos > end - 2000) // made-up results each frame (hits recount them), different each round: the host wins by accuracy
 			{
 				var score:Int = (host ? 52000 : 21000) + lanRound, misses:Int = host ? 1 : 12;
 				var acc:Float = Sys.getEnv('SMOKE_LAN_ACC') != null ? Std.parseFloat(Sys.getEnv('SMOKE_LAN_ACC')) : host ? 0.93 : 0.7;
@@ -907,7 +916,7 @@ class SmokeTest
 				if(FlxG.state is funkin.game.PlayState) { var game:funkin.game.PlayState = cast FlxG.state; game.songScore = score; game.misses = misses; }
 				#end
 			}
-			if(Sys.getEnv('SMOKE_LAN_FULL') == null && pos > 9000 && once('end$lanRound'))
+			if(Sys.getEnv('SMOKE_LAN_FULL') == null && pos > end && once('end$lanRound'))
 			{
 				log('end: me ${haxe.Json.stringify(backend.Lan.me)} rival ${haxe.Json.stringify(backend.Lan.rival)}');
 				if(FlxG.state is states.PlayState) (cast FlxG.state:states.PlayState).endSong();

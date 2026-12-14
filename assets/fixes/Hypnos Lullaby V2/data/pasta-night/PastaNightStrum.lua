@@ -41,6 +41,14 @@ local Character={MX='dad',LordX='gf',Hypno='boyfriend'}
 local Selectin=true
 local SelecterCharacters={'MX', 'LordX', 'Hypno'}
 local curSelect=0
+-- MegaMix LAN, three in the lobby (backend.Lan.trio): each game plays the part the lobby gave it (one watching sees Lord X's), with no character select
+if getPropertyFromClass('backend.Lan','connected')==true and getPropertyFromClass('backend.Lan','trio')==true then
+    local part=getPropertyFromClass('backend.Lan','part')
+    for i=1,#SelecterCharacters do
+        if SelecterCharacters[i]==part then curSelect=i end
+    end
+    if curSelect>0 then Selectin=false end
+end
 function onStartCountdown()
     if Selectin then
         playMusic('PastaNightSelect',1,true)

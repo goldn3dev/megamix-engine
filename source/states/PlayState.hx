@@ -784,8 +784,17 @@ class PlayState extends MusicBeatState
 		{
 			uiGroup.add(backend.Lan.scoreboard());
 			// each player's name over the character they play, whichever that is by then
+			if(backend.Lan.trio) // three parts: Lord X (BF's side) is GF here, MX the opponent, Hypno BF
+				for (slot in 0...3)
+				{
+					var mine:Bool = backend.Lan.part == backend.LanProto.TRIO_PARTS[slot] && !backend.Lan.spectating;
+					add(lanTrioTags[slot] = new objects.LanNameTag(backend.Lan.sideNames(slot), mine ? 0xFFFFD84A : FlxColor.WHITE, () -> trioChar(slot)));
+				}
+			else
+			{
 			add(lanMyTag = new objects.LanNameTag(backend.Lan.spectating ? backend.Lan.sideNames(0) : backend.Lan.myName(), 0xFFFFD84A, () -> opponentPlay ? dad : boyfriend));
 			add(lanRivalTag = new objects.LanNameTag(backend.Lan.rivalName, FlxColor.WHITE, () -> opponentPlay ? boyfriend : dad));
+			}
 			backend.Lan.onRivalNote = lanRivalNote;
 			backend.Lan.leaveSong = function() // as the pause menu's Exit to menu, but back to the lobby
 			{
@@ -2285,6 +2294,7 @@ class PlayState extends MusicBeatState
 		setOnScripts('botPlay', cpuControlled);
 		if(!noModcharts) modManager.update(this);
 		callOnScripts('onUpdatePost', [elapsed]);
+		if(backend.Lan.trio) lanTrioBar();
 		if(noModcharts) holdStrums();
 		keepPlayable(); // after the scripts, as it's drawn
 		if(camMine != null) camMine.copy(camHUD, myNotesDue, opponentStrums.members, playerStrums.members);
@@ -2405,18 +2415,22 @@ class PlayState extends MusicBeatState
 
 	var lanHomes:Array<{x:Float, y:Float, scale:Float}> = []; // where this player's strums started
 
-	// LAN: the other player hit or missed this note of theirs. line -2: BF's player's, for one watching, whose own notes those are
+	// LAN: the other player hit or missed this note of theirs. line -2: BF's player's, for one watching, whose own notes those are.
+	// -10 and below: a 3-way song's part (-10 - its slot), whose notes have its name as their type, on whichever lanes its script put them
 	function lanRivalNote(hit:Bool, time:Float, lane:Int, line:Int)
 	{
 		if(lane < 0 || lane >= singAnimations.length) return;
+		var part:String = line <= -10 ? backend.LanProto.TRIO_PARTS[-10 - line] : null;
 		var bfSide:Bool = line == -2;
 		var found:Note = null;
 		for (note in notes.members)
-			if(note != null && note.exists && note.mine == bfSide && note.noteData == lane && Math.abs(note.strumTime - time) < 2 && (!hit || (!note.isSustainNote && !note.hitByOpponent && !(bfSide && note.wasGoodHit))))
+			if(note != null && note.exists && (part != null ? note.noteType == part : note.mine == bfSide) && (part != null ? note.noteData % 4 : note.noteData) == lane && Math.abs(note.strumTime - time) < 2
+				&& (!hit || (!note.isSustainNote && !note.hitByOpponent && !(note.mine && note.wasGoodHit))))
 			{
 				found = note;
 				if(!note.isSustainNote) break;
 			}
+		if(part != null) bfSide = found != null && found.mine; // the part one watching sees as theirs
 		if(hit)
 		{
 			if(found == null) return;
@@ -2429,9 +2443,9 @@ class PlayState extends MusicBeatState
 			if(found.ignoreNote) opponentNoteHit(found); // except the ones a computer would leave
 			return;
 		}
-		var tag:objects.LanNameTag = bfSide ? lanMyTag : lanRivalTag;
+		var tag:objects.LanNameTag = part != null ? lanTrioTags[-10 - line] : bfSide ? lanMyTag : lanRivalTag;
 		if(tag != null) tag.missed();
-		var char:Character = bfSide ? playerChar() : opponentChar();
+		var char:Character = part != null ? trioChar(-10 - line) : bfSide ? playerChar() : opponentChar();
 		if(found != null)
 		{
 			var head:Note = found.isSustainNote && found.parent != null ? found.parent : found;
@@ -2450,6 +2464,52 @@ class PlayState extends MusicBeatState
 	}
 	var lanRivalTag:objects.LanNameTag;
 	var lanMyTag:objects.LanNameTag;
+	var lanTrioTags:Array<objects.LanNameTag> = [];
+
+	// a 3-way song's characters, by slot (LanProto.TRIO_PARTS: Lord X, MX, Hypno)
+	function trioChar(slot:Int):Character
+		return slot == 0 ? gf : slot == 1 ? dad : boyfriend;
+
+	// a 3-way song's health bar: each part's share (Lan.shares) in its character's colour, mine on the right, each icon over the middle of its own
+	function lanTrioBar()
+	{
+		if(healthBar == null || gf == null) return;
+		var mySlot:Int = backend.LanProto.TRIO_PARTS.indexOf(backend.Lan.part);
+		var order:Array<Int> = [for (slot in [1, 0, 2]) if(slot != mySlot) slot].concat([mySlot]);
+		if(lanTrioSegs.length == 0)
+		{
+			healthBar.leftBar.visible = healthBar.rightBar.visible = false;
+			for (slot in 0...3)
+			{
+				var seg:FlxSprite = new FlxSprite().makeGraphic(1, 1, FlxColor.WHITE);
+				seg.origin.set();
+				healthBar.insert(healthBar.members.indexOf(healthBar.bg), seg);
+				lanTrioSegs.push(seg);
+			}
+		}
+		var shares:Array<Float> = backend.Lan.shares, total:Float = shares[0] + shares[1] + shares[2];
+		var x:Float = healthBar.x + healthBar.barOffset.x;
+		var icon3:Dynamic = MusicBeatState.getVariables().get('iconP3');
+		var icons:Array<HealthIcon> = [iconP1, iconP2];
+		if(icon3 is HealthIcon) icons.push(icon3);
+		for (slot in order)
+		{
+			var seg:FlxSprite = lanTrioSegs[slot], char:Character = trioChar(slot);
+			var width:Float = healthBar.barWidth * (total > 0 ? shares[slot] / total : 1 / 3);
+			seg.scale.set(Math.max(1, width), healthBar.barHeight);
+			seg.setPosition(x, healthBar.y + healthBar.barOffset.y);
+			seg.color = FlxColor.fromRGB(char.healthColorArray[0], char.healthColorArray[1], char.healthColorArray[2]);
+			for (icon in icons)
+				if(icon != null && icon.getCharacter() == char.healthIcon)
+				{
+					icon.x = x + width / 2 - icon.width / 2;
+					icon.y = healthBar.y + healthBar.height / 2 - icon.height / 2;
+					if(icon.animation.curAnim != null && icon.animation.curAnim.numFrames > 1) icon.animation.curAnim.curFrame = shares[slot] / total < 0.2 ? 1 : 0;
+				}
+			x += width;
+		}
+	}
+	var lanTrioSegs:Array<FlxSprite> = [];
 
 	// "Disable modcharts": the strums stay where they were when the song started, upright and unscaled by scripts
 	function holdStrums()

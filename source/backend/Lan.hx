@@ -188,7 +188,13 @@ class Lan
 
 	/** My side: the opponent's **/
 	public static var opponent(get, never):Bool;
-	static function get_opponent():Bool return slotNow() == 1;
+	static function get_opponent():Bool return slotNow() == 1 && !trio;
+	/** This song is three players' at once (LanProto.trio): each plays their part on their own strumline, as the BF's side **/
+	public static var trio(default, null):Bool = false;
+	/** Then the part this game plays, or watches (BF's, Lord X): its script reads it **/
+	public static var part(default, null):String = '';
+	/** Then how much of the health bar each part has, by slot (LanProto.TRIO_PARTS): together 1 **/
+	public static var shares(default, null):Array<Float> = [1 / 3, 1 / 3, 1 / 3];
 	/** I watch this song (as BF's player sees it): nothing I do counts **/
 	public static var spectating(get, never):Bool;
 	static function get_spectating():Bool return connected && slotNow() < 0;
@@ -265,11 +271,11 @@ class Lan
 		return a == null || b == null ? null : LanProto.won(a, b, settings.winBy);
 	}
 
-	/** The results' two sides: the opponent's on the left, BF's on the right; null until both have stats **/
+	/** The results' sides: the opponent's on the left, BF's on the right (a 3-way song's third after them); null until all have stats **/
 	public static function resultSides():Array<{name:String, stats:LanStats, won:Null<Bool>}>
 	{
-		var sides = [for (slot in [1, 0]) {name: sideNames(slot), stats: sideStats(slot), won: sideWon(slot)}];
-		return sides[0].stats == null || sides[1].stats == null ? null : sides;
+		var sides = [for (slot in (trio ? [1, 0, 2] : [1, 0])) {name: sideNames(slot), stats: sideStats(slot), won: sideWon(slot)}];
+		return Lambda.exists(sides, side -> side.stats == null) ? null : sides;
 	}
 
 	static function get_rival():LanStats
@@ -875,13 +881,13 @@ class Lan
 		matchSpeed = codename ? 1 : settings.speed;
 		picker = 0; // a guest's one pick
 		LanFiles.sending = false;
-		newSong();
+		newSong(folder, song, codename);
 		send(['song', seq, folder, song, difficulty, matchSpeed, codename ? 1 : 0, LanFiles.songList(folder, song, codename)]); // the last: for the other game to see whether its copy is the same
 		lastPick = [folder, song, difficulty, codename ? '1' : '0'];
 		return true;
 	}
 
-	static function newSong()
+	static function newSong(folder:String, song:String, codename:Bool)
 	{
 		clearMatch();
 		loadingSong = true;
@@ -889,9 +895,13 @@ class Lan
 		askedPick = -1;
 		pendingWheel = null;
 		me = null;
-		match = [for (p in people) if(p.slot >= 0) Reflect.copy(p)]; // the lobby can change before the song is over
+		trio = people.length >= 3 && LanProto.trio(folder, song, codename);
+		var slots:Array<Int> = trio ? LanProto.trioSlots([for (p in people) p.slot]) : [for (p in people) p.slot];
+		match = [for (i => p in people) if(slots[i] >= 0) { var q:LanPerson = Reflect.copy(p); q.slot = slots[i]; q; }]; // the lobby can change before the song is over
 		inSongIds = [for (p in people) p.id];
-		playSlot = mySlot();
+		playSlot = trio ? slotIn(myId) : mySlot();
+		part = trio ? LanProto.TRIO_PARTS[Std.int(Math.max(0, playSlot))] : '';
+		shares = [1 / 3, 1 / 3, 1 / 3];
 	}
 
 	static function clearMatch()
@@ -1172,7 +1182,7 @@ class Lan
 				picker = 0;
 				seq = n(1);
 				matchSpeed = Math.max(0.25, Math.min(4, f(5)));
-				newSong();
+				newSong(m[2], m[3], m[6] == '1');
 				if(Std.string(m[6]) == '1') ModRuntime.lan.set(m[2], CODENAME); // a mod with both engines' files that their game plays with Codename: so does this one, or its song isn't found
 				pendingSong = [m[2], m[3], m[4], m[6] == '1' ? '1' : '0', m[7]]; // a Codename song in their game (which version of its mod to offer); its files (LanFiles)
 				if(inSong) leaveNow = '${nameOf(from)} picked ${m[3]}'; // still in a song here: out of it, into theirs
@@ -1199,7 +1209,8 @@ class Lan
 				if(slot >= 0 && Lambda.find(match, p -> p.slot == slot).id == from && (spectating || slot != slotNow()))
 				{
 					watching = true;
-					if(spectating && slot == 0 && line < 0) line = -2; // Psych: BF's notes, which are "mine" for one watching
+					if(trio) line = -10 - slot; // Psych: whose part's
+					else if(spectating && slot == 0 && line < 0) line = -2; // Psych: BF's notes, which are "mine" for one watching
 					if(onRivalNote != null && stats() != null) onRivalNote(m[2] == '1', f(3), n(4), line); // a note can outlast the song
 				}
 			case 'ring':
@@ -1362,6 +1373,12 @@ class Lan
 		{
 			if(!inSong) playSeq = seq;
 			if(myFinal == null) me = live;
+			if(trio) // each part's share of the bar: by how far ahead it is of the other two, on average
+			{
+				var all:Array<LanStats> = [for (slot in 0...3) sideStats(slot)];
+				var aims:Array<Float> = [for (a in all) a == null || Lambda.exists(all, b -> b == null) ? 1 / 3 : (1 + 0.45 * Lambda.fold(all, (b, sum:Float) -> sum + (b == a ? 0 : LanProto.lead(a, b, settings.winBy)), 0.0)) / 3];
+				for (i in 0...3) shares[i] += (aims[i] - shares[i]) * (1 - Math.exp(-FlxG.elapsed * 4));
+			}
 			var view:Int = Std.int(Math.max(0, slotNow())); // one watching sees BF's side as theirs
 			var ours:LanStats = sideStats(view), theirs:LanStats = sideStats(view, true);
 			var winning:Float = ours == null || theirs == null ? 1 : 1 + 0.9 * LanProto.lead(ours, theirs, settings.winBy);
@@ -1564,7 +1581,7 @@ class Lan
 	{
 		function line(name:String, s:LanStats):String return s == null ? '$name  -' : '$name  ${s.score}  ${s.misses} miss  ${s.accuracy}%';
 		var text:String = match.length == 2 && !spectating ? line('YOU', me) + '\n' + line(rivalName.length > 0 ? rivalName.toUpperCase() : 'RIVAL', rival)
-			: (spectating ? 'WATCHING\n' : '') + [for (p in match) (p.slot == 0 ? 'BF ' : 'OPP ') + line(p.id == myId ? 'YOU' : p.name.toUpperCase(), statsOf(p.id))].join('\n');
+			: (spectating ? 'WATCHING\n' : '') + [for (p in match) (trio ? LanProto.TRIO_PARTS[p.slot].toUpperCase() + ' ' : p.slot == 0 ? 'BF ' : 'OPP ') + line(p.id == myId ? 'YOU' : p.name.toUpperCase(), statsOf(p.id))].join('\n');
 		if(connected && rivalDoing != 'playing' && rivalDoing.length > 0) text += '  (' + doingText(rivalDoing) + ')';
 		var loading:Array<String> = [for (id in others()) if(!readyOf.exists(id)) nameOf(id)];
 		if(!started && connected) text += startFn == null ? '' : goAt >= 0 ? '\nStarting together...' : loading.length == 0 ? '\nStarting...' : '\nWaiting for ${loading.join(", ")} to load...\n(ESCAPE: leave)';
@@ -1908,9 +1925,9 @@ class Lan
 	{
 		var sides = resultSides();
 		if(sides == null) return null;
-		var won:Null<Bool> = iWon(), winner:String = sides[0].won == true ? sides[0].name : sides[1].won == true ? sides[1].name : null;
+		var won:Null<Bool> = iWon(), top = Lambda.find(sides, side -> side.won == true), winner:String = top == null ? null : top.name;
 		var verdict:String = slotNow() < 0 ? (winner == null ? ' - a tie' : ' - $winner won') : won == true ? ' - YOU WON!' : won == false ? ' - they won' : ' - a tie';
-		return 'LAST SONG (by ${settings.winBy}): ${sides[0].name} ${showStat(sides[0].stats)}, ${sides[1].name} ${showStat(sides[1].stats)}' + verdict + (settings.winBy == 'competitive' ? ' ' + tally(sides[0].stats, sides[1].stats) : '');
+		return 'LAST SONG (by ${settings.winBy}): ' + [for (side in sides) '${side.name} ${showStat(side.stats)}'].join(', ') + verdict + (settings.winBy == 'competitive' && sides.length == 2 ? ' ' + tally(sides[0].stats, sides[1].stats) : '');
 	}
 
 	/** Whether my side won the last song by the lobby's rule: null for a tie, without one, or watching **/

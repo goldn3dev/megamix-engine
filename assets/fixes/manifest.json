@@ -5,9 +5,10 @@
   "megamix-fixes.txt": "f1f4d8adba29204a0c30353c0383051365298030c34394ca426f7d0df2172a66"
  },
  "Hypnos Lullaby V2": {
-  "data/pasta-night/PastaNightStrum.lua": "508540a2c4287a2c93fda78561183f9e313576ed7453fe4e6c50842a3faa29ff",
+  "custom_events/Pow.lua": "c32a200c6c49b9ab093e2d0b7ce7f320ef960e698de66401059395370d94fd58",
+  "data/pasta-night/PastaNightStrum.lua": "5a06eb63b5b0324db8bdc70d97137bb6722e7f9fbd923c97466a4d135f1b7a78",
   "images/icons/icon-mx.png": "2152604ba1a67494ebe79bde9b236fe960d11fa489e25a235ceac224cba45e89",
-  "megamix-fixes.txt": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+  "megamix-fixes.txt": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
   "music/LullabyPause.ogg": "908198dc6d59de6a18fe49c9e6a01a7f27efa1e2d45f70dd7244701764a79e3e",
   "pack.json": "3e7825ad3ef63bca5c9b3938a13c116e8fd58a5d2f1f2e868d292c8725e184c4",
   "scripts/Mechanics/Pendelum.lua": "110a47055f8d1a3c85c33e2a599e2f9b221b35c1af13f6615bbd175b2daa2956",

@@ -197,7 +197,7 @@ class ResultsState extends MusicBeatState
 	{
 		if(versusOn())
 		{
-			if(!rolled)
+			if(!rolled && !backend.Lan.trio) // a 3-way song's three are all on its results
 			{
 				rolled = true;
 				add(roll = new WinnerRoll());
@@ -227,7 +227,7 @@ class ResultsState extends MusicBeatState
 		middle = layer();
 		var lan:Bool = versusOn(); // multiplayer: both players, either side of a lightning bolt
 		var who:String = !lan && results.character != null && results.character.toLowerCase().startsWith('pico') ? 'pico' : 'bf'; // multiplayer: BF's on both sides, Pico's don't fit
-		if(lan) versus();
+		if(lan) backend.Lan.trio ? versus3() : versus();
 		names = layer(lan ? 0 : 525); // is cut off on the left, where one player's categories are
 		front = layer();
 
@@ -433,6 +433,33 @@ class ResultsState extends MusicBeatState
 
 		if(sides[1].won == false && bfLost != null && bfLost.song == results.title && bfLost.lines.length > 0)
 			wait(TIMES.get(sides[1].rank).character, taunt.bind(top, top.members.indexOf(bolt) + 1, FlxG.random.getObject(bfLost.lines)));
+	}
+
+	// Multiplayer, a 3-way song (Lan.trio): the three, best first, each with their part, verdict and stats
+	function versus3()
+	{
+		var top:FlxGroup = layer();
+		var sides = backend.Lan.resultSides(), rule:String = backend.Lan.settings.winBy;
+		var parts:Array<String> = ['MX', 'Lord X', 'Hypno']; // resultSides' order: the opponent's, BF's, the third
+		var order:Array<Int> = [0, 1, 2];
+		order.sort((a, b) -> { var won:Null<Bool> = backend.LanProto.won(sides[a].stats, sides[b].stats, rule); won == true ? -1 : won == false ? 1 : a - b; });
+		for (row => i in order)
+		{
+			var side = sides[i];
+			var verdict:String = side.won == true ? 'WINNER' : side.won == null ? 'TIE' : '${row + 1}${row == 1 ? "ND" : "RD"}';
+			var label:FlxText = new FlxText(60, 250 + row * 130, FlxG.width - 120, '$verdict  ${side.name} (${parts[i]})', 44);
+			label.setFormat(Paths.font('vcr.ttf'), 44, side.won == true ? 0xFFFFD84A : FlxColor.WHITE, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+			label.borderSize = 3;
+			var stat:FlxText = new FlxText(label.x, label.y + 52, label.fieldWidth, backend.Lan.showStat(side.stats) + ' (by $rule)', 26);
+			stat.setFormat(Paths.font('vcr.ttf'), 26, FlxColor.WHITE, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+			stat.borderSize = 2;
+			for (text in [label, stat])
+			{
+				text.alpha = 0;
+				wait(8 + row * 6, () -> FlxTween.tween(text, {alpha: 1}, 0.3));
+				top.add(text);
+			}
+		}
 	}
 
 	// Types a line in Undertale's box under the title, behind the names
