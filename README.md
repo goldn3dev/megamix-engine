@@ -22,6 +22,7 @@ None of these mods are ours. All songs, art, charts and code belong to the peopl
 | [Bikini Horrors](https://gamebanana.com/mods/601739) | ChezzarCat (director), alhambrito119, AlvaroChicote, AikaSoy, Yawk36, ShashiCandy, aaron_pkt, ug32t, JKBisms and CheezSomething |
 | [DeltaTune](https://github.com/Toastworth/deltatune) | Toastworth, with RealMCoded |
 | [Erect Mode](https://gamebanana.com/mods/546457) and [Pico Mix](https://gamebanana.com/mods/602865) (downloaded from GameBanana) | The Funkin' Crew (songs and art); Psych ports by Ledonic |
+| [EVIL B01-K1LL3R](https://gamebanana.com/mods/756186) (an FPS Plus mod) | MisterDj (director, concept, art), Rozebud (programming, music, sound, art), Speedz and JADS (music), elikapika (art); thanks to Fabs_ |
 | [FNF Doors](https://gamebanana.com/mods/615165) | Yosibu and Leetram (owners), Catimbas and Callu (directors), PurpleDerple, Puppet Master and team |
 | catfight (from [FNF Rivals](https://gamebanana.com/mods/514364)) | The FNF Rivals team (not named in the mod's files) |
 | [Friday Night Dashing](https://gamebanana.com/mods/399300) | The Friday Night Dashing team |

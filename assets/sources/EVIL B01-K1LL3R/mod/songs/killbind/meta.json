@@ -1,0 +1,25 @@
+{
+	"name": "killbind",
+	"displayName": "Killbind",
+	"bpm": 138,
+	"beatsPerMeasure": 4,
+	"stepsPerBeat": 4,
+	"difficulties": [
+		"easy",
+		"normal",
+		"hard"
+	],
+	"icon": "bk",
+	"color": "#93DCA3",
+	"needsVoices": false,
+	"coopAllowed": false,
+	"opponentModeAllowed": false,
+	"customValues": {
+		"artist": "Speedz",
+		"ratings": [
+			2,
+			4,
+			6
+		]
+	}
+}

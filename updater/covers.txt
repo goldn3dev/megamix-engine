@@ -7,6 +7,7 @@ CAR	images/stagecurtains.png
 catfight	https://images.gamebanana.com/img/ss/mods/6648fc6256805.jpg
 CHARA	https://images.gamebanana.com/img/ss/mods/661929336dc79.jpg
 DELTATUNE	images/stages/tv-time/parts/refrence.png
+EVIL B01-K1LL3R	https://images.gamebanana.com/img/ss/mods/6b1e248105a4f.jpg
 fnf doors	https://images.gamebanana.com/img/ss/mods/68a713bdcd5fd.jpg
 friday_night_dashing_102	https://images.gamebanana.com/img/ss/mods/698fdfa991d55.jpg
 gorefield	https://images.gamebanana.com/img/ss/mods/65f4c8b710067.jpg

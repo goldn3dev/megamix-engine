@@ -1,0 +1,7 @@
+<!DOCTYPE codename-engine-stage>
+<!-- the stage itself is built by songs/fpsplus.hx -->
+<stage zoom="0.8" name="BkGarage">
+	<girlfriend/>
+	<dad/>
+	<boyfriend/>
+</stage>

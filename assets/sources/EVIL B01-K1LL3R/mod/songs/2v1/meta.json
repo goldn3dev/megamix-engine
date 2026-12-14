@@ -1,0 +1,25 @@
+{
+	"name": "2v1",
+	"displayName": "2v1",
+	"bpm": 152,
+	"beatsPerMeasure": 4,
+	"stepsPerBeat": 4,
+	"difficulties": [
+		"easy",
+		"normal",
+		"hard"
+	],
+	"icon": "bk",
+	"color": "#93DCA3",
+	"needsVoices": false,
+	"coopAllowed": false,
+	"opponentModeAllowed": false,
+	"customValues": {
+		"artist": "Speedz (Ft. Rozebud)",
+		"ratings": [
+			3,
+			6,
+			8
+		]
+	}
+}

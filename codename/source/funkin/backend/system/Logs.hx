@@ -115,6 +115,9 @@ final class Logs {
 	}
 
 	public static function __showInConsole(text:Array<LogText>) {
+		#if SMOKE_TEST // tests run where no console is seen
+		if(text.length > 0 && (text[0].level == ERROR || text[0].level == WARNING)) debug.SmokeTest.codenameLog([for(t in text) t.text].join(''));
+		#end
 		#if (sys && !mobile)
 		while(__showing) {
 			Sys.sleep(0.05);

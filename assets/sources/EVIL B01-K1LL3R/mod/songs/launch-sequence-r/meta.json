@@ -1,0 +1,25 @@
+{
+	"name": "launch-sequence-r",
+	"displayName": "Launch Sequence-R",
+	"bpm": 114,
+	"beatsPerMeasure": 4,
+	"stepsPerBeat": 4,
+	"difficulties": [
+		"easy",
+		"normal",
+		"hard"
+	],
+	"icon": "bk",
+	"color": "#93DCA3",
+	"needsVoices": true,
+	"coopAllowed": false,
+	"opponentModeAllowed": false,
+	"customValues": {
+		"artist": "JADS",
+		"ratings": [
+			3,
+			5,
+			7
+		]
+	}
+}

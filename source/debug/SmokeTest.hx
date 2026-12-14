@@ -600,6 +600,7 @@ class SmokeTest
 	static var optionsStep:Int = Sys.getEnv('SMOKE_OPTIONS') == null ? -1 : 0;
 	static var optionsSince:Float = 0;
 	static var charterStep:Int = 0;
+	static var everyAt:Float = 0;
 
 	static function updateCodename()
 	{
@@ -612,6 +613,7 @@ class SmokeTest
 			else checkRestored();
 			running = true;
 			elapsed = shot = 0;
+			everyAt = EVERY;
 			write('$out/smoke.log', 'CODENAME START	${codename[0]}	${backend.ModRuntime.detect(Paths.mods(item[0]))}');
 			backend.CodenameRuntime.start(item[0], item[1] == null ? null : {name: item[1], difficulty: item[2]});
 			return;
@@ -620,6 +622,14 @@ class SmokeTest
 		while(codenameKeys.length > 0) @:privateAccess FlxG.keys.getKey(codenameKeys.pop()).release();
 		var result:String = null;
 		var game = funkin.game.PlayState.instance;
+		if(EVERY > 0 && elapsed >= everyAt) // SMOKE_EVERY: also a shot every N seconds, whatever is on screen (a story week, its cutscenes)
+		{
+			everyAt += EVERY;
+			save('codename_${codenameStep}_every_${Std.int(elapsed)}');
+			var inGame:Bool = FlxG.state == game && game != null;
+			write('$out/smoke.log', 'CODENAME EVERY	${Std.int(elapsed)}	${Type.getClassName(Type.getClass(FlxG.state))}	${FlxG.state.subState == null ? "" : Type.getClassName(Type.getClass(FlxG.state.subState))}'
+				+ (inGame ? '	${funkin.game.PlayState.SONG.meta.name} at ${Std.int(funkin.backend.system.Conductor.songPosition)} story ${funkin.game.PlayState.isStoryMode} cutscene ${game.inCutscene}' : ''));
+		}
 		if(optionsStep >= 0) // SMOKE_OPTIONS: from the song to MegaMix's options, the mod's own, and the song again
 		{
 			var at:String = Type.getClassName(Type.getClass(FlxG.state));
@@ -747,8 +757,9 @@ class SmokeTest
 		{
 			save('codename_${codenameStep}_${item.join("_")}_$shot');
 			write('$out/smoke.log', 'CODENAME STATE	${runtime()}');
-			var walk:String = Sys.getEnv('SMOKE_WALK'); // the key to press after each shot, such as DOWN,ENTER; ENTER to go on through the menus
-			pressKey(walk == null || walk.split(',')[shot] == null ? ENTER : flixel.input.keyboard.FlxKey.fromString(walk.split(',')[shot]));
+			var walk:String = Sys.getEnv('SMOKE_WALK'); // the key to press after each shot, such as DOWN,ENTER; ENTER to go on through the menus; WAIT for none
+			var key:String = walk == null || walk.split(',')[shot] == null ? 'ENTER' : walk.split(',')[shot];
+			if(key != 'WAIT') pressKey(flixel.input.keyboard.FlxKey.fromString(key));
 			if(++shot >= SHOTS.length) result = 'OK';
 		}
 		if(result == null && elapsed > SHOTS[SHOTS.length - 1] + 60) result = 'STUCK in ${Type.getClassName(Type.getClass(FlxG.state))}';
@@ -978,6 +989,10 @@ class SmokeTest
 
 	public static function codenameError(error:String)
 		write('$out/smoke.log', 'CODENAME ERROR	$error');
+
+	/** Codename's warnings and errors, such as a script's **/
+	public static function codenameLog(line:String)
+		if(out != null) write('$out/smoke.log', 'CODENAME LOG	' + line.replace('\n', ' | '));
 
 	static var codenameKeys:Array<flixel.input.keyboard.FlxKey> = [];
 
