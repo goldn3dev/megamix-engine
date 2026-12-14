@@ -131,6 +131,13 @@ class MegaUpdater
 		return false;
 	}
 
+	/** Puts the shipped fixes on one mod now (LAN play: the other player's song needs them): true if they're all on it after **/
+	public static function fixNow(mod:String):Bool
+	{
+		try fixMod(mod) catch(e:Dynamic) trace('fixing $mod: $e');
+		return !fixesMissing(mod);
+	}
+
 	static function fixMod(mod:String)
 	{
 		var from:String = '${dir()}/assets/fixes/$mod', to:String = '${dir()}/mods/$mod', version:String = 'megamix-fixes.txt';

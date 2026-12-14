@@ -68,7 +68,8 @@ class ModOfferSubState extends MusicBeatSubstate
 				}
 				catch(e:Dynamic) {}
 			});
-		question = addLine(420, 'Would you like to download the mod to play? (${ModCard.gb(size)})', 26);
+		var update:Bool = Lambda.exists(mods, mod -> MegaUpdater.modOutdated(mod.folder));
+		question = addLine(420, update ? 'Yours is an older version. Download the current one to play? (${ModCard.gb(size)})' : 'Would you like to download the mod to play? (${ModCard.gb(size)})', 26);
 		for (i => choice in ['Yes', 'No'])
 		{
 			var option:FlxText = addLine(480, choice, 36);
@@ -142,17 +143,14 @@ class ModOfferSubState extends MusicBeatSubstate
 		for (option in options) option.visible = false;
 		barBack.visible = bar.visible = true;
 		progress(0);
+		for (mod in mods) if(MegaUpdater.modOutdated(mod.folder)) // the old version goes first, as the mod downloader replaces it
+		{
+			var error:String = MegaUpdater.uninstallMod(mod.folder);
+			if(error != null) return failed('could not remove the old version: $error');
+		}
 		function finished(error:String)
 		{
-			if(error != null)
-			{
-				Lan.gettingMod('failed');
-				if(gone) return;
-				state = 'failed';
-				FlxG.sound.play(Paths.sound('cancelMenu'));
-				question.text = '$title could not be installed: $error\nENTER: back';
-				return;
-			}
+			if(error != null) return failed(error);
 			state = 'done';
 			Mods.updatedOnState = false; // the new folders go in the mod list
 			Mods.pushGlobalMods();
@@ -173,6 +171,15 @@ class ModOfferSubState extends MusicBeatSubstate
 			MegaUpdater.downloadMod(mods[before], p -> progress((before + p) / mods.length), nextPart);
 		}
 		nextPart(null);
+	}
+
+	function failed(error:String)
+	{
+		Lan.gettingMod('failed');
+		if(gone) return;
+		state = 'failed';
+		FlxG.sound.play(Paths.sound('cancelMenu'));
+		question.text = '$title could not be installed: $error\nENTER: back';
 	}
 
 	function progress(p:Float)

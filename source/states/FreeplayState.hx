@@ -195,8 +195,9 @@ class FreeplayState extends MusicBeatState
 		}
 		#end
 		Mods.loadTopMod();
-		if(backend.Lan.connected && backend.Lan.rivalSongs != null) // LAN play: only the songs both players have, ones whose mod the other can download, and ones this game can send it
-			allSongs = [for (song in allSongs) if(backend.Lan.rivalSongs.contains(favoriteKey(song)) || backend.Lan.rivalCanGet(song.folder) || backend.Lan.rivalTakes(song.folder)) song];
+		if(backend.Lan.connected && backend.Lan.rivalSongs != null) // LAN play: only the songs both players have, ones whose mod the other can download (or update, or fix), and ones this game can send it
+			allSongs = [for (song in allSongs) if(backend.Lan.rivalSongs.contains(favoriteKey(song)) || backend.Lan.rivalCanGet(song.folder) || backend.Lan.rivalStale.contains(song.folder)
+				|| backend.Lan.rivalTakes(song.folder)) song];
 		orderSongs();
 
 		for (song in allSongs)
@@ -887,15 +888,36 @@ class FreeplayState extends MusicBeatState
 		var other:Bool = song != null && canGet && backend.LanFiles.differs(picked[0], picked[1], picked[4]); // theirs isn't my copy: older, or their own cover
 		if(song == null || other)
 		{
-			backend.Lan.missing(picked[1]);
+			var why:String = other ? '' : backend.Lan.whyMissing(picked[0]);
+			backend.Lan.missing(picked[1], why, picked[0]);
 			backend.Lan.status = other ? 'They picked ${picked[1]}: their copy is not the same as yours' : 'They picked ${picked[1]}, which you do not have';
+			if(why == 'fixes') // the fixes come with the game: on they go, no question
+			{
+				if(!backend.MegaUpdater.fixNow(picked[0]))
+					backend.Lan.status = 'They picked ${picked[1]}, which needs MegaMix\'s fixes to ${picked[0]}: they could not be added';
+				else
+				{
+					Mods.updatedOnState = false;
+					Mods.pushGlobalMods();
+					Mods.loadTopMod();
+					backend.Lan.status = 'Added MegaMix\'s fixes to ${picked[0]}, which has ${picked[1]}';
+					if(backend.Lan.duo()) backend.Lan.gettingMod('done'); // their game picks it again
+					return MusicBeatState.switchState(new states.LobbyState()); // Freeplay's list is from before: the lobby opens a new one with their pick
+				}
+			}
 			if(!backend.Lan.duo()) return; // more than two in the lobby: the others play it without this game
 			if(canGet && (other || backend.BotPlayer.on || backend.Lan.modsToGet(picked[0]) == null)) return backend.LanFiles.get(picked[0], picked[1], other); // a mod from the mod list comes from its maker; the bot game takes the LAN copy, as nobody answers its offers
 			backend.Lan.withCatalog(function()
 			{
 				var mods:Array<Dynamic> = backend.Lan.modsToGet(picked[0]);
-				if(mods == null || FlxG.state != this || subState != null) return;
-				persistentUpdate = false; // a mod from the mod list: offer to download it
+				if(FlxG.state != this || subState != null) return;
+				if(mods == null) // nothing to offer: say why, rather than nothing
+				{
+					if(why == 'song') backend.Lan.status += '. Your ${picked[0]} has no such song: is your MegaMix up to date?';
+					else if(picked[4] != null && picked[4].length > 0 && !canGet) backend.Lan.status += '. Their game can send it only over a home network, with two in the lobby';
+					return;
+				}
+				persistentUpdate = false; // a mod from the mod list (or a newer version of it): offer to download it
 				openSubState(new substates.ModOfferSubState(picked[1], picked[2], picked[3] == '1', mods, picked[0]));
 			});
 			return;

@@ -68,6 +68,7 @@ class Lan
 	public static var spinOnOpen:Bool = false; // Freeplay spins the wheel as it opens
 	static var myKeys:Array<String> = null;
 	public static var rivalFavorites(default, null):Array<String> = []; // everyone else's
+	public static var rivalStale(default, null):Array<String> = []; // mods someone else has an older or unfixed copy of: their songs can be picked, and that game updates or fixes it
 	public static var rivalSongs(default, null):Array<String> = null; // the songs everyone else has: null until all said
 	static var libraryOf:Map<Int, String> = []; // what each has, as they said it (the host tells whoever joins later)
 	/** The mod downloader's list (GitHub), to offer the mod of a song the other player picked. Only its folders come from them, never a link **/
@@ -442,7 +443,7 @@ class Lan
 	static function mergeLibraries()
 	{
 		var lists:Array<Array<String>> = [];
-		var favorites:Array<String> = [], files:Bool = duo();
+		var favorites:Array<String> = [], stale:Array<String> = [], files:Bool = duo();
 		for (p in people)
 		{
 			if(p.id == myId) continue;
@@ -451,6 +452,7 @@ class Lan
 				var library:Dynamic = haxe.Json.parse(libraryOf.get(p.id));
 				lists.push([for (key in (library.songs:Array<Dynamic>)) Std.string(key)]);
 				for (key in (library.favorites:Array<Dynamic>)) if(!favorites.contains(Std.string(key))) favorites.push(Std.string(key));
+				if(library.stale is Array) for (folder in (library.stale:Array<Dynamic>)) if(!stale.contains(Std.string(folder))) stale.push(Std.string(folder)); // older games give none
 				files = files && library.files == 1;
 			}
 			catch(e:Dynamic)
@@ -460,6 +462,7 @@ class Lan
 			}
 		}
 		rivalFavorites = favorites;
+		rivalStale = stale;
 		rivalTakesFiles = lists != null && lists.length == 1 && files;
 		if(lists == null || lists.length == 0)
 		{
@@ -703,6 +706,7 @@ class Lan
 		libraryOf.clear();
 		doingOf.clear();
 		rivalFavorites = [];
+		rivalStale = [];
 		rivalSongs = null;
 		ModRuntime.lan.clear();
 		lastPick = repick = null;
@@ -1026,20 +1030,41 @@ class Lan
 		resumeAt = holdSince = -1;
 	}
 
-	/** This game doesn't have the other's song **/
-	public static function missing(song:String)
+	/** This game doesn't have the other's song; why (whyMissing) and its mod, for their lobby to say **/
+	public static function missing(song:String, why:String = '', folder:String = '')
 	{
 		loadingSong = false;
-		note('this game does not have $song');
-		send(['missing', seq, song]);
+		note('this game does not have $song ($why)');
+		send(['missing', seq, song, why, folder]);
 	}
 
-	/** The mods to download for a song the other player picked from a mod this game doesn't have: the folder's (and its other part's), from the mod list; null if it isn't there **/
+	/**
+		Why this game doesn't have a song of the mod: 'outdated' (its copy is another version than the mod downloader's), 'fixes' (MegaMix's fixes
+		aren't on it, which can add songs), 'song' (it has the mod, as it should be, without that song), '' (it hasn't the mod)
+	**/
+	public static function whyMissing(folder:String):String
+	{
+		if(folder == null || folder.length < 1 || !MegaUpdater.modInstalled(folder)) return '';
+		return MegaUpdater.modOutdated(folder) ? 'outdated' : MegaUpdater.fixesMissing(folder) ? 'fixes' : 'song';
+	}
+
+	/** What the lobby says when someone doesn't have the song, by whyMissing's reason (older games give none) **/
+	static function missingText(who:String, song:String, why:String, folder:String):String
+		return switch(why)
+		{
+			case 'outdated': '$who\'s $folder is an older version, without $song: it needs updating';
+			case 'fixes': '$who\'s $folder was missing MegaMix\'s fixes, which add $song: their game is adding them';
+			case 'song': '$who has $folder, but not $song';
+			default: '$who does not have $song';
+		}
+
+	/** The mods to download for a song the other player picked from a mod this game doesn't have, or has an older version of: the folder's (and its other part's), from the mod list; null if it isn't there **/
 	public static function modsToGet(folder:String):Array<Dynamic>
 	{
-		if(catalog == null || folder == null || folder.length < 1 || MegaUpdater.modInstalled(folder)) return null;
+		inline function needs(folder:String):Bool return !MegaUpdater.modInstalled(folder) || MegaUpdater.modOutdated(folder); // ModOfferSubState replaces an outdated one
+		if(catalog == null || folder == null || folder.length < 1 || !needs(folder)) return null;
 		var want:Array<String> = [folder, Mods.PARTS.get(folder)].concat([for (part => whole in Mods.PARTS) if(whole == folder) part]);
-		var found:Array<Dynamic> = [for (mod in states.ModDownloaderState.catalogMods(catalog)) if(want.contains(mod.folder) && !MegaUpdater.modInstalled(mod.folder)) mod];
+		var found:Array<Dynamic> = [for (mod in states.ModDownloaderState.catalogMods(catalog)) if(want.contains(mod.folder) && needs(mod.folder)) mod];
 		return Lambda.exists(found, mod -> mod.folder == folder) ? found : null;
 	}
 
@@ -1286,7 +1311,7 @@ class Lan
 				if(inSong) leaveNow = '${nameOf(from)} picked ${m[3]}'; // still in a song here: out of it, into theirs
 			case 'missing':
 				outOf.set(from, true);
-				if(slotIn(from) >= 0) abort('${nameOf(from)} does not have ${shown(m[2])}'); // one watching just doesn't
+				if(slotIn(from) >= 0) abort(missingText(nameOf(from), shown(m[2]), m.length > 4 ? shown(m[3]) : '', m.length > 4 ? shown(m[4]) : '')); // one watching just doesn't
 			case 'cant':
 				outOf.set(from, true);
 				if(slotIn(from) >= 0) abort('${nameOf(from)} could not load ${shown(m[2])}');
@@ -1453,7 +1478,8 @@ class Lan
 		{
 			librarySent = true;
 			var favorites:Array<String> = FlxG.save.data.favorites;
-			send(['library', haxe.Json.stringify({favorites: favorites == null ? [] : favorites, songs: songKeys(), files: 1})]); // files: it takes a song's files (LanFiles)
+			send(['library', haxe.Json.stringify({favorites: favorites == null ? [] : favorites, songs: songKeys(), files: 1,
+				stale: [for (folder in Mods.getModDirectories()) if(['outdated', 'fixes'].contains(whyMissing(folder))) folder]})]); // files: it takes a song's files (LanFiles)
 		}
 
 		if(connected && now() - lastPing > 0.5) // tiny, and often: the clock between the two stays right
