@@ -1299,6 +1299,7 @@ class FunkinLua {
 					game.videoCutscene.destroy();
 				}
 				game.videoCutscene = game.startVideo(videoFile, forMidSong, canSkip, shouldLoop, playOnLoad);
+				if(forMidSong && game.videoCutscene != null && SonicCompat.made(Paths.mods(Mods.currentModDirectory + '/'))) game.videoCutscene.cameras = [game.camVideo]; // Vs Sonic plays mid-song videos under the notes (Deception)
 				return true;
 			}
 			else
