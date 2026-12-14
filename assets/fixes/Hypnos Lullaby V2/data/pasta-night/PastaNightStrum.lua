@@ -41,13 +41,63 @@ local Character={MX='dad',LordX='gf',Hypno='boyfriend'}
 local Selectin=true
 local SelecterCharacters={'MX', 'LordX', 'Hypno'}
 local curSelect=0
--- MegaMix LAN, three in the lobby (backend.Lan.trio): each game plays the part the lobby gave it (one watching sees Lord X's), with no character select
-if getPropertyFromClass('backend.Lan','connected')==true and getPropertyFromClass('backend.Lan','trio')==true then
-    local part=getPropertyFromClass('backend.Lan','part')
-    for i=1,#SelecterCharacters do
-        if SelecterCharacters[i]==part then curSelect=i end
+-- MegaMix LAN, three in the lobby (backend.Lan.trio): they take turns on this screen, the same on every game. backend.Lan says whose turn it is
+-- and what's hovered and picked (only that player's keys move it); a picked character keeps its pose and can't be picked again
+local LanSelect=getPropertyFromClass('backend.Lan','connected')==true and getPropertyFromClass('backend.Lan','trio')==true
+local LanShown=0 -- picks shown so far
+local LanStarted=false
+function lanGet(name) return getPropertyFromClass('backend.Lan',name) end
+function indexOfPart(part)
+    for i=1,#SelecterCharacters do if SelecterCharacters[i]==part then return i end end
+    return 0
+end
+function lanPicked(i)
+    for part in string.gmatch(lanGet('selectPicked'),'[^,]+') do if part==SelecterCharacters[i] then return true end end
+    return false
+end
+function lanSelectUpdate()
+    local picks={}
+    for part in string.gmatch(lanGet('selectPicked'),'[^,]+') do table.insert(picks,part) end
+    while LanShown<#picks do -- the select pose, kept
+        LanShown=LanShown+1
+        local tag=picks[LanShown]
+        setProperty(tag..'1.visible',false)
+        setProperty(tag..'3.visible',false)
+        setProperty(tag..'2.visible',true)
     end
-    if curSelect>0 then Selectin=false end
+    setTextString('LanOrder',lanGet('selectList'))
+    if lanGet('selectDone')==true then
+        if not LanStarted then
+            LanStarted=true
+            curSelect=indexOfPart(lanGet('part'))
+            setProperty('Arrow.visible',false)
+            setProperty('LanPicker.visible',false)
+            runTimer('StartingSong',0.5)
+        end
+        return
+    end
+    local hover=indexOfPart(lanGet('selectHovered'))
+    if hover>0 then
+        curSelect=hover
+        for i=1,#SelecterCharacters do
+            if not lanPicked(i) then setProperty(SelecterCharacters[i]..'3.visible',i~=hover) end
+        end
+        local position=getProperty(SelecterCharacters[hover]..'1.x')+getProperty(SelecterCharacters[hover]..'1.width')/2-getProperty('Arrow.width')/2
+        if hover==3 then position=position-12 end
+        setProperty('Arrow.x',position)
+        setTextString('LanPicker',lanGet('selectName'))
+        setProperty('LanPicker.x',getProperty('Arrow.x')+getProperty('Arrow.width')/2-getProperty('LanPicker.width')/2)
+    end
+    if lanGet('selectMine')~=true then return end
+    for _,dir in ipairs({{'left',-1},{'right',1}}) do
+        if keyJustPressed(dir[1]) or keyJustPressed('ui_'..dir[1]) then -- the next one nobody has (the note keys, or the menus' arrows)
+            for step=1,#SelecterCharacters-1 do
+                local i=(curSelect-1+dir[2]*step)%#SelecterCharacters+1
+                if not lanPicked(i) then callMethodFromClass('backend.Lan','selectHover',{SelecterCharacters[i]}) break end
+            end
+        end
+    end
+    if keyJustPressed('accept') then callMethodFromClass('backend.Lan','selectPick',{SelecterCharacters[curSelect]}) end
 end
 function onStartCountdown()
     if Selectin then
@@ -101,7 +151,21 @@ function onStartCountdown()
         setProperty('Arrow.antialiasing',false)
         SetSelecterCamera('Arrow')
         addLuaSprite('Arrow')
-        updateSelection(1)
+        if LanSelect then
+            makeLuaText('LanPicker','',300,0,getProperty('Arrow.y')-34)
+            setTextSize('LanPicker',24)
+            setTextAlignment('LanPicker','center')
+            SetSelecterCamera('LanPicker')
+            addLuaText('LanPicker')
+            makeLuaText('LanOrder','',500,16,60) -- under the FPS counter
+            setTextSize('LanOrder',26)
+            setTextAlignment('LanOrder','left')
+            setObjectCamera('LanOrder','other')
+            addLuaText('LanOrder')
+            lanSelectUpdate()
+        else
+            updateSelection(1)
+        end
         return Function_Stop
     else
         return Function_Continue
@@ -138,6 +202,7 @@ function onUpdate(elapsed)
 		if shadersEnabled then
             setShaderFloat('SelectorShader','time',totalElapsed)
         end
+        if LanSelect then lanSelectUpdate() return end
         if keyJustPressed('left') then updateSelection(curSelect-1) end
         if keyJustPressed('right') then updateSelection(curSelect+1) end
         if keyJustPressed('accept') then
@@ -152,9 +217,12 @@ end
 function onTimerCompleted(tag, loops, loopsLeft)
     if tag=='StartingSong' then
         soundFadeOut('',0.0001,0)
-        setProperty(SelecterCharacters[curSelect]..'2.visible',false)
-        setProperty(SelecterCharacters[curSelect]..'1.visible',true)
+        if not LanSelect then
+            setProperty(SelecterCharacters[curSelect]..'2.visible',false)
+            setProperty(SelecterCharacters[curSelect]..'1.visible',true)
+        end
         Selectin=false
+        if LanSelect then removeLuaText('LanOrder') end
         
         runTimer('StartPastaSong',0.5)
     end

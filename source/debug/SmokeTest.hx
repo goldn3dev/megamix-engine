@@ -869,11 +869,26 @@ class SmokeTest
 				game.remove(dialogue);
 				dialogue.finishThing();
 			}
-			if(FlxG.state is states.PlayState && !(cast FlxG.state:states.PlayState).startedCountdown && inSong > 4 && Math.floor(inSong / 1.5) != Math.floor((inSong - FlxG.elapsed) / 1.5)) // a mod's own dialogue or menu before the song: Enter, as a player would
+			if(FlxG.state is states.PlayState && !backend.Lan.trio && !(cast FlxG.state:states.PlayState).startedCountdown && inSong > 4 && Math.floor(inSong / 1.5) != Math.floor((inSong - FlxG.elapsed) / 1.5)) // a mod's own dialogue or menu before the song: Enter, as a player would
 			{
 				log('presses Enter before the countdown');
 				FlxG.stage.window.onKeyDown.dispatch(RETURN, 0);
 				haxe.Timer.delay(() -> FlxG.stage.window.onKeyUp.dispatch(RETURN, 0), 100);
+			}
+			if(backend.Lan.trio && FlxG.state is states.PlayState && !(cast FlxG.state:states.PlayState).startedCountdown) // Pasta Night's character select: a picture of each turn; SMOKE_LAN_RIGHT=1: each picker moves right once first
+			{
+				var turn:String = '${backend.Lan.selectPicked}|${backend.Lan.selectName}';
+				if(turn != lanTurn) { lanTurn = turn; lanTurnAt = inSong; log('SELECT turn ${backend.Lan.selectName} picked ${backend.Lan.selectPicked} hover ${backend.Lan.selectHovered} mine ${backend.Lan.selectMine}'); }
+				if(inSong - lanTurnAt > 0.6 && once('selectShot$turn')) save('lan_${role}_select${backend.Lan.selectPicked == "" ? 0 : backend.Lan.selectPicked.split(",").length}');
+				var key:Null<lime.ui.KeyCode> = null; // the one picking: Right once a second into the turn, Enter from two seconds on
+				if(backend.Lan.selectMine && inSong > 5 && inSong - lanTurnAt > 1 && Sys.getEnv('SMOKE_LAN_RIGHT') == '1' && once('right$turn')) key = RIGHT;
+				else if(backend.Lan.selectMine && inSong > 6 && inSong - lanTurnAt > 2 && Math.floor(inSong / 1.5) != Math.floor((inSong - FlxG.elapsed) / 1.5)) key = RETURN;
+				if(key != null)
+				{
+					log('presses ${key == RIGHT ? "Right" : "Enter"} on ${backend.Lan.selectHovered}');
+					FlxG.stage.window.onKeyDown.dispatch(key, 0);
+					haxe.Timer.delay(() -> FlxG.stage.window.onKeyUp.dispatch(key, 0), 100);
+				}
 			}
 			var pos:Float = @:privateAccess backend.Lan.rawPos();
 			var started:Bool = @:privateAccess backend.Lan.started;
@@ -949,6 +964,8 @@ class SmokeTest
 	}
 
 	static var lanState:String = null;
+	static var lanTurn:String = '';
+	static var lanTurnAt:Float = 0;
 
 	/** Lan.hx's own lines, in tests **/
 	public static function picture(name:String)

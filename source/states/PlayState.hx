@@ -784,13 +784,7 @@ class PlayState extends MusicBeatState
 		{
 			uiGroup.add(backend.Lan.scoreboard());
 			// each player's name over the character they play, whichever that is by then
-			if(backend.Lan.trio) // three parts: Lord X (BF's side) is GF here, MX the opponent, Hypno BF
-				for (slot in 0...3)
-				{
-					var mine:Bool = backend.Lan.part == backend.LanProto.TRIO_PARTS[slot] && !backend.Lan.spectating;
-					add(lanTrioTags[slot] = new objects.LanNameTag(backend.Lan.sideNames(slot), mine ? 0xFFFFD84A : FlxColor.WHITE, () -> trioChar(slot)));
-				}
-			else
+			if(!backend.Lan.trio) // a 3-way song's, once its players picked their parts: lanTrioBar
 			{
 			add(lanMyTag = new objects.LanNameTag(backend.Lan.spectating ? backend.Lan.sideNames(0) : backend.Lan.myName(), 0xFFFFD84A, () -> opponentPlay ? dad : boyfriend));
 			add(lanRivalTag = new objects.LanNameTag(backend.Lan.rivalName, FlxColor.WHITE, () -> opponentPlay ? boyfriend : dad));
@@ -2473,7 +2467,13 @@ class PlayState extends MusicBeatState
 	// a 3-way song's health bar: each part's share (Lan.shares) in its character's colour, mine on the right, each icon over the middle of its own
 	function lanTrioBar()
 	{
-		if(healthBar == null || gf == null) return;
+		if(healthBar == null || gf == null || !backend.Lan.selectDone) return;
+		if(lanTrioTags.length == 0) // three parts: Lord X is GF here, MX the opponent, Hypno BF
+			for (slot in 0...3)
+			{
+				var mine:Bool = backend.Lan.part == backend.LanProto.TRIO_PARTS[slot] && !backend.Lan.spectating;
+				add(lanTrioTags[slot] = new objects.LanNameTag(backend.Lan.sideNames(slot), mine ? 0xFFFFD84A : FlxColor.WHITE, () -> trioChar(slot)));
+			}
 		var mySlot:Int = backend.LanProto.TRIO_PARTS.indexOf(backend.Lan.part);
 		var order:Array<Int> = [for (slot in [1, 0, 2]) if(slot != mySlot) slot].concat([mySlot]);
 		if(lanTrioSegs.length == 0)

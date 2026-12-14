@@ -25,6 +25,7 @@ class LanProto
 		'getmod' => 'si', // what they do about my song's mod they don't have: asking, downloading (and %), no, failed, done
 		'ring' => 'iin', // Triple Trouble: how many rings they have now, and the time of the one they just hit (-1 if none)
 		'value' => 'isn', // a song's script: a named number of theirs that this game shows too (Frostbite's cold)
+		'select' => 'iii', // a 3-way song's character select: the part the one picking now is on (LanProto.TRIO_PARTS), and 1 if they picked it
 		'sendme' => 'isss', // LanFiles: send me your song's files (folder, song, a token my game's second connection gives)
 		'filesgo' => 's', // LanFiles: the host is ready to send: the guest connects with this token
 		// more than two in a lobby: the guests talk through the host
@@ -186,6 +187,9 @@ class LanProto
 
 	/** A song three play at once, each on their own strumline (Hypno's Lullaby V2's Pasta Night): its parts by slot, 0 BF's, 1 the opponent's **/
 	public static final TRIO_PARTS:Array<String> = ['LordX', 'MX', 'Hypno'];
+	public static final TRIO_NAMES:Array<String> = ['Lord X', 'MX', 'Hypno'];
+	/** Who picks their part first on its character select, by lobby side: the third player, BF, then the opponent **/
+	public static final TRIO_TURNS:Array<Int> = [2, 0, 1];
 
 	public static function trio(folder:String, song:String, codename:Bool):Bool
 		return !codename && folder == 'Hypnos Lullaby V2' && song != null && StringTools.replace(song.toLowerCase(), ' ', '-') == 'pasta-night';

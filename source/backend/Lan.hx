@@ -191,8 +191,57 @@ class Lan
 	static function get_opponent():Bool return slotNow() == 1 && !trio;
 	/** This song is three players' at once (LanProto.trio): each plays their part on their own strumline, as the BF's side **/
 	public static var trio(default, null):Bool = false;
-	/** Then the part this game plays, or watches (BF's, Lord X): its script reads it **/
+	/** Then the part this game plays, or watches (Lord X's), once everyone picked theirs: its script reads it **/
 	public static var part(default, null):String = '';
+
+	/*
+		A 3-way song's character select, on its script's own screen, the same on every game: the players take turns (LanProto.TRIO_TURNS),
+		each picking a part nobody has. The one picking moves (selectHover) and picks (selectPick); the others see it as it happens.
+		Once all have, each match player's slot becomes their part's (LanProto.TRIO_PARTS), so everything after goes by the picks.
+		The script reads these:
+	*/
+	public static var selectHovered(default, null):String = ''; // the part the one picking is on
+	public static var selectPicked(default, null):String = ''; // the parts picked so far, in turn, comma separated
+	public static var selectMine(default, null):Bool = false; // this game picks now
+	public static var selectDone(default, null):Bool = false;
+	public static var selectName(default, null):String = ''; // who picks now
+	public static var selectList(default, null):String = ''; // the order, for the screen's corner
+	static var selectTurns:Array<Int> = []; // ids, in turn
+	static var chosen:Array<Int> = []; // the part each has picked, in turn
+
+	public static function selectHover(part:String)
+		if(selectMine && free(part)) { send(['select', seq, LanProto.TRIO_PARTS.indexOf(part), 0]); selected(myId, LanProto.TRIO_PARTS.indexOf(part), false); }
+
+	public static function selectPick(part:String)
+		if(selectMine && free(part)) { send(['select', seq, LanProto.TRIO_PARTS.indexOf(part), 1]); selected(myId, LanProto.TRIO_PARTS.indexOf(part), true); }
+
+	static function free(part:String):Bool
+		return LanProto.TRIO_PARTS.contains(part) && !chosen.contains(LanProto.TRIO_PARTS.indexOf(part));
+
+	static function selected(id:Int, index:Int, picked:Bool)
+	{
+		if(!trio || selectDone || selectTurns[chosen.length] != id || index < 0 || index > 2 || chosen.contains(index)) return; // not theirs to pick now, or taken
+		selectHovered = LanProto.TRIO_PARTS[index];
+		if(picked) chosen.push(index);
+		showSelect();
+	}
+
+	static function showSelect()
+	{
+		var turn:Int = chosen.length;
+		selectDone = turn >= selectTurns.length;
+		selectMine = !selectDone && selectTurns[turn] == myId;
+		selectName = selectDone ? '' : nameOf(selectTurns[turn]);
+		selectPicked = [for (index in chosen) LanProto.TRIO_PARTS[index]].join(',');
+		if(selectDone) selectHovered = '';
+		else if(!free(selectHovered)) selectHovered = Lambda.find(['MX', 'LordX', 'Hypno'], free); // the screen's order
+		selectList = 'PICKING ORDER\n' + [for (i => id in selectTurns) '${i + 1}. ${nameOf(id)}' + (i < turn ? ': ' + LanProto.TRIO_NAMES[chosen[i]] : i == turn ? ' (picking)' : '')].join('\n');
+		if(!selectDone || !trio) return;
+		for (i => id in selectTurns) Lambda.find(match, p -> p.id == id).slot = chosen[i];
+		playSlot = slotIn(myId);
+		part = LanProto.TRIO_PARTS[Std.int(Math.max(0, playSlot))];
+		#if SMOKE_TEST debug.SmokeTest.lanLog('PICKED ' + [for (p in match) '${p.name}:${LanProto.TRIO_PARTS[p.slot]}'].join(' ') + ' me $part'); #end
+	}
 	/** Then how much of the health bar each part has, by slot (LanProto.TRIO_PARTS): together 1 **/
 	public static var shares(default, null):Array<Float> = [1 / 3, 1 / 3, 1 / 3];
 	/** I watch this song (as BF's player sees it): nothing I do counts **/
@@ -900,8 +949,12 @@ class Lan
 		match = [for (i => p in people) if(slots[i] >= 0) { var q:LanPerson = Reflect.copy(p); q.slot = slots[i]; q; }]; // the lobby can change before the song is over
 		inSongIds = [for (p in people) p.id];
 		playSlot = trio ? slotIn(myId) : mySlot();
-		part = trio ? LanProto.TRIO_PARTS[Std.int(Math.max(0, playSlot))] : '';
+		part = '';
 		shares = [1 / 3, 1 / 3, 1 / 3];
+		selectTurns = trio ? [for (slot in LanProto.TRIO_TURNS) Lambda.find(match, p -> p.slot == slot).id] : [];
+		chosen = [];
+		selectHovered = '';
+		showSelect();
 	}
 
 	static function clearMatch()
@@ -1088,7 +1141,7 @@ class Lan
 
 	/** What the host passes on from one guest to the others **/
 	static final RELAYED:Array<String> = ['library', 'doing', 'wheel', 'song', 'missing', 'cant', 'quit', 'ready', 's', 'final', 'pausing', 'pause', 'resume', 'desync',
-		'note', 'skip', 'ring', 'value'];
+		'note', 'skip', 'ring', 'value', 'select'];
 	/** What only the host says **/
 	static final HOST_ONLY:Array<String> = ['go', 'go3', 'pos', 'settings', 'side', 'roster', 'pick'];
 
@@ -1213,6 +1266,8 @@ class Lan
 					else if(spectating && slot == 0 && line < 0) line = -2; // Psych: BF's notes, which are "mine" for one watching
 					if(onRivalNote != null && stats() != null) onRivalNote(m[2] == '1', f(3), n(4), line); // a note can outlast the song
 				}
+			case 'select':
+				selected(from, n(2), n(3) == 1);
 			case 'ring':
 				if(inSong && states.PlayState.instance != null) states.PlayState.instance.callOnLuas('onRivalRing', [n(2), f(3)]);
 			case 'value':
@@ -1581,7 +1636,7 @@ class Lan
 	{
 		function line(name:String, s:LanStats):String return s == null ? '$name  -' : '$name  ${s.score}  ${s.misses} miss  ${s.accuracy}%';
 		var text:String = match.length == 2 && !spectating ? line('YOU', me) + '\n' + line(rivalName.length > 0 ? rivalName.toUpperCase() : 'RIVAL', rival)
-			: (spectating ? 'WATCHING\n' : '') + [for (p in match) (trio ? LanProto.TRIO_PARTS[p.slot].toUpperCase() + ' ' : p.slot == 0 ? 'BF ' : 'OPP ') + line(p.id == myId ? 'YOU' : p.name.toUpperCase(), statsOf(p.id))].join('\n');
+			: (spectating ? 'WATCHING\n' : '') + [for (p in match) (trio ? (selectDone ? LanProto.TRIO_PARTS[p.slot].toUpperCase() + ' ' : '') : p.slot == 0 ? 'BF ' : 'OPP ') + line(p.id == myId ? 'YOU' : p.name.toUpperCase(), statsOf(p.id))].join('\n');
 		if(connected && rivalDoing != 'playing' && rivalDoing.length > 0) text += '  (' + doingText(rivalDoing) + ')';
 		var loading:Array<String> = [for (id in others()) if(!readyOf.exists(id)) nameOf(id)];
 		if(!started && connected) text += startFn == null ? '' : goAt >= 0 ? '\nStarting together...' : loading.length == 0 ? '\nStarting...' : '\nWaiting for ${loading.join(", ")} to load...\n(ESCAPE: leave)';
