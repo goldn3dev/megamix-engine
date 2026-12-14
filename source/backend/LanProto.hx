@@ -7,7 +7,8 @@ package backend;
 **/
 class LanProto
 {
-	public static inline var TAG:String = 'MEGAMIXLAN2'; // lobby announcements; a protocol change changes it, so older games don't find newer lobbies
+	public static inline var TAG:String = 'MEGAMIXLAN3'; // lobby announcements and the end of 'hello'; a protocol change changes it, so older games don't find newer lobbies, and a game that joins by address is turned away
+	public static inline var MAX_PEOPLE:Int = 4; // in a lobby: who plays and up to two watching
 
 	/**
 		Each message's fields after its name: s text, i whole number, n number. More fields are let through, fewer are not.
@@ -25,7 +26,10 @@ class LanProto
 		'ring' => 'iin', // Triple Trouble: how many rings they have now, and the time of the one they just hit (-1 if none)
 		'value' => 'isn', // a song's script: a named number of theirs that this game shows too (Frostbite's cold)
 		'sendme' => 'isss', // LanFiles: send me your song's files (folder, song, a token my game's second connection gives)
-		'filesgo' => 's' // LanFiles: the host is ready to send: the guest connects with this token
+		'filesgo' => 's', // LanFiles: the host is ready to send: the guest connects with this token
+		// more than two in a lobby: the guests talk through the host
+		'roster' => 'si', // the host: who's in the lobby and on which side (JSON), and which of them this guest is
+		'from' => 'is' // the host passes on a guest's message: that guest's id, then the message itself
 	];
 
 	/** Whether a message is one this game knows, with every field it needs **/
@@ -50,7 +54,7 @@ class LanProto
 	public static function ofSong(m:Array<String>):Bool
 	{
 		var shape:String = SHAPES.get(m[0]);
-		return shape != null && shape.charAt(0) == 'i' && m[0] != 'wheel';
+		return shape != null && shape.charAt(0) == 'i' && m[0] != 'wheel' && m[0] != 'from'; // from: a guest's id
 	}
 
 	/** Whether a valid message is for now: a song's message must be about this song; a new song (or the wheel) must come from whoever picks **/
@@ -146,6 +150,46 @@ class LanProto
 		var b:Array<Null<Int>> = [for (part in (ip == null ? '' : ip).split('.')) Std.parseInt(part)];
 		if(b.length != 4 || b.contains(null)) return false;
 		return b[0] == 10 || (b[0] == 172 && b[1] >= 16 && b[1] <= 31) || (b[0] == 192 && b[1] == 168) || (b[0] == 169 && b[1] == 254) || (loopback && b[0] == 127);
+	}
+
+	// ___ who plays: a lobby's players by their order, those waiting at its end ___
+
+	/** How to play: 1v1, 2v2, or one against two (the two's best decides their side) **/
+	public static final MODES:Array<String> = ['1v1', '2v2', '1v2'];
+
+	/** How many a mode needs in the lobby **/
+	public static function needs(mode:String):Int
+		return mode == '2v2' ? 4 : mode == '1v2' ? 3 : 2;
+
+	/**
+		Who plays which side (0 BF, 1 the opponent, -1 waits), from where everyone was, in the lobby's order: each keeps their side while it has
+		room, a side short of players takes who has waited longest (the first waiting in the order), and the rest wait.
+		1v2: the side with more players already is the two's (else the opponent's).
+	**/
+	public static function arrange(slots:Array<Int>, mode:String):Array<Int>
+	{
+		var caps:Array<Int> = mode == '2v2' ? [2, 2] : [1, 1];
+		if(mode == '1v2') caps = slots.filter(s -> s == 0).length > slots.filter(s -> s == 1).length ? [2, 1] : [1, 2];
+		var used:Array<Int> = [0, 0];
+		var out:Array<Int> = [for (s in slots) if(s >= 0 && s < 2 && used[s] < caps[s]) { used[s]++; s; } else -1];
+		for (i in 0...out.length)
+			if(out[i] < 0) for (side in 0...2) if(used[side] < caps[side]) { used[side]++; out[i] = side; break; }
+		return out;
+	}
+
+	/** King of the Hill after a song: who has waited longest plays BF, the king (who won) the opponent, and the loser waits last. order: everyone, those waiting in the order they wait **/
+	public static function kingOfTheHill(order:Array<Int>, king:Int, loser:Int):Array<Int>
+	{
+		var waiting:Array<Int> = [for (id in order) if(id != king && id != loser) id];
+		return waiting.length == 0 ? [loser, king] : [waiting[0], king].concat(waiting.slice(1)).concat([loser]);
+	}
+
+	/** A side's result: its best player's by the rule; null if nobody's **/
+	public static function best<T:{score:Int, misses:Int, accuracy:Float}>(team:Array<T>, winBy:String):Null<T>
+	{
+		var top:Null<T> = null;
+		for (s in team) if(s != null && (top == null || won(s, top, winBy) == true)) top = s;
+		return top;
 	}
 
 	// ___ who won ___

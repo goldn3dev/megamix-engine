@@ -70,7 +70,7 @@ class LanFiles
 	/** The other game's address, if the match's connection is on this network (never the internet); else null **/
 	static function peer():String
 	{
-		var ip:String = try Lan.socket.peer().host.toString() catch(e:Dynamic) null;
+		var ip:String = try Lan.duoSocket().peer().host.toString() catch(e:Dynamic) null; // only between two games
 		return LanProto.lanAddress(ip, Lan.loopback) ? ip : null;
 	}
 

@@ -897,6 +897,7 @@ class PlayState extends MusicBeatState
 		for(str in strumLines)
 			str.generate(str.data, (chartingMode && Charter.startHere) ? Charter.startTime : null);
 		// megamix: osu-style countdown in long breaks between the player's notes
+		if (backend.Lan.spectating) for (s in strumLines) if (s != null) s.cpu = true; // megamix LAN: whoever watches presses nothing; BF's player's hits play BF's line
 		add(breakTimer = new backend.BreakTimer([for (s in strumLines) if (!s.cpu) for (n in s.notes.members) if (n != null && !n.isSustainNote && !n.avoid) n.strumTime]));
 		breakTimer.cameras = [camHUD];
 		if (backend.Lan.connected) {
@@ -904,9 +905,9 @@ class PlayState extends MusicBeatState
 			canDie = canDadDie = false; // megamix LAN: nobody dies in a match (the opponent side dies by canDadDie)
 			// megamix LAN: each player's name over the character they play (the first of their side's), whichever that is by then
 			for (mine in [true, false]) {
-				var tag = new objects.LanNameTag(mine ? backend.Lan.myName() : backend.Lan.rivalName, mine ? 0xFFFFD84A : FlxColor.WHITE, function():FlxSprite {
+				var tag = new objects.LanNameTag(mine ? (backend.Lan.spectating ? backend.Lan.sideNames(0) : backend.Lan.myName()) : backend.Lan.rivalName, mine ? 0xFFFFD84A : FlxColor.WHITE, function():FlxSprite {
 					for (line in strumLines.members)
-						if (line != null && line.data != null && line.data.type != 2 && line.cpu != mine && line.characters != null && line.characters.length > 0) return line.characters[0];
+						if (line != null && line.data != null && line.data.type != 2 && (backend.Lan.spectating ? line.data.type == (mine ? 1 : 0) : line.cpu != mine) && line.characters != null && line.characters.length > 0) return line.characters[0];
 					return null;
 				});
 				add(tag);

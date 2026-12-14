@@ -770,6 +770,8 @@ class SmokeTest
 		the host pauses the first one and both resume. SMOKE_LAN_ROUNDS=2: then the host hands the pick to the guest, who spins the wheel.
 		SMOKE_LAN_STALL: seconds this game freezes as its first song opens (a slow load). SMOKE_LAN_DROP: song time (ms) at which this game leaves.
 		Lines start with "LAN host" or "LAN join"; Lan.hx adds its own (SYNC: how far the guest's song is from the host's).
+		More than two: SMOKE_LAN_PEOPLE (the host waits for that many), SMOKE_LAN_MODE (1v1, 2v2, 1v2), SMOKE_LAN_KOTH=1, SMOKE_LAN_ACC (this game's
+		made-up accuracy, 0 to 1); the guests after the first join with SMOKE_LAN_ADDRESS=127.0.0.1:port (one game per PC finds lobbies).
 	**/
 	static var lanRound:Int = 1;
 	static var lanFlags:Map<String, Bool> = [];
@@ -813,11 +815,12 @@ class SmokeTest
 			log('found ${backend.Lan.lobbies[0].name} at ${backend.Lan.lobbies[0].ip}');
 			backend.Lan.join(backend.Lan.lobbies[0]);
 		}
-		else if(shot == 1 && host && backend.Lan.connected && backend.Lan.rivalSongs != null)
+		else if(shot == 1 && host && backend.Lan.connected && backend.Lan.rivalSongs != null && backend.Lan.people.length >= (Sys.getEnv('SMOKE_LAN_PEOPLE') == null ? 2 : Std.parseInt(Sys.getEnv('SMOKE_LAN_PEOPLE'))))
 		{
 			shot = 2;
 			chaptersAt = elapsed;
-			backend.Lan.setSettings({speed: speed, winBy: 'accuracy'});
+			backend.Lan.setSettings({speed: speed, winBy: 'accuracy', mode: Sys.getEnv('SMOKE_LAN_MODE') == null ? '1v1' : Sys.getEnv('SMOKE_LAN_MODE'), koth: Sys.getEnv('SMOKE_LAN_KOTH') == '1'});
+			log('lobby of ${backend.Lan.people.length}: ' + [for (p in backend.Lan.people) '${p.name}:${p.slot}'].join(' ') + ' rules ${haxe.Json.stringify(backend.Lan.settings)}');
 		}
 		else if(shot == 2 && host && elapsed - chaptersAt > 2 && FlxG.state is states.LobbyState)
 		{
@@ -898,7 +901,8 @@ class SmokeTest
 			if(Sys.getEnv('SMOKE_LAN_FULL') == null && pos > 7000) // made-up results each frame (hits recount them), different each round: the host wins by accuracy
 			{
 				var score:Int = (host ? 52000 : 21000) + lanRound, misses:Int = host ? 1 : 12;
-				if(FlxG.state is states.PlayState) @:privateAccess { var game:states.PlayState = cast FlxG.state; game.songScore = score; game.ratingPercent = host ? 0.93 : 0.7; game.songMisses = misses; }
+				var acc:Float = Sys.getEnv('SMOKE_LAN_ACC') != null ? Std.parseFloat(Sys.getEnv('SMOKE_LAN_ACC')) : host ? 0.93 : 0.7;
+				if(FlxG.state is states.PlayState) @:privateAccess { var game:states.PlayState = cast FlxG.state; game.songScore = score; game.ratingPercent = acc; game.songMisses = misses; }
 				#if CODENAME_ALLOWED
 				if(FlxG.state is funkin.game.PlayState) { var game:funkin.game.PlayState = cast FlxG.state; game.songScore = score; game.misses = misses; }
 				#end
@@ -918,7 +922,9 @@ class SmokeTest
 			lanResults += FlxG.elapsed;
 			var waiting:Bool = @:privateAccess (cast FlxG.state:states.ResultsState).waiting != null;
 			if(waiting && once('waited$lanRound')) log('results wait for the other player');
-			if(!waiting && once('result$lanRound')) log('RESULT round $lanRound me ${haxe.Json.stringify(backend.Lan.me)} rival ${haxe.Json.stringify(backend.Lan.rival)} won ${backend.Lan.iWon()} after ${Math.round(lanResults * 10) / 10} s');
+			if(!waiting && once('result$lanRound')) log('RESULT round $lanRound me ${haxe.Json.stringify(backend.Lan.me)} rival ${haxe.Json.stringify(backend.Lan.rival)} won ${backend.Lan.iWon()} watching ${backend.Lan.spectating} sides '
+				+ [for (side in (backend.Lan.resultSides() ?? [])) '${side.name}=${side.stats.accuracy}%${side.won == true ? " WON" : ""}'].join(' vs ') + ' after ${Math.round(lanResults * 10) / 10} s');
+			if(!waiting && lanResults > 3 && once('roster$lanRound')) log('ROSTER after round $lanRound: ' + [for (p in backend.Lan.people) '${p.name}:${p.slot}'].join(' '));
 			for (at in [1.5, 4, 6.5, 7.5, 9, 15]) if(!waiting && lanResults > at && once('resultShot$lanRound$at')) save('lan_${role}_results${lanRound}_$at');
 			if(lanResults > 16 && once('leave$lanRound'))
 			{

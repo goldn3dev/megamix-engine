@@ -163,7 +163,7 @@ class ResultsState extends MusicBeatState
 		return accuracy == 1 || clean ? 'PERFECT' : accuracy >= 0.9 ? 'EXCELLENT' : accuracy >= 0.8 ? 'GREAT' : accuracy >= 0.6 ? 'GOOD' : 'SHIT';
 
 	static function versusOn():Bool
-		return backend.Lan.connected && backend.Lan.rival != null && backend.Lan.me != null;
+		return backend.Lan.connected && backend.Lan.resultSides() != null && backend.Lan.me != null;
 
 	override function create()
 	{
@@ -360,14 +360,10 @@ class ResultsState extends MusicBeatState
 	**/
 	function versus()
 	{
-		var won:Null<Bool> = backend.Lan.iWon();
-		var rival = backend.Lan.rival;
-		var theirs:String = won == true ? 'SHIT' : won == null ? 'GOOD' : rival.rank != null ? rival.rank : rankOf(rival.accuracy / 100, rival.accuracy >= 100 && rival.misses == 0); // an older game doesn't say
-		var meLeft:Bool = backend.Lan.opponent;
-		var sides:Array<{rank:String, who:String, name:String, stats:backend.Lan.LanStats, won:Null<Bool>}> = [
-			{rank: meLeft ? rank : theirs, who: 'bf', name: meLeft ? backend.Lan.myName() : backend.Lan.rivalName, stats: meLeft ? backend.Lan.me : rival, won: won == null ? null : won == meLeft},
-			{rank: meLeft ? theirs : rank, who: 'bf', name: meLeft ? backend.Lan.rivalName : backend.Lan.myName(), stats: meLeft ? rival : backend.Lan.me, won: won == null ? null : won != meLeft}
-		];
+		// each side as its best player played (a team's), the loser with the loss and a tie the same for both
+		var sides:Array<{rank:String, who:String, name:String, stats:backend.Lan.LanStats, won:Null<Bool>}> = [for (side in backend.Lan.resultSides())
+			{rank: side.won == false ? 'SHIT' : side.won == null ? 'GOOD' : side.stats.rank != null ? side.stats.rank : rankOf(side.stats.accuracy / 100, side.stats.accuracy >= 100 && side.stats.misses == 0), // an older game doesn't say
+				who: 'bf', name: side.name, stats: side.stats, won: side.won}];
 		var raw:String = #if SMOKE_TEST Sys.getEnv('SMOKE_RESULTS_RAW') #else null #end; // the test measures one rank's animation where it's made to be
 		if(raw == '') raw = null;
 		if(raw != null && raw.contains(',')) { sides[0].rank = raw.split(',')[0]; sides[1].rank = raw.split(',')[1]; raw = null; } // or two ranks, as they're shown
@@ -550,7 +546,7 @@ class ResultsState extends MusicBeatState
 		if(waiting != null)
 		{
 			if(controls.BACK) return leave();
-			if(backend.Lan.awaitingFinal()) { waiting.text = 'Waiting for ${backend.Lan.rivalName} to finish the song...\n\nESCAPE: back to the lobby'; return; }
+			if(backend.Lan.awaitingFinal()) { waiting.text = 'Waiting for ${backend.Lan.unfinished()} to finish the song...\n\nESCAPE: back to the lobby'; return; }
 			remove(waiting, true).destroy();
 			waiting = null;
 			begin();
@@ -708,9 +704,9 @@ private class WinnerRoll extends FlxGroup
 	public function new()
 	{
 		super();
-		var me = backend.Lan.me, rival = backend.Lan.rival, rule:String = backend.Lan.settings.winBy, left:Bool = backend.Lan.opponent;
+		var sides = backend.Lan.resultSides(), rule:String = backend.Lan.settings.winBy;
 		stats = rule == 'competitive' ? backend.LanProto.STATS : [rule];
-		players = left ? [me, rival] : [rival, me];
+		players = [for (side in sides) side.stats];
 		var won:Null<Bool> = backend.LanProto.won(players[0], players[1], rule);
 		if(won != null) winner = won ? 0 : 1;
 
@@ -719,7 +715,7 @@ private class WinnerRoll extends FlxGroup
 		for (i in 0...2)
 		{
 			var name:FlxText = label(i == 0 ? 40 : 740, 150, 500, 40);
-			name.text = (i == 0) == left ? backend.Lan.myName() : backend.Lan.rivalName;
+			name.text = sides[i].name;
 			names.push(name);
 		}
 		score = label(540, 150, 200, 40);

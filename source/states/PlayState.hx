@@ -545,7 +545,7 @@ class PlayState extends MusicBeatState
 		healthLoss = lan ? 1 : ClientPrefs.getGameplaySetting('healthloss');
 		instakillOnMiss = !lan && ClientPrefs.getGameplaySetting('instakill');
 		practiceMode = lan || ClientPrefs.getGameplaySetting('practice');
-		cpuControlled = !lan && ClientPrefs.getGameplaySetting('botplay');
+		cpuControlled = lan ? backend.Lan.spectating : ClientPrefs.getGameplaySetting('botplay'); // LAN: whoever watches presses nothing (BF's player's hits play BF's notes)
 		opponentPlay = backend.Lan.connected ? backend.Lan.opponent : ClientPrefs.getGameplaySetting('opponentplay'); // LAN: the side picked in the lobby
 		opponentSide = opponentPlay && !ClientPrefs.data.middleScroll; // their notes are on the left, or where the song has the opponent's
 		noModcharts = ClientPrefs.getGameplaySetting('nomodcharts');
@@ -784,7 +784,7 @@ class PlayState extends MusicBeatState
 		{
 			uiGroup.add(backend.Lan.scoreboard());
 			// each player's name over the character they play, whichever that is by then
-			add(new objects.LanNameTag(backend.Lan.myName(), 0xFFFFD84A, () -> opponentPlay ? dad : boyfriend));
+			add(lanMyTag = new objects.LanNameTag(backend.Lan.spectating ? backend.Lan.sideNames(0) : backend.Lan.myName(), 0xFFFFD84A, () -> opponentPlay ? dad : boyfriend));
 			add(lanRivalTag = new objects.LanNameTag(backend.Lan.rivalName, FlxColor.WHITE, () -> opponentPlay ? boyfriend : dad));
 			backend.Lan.onRivalNote = lanRivalNote;
 			backend.Lan.leaveSong = function() // as the pause menu's Exit to menu, but back to the lobby
@@ -857,6 +857,7 @@ class PlayState extends MusicBeatState
 		botplayTxt.scrollFactor.set();
 		botplayTxt.borderSize = 1.25;
 		botplayTxt.visible = cpuControlled;
+		if(backend.Lan.spectating) botplayTxt.text = 'WATCHING'; // LAN: as BF's player plays
 		uiGroup.add(botplayTxt);
 		if(ClientPrefs.data.downScroll)
 			botplayTxt.y = healthBar.y + 70;
@@ -2234,7 +2235,8 @@ class PlayState extends MusicBeatState
 
 							if(daNote.mine)
 							{
-								if(cpuControlled && !daNote.blockHit && daNote.canBeHit && (daNote.isSustainNote || daNote.strumTime <= Conductor.songPosition))
+								if(cpuControlled && !daNote.blockHit && daNote.canBeHit && (daNote.isSustainNote || daNote.strumTime <= Conductor.songPosition)
+									&& (!backend.Lan.spectating || (daNote.isSustainNote && daNote.parent != null && daNote.parent.wasGoodHit && !daNote.lanMissed))) // LAN, watching: BF's player hits the heads
 									goodNoteHit(daNote);
 							}
 							else if (daNote.wasGoodHit && !daNote.hitByOpponent && !daNote.ignoreNote)
@@ -2330,7 +2332,7 @@ class PlayState extends MusicBeatState
 			}
 		if(!myNotesDue) return;
 
-		if(backend.Lan.connected) cpuControlled = false;
+		if(backend.Lan.connected && !backend.Lan.spectating) cpuControlled = false;
 		boyfriend.stunned = false;
 		canPress = true;
 		if(strumsBlocked.contains(true)) strumsBlocked = [];
@@ -2403,13 +2405,14 @@ class PlayState extends MusicBeatState
 
 	var lanHomes:Array<{x:Float, y:Float, scale:Float}> = []; // where this player's strums started
 
-	// LAN: the other player hit or missed this note of theirs
-	function lanRivalNote(hit:Bool, time:Float, lane:Int, _:Int)
+	// LAN: the other player hit or missed this note of theirs. line -2: BF's player's, for one watching, whose own notes those are
+	function lanRivalNote(hit:Bool, time:Float, lane:Int, line:Int)
 	{
 		if(lane < 0 || lane >= singAnimations.length) return;
+		var bfSide:Bool = line == -2;
 		var found:Note = null;
 		for (note in notes.members)
-			if(note != null && note.exists && !note.mine && note.noteData == lane && Math.abs(note.strumTime - time) < 2 && (!hit || (!note.isSustainNote && !note.hitByOpponent)))
+			if(note != null && note.exists && note.mine == bfSide && note.noteData == lane && Math.abs(note.strumTime - time) < 2 && (!hit || (!note.isSustainNote && !note.hitByOpponent && !(bfSide && note.wasGoodHit))))
 			{
 				found = note;
 				if(!note.isSustainNote) break;
@@ -2417,12 +2420,18 @@ class PlayState extends MusicBeatState
 		if(hit)
 		{
 			if(found == null) return;
+			if(bfSide)
+			{
+				goodNoteHit(found);
+				return;
+			}
 			found.wasGoodHit = true; // and the notes' update plays it
 			if(found.ignoreNote) opponentNoteHit(found); // except the ones a computer would leave
 			return;
 		}
-		if(lanRivalTag != null) lanRivalTag.missed();
-		var char:Character = opponentChar();
+		var tag:objects.LanNameTag = bfSide ? lanMyTag : lanRivalTag;
+		if(tag != null) tag.missed();
+		var char:Character = bfSide ? playerChar() : opponentChar();
 		if(found != null)
 		{
 			var head:Note = found.isSustainNote && found.parent != null ? found.parent : found;
@@ -2440,6 +2449,7 @@ class PlayState extends MusicBeatState
 		char.holdTimer = 0;
 	}
 	var lanRivalTag:objects.LanNameTag;
+	var lanMyTag:objects.LanNameTag;
 
 	// "Disable modcharts": the strums stay where they were when the song started, upright and unscaled by scripts
 	function holdStrums()

@@ -889,6 +889,7 @@ class FreeplayState extends MusicBeatState
 		{
 			backend.Lan.missing(picked[1]);
 			backend.Lan.status = other ? 'They picked ${picked[1]}: their copy is not the same as yours' : 'They picked ${picked[1]}, which you do not have';
+			if(!backend.Lan.duo()) return; // more than two in the lobby: the others play it without this game
 			if(canGet && (other || backend.BotPlayer.on || backend.Lan.modsToGet(picked[0]) == null)) return backend.LanFiles.get(picked[0], picked[1], other); // a mod from the mod list comes from its maker; the bot game takes the LAN copy, as nobody answers its offers
 			backend.Lan.withCatalog(function()
 			{

@@ -4,12 +4,13 @@ import backend.Lan;
 import backend.LanProto;
 import objects.HealthIcon;
 
-// A LAN lobby: its two players with their names, icons and sides, the rules (the host's to set), and picking the next song
+// A LAN lobby: everyone in it (up to four) with their names, icons and sides, the rules (the host's to set), and picking the next song
 class LobbyState extends MusicBeatState
 {
 	static final SPEEDS:Array<Float> = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
-	static final ROWS:Array<String> = ['icon', 'song', 'wheel', 'pass', 'swap', 'speed', 'winBy', 'leave'];
-	static inline var FIRST_RULE:Int = 5;
+	static final ROWS:Array<String> = ['icon', 'song', 'wheel', 'pass', 'swap', 'next', 'mode', 'koth', 'speed', 'winBy', 'leave'];
+	static inline var FIRST_RULE:Int = 6;
+	static inline var ROW_GAP:Int = 38;
 
 	static var icons:Array<String> = null; // every icon in the game and its mods, as mod|icon
 
@@ -21,7 +22,7 @@ class LobbyState extends MusicBeatState
 	var rulesHeader:FlxText;
 	var info:FlxText;
 	var curSelected:Int = 1;
-	var shownIcons:Array<String> = [null, null];
+	var shownIcons:Array<String> = [null, null, null, null];
 	var held:Float = 0;
 	var asked:Array<Bool> = [Lan.swapAsked, Lan.pickAsked];
 
@@ -35,20 +36,20 @@ class LobbyState extends MusicBeatState
 		add(bg);
 
 		title = label(0, 40, FlxG.width, 44, FlxColor.WHITE, CENTER);
-		for (slot in 0...2)
+		for (slot in 0...LanProto.MAX_PEOPLE)
 		{
-			var y:Float = 160 + slot * 190;
-			add(new FlxSprite(50, y - 10).makeGraphic(560, 170, 0x80000000));
+			var y:Float = 150 + slot * 112;
+			add(new FlxSprite(50, y - 5).makeGraphic(560, 102, 0x80000000));
 			var icon:HealthIcon = new HealthIcon('face');
 			icon.setPosition(60, y);
 			playerIcons.push(icon);
 			add(icon);
-			playerNames.push(label(220, y + 25, 380, 34, FlxColor.WHITE, LEFT));
-			playerInfo.push(label(220, y + 75, 380, 20, 0xFFBBBBBB, LEFT));
+			playerNames.push(label(180, y + 12, 420, 30, FlxColor.WHITE, LEFT));
+			playerInfo.push(label(180, y + 55, 420, 20, 0xFFBBBBBB, LEFT));
 		}
-		add(new FlxSprite(660, 150).makeGraphic(570, 450, 0x80000000));
-		for (i => row in ROWS) rows.push(label(680, 160 + i * 46 + (i >= FIRST_RULE ? 30 : 0), 530, 26, FlxColor.WHITE, LEFT));
-		rulesHeader = label(680, 160 + FIRST_RULE * 46 - 4, 530, 22, 0xFFFFD84A, LEFT);
+		add(new FlxSprite(660, 140).makeGraphic(570, 470, 0x80000000));
+		for (i => row in ROWS) rows.push(label(680, 150 + i * ROW_GAP + (i >= FIRST_RULE ? 30 : 0), 530, 24, FlxColor.WHITE, LEFT));
+		rulesHeader = label(680, 150 + FIRST_RULE * ROW_GAP - 4, 530, 22, 0xFFFFD84A, LEFT);
 		info = label(0, FlxG.height - 95, FlxG.width, 20, 0xFFFFD84A, CENTER);
 		super.create();
 		#if !mobile FlxG.mouse.visible = true; #end
@@ -96,7 +97,7 @@ class LobbyState extends MusicBeatState
 		@:privateAccess playerIcons[slot].char = '';
 		playerIcons[slot].changeIcon(parts[1]);
 		Mods.currentModDirectory = '';
-		playerIcons[slot].setGraphicSize(0, 140);
+		playerIcons[slot].setGraphicSize(0, 90);
 		playerIcons[slot].updateHitbox();
 	}
 
@@ -107,10 +108,16 @@ class LobbyState extends MusicBeatState
 			case 'song' | 'wheel': Lan.canPick(); // the host's, or the guest's when handed the pick
 			case 'pass': Lan.connected && !Lan.guestPicks;
 			case 'swap': Lan.connected;
+			case 'next': Lan.hosting && waiting() > 0;
+			case 'mode': Lan.hosting && Lan.people.length > 2;
+			case 'koth': Lan.hosting && Lan.people.length > 2 && Lan.settings.mode == '1v1'; // someone waits for a turn
 			case 'speed' | 'winBy': Lan.hosting;
 			default: true;
 		}
 	}
+
+	static function waiting():Int
+		return Lan.people.filter(p -> p.slot < 0).length;
 
 	function select(change:Int)
 	{
@@ -121,7 +128,7 @@ class LobbyState extends MusicBeatState
 
 	function change(dir:Int)
 	{
-		var rules = Lan.settings;
+		var rules:LanSettings = Reflect.copy(Lan.settings);
 		switch(ROWS[curSelected])
 		{
 			case 'icon':
@@ -130,9 +137,18 @@ class LobbyState extends MusicBeatState
 				Lan.setIcon(list[FlxMath.wrap(at + dir, 0, list.length - 1)]);
 			case 'speed':
 				var at:Int = SPEEDS.indexOf(rules.speed);
-				Lan.setSettings({speed: SPEEDS[Std.int(FlxMath.bound((at < 0 ? 2 : at) + dir, 0, SPEEDS.length - 1))], winBy: rules.winBy});
+				rules.speed = SPEEDS[Std.int(FlxMath.bound((at < 0 ? 2 : at) + dir, 0, SPEEDS.length - 1))];
+				Lan.setSettings(rules);
 			case 'winBy':
-				Lan.setSettings({speed: rules.speed, winBy: LanProto.WIN_BY[FlxMath.wrap(LanProto.WIN_BY.indexOf(rules.winBy) + dir, 0, LanProto.WIN_BY.length - 1)]});
+				rules.winBy = LanProto.WIN_BY[FlxMath.wrap(LanProto.WIN_BY.indexOf(rules.winBy) + dir, 0, LanProto.WIN_BY.length - 1)];
+				Lan.setSettings(rules);
+			case 'mode': // only the modes the lobby has enough people for
+				var modes:Array<String> = LanProto.MODES.filter(m -> LanProto.needs(m) <= Lan.people.length);
+				rules.mode = modes[FlxMath.wrap(modes.indexOf(rules.mode) + dir, 0, modes.length - 1)];
+				Lan.setSettings(rules);
+			case 'koth':
+				rules.koth = !rules.koth;
+				Lan.setSettings(rules);
 			default:
 				return;
 		}
@@ -162,24 +178,24 @@ class LobbyState extends MusicBeatState
 		if(Lan.hosting && ((Lan.swapAsked && !asked[0]) || (Lan.pickAsked && !asked[1]))) FlxG.sound.play(Paths.sound('confirmMenu'));
 		asked = [Lan.swapAsked, Lan.pickAsked];
 
-		// players
-		var owner:String = Lan.hosting ? Lan.myName() : Lan.rivalName;
-		title.text = '${owner.toUpperCase()}\'S LOBBY';
-		var people:Array<{name:String, icon:String, opponent:Bool, host:Bool}> = [{name: Lan.myName() + ' (you)', icon: Lan.myIcon(), opponent: Lan.opponent, host: Lan.hosting}];
-		if(Lan.connected) people.push({name: Lan.rivalName, icon: Lan.rivalIcon, opponent: !Lan.opponent, host: !Lan.hosting});
-		for (slot in 0...2)
+		// everyone, in the host's order (those waiting take their turns in it)
+		var host = Lambda.find(Lan.people, p -> p.id == 0);
+		title.text = '${(host == null ? Lan.myName() : host.name).toUpperCase()}\'S LOBBY';
+		var turn:Int = 0;
+		for (slot in 0...LanProto.MAX_PEOPLE)
 		{
-			var person = people[slot];
+			var person = Lan.people[slot];
 			playerIcons[slot].visible = person != null;
 			if(person == null)
 			{
-				playerNames[slot].text = 'Waiting for a player...';
-				playerInfo[slot].text = 'Others on your network find this lobby\nin Multiplayer > Join Lobby';
+				playerNames[slot].text = slot == Lan.people.length ? 'Waiting for players...' : '';
+				playerInfo[slot].text = slot == Lan.people.length ? 'Others on your network find this lobby in Join Lobby' : '';
 				continue;
 			}
 			showIcon(slot, person.icon);
-			playerNames[slot].text = person.name;
-			playerInfo[slot].text = (Lan.connected ? 'Plays ' + (person.opponent ? 'the opponent' : 'BF') : '') + (person.host ? '   HOST' : '');
+			playerNames[slot].text = person.name + (person.id == Lan.myId ? ' (you)' : '');
+			var role:String = person.slot == 0 ? 'Plays BF' : person.slot == 1 ? 'Plays the opponent' : ++turn == 1 ? 'Watching (next up)' : 'Watching (then them)';
+			playerInfo[slot].text = (Lan.people.length > 1 ? role : '') + (person.id == 0 ? '   HOST' : '');
 		}
 
 		// options
@@ -192,8 +208,11 @@ class LobbyState extends MusicBeatState
 				case 'icon': 'Your icon: ' + value(iconName(Lan.myIcon()));
 				case 'song': 'Pick a song';
 				case 'wheel': 'Spin the song wheel';
-				case 'pass': Lan.hosting ? (Lan.guestPicks ? '${Lan.rivalName} picks the next song' : 'Let ${Lan.connected ? Lan.rivalName : "them"} pick the next song') : Lan.guestPicks ? 'Your pick! (the next song)' : Lan.pickAsked ? 'Asked to pick the next song' : 'Ask to pick the next song';
-				case 'swap': Lan.hosting ? (Lan.swapAsked ? 'Swap sides (${Lan.rivalName} asks)' : 'Swap sides') : Lan.swapAsked ? 'Asked to swap sides' : 'Ask to swap sides';
+				case 'pass': Lan.hosting ? (Lan.guestPicks ? '${pickerName()} picks the next song' : 'Let ${Lan.connected ? nextName() : "them"} pick the next song') : Lan.guestPicks ? 'Your pick! (the next song)' : Lan.pickAsked ? 'Asked to pick the next song' : 'Ask to pick the next song';
+				case 'swap': Lan.hosting ? (Lan.swapAsked ? 'Swap sides (someone asks)' : 'Swap sides') : Lan.swapAsked ? 'Asked to swap sides' : 'Ask to swap sides';
+				case 'next': 'Next players in';
+				case 'mode': 'Mode: ' + value(rules.mode);
+				case 'koth': 'King of the Hill: ' + value(rules.koth ? 'On' : 'Off');
 				case 'speed': 'Song speed: ' + value('${rules.speed}x');
 				case 'winBy': 'Winner by: ' + value(rules.winBy.charAt(0).toUpperCase() + rules.winBy.substr(1));
 				default: Lan.hosting ? 'Close the lobby' : 'Leave the lobby';
@@ -208,8 +227,11 @@ class LobbyState extends MusicBeatState
 		{
 			case 'icon': 'LEFT/RIGHT: change your icon (hold to go faster)';
 			case 'speed' | 'winBy': (ROWS[curSelected] == 'winBy' && rules.winBy == 'competitive' ? 'Whoever wins 2 of score, accuracy and misses   ' : '') + 'LEFT/RIGHT or ENTER: change';
-			case 'swap' if(Lan.swapAsked): Lan.hosting ? 'ENTER: swap sides, as ${Lan.rivalName} asks' : 'ENTER: don\'t ask anymore';
-			case 'pass' if(Lan.pickAsked): Lan.hosting ? 'ENTER: let ${Lan.rivalName} pick, as they ask' : 'ENTER: don\'t ask anymore';
+			case 'mode': '2v2 needs 4, 1v2 needs 3: a team counts its best player   LEFT/RIGHT or ENTER: change';
+			case 'koth': 'After each song the loser waits, who waited longest plays BF, the winner stays on as the opponent   ENTER: change';
+			case 'next': 'ENTER: who plays now waits, who waited longest plays';
+			case 'swap' if(Lan.swapAsked): Lan.hosting ? 'ENTER: swap sides, as asked' : 'ENTER: don\'t ask anymore';
+			case 'pass' if(Lan.pickAsked): Lan.hosting ? 'ENTER: let ${nextName()} pick, as they ask' : 'ENTER: don\'t ask anymore';
 			default: 'ENTER: select';
 		}
 		var result:String = Lan.lastResult();
@@ -266,6 +288,9 @@ class LobbyState extends MusicBeatState
 				case 'pass':
 					FlxG.sound.play(Paths.sound('confirmMenu'));
 					Lan.passPick();
+				case 'next':
+					FlxG.sound.play(Paths.sound('confirmMenu'));
+					Lan.nextPlayers();
 				case 'leave':
 					leave();
 				default:
@@ -273,6 +298,15 @@ class LobbyState extends MusicBeatState
 			}
 		}
 	}
+
+	static function nameOf(id:Int):String
+	{
+		var p = Lambda.find(Lan.people, p -> p.id == id);
+		return p == null ? 'them' : p.name;
+	}
+
+	static function pickerName():String return nameOf(Lan.picker);
+	static function nextName():String return nameOf(Lan.nextPicker());
 
 	override function destroy()
 	{

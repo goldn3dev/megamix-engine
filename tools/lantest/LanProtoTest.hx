@@ -133,6 +133,18 @@ class LanProtoTest
 		check(LanProto.won(a, {score: 60000, misses: 3, accuracy: 80.0}, 'competitive') == null, 'competitive: one each and one level');
 		check(LanProto.lead(a, b, 'competitive') > 0 && LanProto.lead(a, a, 'competitive') == 0, 'competitive: the health bar');
 
+		// more than two: teams, who plays, King of the Hill
+		check(LanProto.best([a, b], 'accuracy') == a && LanProto.best([a, b], 'score') == b && LanProto.best([], 'score') == null, 'a team is its best player');
+		check(LanProto.valid(msg('roster\t[]\t2')) && LanProto.current(msg('roster\t[]\t2'), 0, false, false) && LanProto.current(msg('from\t2\tready\t3'), 0, false, false) && LanProto.valid(msg('from\t2\tready\t3')) && !LanProto.valid(msg('from\tx\tready')), 'roster, from');
+		check(LanProto.arrange([-1, -1, -1], '1v1').join(',') == '0,1,-1', '1v1: the first two play');
+		check(LanProto.arrange([1, -1, 0, -1], '1v1').join(',') == '1,-1,0,-1', 'sides stay');
+		check(LanProto.arrange([0, 1, -1, -1], '2v2').join(',') == '0,1,0,1', '2v2: the waiting fill both sides');
+		check(LanProto.arrange([0, 1, -1, -1], '1v2').join(',') == '0,1,1,-1', '1v2: the opponent side is the two');
+		check(LanProto.arrange([0, 0, 1, -1], '1v2').join(',') == '0,0,1,-1', '1v2: or BF\'s, when it has two already');
+		check(LanProto.arrange([0, 0, 1, 1], '1v1').join(',') == '0,-1,1,-1', 'back to 1v1: the extras wait');
+		check(LanProto.kingOfTheHill([1, 2, 3, 4], 2, 1).join(',') == '3,2,4,1', 'King of the Hill: who waited longest plays BF, the king the opponent, the loser waits last');
+		check(LanProto.needs('2v2') == 4 && LanProto.needs('1v2') == 3 && LanProto.needs('1v1') == 2, 'how many a mode needs');
+
 		Sys.println('$passed passed, $failed failed');
 		Sys.exit(failed == 0 ? 0 : 1);
 	}

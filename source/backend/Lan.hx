@@ -14,13 +14,18 @@ import sys.thread.Thread;
 
 typedef LanLobby = {name:String, ip:String, version:String, seen:Float, ?port:Int} // port: one typed in (a tunnel such as playit.gg), else PORT
 typedef LanStats = {score:Int, misses:Int, accuracy:Float, ?exact:Null<Float>, ?rank:String} // exact: the accuracy with all its decimals; the rank: only at the song's end
-typedef LanSettings = {speed:Float, winBy:String} // winBy: one of LanProto.WIN_BY. Nobody dies in a match
+typedef LanSettings = {speed:Float, winBy:String, mode:String, koth:Bool} // winBy: one of LanProto.WIN_BY; mode: one of LanProto.MODES; koth: King of the Hill. Nobody dies in a match
+/** Someone in the lobby. slot: the side they play (0 BF, 1 the opponent; a song with more strumlines can use more), -1 watching **/
+typedef LanPerson = {id:Int, name:String, icon:String, slot:Int, bot:Bool}
+typedef LanLink = {id:Int, socket:Socket, sync:LanClock} // the host's connection to one guest
 
 /**
-	LAN play, 1v1, as Psych Online plays. A player opens a lobby, which the games of the others on the network find by themselves
-	(as Minecraft's Open to LAN), and one of them joins. The host picks the songs (or hands the next pick to the guest), either can swap
-	sides, both load the song and start its countdown at the same moment, the guest's song follows the host's, and each sees the other's score.
-	The messages are in LanProto; tools/lanbot/lanbot.py is a stand-in player that speaks them.
+	LAN play, as Psych Online plays. A player opens a lobby, which the games of the others on the network find by themselves
+	(as Minecraft's Open to LAN), and up to three join (LanProto.MAX_PEOPLE). Some play (1v1, 2v2 or 1v2: `people`, each with a slot, the side
+	they play) and the rest watch, as BF's player sees the match. The host picks the songs (or hands the next pick to a guest), sides can swap,
+	everyone loads the song and starts its countdown at the same moment, the guests' songs follow the host's, and each sees the others' scores.
+	The guests only talk to the host, which passes their messages on to the others ('from'). King of the Hill: the loser waits, who waited
+	longest plays BF and the winner the opponent. The messages are in LanProto; tools/lanbot/lanbot.py is a stand-in player that speaks them.
 **/
 class Lan
 {
@@ -38,23 +43,33 @@ class Lan
 
 	public static var hosting(default, null):Bool = false;
 	public static var connected(default, null):Bool = false;
-	public static var rivalName(default, null):String = '';
+	/** The other side's players (for whoever watches, the opponent's), as "Ana & Bo" **/
+	public static var rivalName(get, never):String;
+	/** Everyone in the lobby, me too, in the host's order: those watching wait in it for their turn to play **/
+	public static var people(default, null):Array<LanPerson> = [];
+	/** Which of them I am: the host is 0 **/
+	public static var myId(default, null):Int = 0;
+	static var links:Array<LanLink> = []; // the host's: one per guest
+	static var nextId:Int = 1;
+	static var rosterSeen:Bool = false; // the host said who's in the lobby (tools/lanbot never does: then it's the host and me)
+	static var lastPassed:Int = 0; // the last guest the host handed the pick to
 	public static var status:String = '';
 	public static var lobbies(default, null):Array<LanLobby> = [];
 	public static var me(default, null):LanStats = null;
-	public static var rival(default, null):LanStats = null;
+	/** The best of the other side's this song (for whoever watches, the opponent side's) **/
+	public static var rival(get, never):LanStats;
 	public static var pendingSong:Array<String> = null; // folder, song, difficulty: for Freeplay to start
 	public static var pendingWheel:{names:Array<String>, pick:Int, from:String} = null; // the other player spun the wheel: for Freeplay to show
 	// what the other player has, for the wheel (Freeplay's favorite keys: mod/song)
 	public static var librarySent:Bool = false;
 	public static var icon(default, null):String = null; // mine, as mod|icon ('' for the game's own)
-	public static var rivalIcon(default, null):String = '|face';
-	public static var settings:LanSettings = {speed: 1, winBy: 'competitive'}; // the host's to change
+	public static var settings:LanSettings = {speed: 1, winBy: 'competitive', mode: '1v1', koth: false}; // the host's to change
 	public static var joined:Bool = false; // someone just joined my lobby: it asks for the rules
 	public static var spinOnOpen:Bool = false; // Freeplay spins the wheel as it opens
 	static var myKeys:Array<String> = null;
-	public static var rivalFavorites(default, null):Array<String> = [];
-	public static var rivalSongs(default, null):Array<String> = null;
+	public static var rivalFavorites(default, null):Array<String> = []; // everyone else's
+	public static var rivalSongs(default, null):Array<String> = null; // the songs everyone else has: null until all said
+	static var libraryOf:Map<Int, String> = []; // what each has, as they said it (the host tells whoever joins later)
 	/** The mod downloader's list (GitHub), to offer the mod of a song the other player picked. Only its folders come from them, never a link **/
 	public static var catalog(default, null):Dynamic = null;
 	/** My last pick, and the pick to make again once the other player has downloaded its mod: folder, song, difficulty **/
@@ -66,8 +81,11 @@ class Lan
 	public static var rivalTakesFiles(default, null):Bool = false;
 	static var joinPort:Int = PORT; // the host's, for LanFiles' second connection
 
-	/** The host handed the next pick to the guest: one song, then the host picks again **/
-	public static var guestPicks(default, null):Bool = false;
+	/** Who picks the next song: the host (0), or for one song the guest it handed the pick to **/
+	public static var picker(default, null):Int = 0;
+	/** The host: a guest picks the next song. A guest: I do **/
+	public static var guestPicks(get, never):Bool;
+	static function get_guestPicks():Bool return hosting ? picker != 0 : picker == myId;
 	/** The song's number: every message about a song carries it, so what's left of an earlier one is dropped **/
 	public static var seq(default, null):Int = 0;
 	/** The speed both play the song at: the lobby's, or 1 for a Codename song, which can't change speed **/
@@ -93,7 +111,20 @@ class Lan
 	// starting together: both say ready once loaded, the host says when (its clock), both start the countdown then
 	static var started:Bool = false;
 	static var sentReady:Bool = false;
-	static var rivalReady:Bool = false;
+	// each one's part of this song, by id
+	static var liveOf:Map<Int, LanStats> = [];
+	static var finalOf:Map<Int, LanStats> = [];
+	static var readyOf:Map<Int, Bool> = [];
+	static var outOf:Map<Int, Bool> = []; // won't play it: don't have it, couldn't load it, left it
+	static var skipOf:Map<Int, Bool> = [];
+	static var resumeOf:Map<Int, Bool> = [];
+	static var pauseAt:Map<Int, Float> = [];
+	static var pausingOf:Map<Int, Bool> = [];
+	static var doingOf:Map<Int, String> = [];
+	/** Who plays this song, on which side: the lobby as it was when it was picked **/
+	static var match:Array<LanPerson> = [];
+	static var inSongIds:Array<Int> = []; // everyone in the lobby then, those watching too
+	static var playSlot:Null<Int> = null; // my side in this song (null: none yet)
 	static var startFn:Void->Void = null;
 	public static var loadingSong(default, null):Bool = false; // from picking a song until its PlayState opens
 	static var aborted:Bool = false; // the other game won't play this song
@@ -106,7 +137,6 @@ class Lan
 
 	// the end: each says how it went, and the results wait for both
 	static var myFinal:LanStats = null;
-	static var rivalFinal:LanStats = null;
 	static var finishedAt:Float = -1;
 
 	// for the achievements
@@ -119,15 +149,14 @@ class Lan
 	public static var leaveSong:Void->Void = null;
 
 	// what the other player is doing (loading, waiting, playing, paused, dead, done, menus), for the scoreboard and Freeplay
-	public static var rivalDoing(default, null):String = '';
+	public static var rivalDoing(get, never):String;
 	static var doing:String = '';
 
 	// the guest's song follows the host's: small drifts by playing a little faster or slower, a hitch's by a jump
 	static var hostPos:{at:Float, pos:Float} = null; // the host's song position at a time of my clock
-	/** The other player is tools/lanbot: it runs no scripts (intros, cutscenes), so this game keeps the song's time even as the guest **/
-	public static var rivalIsBot(default, null):Bool = false;
+	/** The host is tools/lanbot: it runs no scripts (intros, cutscenes), so this game keeps the song's time even as the guest **/
 	static function leads():Bool
-		return hosting || rivalIsBot;
+		return hosting || (person(0) != null && person(0).bot);
 	static var lastPos:Float = -9;
 	static var lastSync:Float = -99;
 	/** The games came apart: both pause, and go on together by themselves once both have **/
@@ -140,18 +169,15 @@ class Lan
 	/** Their notes are being told this song: their side waits for those instead of hitting everything by itself **/
 	public static var watching(default, null):Bool = false;
 	static var skipVoted:Bool = false; // this player wants to skip the cutscene
-	static var rivalSkip:Bool = false; // the other one does
 
 	// pausing: held for 2 seconds pauses both games; both resume together, 3 seconds after both said so, at the same spot
 	public static inline var PAUSE_HOLD:Float = 2;
 	static var holdSince:Float = -1;
-	public static var rivalPausing(default, null):Bool = false;
+	public static var rivalPausing(get, never):Bool;
 	static var pauseWanted:Bool = false;
 	static var pausedNow:Bool = false;
 	static var pausePos:Null<Float> = null;
-	static var rivalPausePos:Null<Float> = null;
 	public static var wantResume(default, null):Bool = false;
-	static var rivalWantsResume:Bool = false;
 	static var resumeAt:Float = -1;
 	static var resumePos:Null<Float> = null;
 	static var autoPauseWas:Bool = false;
@@ -160,7 +186,120 @@ class Lan
 	static var loopback(get, never):Bool;
 	static function get_loopback():Bool return Sys.getEnv('MEGAMIX_LAN_LOOPBACK') != null;
 
-	public static var opponent(default, null):Bool = false; // my side in the match
+	/** My side: the opponent's **/
+	public static var opponent(get, never):Bool;
+	static function get_opponent():Bool return slotNow() == 1;
+	/** I watch this song (as BF's player sees it): nothing I do counts **/
+	public static var spectating(get, never):Bool;
+	static function get_spectating():Bool return connected && slotNow() < 0;
+
+	static function person(id:Int):LanPerson
+	{
+		for (p in people) if(p.id == id) return p;
+		return null;
+	}
+
+	static function nameOf(id:Int):String
+	{
+		var p:LanPerson = person(id);
+		if(p == null) p = Lambda.find(match, q -> q.id == id);
+		return p == null ? 'Someone' : p.name;
+	}
+
+	/** My side in the lobby now **/
+	public static function mySlot():Int
+	{
+		var p:LanPerson = person(myId);
+		return p == null ? 0 : p.slot;
+	}
+
+	// the side I play in the last song picked (its results too); before any, the lobby's
+	static function slotNow():Int
+		return playSlot != null ? playSlot : mySlot();
+
+	/** Two in the lobby: what only works between two games (a song's files over the LAN, offering a mod's download) is on **/
+	public static function duo():Bool
+		return people.length <= 2;
+
+	/** The other game's connection when there are two: the guest's to the host, or the host's to its one guest **/
+	static function duoSocket():Socket
+		return !duo() ? null : hosting ? (links.length == 1 ? links[0].socket : null) : socket;
+
+	static function linkOf(id:Int):LanLink
+	{
+		for (l in links) if(l.id == id) return l;
+		return null;
+	}
+
+	static function linkFor(s:Socket):LanLink
+	{
+		for (l in links) if(l.socket == s) return l;
+		return null;
+	}
+
+	/** Everyone else in this song, still in the lobby and playing it (or watching) **/
+	static function others():Array<Int>
+		return [for (id in inSongIds) if(id != myId && person(id) != null && !outOf.exists(id)) id];
+
+	static function slotIn(id:Int):Int
+	{
+		for (p in match) if(p.id == id) return p.slot;
+		return -1;
+	}
+
+	static function statsOf(id:Int):LanStats
+		return id == myId ? me : finalOf.exists(id) ? finalOf.get(id) : liveOf.get(id);
+
+	/** The best of a side's players this song by the lobby's rule (all the other sides', with against): null if none has stats **/
+	public static function sideStats(slot:Int, against:Bool = false):LanStats
+		return LanProto.best([for (p in match) if((p.slot == slot) != against && p.slot >= 0 && statsOf(p.id) != null) statsOf(p.id)], settings.winBy);
+
+	/** A side's players this song, as "Ana & Bo" **/
+	public static function sideNames(slot:Int):String
+		return [for (p in match) if(p.slot == slot) p.name].join(' & ');
+
+	/** Whether a side won this song, by its best against the others' best: null for a tie, or without stats **/
+	public static function sideWon(slot:Int):Null<Bool>
+	{
+		var a:LanStats = sideStats(slot), b:LanStats = sideStats(slot, true);
+		return a == null || b == null ? null : LanProto.won(a, b, settings.winBy);
+	}
+
+	/** The results' two sides: the opponent's on the left, BF's on the right; null until both have stats **/
+	public static function resultSides():Array<{name:String, stats:LanStats, won:Null<Bool>}>
+	{
+		var sides = [for (slot in [1, 0]) {name: sideNames(slot), stats: sideStats(slot), won: sideWon(slot)}];
+		return sides[0].stats == null || sides[1].stats == null ? null : sides;
+	}
+
+	static function get_rival():LanStats
+		return slotNow() < 0 ? sideStats(1) : sideStats(slotNow(), true);
+
+	static function get_rivalName():String
+	{
+		var mine:Int = slotNow();
+		var names:Array<String> = [for (p in ((inSong || loadingSong) && match.length > 0 ? match : people)) if(p.id != myId && (mine < 0 ? p.slot == 1 : p.slot >= 0 && p.slot != mine)) p.name];
+		if(names.length == 0) names = [for (p in people) if(p.id != myId) p.name];
+		return names.join(' & ');
+	}
+
+	/** Whoever else is busy with a song (LanProto.BUSY): -1 if nobody **/
+	static function busyOne():Int
+	{
+		for (p in people) if(p.id != myId && LanProto.BUSY.contains(doingOf.get(p.id))) return p.id;
+		return -1;
+	}
+
+	static function get_rivalDoing():String
+	{
+		var id:Int = busyOne();
+		if(id >= 0) return doingOf.get(id);
+		for (p in people) if(p.id != myId && doingOf.exists(p.id)) return doingOf.get(p.id);
+		return '';
+	}
+
+	static function get_rivalPausing():Bool
+		return [for (id => on in pausingOf) if(on && id != myId) id].length > 0;
 
 	/** Seconds, on a clock that doesn't jump: both the pings' times and when to start **/
 	static inline function now():Float return Timer.stamp();
@@ -169,6 +308,7 @@ class Lan
 	public static var swapAsked(default, null):Bool = false;
 	/** The guest wants to pick the next song: the same **/
 	public static var pickAsked(default, null):Bool = false;
+	static var askedPick:Int = -1; // which guest asked
 
 	/** Swaps both players' sides. The guest asks for it, or takes that back **/
 	public static function swapSides()
@@ -181,13 +321,96 @@ class Lan
 			return;
 		}
 		swapAsked = false;
-		opponent = !opponent;
-		send(['side', opponent ? 'bf' : 'opponent']); // theirs
+		for (p in people) if(p.slot == 0 || p.slot == 1) p.slot = 1 - p.slot;
+		arrange();
+		sendRoster();
+		status = sideText();
+	}
+
+	/** The host: whoever plays waits now, and those who waited longest play **/
+	public static function nextPlayers()
+	{
+		var playing:Array<LanPerson> = [for (p in people) if(p.slot >= 0) p];
+		if(!hosting || playing.length == people.length) return;
+		for (p in playing)
+		{
+			people.remove(p);
+			p.slot = -1;
+			people.push(p);
+		}
+		arrange();
+		sendRoster();
 		status = sideText();
 	}
 
 	static function sideText():String
-		return 'Playing with $rivalName: you are ' + (opponent ? 'the opponent' : 'BF');
+	{
+		var role:String = switch(mySlot()) { case 0: 'BF'; case 1: 'the opponent'; default: 'watching'; };
+		return (people.length <= 2 ? 'Playing with $rivalName' : '${people.length} in the lobby') + ': you are ' + (mySlot() < 0 ? 'watching' : role);
+	}
+
+	/** The host: everyone on a side, as the mode has room (those it leaves out wait); a mode needs enough in the lobby, else it's 1v1 **/
+	static function arrange()
+	{
+		if(!hosting) return;
+		if(people.length < LanProto.needs(settings.mode))
+		{
+			settings.mode = '1v1';
+			send(['settings', haxe.Json.stringify(settings)]);
+		}
+		var slots:Array<Int> = LanProto.arrange([for (p in people) p.slot], settings.mode);
+		for (i => p in people) p.slot = slots[i];
+	}
+
+	/** The host tells each guest who's in the lobby, on which side, and which one they are **/
+	static function sendRoster()
+	{
+		var json:String = haxe.Json.stringify(people);
+		for (link in links)
+		{
+			if(person(link.id) == null) continue; // not said hello yet
+			sendTo(link, ['roster', json, link.id]);
+			if(person(link.id).bot) sendTo(link, ['side', person(link.id).slot == 1 ? 'opponent' : 'bf']); // tools/lanbot reads no rosters
+		}
+		mergeLibraries();
+	}
+
+	/** What the others all have: the songs everyone has, anyone's favorites; a song's files go over the LAN only between two **/
+	static function mergeLibraries()
+	{
+		var lists:Array<Array<String>> = [];
+		var favorites:Array<String> = [], files:Bool = duo();
+		for (p in people)
+		{
+			if(p.id == myId) continue;
+			try
+			{
+				var library:Dynamic = haxe.Json.parse(libraryOf.get(p.id));
+				lists.push([for (key in (library.songs:Array<Dynamic>)) Std.string(key)]);
+				for (key in (library.favorites:Array<Dynamic>)) if(!favorites.contains(Std.string(key))) favorites.push(Std.string(key));
+				files = files && library.files == 1;
+			}
+			catch(e:Dynamic)
+			{
+				lists = null; // not in yet
+				break;
+			}
+		}
+		rivalFavorites = favorites;
+		rivalTakesFiles = lists != null && lists.length == 1 && files;
+		if(lists == null || lists.length == 0)
+		{
+			rivalSongs = null;
+			return;
+		}
+		var all:Array<String> = lists[0];
+		for (list in lists.slice(1))
+		{
+			var has:Map<String, Bool> = [for (key in list) key => true];
+			all = [for (key in all) if(has.exists(key)) key];
+		}
+		rivalSongs = all;
+	}
 
 	public static function myName():String
 	{
@@ -214,7 +437,9 @@ class Lan
 		icon = spec;
 		FlxG.save.data.lanIcon = spec;
 		FlxG.save.flush();
-		send(['icon', spec]);
+		if(person(myId) != null) person(myId).icon = spec;
+		if(hosting) sendRoster();
+		else send(['icon', spec]);
 	}
 
 	public static function setSettings(changed:LanSettings)
@@ -222,6 +447,8 @@ class Lan
 		if(!hosting) return;
 		settings = changed;
 		send(['settings', haxe.Json.stringify(settings)]);
+		arrange();
+		sendRoster();
 	}
 
 	/** Every song this game has, as Freeplay's favorite keys (mod/song), the same way Freeplay lists them **/
@@ -264,7 +491,7 @@ class Lan
 		{
 			server = new Socket();
 			server.bind(new Host(loopback ? '127.0.0.1' : '0.0.0.0'), PORT);
-			server.listen(1);
+			server.listen(LanProto.MAX_PEOPLE);
 			announcer = new UdpSocket();
 			announcer.setBroadcast(true);
 		}
@@ -275,6 +502,8 @@ class Lan
 			return;
 		}
 		hosting = true;
+		myId = 0;
+		people = [{id: 0, name: myName(), icon: myIcon(), slot: 0, bot: false}];
 		#if ACHIEVEMENTS_ALLOWED MegaAchievements.lobbyEntered(true); #end
 		lastAnnounce = -9;
 		status = 'Lobby open as "${myName()}" on port $PORT, waiting for someone to join';
@@ -362,23 +591,28 @@ class Lan
 		gen++;
 		closeAll();
 		hosting = connected = false;
-		rivalName = '';
 		status = '';
-		me = rival = null;
+		me = null;
 		pendingSong = null;
 		pendingWheel = null;
-		settings = {speed: 1, winBy: 'competitive'};
-		joined = spinOnOpen = librarySent = guestPicks = swapAsked = pickAsked = false;
+		settings = {speed: 1, winBy: 'competitive', mode: '1v1', koth: false};
+		joined = spinOnOpen = librarySent = swapAsked = pickAsked = rosterSeen = false;
+		picker = myId = lastPassed = 0;
+		askedPick = -1;
+		nextId = 1;
+		people = [];
+		match = [];
+		inSongIds = [];
+		playSlot = null;
+		libraryOf.clear();
+		doingOf.clear();
 		rivalFavorites = [];
 		rivalSongs = null;
 		ModRuntime.lan.clear();
 		lastPick = repick = null;
 		gettingModNow = rivalTakesFiles = false;
 		LanFiles.stop();
-		rivalIcon = '|face';
-		rivalIsBot = false;
-		doing = rivalDoing = '';
-		opponent = false;
+		doing = '';
 		seq = 0;
 		sync = new LanClock();
 		clearMatch();
@@ -388,53 +622,95 @@ class Lan
 	static function closeAll()
 	{
 		for (s in [socket, server, announcer]) if(s != null) try s.close() catch(e:Dynamic) {}
+		for (l in links) try l.socket.close() catch(e:Dynamic) {}
+		links = [];
 		socket = server = null;
 		announcer = null;
 	}
 
+	/** To the others: a guest's go to the host, the host's to every guest **/
 	public static function send(parts:Array<Dynamic>)
+		out(LanProto.line(parts), null, null);
+
+	static function sendTo(link:LanLink, parts:Array<Dynamic>)
+		if(link != null) out(LanProto.line(parts), link, null);
+
+	// to one guest, or everyone (but one)
+	static function out(line:String, to:LanLink, except:LanLink)
 	{
-		if(socket == null) return;
 		#if SMOKE_TEST
 		if(DELAY > 0 || JITTER > 0) // tests: a slow, uneven network
 		{
 			var due:Float = Math.max(lastDue, now() + DELAY + Math.random() * JITTER);
-			delayed.push({due: lastDue = due, line: LanProto.line(parts)});
+			delayed.push({due: lastDue = due, line: line, to: to, except: except});
 			return;
 		}
 		#end
-		write(LanProto.line(parts));
+		write(line, to, except);
 	}
 
-	static function write(line:String)
+	static function write(line:String, to:LanLink = null, except:LanLink = null)
 	{
-		if(socket == null) return;
+		if(to != null) return writeTo(to.socket, line);
+		if(!hosting) return writeTo(socket, line);
+		for (l in links.copy()) if(l != except) writeTo(l.socket, line);
+	}
+
+	static function writeTo(s:Socket, line:String)
+	{
+		if(s == null) return;
 		try
 		{
-			socket.output.writeString(line + '\n');
-			socket.output.flush();
+			s.output.writeString(line + '\n');
+			s.output.flush();
 		}
-		catch(e:Dynamic) lost();
+		catch(e:Dynamic) dropped(s);
+	}
+
+	// a connection broke
+	static function dropped(s:Socket)
+	{
+		if(hosting) dropLink(linkFor(s));
+		else if(s == socket) lost();
 	}
 
 	#if SMOKE_TEST
 	static final DELAY:Float = Sys.getEnv('MEGAMIX_LAN_DELAY_MS') == null ? 0 : Std.parseFloat(Sys.getEnv('MEGAMIX_LAN_DELAY_MS')) / 1000;
 	static final JITTER:Float = Sys.getEnv('MEGAMIX_LAN_JITTER_MS') == null ? 0 : Std.parseFloat(Sys.getEnv('MEGAMIX_LAN_JITTER_MS')) / 1000;
-	static var delayed:Array<{due:Float, line:String}> = [];
+	static var delayed:Array<{due:Float, line:String, to:LanLink, except:LanLink}> = [];
 	static var lastDue:Float = 0;
 	static function flushDelayed(all:Bool = false)
-		while(delayed.length > 0 && (all || delayed[0].due <= now())) write(delayed.shift().line);
+		while(delayed.length > 0 && (all || delayed[0].due <= now()))
+		{
+			var d = delayed.shift();
+			write(d.line, d.to, d.except);
+		}
 	#end
 
+	/** A connection: the guest's to the host, or one more guest's to the host **/
 	static function start(s:Socket)
 	{
-		socket = s;
+		doing = ''; // each tells the others again
+		var link:LanLink = null;
+		if(hosting)
+		{
+			if(links.length == 0)
+			{
+				seq = 0; // a new lobby counts its songs from the start
+				picker = 0;
+			}
+			links.push(link = {id: nextId++, socket: s, sync: new LanClock()});
+		}
+		else
+		{
+			socket = s;
+			seq = 0;
+			picker = 0;
+			people = [];
+			rosterSeen = false;
+			sync = new LanClock();
+		}
 		connected = true;
-		rival = null;
-		doing = rivalDoing = ''; // each tells the other again
-		seq = 0; // a new pair counts its songs from the start
-		guestPicks = false;
-		sync = new LanClock();
 		lastPing = -9;
 		try s.setFastSend(true) catch(e:Dynamic) {}
 		var g:Int = gen;
@@ -447,8 +723,48 @@ class Lan
 			}
 			catch(e:Dynamic) inbox.add([g, 'lost', s]);
 		});
-		send(['hello', myName(), states.MainMenuState.megaMixVersion, myIcon()]);
+		var hello:Array<Dynamic> = ['hello', myName(), states.MainMenuState.megaMixVersion, myIcon(), '', LanProto.TAG]; // '' where tools/lanbot says 'bot'
+		if(link != null) sendTo(link, hello) else send(hello);
 		withCatalog(() -> {});
+	}
+
+	/** The host: a guest left, or its connection broke **/
+	static function dropLink(link:LanLink)
+	{
+		if(link == null || !links.contains(link)) return;
+		try link.socket.close() catch(e:Dynamic) {}
+		links.remove(link);
+		var who:String = nameOf(link.id), p:LanPerson = person(link.id);
+		people.remove(p);
+		doingOf.remove(link.id);
+		libraryOf.remove(link.id);
+		pausingOf.remove(link.id);
+		if(askedPick == link.id)
+		{
+			askedPick = -1;
+			pickAsked = false;
+		}
+		if(picker == link.id) picker = 0;
+		connected = links.length > 0;
+		if(!connected)
+		{
+			if(startFn != null) // waiting for them to load: the song starts alone
+			{
+				started = true;
+				release();
+			}
+			swapAsked = pickAsked = false;
+			watching = false;
+			LanFiles.stop();
+			setPitch(1);
+		}
+		if(p != null)
+		{
+			arrange();
+			sendRoster();
+		}
+		mergeLibraries();
+		status = p == null ? status : '$who left. The lobby is still open'; // its thread accepts the next one
 	}
 
 	/** Runs once the mod list is in (fetched once per game); not at all if it can't be **/
@@ -484,9 +800,10 @@ class Lan
 	static function shown(text:String, max:Int = 100):String
 		return text == null ? '' : ~/[\x00-\x1F]/g.replace(text, ' ').substr(0, max);
 
+	/** The guest lost the host **/
 	static function lost()
 	{
-		var who:String = rivalName.length > 0 ? rivalName : 'The other player';
+		var who:String = person(0) != null ? nameOf(0) : 'The other player';
 		if(socket != null) try socket.close() catch(e:Dynamic) {}
 		socket = null;
 		connected = false;
@@ -495,15 +812,15 @@ class Lan
 			started = true;
 			release();
 		}
-		rivalDoing = '';
-		rivalPausing = false;
-		guestPicks = swapAsked = pickAsked = false;
+		doingOf.clear();
+		pausingOf.clear();
+		picker = 0;
+		swapAsked = pickAsked = false;
 		watching = false;
 		LanFiles.stop();
 		setPitch(1);
-		if(hosting) status = '$who left. The lobby is still open'; // its thread accepts the next one
-		else status = 'Lost the connection to $who';
-		rivalName = '';
+		status = 'Lost the connection to $who';
+		people = [];
 	}
 
 	/** Whether this game picks the next song: the host does, unless it handed the pick to the guest; not while the other is still in a song **/
@@ -514,9 +831,19 @@ class Lan
 	public static function pickText():String
 	{
 		if(!connected) return '';
-		if(LanProto.BUSY.contains(rivalDoing)) return 'Waiting for $rivalName (${doingText(rivalDoing)})';
-		if(hosting) return guestPicks ? '$rivalName picks the next song' : 'You pick the song';
-		return guestPicks ? 'Your pick! You pick the next song' : '${rivalName} (the host) picks the song';
+		if(busyOne() >= 0) return 'Waiting for ${nameOf(busyOne())} (${doingText(rivalDoing)})';
+		if(hosting) return guestPicks ? '${nameOf(picker)} picks the next song' : 'You pick the song';
+		return guestPicks ? 'Your pick! You pick the next song' : picker != 0 ? '${nameOf(picker)} picks the next song' : '${nameOf(0)} (the host) picks the song';
+	}
+
+	/** The host: who it would hand the next pick to: whoever asked, else the next guest in turn (-1: nobody) **/
+	public static function nextPicker():Int
+	{
+		if(askedPick >= 0 && person(askedPick) != null) return askedPick;
+		var guests:Array<Int> = [for (p in people) if(p.id != myId) p.id];
+		if(guests.length == 0) return -1;
+		for (id in guests) if(id > lastPassed) return id;
+		return guests[0];
 	}
 
 	/** The host gives the next pick to the guest: that one song. The guest asks for it, or takes that back **/
@@ -530,10 +857,13 @@ class Lan
 			status = pickAsked ? 'Asked $rivalName to pick the next song' : '';
 			return;
 		}
+		var to:Int = nextPicker();
+		if(to < 0) return;
 		pickAsked = false;
-		guestPicks = true;
-		send(['pick']);
-		status = '$rivalName picks the next song';
+		askedPick = -1;
+		picker = lastPassed = to;
+		send(['pick', to]);
+		status = '${nameOf(to)} picks the next song';
 	}
 
 	/** The picker's song for both: call before loading it. False if this game can't pick now **/
@@ -543,7 +873,7 @@ class Lan
 		#if SMOKE_TEST debug.SmokeTest.lanLog('PICK $folder/$song/$difficulty codename=$codename'); #end
 		seq++;
 		matchSpeed = codename ? 1 : settings.speed;
-		if(!hosting) guestPicks = false; // the guest's one pick
+		picker = 0; // a guest's one pick
 		LanFiles.sending = false;
 		newSong();
 		send(['song', seq, folder, song, difficulty, matchSpeed, codename ? 1 : 0, LanFiles.songList(folder, song, codename)]); // the last: for the other game to see whether its copy is the same
@@ -556,20 +886,25 @@ class Lan
 		clearMatch();
 		loadingSong = true;
 		swapAsked = pickAsked = false;
+		askedPick = -1;
 		pendingWheel = null;
-		me = rival = null;
+		me = null;
+		match = [for (p in people) if(p.slot >= 0) Reflect.copy(p)]; // the lobby can change before the song is over
+		inSongIds = [for (p in people) p.id];
+		playSlot = mySlot();
 	}
 
 	static function clearMatch()
 	{
-		started = sentReady = rivalReady = aborted = false;
-		watching = skipVoted = rivalSkip = false;
+		started = sentReady = aborted = false;
+		watching = skipVoted = false;
+		liveOf.clear(); finalOf.clear(); readyOf.clear(); outOf.clear(); skipOf.clear(); resumeOf.clear(); pauseAt.clear(); pausingOf.clear();
 		health = 1;
 		startFn = null;
 		heldFrames = 0;
 		lastSent = '';
 		waitSince = bothReadySince = goAt = finishedAt = -1;
-		myFinal = rivalFinal = null;
+		myFinal = null;
 		recorded = false;
 		behind = 0;
 		hostPos = null;
@@ -578,8 +913,8 @@ class Lan
 		syncing = false;
 		drift = 0;
 		leaveNow = null;
-		pauseWanted = pausedNow = wantResume = rivalWantsResume = rivalPausing = false;
-		pausePos = rivalPausePos = resumePos = null;
+		pauseWanted = pausedNow = wantResume = false;
+		pausePos = resumePos = null;
 		resumeAt = holdSince = -1;
 	}
 
@@ -607,7 +942,7 @@ class Lan
 	/** Whether the other player could download the mod of a song of mine: in the mod list, and none of its songs in theirs (Freeplay offers it) **/
 	public static function rivalCanGet(folder:String):Bool
 	{
-		if(catalog == null || rivalSongs == null || folder == null || folder.length < 1) return false;
+		if(catalog == null || rivalSongs == null || folder == null || folder.length < 1 || !duo()) return false; // a mod's download is offered between two
 		if(!Lambda.exists(states.ModDownloaderState.catalogMods(catalog), mod -> mod.folder == folder)) return false;
 		return !Lambda.exists(rivalSongs, key -> StringTools.startsWith(key, folder + '/'));
 	}
@@ -712,7 +1047,7 @@ class Lan
 				lobby.seen = clock;
 			case 'accepted':
 				if(connected && LanFiles.accepted(m[2])) return; // the other game's second connection, for a song's files
-				if(connected || inSong || loadingSong) try cast(m[2], Socket).close() catch(e:Dynamic) {} // 1v1, and not into a song that's on
+				if(!hosting || links.length + 1 >= LanProto.MAX_PEOPLE || inSong || loadingSong) try cast(m[2], Socket).close() catch(e:Dynamic) {} // full, and not into a song that's on
 				else start(m[2]);
 			case 'connected':
 				stopFinding();
@@ -720,100 +1055,177 @@ class Lan
 			case 'failed':
 				status = 'Could not join ${m[2]}';
 			case 'lost':
-				if(m[2] == socket) lost();
+				dropped(m[2]);
 			case 'msg':
-				if(m[3] == socket && LanProto.valid(m[2])) message(m[2], m[4]); // anything else is dropped
+				var parts:Array<String> = m[2];
+				if(!LanProto.valid(parts)) return; // anything else is dropped
+				if(hosting)
+				{
+					var link:LanLink = linkFor(m[3]);
+					if(link == null || parts[0] == 'from') return;
+					if(message(parts, m[4], link.id) && RELAYED.contains(parts[0])) // the other guests hear it too
+						out(LanProto.line((['from', link.id]:Array<Dynamic>).concat(cast parts)), null, link);
+				}
+				else if(m[3] == socket)
+				{
+					if(parts[0] != 'from') message(parts, m[4], 0);
+					else if(LanProto.valid(parts.slice(2)) && Std.parseInt(parts[1]) != 0) message(parts.slice(2), m[4], Std.parseInt(parts[1]));
+				}
 			case 'files':
 				LanFiles.handle(m[2]);
 		}
 	}
 
-	static function message(m:Array<String>, arrived:Float)
+	/** What the host passes on from one guest to the others **/
+	static final RELAYED:Array<String> = ['library', 'doing', 'wheel', 'song', 'missing', 'cant', 'quit', 'ready', 's', 'final', 'pausing', 'pause', 'resume', 'desync',
+		'note', 'skip', 'ring', 'value'];
+	/** What only the host says **/
+	static final HOST_ONLY:Array<String> = ['go', 'go3', 'pos', 'settings', 'side', 'roster', 'pick'];
+
+	/** A message from someone (the host is 0): false if it isn't for now, or not theirs to send **/
+	static function message(m:Array<String>, arrived:Float, from:Int):Bool
 	{
 		inline function f(i:Int):Float return Std.parseFloat(m[i]);
 		inline function n(i:Int):Int return Std.parseInt(m[i]);
-		if(!LanProto.current(m, seq, hosting, guestPicks)) return; // an earlier song's, or a pick from who doesn't pick
+		if(!LanProto.current(m, seq, hosting, guestPicks)) return false; // an earlier song's, or a pick from who doesn't pick
+		if(hosting && (m[0] == 'song' || m[0] == 'wheel') && from != picker) return false; // only the guest with the pick
+		if(HOST_ONLY.contains(m[0]) && (hosting || from != 0)) return false;
+		if(hosting && m[0] != 'hello' && person(from) == null) return false; // hello first
 
 		switch(m[0])
 		{
 			case 'hello':
-				rivalName = shown(m[1], 20);
-				rivalIcon = m[3]; // LobbyState only shows an icon this game has
-				rivalIsBot = m[4] == 'bot';
+				var name:String = shown(m[1], 20);
+				var version:String = m[2] != states.MainMenuState.megaMixVersion ? ' (they have v${shown(m[2], 20)}, you have v${states.MainMenuState.megaMixVersion})' : '';
+				if(m[5] != LanProto.TAG) // another protocol: an older or newer game
+				{
+					var why:String = hosting ? '$name tried to join with another version of MegaMix$version' : '$name\'s lobby is another version of MegaMix$version';
+					if(hosting)
+					{
+						sendTo(linkOf(from), ['bye']);
+						dropLink(linkOf(from));
+					}
+					else
+					{
+						send(['bye']);
+						lost();
+					}
+					note(why);
+					status = why;
+					return false;
+				}
+				librarySent = false; // they get what I have
+				swapAsked = pickAsked = false;
 				if(hosting)
 				{
+					var link:LanLink = linkOf(from);
+					if(person(from) != null) return false;
+					people.push({id: from, name: name, icon: m[3], slot: -1, bot: m[4] == 'bot'}); // LobbyState only shows an icon this game has
 					joined = true;
-					send(['settings', haxe.Json.stringify(settings)]);
+					sendTo(link, ['settings', haxe.Json.stringify(settings)]);
+					for (id => library in libraryOf) sendTo(link, ['from', id, 'library', library]); // what the others have
+					arrange();
+					sendRoster();
+					status = '$name joined' + version;
+					return true;
 				}
-				var version:String = m[2] != states.MainMenuState.megaMixVersion ? ' (they have v${shown(m[2], 20)}, you have v${states.MainMenuState.megaMixVersion})' : '';
-				opponent = !hosting; // to start with
-				#if ACHIEVEMENTS_ALLOWED if(!hosting) MegaAchievements.lobbyEntered(false); #end
-				swapAsked = pickAsked = false;
-				librarySent = false;
-				rivalFavorites = [];
-				rivalSongs = null;
-				rivalTakesFiles = false;
+				if(!rosterSeen) // the host and me, until its roster says who else (tools/lanbot sends none)
+				{
+					myId = 1;
+					people = [{id: 0, name: name, icon: m[3], slot: 0, bot: m[4] == 'bot'}, {id: 1, name: myName(), icon: myIcon(), slot: 1, bot: false}];
+				}
+				else if(person(0) != null) person(0).bot = m[4] == 'bot';
+				#if ACHIEVEMENTS_ALLOWED MegaAchievements.lobbyEntered(false); #end
+				mergeLibraries();
 				status = sideText() + version;
+			case 'roster':
+				try
+				{
+					var list:Array<Dynamic> = haxe.Json.parse(m[1]);
+					var got:Array<LanPerson> = [];
+					for (p in list)
+					{
+						if(!Std.isOfType(p.id, Int) || !Std.isOfType(p.slot, Int) || p.slot < -1 || p.slot > 2) throw 'not a roster';
+						got.push({id: p.id, name: shown(Std.string(p.name), 20), icon: Std.string(p.icon), slot: p.slot, bot: p.bot == true});
+					}
+					if(got.length > LanProto.MAX_PEOPLE || !Lambda.exists(got, p -> p.id == n(2))) return false;
+					var was:Int = rosterSeen ? mySlot() : -2;
+					rosterSeen = true;
+					myId = n(2);
+					people = got;
+					if(mySlot() != was) status = sideText();
+					mergeLibraries();
+				}
+				catch(e:Dynamic) {}
 			case 'ping':
-				send(['pong', m[1], arrived, now()]);
+				if(hosting) sendTo(linkOf(from), ['pong', m[1], arrived, now()]);
+				else send(['pong', m[1], arrived, now()]);
 			case 'pong':
-				sync.add(f(1), f(2), f(3), arrived);
+				if(hosting) { if(linkOf(from) != null) linkOf(from).sync.add(f(1), f(2), f(3), arrived); }
+				else sync.add(f(1), f(2), f(3), arrived);
 			case 'pick':
-				guestPicks = true;
+				var to:Null<Int> = m.length > 1 ? Std.parseInt(m[1]) : null; // tools/lanbot's hand it to me
+				picker = to == null ? myId : to;
 				pickAsked = false;
-				if(!aborted) status = '$rivalName lets you pick the next song'; // not over why the last song didn't go on (the lobby says who picks anyway)
+				if(!aborted) status = guestPicks ? '${nameOf(0)} lets you pick the next song' : '${nameOf(picker)} picks the next song'; // not over why the last song didn't go on (the lobby says who picks anyway)
 			case 'song':
-				guestPicks = false;
+				picker = 0;
 				seq = n(1);
 				matchSpeed = Math.max(0.25, Math.min(4, f(5)));
 				newSong();
 				if(Std.string(m[6]) == '1') ModRuntime.lan.set(m[2], CODENAME); // a mod with both engines' files that their game plays with Codename: so does this one, or its song isn't found
 				pendingSong = [m[2], m[3], m[4], m[6] == '1' ? '1' : '0', m[7]]; // a Codename song in their game (which version of its mod to offer); its files (LanFiles)
-				if(inSong) leaveNow = '$rivalName picked ${m[3]}'; // still in a song here: out of it, into theirs
+				if(inSong) leaveNow = '${nameOf(from)} picked ${m[3]}'; // still in a song here: out of it, into theirs
 			case 'missing':
-				abort('$rivalName does not have ${shown(m[2])}');
+				outOf.set(from, true);
+				if(slotIn(from) >= 0) abort('${nameOf(from)} does not have ${shown(m[2])}'); // one watching just doesn't
 			case 'cant':
-				abort('$rivalName could not load ${shown(m[2])}');
+				outOf.set(from, true);
+				if(slotIn(from) >= 0) abort('${nameOf(from)} could not load ${shown(m[2])}');
 			case 'quit':
-				if(myFinal == null) abort('$rivalName left the song');
+				outOf.set(from, true);
+				if(myFinal == null && slotIn(from) >= 0 && !finalOf.exists(from)) abort('${nameOf(from)} left the song');
 			case 'ready':
-				rivalReady = true;
+				readyOf.set(from, true);
 			case 'go':
 				if(!hosting) goAt = sync.known ? sync.toLocal(f(2)) : now() + START_LEAD; // no clock yet (no ping came back): as if it came at once
 			case 'pos':
 				if(!leads() && sync.known) hostPos = {at: sync.toLocal(f(2)), pos: f(3)};
 			case 's':
-				if(rivalFinal == null) rival = {score: n(2), misses: n(3), accuracy: f(4)};
+				if(!finalOf.exists(from)) liveOf.set(from, {score: n(2), misses: n(3), accuracy: f(4)});
 			case 'note':
-				watching = true;
-				if(onRivalNote != null && stats() != null) onRivalNote(m[2] == '1', f(3), n(4), m[5] == null ? -1 : n(5)); // a note can outlast the song
+				var slot:Int = slotIn(from), line:Int = m[5] == null ? -1 : n(5);
+				// the first player of each side but mine is seen playing (whoever watches sees both)
+				if(slot >= 0 && Lambda.find(match, p -> p.slot == slot).id == from && (spectating || slot != slotNow()))
+				{
+					watching = true;
+					if(spectating && slot == 0 && line < 0) line = -2; // Psych: BF's notes, which are "mine" for one watching
+					if(onRivalNote != null && stats() != null) onRivalNote(m[2] == '1', f(3), n(4), line); // a note can outlast the song
+				}
 			case 'ring':
 				if(inSong && states.PlayState.instance != null) states.PlayState.instance.callOnLuas('onRivalRing', [n(2), f(3)]);
 			case 'value':
 				if(inSong && states.PlayState.instance != null) states.PlayState.instance.callOnScripts('onRivalValue', [m[2], f(3)]);
 			case 'skip':
-				rivalSkip = true;
+				skipOf.set(from, true);
 			case 'final':
-				rival = rivalFinal = {score: n(2), misses: n(3), accuracy: f(4), exact: LanProto.exact(m), rank: LanProto.rank(m)};
+				finalOf.set(from, {score: n(2), misses: n(3), accuracy: f(4), exact: LanProto.exact(m), rank: LanProto.rank(m)});
 				record();
 			case 'doing':
-				rivalDoing = m[1];
-				if(m[1] != 'playing') rivalPausing = false;
+				doingOf.set(from, m[1]);
+				if(m[1] != 'playing') pausingOf.remove(from);
 			case 'pausing':
-				rivalPausing = m[2] == '1';
+				pausingOf.set(from, m[2] == '1');
 			case 'pause':
-				rivalPausePos = f(2);
-				rivalPausing = false;
-				if(!pausedNow)
-				{
-					pauseWanted = true;
-					rivalWantsResume = false;
-				}
+				pauseAt.set(from, f(2));
+				pausingOf.remove(from);
+				resumeOf.remove(from);
+				if(!pausedNow) pauseWanted = true;
 			case 'desync':
 				syncing = true;
 				if(!pausedNow) pauseWanted = true;
 			case 'resume':
-				rivalWantsResume = true;
+				resumeOf.set(from, true);
 				checkResume();
 			case 'go3':
 				if(pausedNow && resumeAt < 0)
@@ -822,14 +1234,8 @@ class Lan
 					resumePos = f(3);
 				}
 			case 'library':
-				try
-				{
-					var library:Dynamic = haxe.Json.parse(m[1]);
-					rivalFavorites = [for (key in (library.favorites:Array<Dynamic>)) Std.string(key)];
-					rivalSongs = [for (key in (library.songs:Array<Dynamic>)) Std.string(key)];
-					rivalTakesFiles = library.files == 1;
-				}
-				catch(e:Dynamic) {}
+				libraryOf.set(from, m[1]);
+				mergeLibraries();
 			case 'wheel':
 				try
 				{
@@ -838,56 +1244,68 @@ class Lan
 				}
 				catch(e:Dynamic) {}
 			case 'icon':
-				rivalIcon = m[1];
-			case 'getmod': // they didn't have my song's mod: what they're doing about it
+				if(person(from) != null) person(from).icon = m[1];
+				if(hosting) sendRoster();
+			case 'getmod': // they didn't have my song's mod: what they're doing about it (only between two)
 				#if SMOKE_TEST if(m[1] != 'downloading') debug.SmokeTest.lanLog('GETMOD got ${m[1]}'); #end
 				var song:String = lastPick != null ? lastPick[1] : 'the song';
+				var who:String = nameOf(from);
 				if(LanFiles.sending) switch(m[1]) // they asked this game for its song's files
 				{
-					case 'asking': status = '$rivalName does not have your copy of $song: offering to send it';
-					case 'downloading': status = 'Sending $song to $rivalName ' + bar(n(2));
-					case 'no': status = '$rivalName did not take your copy of $song';
-					case 'failed': status = 'Could not send $song to $rivalName';
+					case 'asking': status = '$who does not have your copy of $song: offering to send it';
+					case 'downloading': status = 'Sending $song to $who ' + bar(n(2));
+					case 'no': status = '$who did not take your copy of $song';
+					case 'failed': status = 'Could not send $song to $who';
 				}
 				else switch(m[1])
 				{
-					case 'asking': status = '$rivalName does not have $song: asking them to download its mod';
-					case 'downloading': status = '$rivalName is downloading the mod for $song ' + bar(n(2));
-					case 'no': status = '$rivalName did not want to download the mod for $song';
-					case 'failed': status = '$rivalName could not download the mod for $song';
+					case 'asking': status = '$who does not have $song: asking them to download its mod';
+					case 'downloading': status = '$who is downloading the mod for $song ' + bar(n(2));
+					case 'no': status = '$who did not want to download the mod for $song';
+					case 'failed': status = '$who could not download the mod for $song';
 				}
 				if(m[1] == 'done')
 				{
-					status = LanFiles.sending ? '$rivalName has $song: starting it' : '$rivalName got the mod: starting $song';
+					status = LanFiles.sending ? '$who has $song: starting it' : '$who got the mod: starting $song';
 					repick = lastPick; // LobbyState and Freeplay pick it again
 					lastPick = null;
 				}
 			case 'settings':
-				if(hosting) return; // the host's to set
 				try
 				{
 					var changed:Dynamic = haxe.Json.parse(m[1]);
 					var speed:Float = changed.speed, winBy:String = changed.winBy;
-					if(LanProto.finite(speed) && speed >= 0.25 && speed <= 4 && LanProto.WIN_BY.contains(winBy)) settings = {speed: speed, winBy: winBy};
+					var mode:String = LanProto.MODES.contains(changed.mode) ? changed.mode : '1v1'; // tools/lanbot's have no mode
+					if(LanProto.finite(speed) && speed >= 0.25 && speed <= 4 && LanProto.WIN_BY.contains(winBy)) settings = {speed: speed, winBy: winBy, mode: mode, koth: changed.koth == true};
 				}
 				catch(e:Dynamic) {}
 			case 'ask':
 				var yes:Bool = m[2] == 'yes';
-				if(!hosting) return;
+				if(!hosting) return false;
 				if(m[1] == 'swap') swapAsked = yes;
-				else if(m[1] == 'pick') pickAsked = yes && !guestPicks;
-				status = !yes ? sideText() : m[1] == 'swap' ? '$rivalName wants to swap sides' : '$rivalName wants to pick the next song';
+				else if(m[1] == 'pick')
+				{
+					pickAsked = yes && !guestPicks;
+					askedPick = pickAsked ? from : -1;
+				}
+				status = !yes ? sideText() : m[1] == 'swap' ? '${nameOf(from)} wants to swap sides' : '${nameOf(from)} wants to pick the next song';
 			case 'sendme':
 				LanFiles.asked(m[2], m[3], m[4]);
 			case 'filesgo':
 				LanFiles.go(m[1]);
-			case 'side':
+			case 'side': // tools/lanbot as the host
 				swapAsked = false;
-				opponent = m[1] == 'opponent';
+				if(!rosterSeen && person(myId) != null)
+				{
+					person(myId).slot = m[1] == 'opponent' ? 1 : 0;
+					if(person(0) != null) person(0).slot = 1 - person(myId).slot;
+				}
 				status = sideText();
 			case 'bye':
-				lost();
+				if(hosting) dropLink(linkOf(from));
+				else lost();
 		}
+		return true;
 	}
 
 	static function update()
@@ -897,7 +1315,7 @@ class Lan
 		var m:Array<Dynamic>;
 		while((m = inbox.pop(false)) != null) handle(m);
 
-		if(hosting && !connected && !inSong && !loadingSong && announcer != null && clock - lastAnnounce > 1.5)
+		if(hosting && links.length + 1 < LanProto.MAX_PEOPLE && !inSong && !loadingSong && announcer != null && clock - lastAnnounce > 1.5) // while there's room
 		{
 			lastAnnounce = clock;
 			var bytes = haxe.io.Bytes.ofString([LanProto.TAG, myName(), states.MainMenuState.megaMixVersion].join('\t'));
@@ -908,7 +1326,7 @@ class Lan
 		}
 		lobbies = [for (l in lobbies) if(clock - l.seen < 5) l];
 		if(LanFiles.swapped && !connected && !inSong && !loadingSong) LanFiles.restore(); // the match is over: another game's files leave my mods
-		if(connected && rivalName.length > 0 && !librarySent) // what I have, for the songs both can play and the wheel
+		if(connected && people.length > 1 && !librarySent) // what I have, for the songs all can play and the wheel
 		{
 			librarySent = true;
 			var favorites:Array<String> = FlxG.save.data.favorites;
@@ -944,13 +1362,15 @@ class Lan
 		{
 			if(!inSong) playSeq = seq;
 			if(myFinal == null) me = live;
-			var winning:Float = me == null || rival == null ? 1 : 1 + 0.9 * LanProto.lead(me, rival, settings.winBy);
+			var view:Int = Std.int(Math.max(0, slotNow())); // one watching sees BF's side as theirs
+			var ours:LanStats = sideStats(view), theirs:LanStats = sideStats(view, true);
+			var winning:Float = ours == null || theirs == null ? 1 : 1 + 0.9 * LanProto.lead(ours, theirs, settings.winBy);
 			health += (winning - health) * (1 - Math.exp(-FlxG.elapsed * 4));
 			if(connected && started && myFinal == null && rival != null && rival.score > 0 && songEnd() > 0 && rawPos() >= songEnd() / 2)
 				behind = Math.max(behind, 1 - live.score / rival.score);
 			inSong = true;
 			loadingSong = false;
-			if(connected && myFinal == null && clock - lastStats > 0.25)
+			if(connected && myFinal == null && !spectating && clock - lastStats > 0.25)
 			{
 				lastStats = clock;
 				var line:String = '${live.score}\t${live.misses}\t${live.accuracy}';
@@ -991,10 +1411,13 @@ class Lan
 			sentReady = true;
 			send(['ready', seq]);
 		}
-		if(sentReady && rivalReady && bothReadySince < 0) bothReadySince = t;
+		var loading:Array<Int> = [for (id in others()) if(!readyOf.exists(id)) id];
+		if(sentReady && loading.length == 0 && bothReadySince < 0) bothReadySince = t;
 		if(hosting && bothReadySince >= 0 && goAt < 0)
 		{
-			goAt = t + START_LEAD + sync.rtt;
+			var rtt:Float = 0;
+			for (l in links) rtt = Math.max(rtt, l.sync.rtt);
+			goAt = t + START_LEAD + rtt;
 			send(['go', seq, goAt]);
 		}
 		if(goAt >= 0 && t >= goAt)
@@ -1005,8 +1428,13 @@ class Lan
 			setPos(rawPos() + late - FlxG.elapsed * 1000 * rate()); // started a frame (or a stall) after the moment: as if on it, less the frame the song's update adds
 			return;
 		}
-		if(!rivalReady && t - waitSince > LOAD_TIMEOUT) giveUp('$rivalName took too long to load the song');
-		else if(bothReadySince >= 0 && t - bothReadySince > GO_TIMEOUT) giveUp('$rivalName never started the song');
+		if(hosting && loading.length > 0 && t - waitSince > LOAD_TIMEOUT)
+		{
+			var late:Array<Int> = [for (id in loading) if(slotIn(id) >= 0) id];
+			if(late.length > 0) giveUp('${nameOf(late[0])} took too long to load the song');
+			else for (id in loading) outOf.set(id, true); // only watching: the song starts without them
+		}
+		else if(!hosting && goAt < 0 && t - waitSince > LOAD_TIMEOUT + GO_TIMEOUT) giveUp('${nameOf(0)} never started the song');
 	}
 
 	static function stats():LanStats
@@ -1039,18 +1467,46 @@ class Lan
 		finishedAt = now();
 		songLength = songEnd();
 		longestCombo = maxCombo();
-		send(['final', seq, done.score, done.misses, done.accuracy, done.rank, done.exact]);
+		if(!spectating) // one watching only sees the results
+		{
+			finalOf.set(myId, done);
+			send(['final', seq, done.score, done.misses, done.accuracy, done.rank, done.exact]);
+		}
 		record();
 	}
 
-	// both finished: the match counts, once, whatever happens after that
+	// every player finished: the match counts, once, whatever happens after that
 	static function record()
 	{
-		if(recorded || myFinal == null || rivalFinal == null) return;
+		if(recorded || match.length == 0) return;
+		for (p in match) if(!finalOf.exists(p.id)) return;
 		recorded = true;
+		var mine:Int = slotNow();
 		#if ACHIEVEMENTS_ALLOWED
-		MegaAchievements.matchEnd({winBy: settings.winBy, me: myFinal, rival: rivalFinal, name: rivalName, song: null, length: songLength, behind: behind, combo: longestCombo, fair: matchSpeed >= 1});
+		if(match.length == 2 && mine >= 0 && myFinal != null) // the achievements are 1v1's: a team's match, or one watched, doesn't count
+			MegaAchievements.matchEnd({winBy: settings.winBy, me: myFinal, rival: sideStats(mine, true), name: sideNames(1 - mine), song: null, length: songLength, behind: behind, combo: longestCombo, fair: matchSpeed >= 1});
 		#end
+		if(hosting) kingOfTheHill();
+	}
+
+	/** The host, after a 1v1 song in King of the Hill: the loser waits, who has waited longest plays BF, the winner (the king) the opponent. A tie: the king stays **/
+	static function kingOfTheHill()
+	{
+		var bf:LanPerson = Lambda.find(match, p -> p.slot == 0), king:LanPerson = Lambda.find(match, p -> p.slot == 1);
+		if(!settings.koth || settings.mode != '1v1' || people.length < 3 || match.length != 2 || bf == null || king == null || person(bf.id) == null || person(king.id) == null) return;
+		var loser:LanPerson = bf;
+		if(sideWon(0) == true)
+		{
+			loser = king;
+			king = bf;
+		}
+		var order:Array<Int> = LanProto.kingOfTheHill([for (p in people) p.id], king.id, loser.id);
+		people = [for (id in order) person(id)];
+		for (i => p in people) p.slot = i == 0 ? 0 : i == 1 ? 1 : -1;
+		arrange();
+		sendRoster();
+		#if SMOKE_TEST debug.SmokeTest.lanLog('KOTH king ${king.name}, ${loser.name} waits: ' + [for (p in people) '${p.name}:${p.slot}'].join(' ')); #end
+		status = 'King of the Hill: ${king.name} stays, ${people[0].name} takes them on';
 	}
 
 	// how long the song is
@@ -1087,7 +1543,11 @@ class Lan
 
 	/** The results wait for the other player's, while they're still playing **/
 	public static function awaitingFinal():Bool
-		return connected && myFinal != null && rivalFinal == null && ['waiting', 'playing', 'paused'].contains(rivalDoing) && now() - finishedAt < FINAL_TIMEOUT;
+		return connected && myFinal != null && unfinished().length > 0 && now() - finishedAt < FINAL_TIMEOUT;
+
+	/** The players still playing the song, as "Ana, Bo" **/
+	public static function unfinished():String
+		return [for (p in match) if(p.id != myId && !finalOf.exists(p.id) && ['waiting', 'playing', 'paused'].contains(doingOf.get(p.id))) p.name].join(', ');
 
 	/** The in-song scoreboard, if there's a match **/
 	public static function scoreboard():FlxText
@@ -1103,13 +1563,15 @@ class Lan
 	static function boardText():String
 	{
 		function line(name:String, s:LanStats):String return s == null ? '$name  -' : '$name  ${s.score}  ${s.misses} miss  ${s.accuracy}%';
-		var text:String = line('YOU', me) + '\n' + line(rivalName.length > 0 ? rivalName.toUpperCase() : 'RIVAL', rival);
+		var text:String = match.length == 2 && !spectating ? line('YOU', me) + '\n' + line(rivalName.length > 0 ? rivalName.toUpperCase() : 'RIVAL', rival)
+			: (spectating ? 'WATCHING\n' : '') + [for (p in match) (p.slot == 0 ? 'BF ' : 'OPP ') + line(p.id == myId ? 'YOU' : p.name.toUpperCase(), statsOf(p.id))].join('\n');
 		if(connected && rivalDoing != 'playing' && rivalDoing.length > 0) text += '  (' + doingText(rivalDoing) + ')';
-		if(!started && connected) text += startFn == null ? '' : goAt >= 0 ? '\nStarting together...' : rivalReady ? '\nStarting...' : '\nWaiting for ${rivalName} to load...\n(ESCAPE: leave)';
+		var loading:Array<String> = [for (id in others()) if(!readyOf.exists(id)) nameOf(id)];
+		if(!started && connected) text += startFn == null ? '' : goAt >= 0 ? '\nStarting together...' : loading.length == 0 ? '\nStarting...' : '\nWaiting for ${loading.join(", ")} to load...\n(ESCAPE: leave)';
 		else if(!connected) text += '\n(disconnected)';
 		if(matchSpeed != settings.speed) text += '\nA Codename song: played at ${matchSpeed}x';
 		if(holdSince >= 0) text += '\nHOLD TO PAUSE: ' + Std.int(Math.min(PAUSE_HOLD, Sys.time() - holdSince) * 10) / 10 + ' / $PAUSE_HOLD';
-		if(rivalPausing) text += '\n${rivalName} is pausing...';
+		if(rivalPausing) text += '\n' + [for (id => on in pausingOf) if(on && id != myId) nameOf(id)].join(', ') + ' is pausing...';
 		return text;
 	}
 
@@ -1278,46 +1740,61 @@ class Lan
 
 	/** This player hit or missed a note (its time, lane, and Codename strumline): the other game shows it **/
 	public static function sendNote(hit:Bool, time:Float, lane:Int, line:Int = -1)
-		if(connected && started) send(['note', seq, hit ? 1 : 0, Math.round(time * 100) / 100, lane, line]);
+		if(connected && started && !spectating) send(['note', seq, hit ? 1 : 0, Math.round(time * 100) / 100, lane, line]);
 
 	/** Called by Triple Trouble's ring script: how many this player has now, and the time of the one just hit (-1 if none) **/
 	public static function sendRing(rings:Int, time:Float)
-		if(connected && started) send(['ring', seq, rings, Math.round(time * 100) / 100]);
+		if(connected && started && !spectating) send(['ring', seq, rings, Math.round(time * 100) / 100]);
 
 	/** Called by a song's script: a number of this player's that the other game's scripts get in onRivalValue(name, value) **/
 	public static function sendValue(name:String, value:Float)
-		if(connected && started) send(['value', seq, name, value]);
+		if(connected && started && !spectating) send(['value', seq, name, value]);
 
-	// ___ cutscenes: skipped only once both want to ___
+	// ___ cutscenes: skipped only once every player wants to (those watching skip with them) ___
 
-	/** Whether the cutscene that's on skips now: this player just asked to (or asked before), and so did the other, or they're past it **/
+	// the players who haven't asked to skip yet, and aren't past it either
+	static function votersLeft():Array<Int>
+		return [for (id in others()) if(slotIn(id) >= 0 && !person(id).bot && !skipOf.exists(id) && !(started ? finalOf.exists(id) : readyOf.exists(id))) id];
+
+	/** Whether the cutscene that's on skips now: this player just asked to (or asked before), and so did the others, or they're past it **/
 	public static function skip(asked:Bool):Bool
 	{
 		if(!connected) return asked;
-		if(BotPlayer.on && rivalSkip) asked = true; // the bot has no opinion
-		if(asked && !skipVoted)
+		if(BotPlayer.on && Lambda.count(skipOf) > 0) asked = true; // the bot has no opinion
+		if(asked && !skipVoted && !spectating)
 		{
 			skipVoted = true;
 			send(['skip', seq]);
 		}
-		if(!skipVoted || !(rivalSkip || rivalIsBot || (started ? rivalFinal != null : rivalReady))) return false;
-		skipVoted = rivalSkip = false; // the next cutscene's another vote
+		if((!skipVoted && !spectating) || votersLeft().length > 0) return false;
+		skipVoted = false; // the next cutscene's another vote
+		skipOf.clear();
 		return true;
 	}
 
 	/** What the vote says now, or null **/
 	public static function skipText():String
-		return !connected ? null : skipVoted ? 'Skip cutscene: 1/2 (waiting for $rivalName)' : rivalSkip ? '$rivalName wants to skip (1/2): hold SPACE' : null;
+	{
+		if(!connected || spectating) return null;
+		var players:Array<Int> = [for (id in others()) if(slotIn(id) >= 0) id];
+		var asked:Array<Int> = [for (id in players) if(skipOf.exists(id)) id];
+		var votes:Int = asked.length + (skipVoted ? 1 : 0), all:Int = players.length + 1;
+		if(votes == 0) return null;
+		return skipVoted ? 'Skip cutscene: $votes/$all (waiting for ${[for (id in votersLeft()) nameOf(id)].join(", ")})' : '${nameOf(asked[0])} wants to skip ($votes/$all): hold SPACE';
+	}
 
 	public static function clearSkip()
-		skipVoted = rivalSkip = false;
+	{
+		skipVoted = false;
+		skipOf.clear();
+	}
 
 	// ___ pausing ___
 
-	/** Each frame while the pause key could pause: true once it has been held long enough **/
+	/** Each frame while the pause key could pause: true once it has been held long enough. Whoever watches doesn't pause the match **/
 	public static function holdToPause(held:Bool):Bool
 	{
-		if(!held)
+		if(!held || spectating)
 		{
 			if(holdSince >= 0) send(['pausing', seq, 0]);
 			holdSince = -1;
@@ -1333,7 +1810,7 @@ class Lan
 		return true;
 	}
 
-	/** The other player paused: true once, for this game to pause too **/
+	/** Another player paused: true once, for this game to pause too **/
 	public static function takePause():Bool
 	{
 		if(!pauseWanted) return false;
@@ -1352,6 +1829,7 @@ class Lan
 		setPitch(1);
 		pausePos = rawPos();
 		send(['pause', seq, pausePos]);
+		if(spectating) readyToResume(); // the players decide
 	}
 
 	public static function readyToResume()
@@ -1362,36 +1840,43 @@ class Lan
 		checkResume();
 	}
 
+	// the others still in the song
+	static function stillIn():Array<Int>
+		return [for (id in others()) if(['waiting', 'playing', 'paused'].contains(doingOf.get(id))) id];
+
 	static function checkResume()
 	{
 		if(!pausedNow || !wantResume || resumeAt >= 0) return;
-		var alone:Bool = !connected || ['dead', 'done', 'menus', 'loading', ''].contains(rivalDoing);
-		if(alone)
+		var inIt:Array<Int> = connected ? stillIn() : [];
+		if(inIt.length == 0) // alone
 		{
 			resumeAt = now() + 3;
 			resumePos = pausePos;
 		}
-		else if(rivalWantsResume && hosting) // the host says when and where, so both go on together from the earlier spot
+		else if(hosting && Lambda.foreach(inIt, id -> resumeOf.exists(id))) // the host says when and where, so all go on together from the earliest spot
 		{
-			resumePos = rivalPausePos != null && pausePos != null ? Math.min(pausePos, rivalPausePos) : pausePos;
+			resumePos = pausePos;
+			for (id in inIt) if(pauseAt.exists(id) && resumePos != null) resumePos = Math.min(resumePos, pauseAt.get(id));
 			resumeAt = now() + 3;
 			send(['go3', seq, resumeAt, resumePos]);
 		}
 	}
 
-	/** Seconds until both resume, or null while waiting **/
+	/** Seconds until all resume, or null while waiting **/
 	public static function resumeIn():Null<Float>
 	{
-		checkResume(); // the other player may have left meanwhile
+		checkResume(); // the others may have left meanwhile
 		return resumeAt < 0 ? null : resumeAt - now();
 	}
 
-	/** What the pause menu says about the other player **/
+	/** What the pause menu says about the others **/
 	public static function pauseText():String
 	{
 		if(!connected) return 'The other player left';
-		if(wantResume) return rivalWantsResume ? '$rivalName is ready' : 'Waiting for $rivalName to resume...';
-		return rivalWantsResume ? '$rivalName wants to resume' : 'Both games are paused';
+		var inIt:Array<Int> = stillIn();
+		var ready:Array<String> = [for (id in inIt) if(resumeOf.exists(id)) nameOf(id)], notYet:Array<String> = [for (id in inIt) if(!resumeOf.exists(id)) nameOf(id)];
+		if(wantResume) return notYet.length == 0 ? (ready.length == 1 ? '${ready[0]} is ready' : 'Everyone is ready') : 'Waiting for ${notYet.join(", ")} to resume...';
+		return ready.length > 0 ? '${ready.join(", ")} ${ready.length == 1 ? "wants" : "want"} to resume' : inIt.length > 1 ? 'Every game is paused' : 'Both games are paused';
 	}
 
 	/** The countdown ended: call before the pause menu closes, which plays the song on from where this puts it **/
@@ -1399,8 +1884,10 @@ class Lan
 	{
 		var pos:Null<Float> = resumePos != null ? resumePos : pausePos;
 		if(pos != null) setPos(pos + Math.max(0, now() - resumeAt) * 1000 * rate());
-		pausedNow = wantResume = rivalWantsResume = syncing = false;
-		pausePos = rivalPausePos = resumePos = null;
+		pausedNow = wantResume = syncing = false;
+		resumeOf.clear();
+		pauseAt.clear();
+		pausePos = resumePos = null;
 		resumeAt = -1;
 		hostPos = null;
 		lastPos = -9;
@@ -1419,16 +1906,18 @@ class Lan
 	/** Who won the last song, by the lobby's rule **/
 	public static function lastResult():String
 	{
-		if(me == null || rival == null) return null;
-		var won:Null<Bool> = iWon();
-		return 'LAST SONG (by ${settings.winBy}): you ${showStat(me)}, $rivalName ${showStat(rival)}' + (won == true ? ' - YOU WON!' : won == false ? ' - they won' : ' - a tie') + (settings.winBy == 'competitive' ? ' ' + tally(me, rival) : '');
+		var sides = resultSides();
+		if(sides == null) return null;
+		var won:Null<Bool> = iWon(), winner:String = sides[0].won == true ? sides[0].name : sides[1].won == true ? sides[1].name : null;
+		var verdict:String = slotNow() < 0 ? (winner == null ? ' - a tie' : ' - $winner won') : won == true ? ' - YOU WON!' : won == false ? ' - they won' : ' - a tie';
+		return 'LAST SONG (by ${settings.winBy}): ${sides[0].name} ${showStat(sides[0].stats)}, ${sides[1].name} ${showStat(sides[1].stats)}' + verdict + (settings.winBy == 'competitive' ? ' ' + tally(sides[0].stats, sides[1].stats) : '');
 	}
 
-	/** Whether I won the last song by the lobby's rule: null for a tie, or without one **/
+	/** Whether my side won the last song by the lobby's rule: null for a tie, without one, or watching **/
 	public static function iWon():Null<Bool>
-		return me == null || rival == null ? null : LanProto.won(me, rival, settings.winBy);
+		return slotNow() < 0 ? null : sideWon(slotNow());
 
-	/** A match's health, which nobody dies of: who's winning by the lobby's rule, from 0 (the other player) to 2 (this one) **/
+	/** A match's health, which nobody dies of: who's winning by the lobby's rule, from 0 (the other side) to 2 (this one; for whoever watches, BF's) **/
 	public static var health(default, null):Float = 1;
 
 	/** Competitive: the stats one player won and the other did, as 2-1 **/
