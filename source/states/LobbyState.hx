@@ -66,7 +66,7 @@ class LobbyState extends MusicBeatState
 		return text;
 	}
 
-	static function iconChoices():Array<String>
+	public static function iconChoices():Array<String>
 	{
 		if(icons != null) return icons;
 		icons = [];
@@ -88,16 +88,24 @@ class LobbyState extends MusicBeatState
 		return name.startsWith('icon-') ? name.substr(5) : name;
 	}
 
-	function showIcon(slot:Int, spec:String)
+	function showIcon(slot:Int, id:Int, spec:String)
 	{
-		if(shownIcons[slot] == spec) return;
-		shownIcons[slot] = spec;
-		if(!iconChoices().contains(spec)) spec = '|face'; // the other player's: only an icon this game has
-		var parts:Array<String> = spec.split('|');
-		Mods.currentModDirectory = parts[0]; // the icon comes from its mod
-		@:privateAccess playerIcons[slot].char = '';
-		playerIcons[slot].changeIcon(parts[1]);
-		Mods.currentModDirectory = '';
+		var have:Bool = iconChoices().contains(spec);
+		var pic:openfl.display.BitmapData = have ? null : Lan.iconPic(id, spec); // one this game hasn't: the picture their game sent
+		var key:String = '$id|$spec|${pic != null}';
+		if(shownIcons[slot] == key) return;
+		shownIcons[slot] = key;
+		if(pic != null)
+			playerIcons[slot].loadIcon(flixel.graphics.FlxGraphic.fromBitmapData(pic, true), spec.split('|')[1]); // a copy: the sprite's graphic is freed with it
+		else
+		{
+			if(!have) spec = '|face'; // until it comes, or if it can't
+			var parts:Array<String> = spec.split('|');
+			Mods.currentModDirectory = parts[0]; // the icon comes from its mod
+			@:privateAccess playerIcons[slot].char = '';
+			playerIcons[slot].changeIcon(parts[1]);
+			Mods.currentModDirectory = '';
+		}
 		playerIcons[slot].setGraphicSize(0, 90);
 		playerIcons[slot].updateHitbox();
 		playerIcons[slot].setPosition(55 + (110 - playerIcons[slot].width) / 2, 150 + slot * 112 + 1); // centred on its card's left end
@@ -194,7 +202,7 @@ class LobbyState extends MusicBeatState
 				playerInfo[slot].text = slot == Lan.people.length ? 'Others on your network find this lobby in Join Lobby' : '';
 				continue;
 			}
-			showIcon(slot, person.icon);
+			showIcon(slot, person.id, person.icon);
 			playerNames[slot].text = person.name + (person.id == Lan.myId ? ' (you)' : '');
 			var role:String = person.slot == 0 ? 'Plays BF' : person.slot == 1 ? 'Plays the opponent' : ++turn == 1 ? 'Watching (next up)' : 'Watching (then them)';
 			playerInfo[slot].text = (Lan.people.length > 1 ? role : '') + (person.id == 0 ? '   HOST' : '');

@@ -37,23 +37,28 @@ class HealthIcon extends FlxSprite
 				return;
 			}
 
-			animated = false;
-			var graphic = Paths.image(name, allowGPU);
-			var iSize:Float = Math.max(1, Math.round(graphic.width / graphic.height));
-			loadGraphic(graphic, true, Math.floor(graphic.width / iSize), Math.floor(graphic.height));
-			iconOffsets[0] = (width - 150) / iSize;
-			iconOffsets[1] = (height - 150) / iSize;
-			updateHitbox();
-
-			animation.add(char, [for(i in 0...frames.frames.length) i], 0, false, isPlayer);
-			animation.play(char);
-			this.char = char;
-
-			if(char.endsWith('-pixel'))
-				antialiasing = false;
-			else
-				antialiasing = ClientPrefs.data.antialiasing;
+			loadIcon(Paths.image(name, allowGPU), char);
 		}
+	}
+
+	/** An icon from its picture: one frame per square-ish part, as wide as it is high (also another LAN player's, sent by their game) **/
+	public function loadIcon(graphic:flixel.graphics.FlxGraphic, char:String)
+	{
+		animated = false;
+		var iSize:Float = Math.max(1, Math.round(graphic.width / graphic.height));
+		loadGraphic(graphic, true, Math.floor(graphic.width / iSize), Math.floor(graphic.height));
+		iconOffsets[0] = (width - 150) / iSize;
+		iconOffsets[1] = (height - 150) / iSize;
+		updateHitbox();
+
+		animation.add(char, [for(i in 0...frames.frames.length) i], 0, false, isPlayer);
+		animation.play(char);
+		this.char = char;
+
+		if(char.endsWith('-pixel'))
+			antialiasing = false;
+		else
+			antialiasing = ClientPrefs.data.antialiasing;
 	}
 
 	var animated:Bool = false;

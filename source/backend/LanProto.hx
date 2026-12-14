@@ -18,6 +18,8 @@ class LanProto
 		// the lobby
 		'hello' => 'sss', 'bye' => '', 'ping' => 'n', 'pong' => 'nnn', 'library' => 's', 'icon' => 's', 'settings' => 's',
 		'side' => 's', 'ask' => 'ss', 'doing' => 's', 'pick' => '', 'wheel' => 'iss',
+		'iconask' => 's', // send me this icon's (mod|icon) picture, whoever has it on: my game doesn't have it (text: a whole number first would make it a song's)
+		'iconpng' => 'ss', // my icon (mod|icon) and its PNG in base64, for the games that don't have it (see iconPng)
 		// a song
 		'song' => 'isssn', 'missing' => 'is', 'cant' => 'is', 'quit' => 'i', 'ready' => 'i', 'go' => 'in', 'pos' => 'inn',
 		's' => 'iiin', 'final' => 'iiin', 'pausing' => 'ii', 'pause' => 'in', 'resume' => 'i', 'go3' => 'inn', 'desync' => 'i',
@@ -88,6 +90,24 @@ class LanProto
 	{
 		var f:Float = m.length > 6 ? Std.parseFloat(m[6]) : Math.NaN;
 		return finite(f) && Math.abs(f - Std.parseFloat(m[4])) < 0.011 ? f : null;
+	}
+
+	// ___ a player's icon picture, sent to the games that don't have its mod: only a small PNG, decoded only in memory ___
+
+	public static inline var ICON_MAX:Int = 256 * 1024; // bytes, both ways
+	static inline var ICON_SIDE:Int = 2048; // pixels: a small PNG can still unpack to a huge picture
+
+	/** An 'iconpng' picture: its PNG bytes, or null if it isn't a PNG of at most ICON_MAX bytes and ICON_SIDE pixels a side **/
+	public static function iconPng(text:String):haxe.io.Bytes
+	{
+		if(text == null || text.length > Math.ceil(ICON_MAX / 3) * 4 || !~/^[A-Za-z0-9+\/]+={0,2}$/.match(text)) return null;
+		var bytes:haxe.io.Bytes = try haxe.crypto.Base64.decode(text) catch(e:Dynamic) null;
+		if(bytes == null || bytes.length > ICON_MAX || bytes.length < 33) return null;
+		for (i => b in [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52]) // the PNG signature, then its IHDR chunk
+			if(bytes.get(i) != b) return null;
+		inline function int(at:Int):Int return (bytes.get(at) << 24) | (bytes.get(at + 1) << 16) | (bytes.get(at + 2) << 8) | bytes.get(at + 3);
+		var width:Int = int(16), height:Int = int(20);
+		return width < 1 || height < 1 || width > ICON_SIDE || height > ICON_SIDE ? null : bytes;
 	}
 
 	/** One line of a message: tab-separated fields, with no tabs or line breaks in them **/

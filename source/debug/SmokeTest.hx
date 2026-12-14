@@ -775,6 +775,7 @@ class SmokeTest
 	**/
 	static var lanRound:Int = 1;
 	static var lanFlags:Map<String, Bool> = [];
+	static var joinLobbyAt:Float = -1; // the joiner's lobby screenshot waits a second, for others' icon pictures
 	static var lanPaused:Float = 0;
 	static var lanResults:Float = 0;
 	static var lanLastPos:Float = 0;
@@ -800,6 +801,7 @@ class SmokeTest
 		{
 			shot = 1;
 			backend.Lan.setName(Sys.getEnv('MEGAMIX_LAN_NAME'));
+			if(Sys.getEnv('SMOKE_LAN_ICON') != null) backend.Lan.setIcon(Sys.getEnv('SMOKE_LAN_ICON')); // mod|icon
 			if(host) { backend.Lan.host(); MusicBeatState.switchState(new states.LobbyState()); }
 			else @:privateAccess (cast FlxG.state:states.MultiplayerState).setMode('join');
 			log('started: ${backend.Lan.status}');
@@ -830,7 +832,7 @@ class SmokeTest
 			backend.Lan.spinOnOpen = true;
 			MusicBeatState.switchState(new states.FreeplayState());
 		}
-		else if(shot == 2 && !host && FlxG.state is states.LobbyState && backend.Lan.settings.speed == speed) { shot = 3; save('lan_join_lobby'); log('lobby: ${backend.Lan.status} rules ${haxe.Json.stringify(backend.Lan.settings)}'); }
+		else if(shot == 2 && !host && FlxG.state is states.LobbyState && backend.Lan.settings.speed == speed && elapsed - (joinLobbyAt < 0 ? joinLobbyAt = elapsed : joinLobbyAt) > 1) { shot = 3; save('lan_join_lobby'); log('lobby: ${backend.Lan.status} rules ${haxe.Json.stringify(backend.Lan.settings)}'); }
 
 		var stateName:String = Type.getClassName(Type.getClass(FlxG.state));
 		if(stateName != lanState) log('STATE ${lanState = stateName}');

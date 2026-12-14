@@ -495,6 +495,39 @@ class Lan
 		return icon;
 	}
 
+	static var iconPics:Map<Int, {spec:String, pic:openfl.display.BitmapData}> = []; // others' icon pictures their games sent: in memory only
+	static var iconAsked:Map<String, Bool> = []; // id|spec: asked for once each (all who have that icon on answer, each once to me)
+	static var iconSent:Map<String, Bool> = []; // id|spec: my picture, once to each who asks
+
+	/** Someone's icon picture from their game, for an icon (mod|icon) this game doesn't have: null until it comes, or if it can't (asks once) **/
+	public static function iconPic(id:Int, spec:String):openfl.display.BitmapData
+	{
+		var got = iconPics.get(id);
+		if(got != null && got.spec == spec) return got.pic;
+		if(connected && id != myId && !iconAsked.exists('$id|$spec'))
+		{
+			iconAsked.set('$id|$spec', true);
+			send(['iconask', spec]);
+		}
+		return null;
+	}
+
+	/** My icon's picture, to everyone (the one who asked doesn't have it): only a file from this game's icon folders, never an animated one **/
+	static function sendIcon(asker:Int)
+	{
+		var spec:String = myIcon();
+		if(iconSent.exists('$asker|$spec') || !states.LobbyState.iconChoices().contains(spec)) return;
+		iconSent.set('$asker|$spec', true);
+		var parts:Array<String> = spec.split('|');
+		var dir:String = parts[0] == '' ? 'assets/shared/images/icons' : Paths.mods('${parts[0]}/images/icons');
+		try
+		{
+			if(FileSystem.exists('$dir/${parts[1]}.xml') || FileSystem.stat('$dir/${parts[1]}.png').size > LanProto.ICON_MAX) return; // an animated one's frames aren't split by its size
+			send(['iconpng', spec, haxe.crypto.Base64.encode(File.getBytes('$dir/${parts[1]}.png'))]);
+		}
+		catch(e:Dynamic) {}
+	}
+
 	public static function setIcon(spec:String)
 	{
 		icon = spec;
@@ -689,6 +722,9 @@ class Lan
 		links = [];
 		socket = server = null;
 		announcer = null;
+		iconPics = [];
+		iconAsked = [];
+		iconSent = [];
 	}
 
 	/** To the others: a guest's go to the host, the host's to every guest **/
@@ -1150,7 +1186,7 @@ class Lan
 
 	/** What the host passes on from one guest to the others **/
 	static final RELAYED:Array<String> = ['library', 'doing', 'wheel', 'song', 'missing', 'cant', 'quit', 'ready', 's', 'final', 'pausing', 'pause', 'resume', 'desync',
-		'note', 'skip', 'ring', 'value', 'select'];
+		'note', 'skip', 'ring', 'value', 'select', 'iconask', 'iconpng'];
 	/** What only the host says **/
 	static final HOST_ONLY:Array<String> = ['go', 'go3', 'pos', 'settings', 'side', 'roster', 'pick'];
 
@@ -1322,6 +1358,17 @@ class Lan
 			case 'icon':
 				if(person(from) != null) person(from).icon = m[1];
 				if(hosting) sendRoster();
+			case 'iconask':
+				if(m[1] == myIcon()) sendIcon(from);
+			case 'iconpng': // passed on only when it's a small PNG of the icon they have now
+				var bytes:haxe.io.Bytes = person(from) != null && person(from).icon == m[1] ? LanProto.iconPng(m[2]) : null;
+				if(bytes == null) return false;
+				if(iconAsked.exists('$from|${m[1]}') && (!iconPics.exists(from) || iconPics.get(from).spec != m[1]))
+				{
+					var pic:openfl.display.BitmapData = try openfl.display.BitmapData.fromBytes(openfl.utils.ByteArray.fromBytes(bytes)) catch(e:Dynamic) null;
+					iconPics.set(from, {spec: m[1], pic: pic}); // null if it didn't decode: LobbyState shows 'face'
+					#if SMOKE_TEST debug.SmokeTest.lanLog('ICON from ${nameOf(from)}: ${m[1]} ${pic == null ? "did not decode" : pic.width + "x" + pic.height}'); #end
+				}
 			case 'getmod': // they didn't have my song's mod: what they're doing about it (only between two)
 				#if SMOKE_TEST if(m[1] != 'downloading') debug.SmokeTest.lanLog('GETMOD got ${m[1]}'); #end
 				var song:String = lastPick != null ? lastPick[1] : 'the song';

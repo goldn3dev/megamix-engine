@@ -150,6 +150,21 @@ class LanProtoTest
 		check(LanProto.trioSlots([0, 1, 1]).join(',') == '0,1,2', 'Pasta Night from 1v2');
 		check(LanProto.trio('Hypnos Lullaby V2', 'Pasta Night', false) && LanProto.trio('Hypnos Lullaby V2', 'pasta-night', false) && !LanProto.trio('Hypnos Lullaby', 'pasta-night', false) && !LanProto.trio('Hypnos Lullaby V2', 'pasta-night', true), 'which song is three players');
 
+		// a player's icon picture: only a small PNG
+		function png(width:Int, height:Int, size:Int):String
+		{
+			var b = haxe.io.Bytes.alloc(size);
+			var head:Array<Int> = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52, width >> 24, (width >> 16) & 255, (width >> 8) & 255, width & 255, height >> 24, (height >> 16) & 255, (height >> 8) & 255, height & 255];
+			for (i => v in head) b.set(i, v);
+			return haxe.crypto.Base64.encode(b);
+		}
+		check(LanProto.iconPng(png(300, 150, 600)) != null && LanProto.iconPng(png(300, 150, 600)).length == 600, 'an icon picture');
+		check(LanProto.iconPng(png(300, 150, LanProto.ICON_MAX + 1)) == null, 'too big');
+		check(LanProto.iconPng(png(30000, 150, 600)) == null && LanProto.iconPng(png(0, 150, 600)) == null, 'too wide to unpack, or none');
+		check(LanProto.iconPng(haxe.crypto.Base64.encode(haxe.io.Bytes.ofString('GIF89a' + StringTools.lpad('', ' ', 60)))) == null, 'not a PNG');
+		check(LanProto.iconPng('not base64!') == null && LanProto.iconPng(null) == null && LanProto.iconPng('') == null, 'not base64');
+		check(LanProto.valid(msg('iconask\tmod|icon-a')) && !LanProto.ofSong(msg('iconask\t2')) && LanProto.valid(msg('iconpng\tmod|icon-a\tAAAA')) && !LanProto.valid(msg('iconpng\tmod|icon-a')), 'iconask, iconpng: not a song\'s');
+
 		Sys.println('$passed passed, $failed failed');
 		Sys.exit(failed == 0 ? 0 : 1);
 	}
