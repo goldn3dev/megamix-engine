@@ -6,9 +6,11 @@
  },
  "Hypnos Lullaby V2": {
   "data/pasta-night/PastaNightStrum.lua": "508540a2c4287a2c93fda78561183f9e313576ed7453fe4e6c50842a3faa29ff",
-  "megamix-fixes.txt": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+  "images/icons/icon-mx.png": "2152604ba1a67494ebe79bde9b236fe960d11fa489e25a235ceac224cba45e89",
+  "megamix-fixes.txt": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
   "music/LullabyPause.ogg": "908198dc6d59de6a18fe49c9e6a01a7f27efa1e2d45f70dd7244701764a79e3e",
   "pack.json": "3e7825ad3ef63bca5c9b3938a13c116e8fd58a5d2f1f2e868d292c8725e184c4",
+  "scripts/Mechanics/Pendelum.lua": "110a47055f8d1a3c85c33e2a599e2f9b221b35c1af13f6615bbd175b2daa2956",
   "scripts/Mechanics/Thermometer.lua": "e16bae4f264bbfefd39afbb071d50d45aa4445e99e57835415c2c38843b9aa1e",
   "scripts/Stuff/HypnosPauseState.lua": "c6fb9b2660115cca7f80ae060f076072a98c822a996071daab6f8755025dc43a"
  },
