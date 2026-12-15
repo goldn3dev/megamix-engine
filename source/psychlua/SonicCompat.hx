@@ -16,7 +16,7 @@ import objects.Character;
 class SonicCompat
 {
 	static final KEPT:Array<Class<Dynamic>> = [backend.EXEAchievements, states.SoundTest, states.stages.Hijacked, minigames.preymini.PreyMini, minigames.preymini.map.SongFloors, minigames.preymini.map.SkyParade,
-		minigames.preymini.map.MapLights, animate.internal.elements.FlxSpriteElement, shaders.AdjustColorShader];
+		minigames.preymini.map.MapLights, animate.internal.elements.FlxSpriteElement, shaders.AdjustColorShader, backend.LineProcess, backend.EXEMouse];
 
 	public static function made(file:String):Bool
 		return file != null && file.contains('mods/Vs Sonic/');
@@ -83,6 +83,8 @@ class SonicCompat
 		script.set('sonicWait', function(time:Float, func:Void->Void) return new FlxTimer().start(time, _ -> func()));
 		script.set('sonicInsertCamera', function(camera:FlxCamera, index:Int, ?draw:Bool = true) ModCompat.insertCamera(index, camera, draw));
 		script.set('sonicTextSize', function(size:Int, ?scale:Float) return size);
+		// Fatality's: the system's name, a clock and exit; nothing that runs commands (its only one kills its programs on Mac and Linux)
+		script.set('Sys', {systemName: Sys.systemName, time: Sys.time, exit: (code:Int) -> states.PlayState.closeGame(), command: (cmd:String, ?args:Array<String>) -> 1});
 		// A name that's imported already stays what it is
 		for (pair in ([
 			['FlxAnimate', SonicAnimate],

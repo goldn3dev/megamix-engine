@@ -293,9 +293,8 @@ class PlayState extends MusicBeatState
 		if(instance == null) return;
 		if(narrow)
 		{
-			var mode:flixel.system.scaleModes.BaseScaleMode = resize ? getCroppedScaleMode() : new flixel.system.scaleModes.RatioScaleMode(); // first: a new scale mode puts FlxG.width back to 1280
-			@:privateAccess FlxG.width = 960;
-			FlxG.scaleMode = mode;
+			if(resize) getCroppedScaleMode(); // out of fullscreen and maximized
+			FlxG.scaleMode = new FourThreeScaleMode();
 			if(resize)
 			{
 				FlxG.resizeWindow(960, 720);
@@ -4404,6 +4403,16 @@ class PlayState extends MusicBeatState
 		FlxG.log.warn('This platform doesn\'t support Runtime Shaders!');
 		#end
 		return false;
+	}
+}
+
+/** 960 wide through every resize, as the engine 4:3 songs were made for: a plain scale mode puts FlxG.width back to 1280 each time, and scripts that place notes from the screen's edge put them past it **/
+class FourThreeScaleMode extends flixel.system.scaleModes.RatioScaleMode
+{
+	override function updateGameSize(Width:Int, Height:Int)
+	{
+		@:privateAccess FlxG.width = 960;
+		super.updateGameSize(Width, Height);
 	}
 }
 
