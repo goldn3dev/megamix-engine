@@ -27,7 +27,7 @@ TITLES = {
     'MCM (DEMO) Psych Engine Port': 'Mistful Crimson Morning (Psych demo port)', 'me n noah mod': 'Me n Noah', 'mid-fight masses': 'Mid-Fight Masses',
     'OFFICIAL BLAMMED ERECT (revamped sections)': 'Blammed Erect (fan chart)', 'OFFICIAL HIGH ERECT FANCHART': 'High Erect (fan chart)',
     'EVIL B01-K1LL3R': 'EVIL B01-K1LL3R', 'Snoopy mod': "Funkin' Peanuts", 'Sonic': 'SONIC', 'TENNATUNES': 'TENNATUNES', 'topload': 'Topload', 'Tricky': 'Tricky One Shot',
-    'tricky erect': 'Tricky Erect', 'Tricky Clowned Out': 'Tricky: Clowned Out', 'Voiid Chronicles': 'Voiid Chronicles', 'Vs Sonic': 'Vs Sonic.exe', 'Vs Rewrite': 'Vs Rewrite', 'VS Zardy': 'VS Zardy',
+    'tricky erect': 'Tricky Erect', 'Tricky Clowned Out': 'Tricky: Clowned Out', 'Voiid Chronicles': 'Voiid Chronicles', 'Vs Sonic': 'Vs Sonic.exe', 'Vs Rewrite': 'Vs Rewrite', 'VS Zardy': 'VS Zardy', 'VS Whitty X-PANSION': 'V.S. Whitty: X-PANSION (Demo)',
     'Vs Tabi Revival V-Slice Port': 'Vs Tabi Revival', "Wii Funkin' - VS Matt": "Wii Funkin' (VS Matt V2)", 'wiik3-v100-05x': 'Vs Matt Wiik3',
     'YOURSELF': 'Silly Billy (Hit Single)', 'CAR': "Car's Little Song (Hit Single)",
 }
@@ -39,7 +39,7 @@ BY = {
     'EVIL B01-K1LL3R': 'MisterDj, Rozebud and team', 'Halloween Mod': 'Rozebud', 'Hypnos Lullaby': "The Hypno's Lullaby team", 'Hypnos Lullaby V2': 'Psych port by Drawoon_',
     'Marios Madness': 'Marco Antonio and team', 'MCM': 'Stonesteve and VanillaaVani', 'mid-fight masses': 'kuroao-anomal and team',
     'TENNATUNES': 'MiracleWeaver and Vibreee', 'Tricky Clowned Out': 'Marc Cea, Rozebud, JADS and team', 'Vs Sonic': 'RightBurstUltra, Treno and team', 'Vs Rewrite': 'Springless, JasperCat and team', 'Vs Tabi Revival V-Slice Port': 'Port by SangMareZG',
-    'Voiid Chronicles': 'LordVoiid and team', 'VS Zardy': 'SwankyBox, Rozebud and KadeDev', "Wii Funkin' - VS Matt": 'TheOnlyVolume and team',
+    'Voiid Chronicles': 'LordVoiid and team', 'VS Zardy': 'SwankyBox, Rozebud and KadeDev', 'VS Whitty X-PANSION': '2SALTY, swagsalt and the whit gang', "Wii Funkin' - VS Matt": 'TheOnlyVolume and team',
 }
 COVERS = os.path.join(HERE, 'covers')
 COVER_SIZE = (480, 270)

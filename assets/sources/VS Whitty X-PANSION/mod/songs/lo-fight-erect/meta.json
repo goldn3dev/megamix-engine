@@ -1,0 +1,20 @@
+{
+	"name": "lo-fight-erect",
+	"displayName": "Lo-Fight Erect",
+	"bpm": 110,
+	"beatsPerMeasure": 4,
+	"stepsPerBeat": 4,
+	"difficulties": [
+		"erect",
+		"nightmare"
+	],
+	"icon": "whitty",
+	"color": "#F9CF51",
+	"needsVoices": false,
+	"opponentModeAllowed": false,
+	"coopAllowed": false,
+	"customValues": {
+		"artist": "ChuckySkullHead",
+		"charter": "Golden + LeGooey"
+	}
+}

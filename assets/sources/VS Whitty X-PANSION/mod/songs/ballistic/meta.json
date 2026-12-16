@@ -1,0 +1,22 @@
+{
+	"name": "ballistic",
+	"displayName": "Ballistic",
+	"bpm": 210.5,
+	"beatsPerMeasure": 4,
+	"stepsPerBeat": 4,
+	"difficulties": [
+		"easy",
+		"normal",
+		"hard",
+		"classic"
+	],
+	"icon": "whitty-ballistic",
+	"color": "#F9CF51",
+	"needsVoices": true,
+	"opponentModeAllowed": false,
+	"coopAllowed": false,
+	"customValues": {
+		"artist": "Sock.clip",
+		"charter": "LeGooey"
+	}
+}

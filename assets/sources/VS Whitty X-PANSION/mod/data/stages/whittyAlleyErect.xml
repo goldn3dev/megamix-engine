@@ -1,0 +1,21 @@
+<!DOCTYPE codename-engine-stage>
+<!-- from the mod's data/stages/whittyAlleyErect.json: character x/y are V-Slice feet positions and camx/camy its camera offsets, used by songs/whitty.hx -->
+<stage zoom="0.6" name="Whitty Alley [Erect]">
+	<sprite name="sky" sprite="whitty/erect/skyErect" x="-700" y="-400" scrollx="0.3" scrolly="0.3" zIndex="1"/>
+	<sprite name="city3" sprite="whitty/erect/city3" x="-1230" y="-50" scrollx="0.64" scrolly="0.64" zIndex="25"/>
+	<sprite name="city3windows" sprite="whitty/erect/city3windows" x="-1230" y="-50" scrollx="0.64" scrolly="0.64" alpha="0.5" blend="add" zIndex="26"/>
+	<sprite name="city2" sprite="whitty/erect/city2" x="-1100" y="200" scrollx="0.67" scrolly="0.67" zIndex="27"/>
+	<sprite name="city2windows" sprite="whitty/erect/city2windows" x="-1100" y="200" scrollx="0.67" scrolly="0.67" alpha="0.5" blend="add" zIndex="28"/>
+	<sprite name="city1" sprite="whitty/erect/city1" x="-1200" y="140" scrollx="0.7" scrolly="0.7" alpha="0.5" blend="add" zIndex="29"/>
+	<sprite name="city1windows" sprite="whitty/erect/city1windows" x="-1200" y="140" scrollx="0.7" scrolly="0.7" zIndex="30"/>
+	<sprite name="bridge" sprite="whitty/erect/bridgeErect" x="-1100" y="30" scrollx="0.8" scrolly="0.8" zIndex="35"/>
+	<sprite name="bg" sprite="whitty/erect/alleyErect" x="-1000" y="-500" zIndex="40"/>
+	<sprite name="floorLight" sprite="whitty/erect/floorLight" x="273" y="937" blend="add" zIndex="45"/>
+	<girlfriend x="1220" y="990" camxoffset="0" camyoffset="-100" scroll="1" zIndex="50"/>
+	<boyfriend x="1800" y="1050" camxoffset="-200" camyoffset="-150" scroll="1" zIndex="60"/>
+	<dad x="780" y="1035" camxoffset="150" camyoffset="-100" scroll="1" zIndex="70"/>
+	<sprite name="bottle" sprite="whitty/erect/bottle" x="976" y="954" zIndex="80"/>
+	<sprite name="fastCar" sprite="whitty/erect/carNyooom" x="-3000" y="1800" alpha="0.5" zIndex="90" scalex="1.5" scaley="1.5" updateHitbox="true"/>
+	<sprite name="lampLight" sprite="whitty/erect/lampLight" x="377" y="20" blend="add" zIndex="100"/>
+	<!-- overlay (whitty/erect/overlayErect, overlay blend) left out: no overlay blend here -->
+</stage>

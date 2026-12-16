@@ -1,0 +1,10 @@
+<!DOCTYPE codename-engine-stage>
+<!-- from the mod's data/stages/whittyAlley.json: character x/y are V-Slice feet positions and camx/camy its camera offsets, used by songs/whitty.hx -->
+<stage zoom="0.8" name="Whitty Alley">
+	<solid name="theEVILandFUCKEDUPcameraCheatingBlock" x="-870" y="-230" zIndex="1" width="3500" height="1600" color="#5A4F3B"/>
+	<sprite name="bg" sprite="whitty/whittyBack" x="-870" y="-130" zIndex="2"/>
+	<sprite name="front" sprite="whitty/whittyFront" x="-870" y="670" zIndex="10"/>
+	<girlfriend x="785" y="800" camxoffset="30" camyoffset="-80" scroll="1" zIndex="50"/>
+	<boyfriend x="1205" y="860" camxoffset="-150" camyoffset="-100" scroll="1" zIndex="60"/>
+	<dad x="480" y="860" camxoffset="100" camyoffset="-100" scroll="1" zIndex="70"/>
+</stage>

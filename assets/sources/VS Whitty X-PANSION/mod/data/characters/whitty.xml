@@ -1,0 +1,56 @@
+<!DOCTYPE codename-engine-character>
+<!-- from the mod's data/characters/whitty.json; position, flip and camera come from songs/whitty.hx (V-Slice rules) -->
+<character sprite="whitty/Whitty" icon="whitty" antialiasing="true" x="0" y="10" camx="0" camy="20" holdTime="8">
+	<spritesheet>characters/whitty/WhittyLoFightIntro</spritesheet>
+	<spritesheet>characters/whitty/WhittyBallisticCutscene</spritesheet>
+	<spritesheet>characters/whitty/WhittyAngryAnims</spritesheet>
+	<spritesheet>characters/whitty/WhittyOverheadScream</spritesheet>
+	<spritesheet>characters/whitty/WhittyGunfight</spritesheet>
+	<anim name="idle" anim="WhittyIdle" label="true" x="0" y="0" fps="24" loop="false"/>
+	<anim name="singLEFT" anim="WhittyLeft" label="true" x="0" y="0" fps="24" loop="false"/>
+	<anim name="singDOWN" anim="WhittyDown" label="true" x="0" y="0" fps="24" loop="false"/>
+	<anim name="singUP" anim="WhittyUp" label="true" x="0" y="0" fps="24" loop="false"/>
+	<anim name="singRIGHT" anim="WhittyRight" label="true" x="0" y="0" fps="24" loop="false"/>
+	<anim name="singLEFTmiss" anim="WhittyMissLeft" label="true" x="0" y="0" fps="24" loop="false"/>
+	<anim name="singDOWNmiss" anim="WhittyMissDown" label="true" x="0" y="0" fps="24" loop="false"/>
+	<anim name="singUPmiss" anim="WhittyMissUp" label="true" x="0" y="0" fps="24" loop="false"/>
+	<anim name="singRIGHTmiss" anim="WhittyMissRight" label="true" x="0" y="0" fps="24" loop="false"/>
+	<anim name="hey" anim="WhittyHey" label="true" x="0" y="0" fps="24" loop="false"/>
+	<anim name="WhittyLoFightIntro" anim="WhittyLoFightIntro" label="true" x="495" y="110" fps="24" loop="false"/>
+	<anim name="WhittyTalk-back" anim="WhittyBackTalk" label="true" x="495" y="110" fps="24" loop="false"/>
+	<anim name="WhittyTurnAround" anim="WhittyTurnAround" label="true" x="495" y="110" fps="24" loop="false"/>
+	<anim name="WhittyTalk" anim="WhittyTalk" label="true" x="495" y="110" fps="24" loop="false"/>
+	<anim name="WhittyTalk-pissed" anim="WhittyPissedTalk" label="true" x="495" y="110" fps="24" loop="false"/>
+	<anim name="WhittyPissedStand" anim="WhittyPissedTalk" label="true" indices="5" x="495" y="110" fps="24" loop="false"/>
+	<anim name="WhittyFuckYou" anim="WhittyFuckYou" label="true" x="495" y="110" fps="24" loop="false"/>
+	<anim name="WhittyTalk-finger" anim="WhittyFingerTalk" label="true" x="495" y="110" fps="24" loop="false"/>
+	<anim name="WhittyFingerAway" anim="WhittyFingerAway" label="true" x="495" y="110" fps="24" loop="false"/>
+	<anim name="WhittyBallisticCutscene" anim="WhittyBallisticCutscene" label="true" x="1023" y="84" fps="24" loop="false"/>
+	<anim name="idle-alt" anim="WhittyAngryIdle" label="true" x="269" y="94" fps="24" loop="false"/>
+	<anim name="idle-alt-hold" anim="WhittyLoopAngryIdle" label="true" x="269" y="94" fps="24" loop="true"/>
+	<anim name="idle-embarrassed" anim="WhittyEmbarrassedIdle" label="true" x="269" y="94" fps="24" loop="false"/>
+	<anim name="idle-embarrassed-hold" anim="WhittyLoopEmbarrassedIdle" label="true" x="269" y="94" fps="24" loop="true"/>
+	<anim name="idle-cool" anim="WhittyCoolIdle" label="true" x="269" y="94" fps="24" loop="false"/>
+	<anim name="idle-pissed" anim="WhittyPISSEDIdle" label="true" x="269" y="94" fps="24" loop="false"/>
+	<anim name="idle-pissed-hold" anim="WhittyLoopPISSEDIdle" label="true" x="269" y="94" fps="24" loop="true"/>
+	<anim name="singLEFT-alt" anim="WhittyAltLeft" label="true" x="269" y="94" fps="24" loop="false"/>
+	<anim name="singDOWN-alt" anim="WhittyAltDown" label="true" x="269" y="94" fps="24" loop="false"/>
+	<anim name="singUP-alt" anim="WhittyAltUp" label="true" x="269" y="94" fps="24" loop="false"/>
+	<anim name="singRIGHT-alt" anim="WhittyAltRight" label="true" x="269" y="94" fps="24" loop="false"/>
+	<anim name="calmDown" anim="WhittyCalmDown" label="true" x="269" y="94" fps="24" loop="false"/>
+	<anim name="rabies" anim="WhittyRabies" label="true" x="269" y="94" fps="24" loop="false"/>
+	<anim name="charge" anim="WhittyCharge" label="true" x="269" y="94" fps="24" loop="false"/>
+	<anim name="charge-hold" anim="WhittyLoopCharge" label="true" x="269" y="94" fps="24" loop="true"/>
+	<anim name="punch" anim="WhittyPunch" label="true" x="269" y="94" fps="24" loop="false"/>
+	<anim name="kick" anim="WhittyKick" label="true" x="269" y="94" fps="24" loop="false"/>
+	<anim name="stabbed" anim="WhittyStabbed" label="true" x="269" y="94" fps="24" loop="false"/>
+	<anim name="stabbed-hold" anim="WhittyLoopStabbed" label="true" x="269" y="94" fps="24" loop="true"/>
+	<anim name="singUP-xplode" anim="WhittyXplodeUp" label="true" x="76" y="-49" fps="24" loop="false"/>
+	<anim name="singUP-xplode-hold" anim="WhittyXplodeLoopUp" label="true" x="76" y="-49" fps="24" loop="true"/>
+	<anim name="recoil-gunfight" anim="WhittyGunfightRecoil" label="true" x="250" y="30" fps="24" loop="false"/>
+	<anim name="idle-gunfight" anim="WhittyGunfightIdle" label="true" x="250" y="30" fps="24" loop="false"/>
+	<anim name="singLEFT-gunfight" anim="WhittyGunfightLeft" label="true" x="250" y="30" fps="24" loop="false"/>
+	<anim name="singDOWN-gunfight" anim="WhittyGunfightDown" label="true" x="250" y="30" fps="24" loop="false"/>
+	<anim name="singUP-gunfight" anim="WhittyGunfightUp" label="true" x="250" y="30" fps="24" loop="false"/>
+	<anim name="singRIGHT-gunfight" anim="WhittyGunfightRight" label="true" x="250" y="30" fps="24" loop="false"/>
+</character>

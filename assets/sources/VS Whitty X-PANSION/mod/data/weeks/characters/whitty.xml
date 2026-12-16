@@ -1,0 +1,4 @@
+<!DOCTYPE codename-engine-week-character>
+<char sprite="storymenu/props/whitty" x="130" y="60">
+	<anim name="idle" anim="idle" fps="24" loop="false" forced="true"/>
+</char>

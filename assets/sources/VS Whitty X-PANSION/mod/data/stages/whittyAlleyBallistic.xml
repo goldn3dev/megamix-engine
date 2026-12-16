@@ -1,0 +1,16 @@
+<!DOCTYPE codename-engine-stage>
+<!-- from the mod's data/stages/whittyAlleyBallistic.json: character x/y are V-Slice feet positions and camx/camy its camera offsets, used by songs/whitty.hx -->
+<stage zoom="0.8" name="Whitty Alley [Ballistic]">
+	<sprite name="bg" sprite="whitty/whittyBack" x="-870" y="-130" zIndex="0"/>
+	<sprite name="front" sprite="whitty/whittyFront" x="-870" y="670" zIndex="10"/>
+	<sprite name="ballisticBg" sprite="whitty/NewBallisticBG" x="-870" y="-130" zIndex="20" type="loop">
+		<anim name="idle" anim="balling" fps="24" loop="true"/>
+	</sprite>
+	<girlfriend x="785" y="800" camxoffset="30" camyoffset="-80" scroll="1" zIndex="50"/>
+	<dad x="480" y="860" camxoffset="100" camyoffset="-100" scroll="1" zIndex="60"/>
+	<boyfriend x="1205" y="860" camxoffset="-150" camyoffset="-100" scroll="1" zIndex="70"/>
+	<sprite name="thefunnyeffect" sprite="whitty/thefunnyeffect" x="0" y="0" scrollx="0" scrolly="0" blend="multiply" zIndex="200" type="loop">
+		<anim name="RoaringKnightAhOverlay" anim="RoaringKnightAhOverlay" fps="12" loop="true"/>
+	</sprite>
+	<sprite name="lighting" sprite="whitty/BallisticLightning" x="-870" y="-130" blend="add" zIndex="201" scalex="3500" scaley="1" updateHitbox="true"/>
+</stage>

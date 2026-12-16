@@ -1,0 +1,21 @@
+{
+	"name": "overhead-pico",
+	"displayName": "Overhead (Pico Mix)",
+	"bpm": 180.5,
+	"beatsPerMeasure": 4,
+	"stepsPerBeat": 4,
+	"difficulties": [
+		"easy",
+		"normal",
+		"hard"
+	],
+	"icon": "whitty",
+	"color": "#F9CF51",
+	"needsVoices": false,
+	"opponentModeAllowed": false,
+	"coopAllowed": false,
+	"customValues": {
+		"artist": "swagsalt",
+		"charter": "swagsalt"
+	}
+}

@@ -1,0 +1,25 @@
+<!DOCTYPE codename-engine-character>
+<!-- from the mod's data/characters/whitty-ballistic.json; position, flip and camera come from songs/whitty.hx (V-Slice rules) -->
+<character sprite="whitty/WhittyBallistic" icon="whitty-ballistic" antialiasing="true" x="0" y="0" camx="-1" camy="60" holdTime="8">
+	<spritesheet>characters/whitty/WhittyAltBallistic</spritesheet>
+	<anim name="idle" anim="ballisticIdle" label="true" x="-50" y="-30" fps="24" loop="false"/>
+	<anim name="singLEFT" anim="ballisticLeft" label="true" x="-50" y="-30" fps="24" loop="false"/>
+	<anim name="singDOWN" anim="ballisticDown" label="true" x="-50" y="-30" fps="24" loop="false"/>
+	<anim name="singUP" anim="ballisticUp" label="true" x="-50" y="-30" fps="24" loop="false"/>
+	<anim name="singRIGHT" anim="ballisticRight" label="true" x="-50" y="-30" fps="24" loop="false"/>
+	<anim name="idle-hold" anim="ballisticIdle" label="true" indices="14,15,16,17,18,19,20,21,22,23,24,25" x="-50" y="-30" fps="24" loop="true"/>
+	<anim name="singLEFT-hold" anim="ballisticLeft" label="true" indices="2,3,4,5,6,7,8,9,10,11,12,13,14,15" x="-50" y="-30" fps="24" loop="true"/>
+	<anim name="singDOWN-hold" anim="ballisticDown" label="true" indices="2,3,4,5,6,7,8,9,10,11,12,13,14,15" x="-50" y="-30" fps="24" loop="true"/>
+	<anim name="singUP-hold" anim="ballisticUp" label="true" indices="2,3,4,5,6,7,8,9,10,11,12,13,14,15" x="-50" y="-30" fps="24" loop="true"/>
+	<anim name="singRIGHT-hold" anim="ballisticRight" label="true" indices="2,3,4,5,6,7,8,9,10,11,12,13,14,15" x="-50" y="-30" fps="24" loop="true"/>
+	<anim name="idle-alt" anim="ballisticAltIdle" label="true" x="189" y="330" fps="24" loop="true"/>
+	<anim name="singLEFT-alt" anim="ballisticAltLeft" label="true" x="189" y="330" fps="24" loop="false"/>
+	<anim name="singDOWN-alt" anim="ballisticAltDown" label="true" x="189" y="330" fps="24" loop="false"/>
+	<anim name="singUP-alt" anim="ballisticAltUp" label="true" x="189" y="330" fps="24" loop="false"/>
+	<anim name="singRIGHT-alt" anim="ballisticAltRight" label="true" x="189" y="330" fps="24" loop="false"/>
+	<anim name="singLEFT-alt-hold" anim="ballisticAltLeft" label="true" indices="2,3,4,5,6,7,8,9,10,11,12,13,14,15" x="189" y="330" fps="24" loop="true"/>
+	<anim name="singDOWN-alt-hold" anim="ballisticAltDown" label="true" indices="2,3,4,5,6,7,8,9,10,11,12,13,14,15" x="189" y="330" fps="24" loop="true"/>
+	<anim name="singUP-alt-hold" anim="ballisticAltUp" label="true" indices="2,3,4,5,6,7,8,9,10,11,12,13,14,15" x="189" y="330" fps="24" loop="true"/>
+	<anim name="singRIGHT-alt-hold" anim="ballisticAltRight" label="true" indices="2,3,4,5,6,7,8,9,10,11,12,13,14,15" x="189" y="330" fps="24" loop="true"/>
+	<anim name="ballisticExplode" anim="ballisticExplode" label="true" x="189" y="330" fps="24" loop="false"/>
+</character>

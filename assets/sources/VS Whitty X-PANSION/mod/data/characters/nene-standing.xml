@@ -1,0 +1,18 @@
+<!DOCTYPE codename-engine-character>
+<!-- from the mod's data/characters/nene-standing.json; position, flip and camera come from songs/whitty.hx (V-Slice rules) -->
+<character sprite="nene-whitty/neneStanding" icon="face" antialiasing="true" x="40" y="2" camx="-41" camy="78" holdTime="8">
+	<spritesheet>characters/nene-whitty/neneLoFightCutscene</spritesheet>
+	<anim name="danceLeft" anim="neneIdle" label="true" indices="0,1,2,3,4,5,6,7,8,9,10,11,12,13,14" x="0" y="0" fps="24" loop="false"/>
+	<anim name="danceRight" anim="neneIdle" label="true" indices="15,16,17,18,19,20,21,22,23,24,25,26,27,28,29" x="0" y="0" fps="24" loop="false"/>
+	<anim name="danceLeft-alt" anim="neneKnifelessIdle" label="true" indices="0,1,2,3,4,5,6,7,8,9,10,11,12,13,14" x="0" y="0" fps="24" loop="false"/>
+	<anim name="danceRight-alt" anim="neneKnifelessIdle" label="true" indices="15,16,17,18,19,20,21,22,23,24,25,26,27,28,29" x="0" y="0" fps="24" loop="false"/>
+	<anim name="combo50" anim="nene50Combo" label="true" x="0" y="0" fps="24" loop="false"/>
+	<anim name="drop70" anim="neneComboBreak" label="true" indices="0,1,2,3,4,5,6,7,8,9,10,11,7,8,9,10,11,7,8,9,10,11,7,8,9,10,11,7,8,9,10,11,7,8,9,10,11" x="0" y="0" fps="24" loop="false"/>
+	<anim name="combo200" anim="nene200Combo" label="true" indices="0,1,2,3,4,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6" x="0" y="0" fps="24" loop="false"/>
+	<anim name="raiseKnife" anim="neneKnifeRaise" label="true" x="0" y="0" fps="24" loop="false"/>
+	<anim name="lowerKnife" anim="neneKnifeLower" label="true" x="0" y="0" fps="24" loop="false"/>
+	<anim name="idleKnife" anim="neneKnifeIdle" label="true" x="0" y="0" fps="24" loop="false"/>
+	<anim name="knifeThrow" anim="neneKnifeThrow" label="true" x="0" y="0" fps="24" loop="false"/>
+	<anim name="neneSplashBlock" anim="neneSplashBlock" label="true" x="0" y="0" fps="24" loop="false"/>
+	<anim name="neneShowUp" anim="neneShowUp" label="true" x="11" y="884" fps="24" loop="false"/>
+</character>

@@ -1,0 +1,13 @@
+<!DOCTYPE codename-engine-character>
+<!-- from the mod's data/characters/gf-standing.json; position, flip and camera come from songs/whitty.hx (V-Slice rules) -->
+<character sprite="gfStanding" icon="gf" antialiasing="true" x="0" y="0" camx="-1" camy="44" holdTime="8">
+	<anim name="danceLeft" anim="gfIdle" label="true" indices="0,1,2,3,4,5,6,7,8,9,10,11,12,13,14" x="-100" y="0" fps="24" loop="false"/>
+	<anim name="danceRight" anim="gfIdle" label="true" indices="15,16,17,18,19,20,21,22,23,24,25,26,27,28,29" x="-100" y="0" fps="24" loop="false"/>
+	<anim name="danceLeft-wind" anim="gfWIndIdle" label="true" indices="0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16" x="-100" y="0" fps="24" loop="false"/>
+	<anim name="danceLeft-wind-hold" anim="gfWIndIdle" label="true" indices="13,14,15,16" x="-100" y="0" fps="24" loop="true"/>
+	<anim name="danceRight-wind-hold" anim="gfWIndIdle" label="true" indices="30,31,32,33" x="-100" y="0" fps="24" loop="true"/>
+	<anim name="danceRight-wind" anim="gfWIndIdle" label="true" indices="17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33" x="-100" y="0" fps="24" loop="false"/>
+	<anim name="windTransition" anim="gfWindTrans" label="true" x="-100" y="0" fps="24" loop="false"/>
+	<anim name="drop70" anim="gfCry" label="true" indices="0,1,2,3,4,5,6,7,8,9,10,11,12" x="-100" y="0" fps="24" loop="false"/>
+	<anim name="combo50" anim="gfCheer" label="true" x="-100" y="0" fps="24" loop="false"/>
+</character>

@@ -1,0 +1,64 @@
+<!DOCTYPE codename-engine-character>
+<!-- from the mod's data/characters/pico-whitty.json; position, flip and camera come from songs/whitty.hx (V-Slice rules) -->
+<character sprite="pico" icon="pico" antialiasing="true" x="0" y="0" camx="-19" camy="32" holdTime="8" isPlayer="true" flipX="true" applyStageMatrix="false" gameOverChar="pico-whitty-dead">
+	<spritesheet>characters/pico-whitty/PicoOverheadAnimations</spritesheet>
+	<spritesheet>characters/pico-whitty/picoLoFightCutscene</spritesheet>
+	<spritesheet>characters/pico-whitty/PicoOverheadCutscene</spritesheet>
+	<spritesheet>characters/pico-whitty/picoHaymaker</spritesheet>
+	<spritesheet>characters/pico-whitty/picoBallisticIntro</spritesheet>
+	<anim name="idle" anim="Pico Idle Dance" x="3" y="0" isAnimate="false"/>
+	<anim name="singUP" anim="pico Up note0" x="21" y="27" isAnimate="false"/>
+	<anim name="singDOWN" anim="Pico Down Note0" x="84" y="-80" isAnimate="false"/>
+	<anim name="singDOWNmiss" anim="Pico Down Note MISS" x="80" y="-38" isAnimate="false"/>
+	<anim name="singUPmiss" anim="pico Up note miss" x="28" y="67" isAnimate="false"/>
+	<anim name="singRIGHT" anim="Pico Note Right0" x="-48" y="2" isAnimate="false"/>
+	<anim name="singLEFT" anim="Pico NOTE LEFT0" x="85" y="-10" isAnimate="false"/>
+	<anim name="singRIGHTmiss" anim="Pico Note Right Miss" x="-45" y="50" isAnimate="false"/>
+	<anim name="singLEFTmiss" anim="Pico NOTE LEFT miss" x="83" y="28" isAnimate="false"/>
+	<anim name="lookAtThisCHUD" anim="PicoWhittyLookAtThisCHUD" label="true" x="210" y="8" fps="24" loop="false"/>
+	<anim name="yapping" anim="PicoWhittyYapping" label="true" x="210" y="8" fps="24" loop="false"/>
+	<anim name="SUPERFUCKYOU" anim="PicoWhittySUPERFUCKYOU" label="true" x="210" y="8" fps="24" loop="false"/>
+	<anim name="dodge" anim="PicoWhittyDodge" label="true" x="210" y="8" fps="24" loop="false"/>
+	<anim name="cheese" anim="PicoWhittyCheese" label="true" x="210" y="8" fps="24" loop="false"/>
+	<anim name="eepy" anim="PicoWhittyEepy" label="true" x="210" y="8" fps="24" loop="false"/>
+	<anim name="idle-alt" anim="PicoWhittyAltIdle" label="true" x="210" y="8" fps="24" loop="false"/>
+	<anim name="singRIGHT-alt" anim="PicoWhittyAltRight" label="true" x="210" y="8" fps="24" loop="false"/>
+	<anim name="singDOWN-alt" anim="PicoWhittyAltDown" label="true" x="210" y="8" fps="24" loop="false"/>
+	<anim name="singUP-alt" anim="PicoWhittyAltUp" label="true" x="210" y="8" fps="24" loop="false"/>
+	<anim name="singLEFT-alt" anim="PicoWhittyAltLeft" label="true" x="210" y="8" fps="24" loop="false"/>
+	<anim name="singRIGHT-alt-miss" anim="PicoWhittyMissAltRight" label="true" x="210" y="8" fps="24" loop="false"/>
+	<anim name="singDOWN-alt-miss" anim="PicoWhittyMissAltDown" label="true" x="210" y="8" fps="24" loop="false"/>
+	<anim name="singUP-alt-miss" anim="PicoWhittyMissAltUp" label="true" x="210" y="8" fps="24" loop="false"/>
+	<anim name="singLEFT-alt-miss" anim="PicoWhittyMissAltLeft" label="true" x="210" y="8" fps="24" loop="false"/>
+	<anim name="trans" anim="PicoWhittyTrans" label="true" x="210" y="8" fps="24" loop="false"/>
+	<anim name="train" anim="PicoWhittyTrain" label="true" x="210" y="8" fps="24" loop="false"/>
+	<anim name="picoAiming" anim="picoAiming" label="true" x="180" y="225" fps="24" loop="false"/>
+	<anim name="picoShootGun" anim="picoShootGun" label="true" x="180" y="225" fps="24" loop="false"/>
+	<anim name="picoShootGun-hold" anim="picoShootGunLoop" label="true" x="180" y="225" fps="24" loop="true"/>
+	<anim name="picoBro" anim="picoBro" label="true" x="180" y="225" fps="24" loop="false"/>
+	<anim name="picoTalk-aim" anim="picoAimingTalk" label="true" x="180" y="225" fps="24" loop="false"/>
+	<anim name="picoPhoneCall" anim="picoPhoneCall" label="true" x="180" y="225" fps="24" loop="false"/>
+	<anim name="picoTalk" anim="picoTalk" label="true" x="180" y="225" fps="24" loop="false"/>
+	<anim name="picoIdleRef" anim="picoIdleRef" label="true" x="180" y="225" fps="24" loop="false"/>
+	<anim name="picoSplashBlock" anim="picoSplashBlock" label="true" x="64" y="-14" fps="24" loop="false"/>
+	<anim name="picoOverheadReload" anim="picoOverheadReload" label="true" x="64" y="-14" fps="24" loop="false"/>
+	<anim name="picoTalk-reload" anim="picoReloadTalk" label="true" x="64" y="-14" fps="24" loop="false"/>
+	<anim name="picoCocking" anim="picoCocking" label="true" x="64" y="-14" fps="24" loop="false"/>
+	<anim name="picoTalk-cock" anim="picoCockTalk" label="true" x="64" y="-14" fps="24" loop="false"/>
+	<anim name="picoCockToTalk" anim="picoCockToTalk" label="true" x="64" y="-14" fps="24" loop="false"/>
+	<anim name="picoTalk-swag" anim="picoSwagTalk" label="true" x="64" y="-14" fps="24" loop="false"/>
+	<anim name="picoSwagToIdle" anim="picoSwagToIdle" label="true" x="64" y="-14" fps="24" loop="false"/>
+	<anim name="firstDeath-haymaker" anim="picoHaymaker" label="true" x="514" y="292" fps="24" loop="false"/>
+	<anim name="deathLoop-haymaker" anim="haymakerLoop" label="true" x="514" y="292" fps="24" loop="true"/>
+	<anim name="deathConfirm-haymaker" anim="haymakerConfirm" label="true" x="514" y="292" fps="24" loop="false"/>
+	<anim name="picoBallisticIntroDead" anim="picoBallisticIntroDead" label="true" x="60" y="271" fps="24" loop="false"/>
+	<anim name="picoBallisticIntroGasp" anim="picoBallisticIntroGasp" label="true" x="60" y="271" fps="24" loop="false"/>
+	<anim name="picoBallisticIntroSit" anim="picoBallisticIntroSit" label="true" x="60" y="271" fps="24" loop="true"/>
+	<anim name="picoBallisticIntroStandUp" anim="picoBallisticIntroStandUp" label="true" x="60" y="271" fps="24" loop="false"/>
+	<anim name="picoBallisticIntroStandIdle1" anim="picoBallisticIntroStandIdle1" label="true" x="60" y="271" fps="24" loop="true"/>
+	<anim name="picoBallisticIntroHuh" anim="picoBallisticIntroHuh" label="true" x="60" y="271" fps="24" loop="false"/>
+	<anim name="picoBallisticIntroThink" anim="picoBallisticIntroThink" label="true" x="60" y="271" fps="24" loop="false"/>
+	<anim name="picoBallisticIntroAuraFarm" anim="picoBallisticIntroAuraFarm" label="true" x="60" y="271" fps="24" loop="false"/>
+	<anim name="picoTalk-ballistic" anim="picoBallisticIntroTalk" label="true" x="60" y="271" fps="24" loop="false"/>
+	<anim name="picoBallisticIntroIdle" anim="picoBallisticIntroIdle" label="true" x="60" y="271" fps="24" loop="true"/>
+</character>

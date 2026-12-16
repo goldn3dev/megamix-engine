@@ -1,0 +1,7 @@
+<!DOCTYPE codename-engine-character>
+<!-- Pico's game over: the mod's haymaker knockout (the base game's own Pico death art is not in the download) -->
+<character sprite="pico-whitty/picoHaymaker" camx="470" camy="330" icon="pico" antialiasing="true" isPlayer="true" flipX="true" applyStageMatrix="false"> <!-- flipX: isPlayer turns it off again; the art has text that must read the right way -->
+	<anim name="firstDeath" anim="picoHaymaker" label="true" x="514" y="292" fps="24" loop="false"/>
+	<anim name="deathLoop" anim="haymakerLoop" label="true" x="514" y="292" fps="24" loop="true"/>
+	<anim name="deathConfirm" anim="haymakerConfirm" label="true" x="514" y="292" fps="24" loop="false"/>
+</character>

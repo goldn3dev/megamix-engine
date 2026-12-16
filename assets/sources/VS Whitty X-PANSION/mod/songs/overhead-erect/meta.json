@@ -1,0 +1,20 @@
+{
+	"name": "overhead-erect",
+	"displayName": "Overhead Erect",
+	"bpm": 190,
+	"beatsPerMeasure": 4,
+	"stepsPerBeat": 4,
+	"difficulties": [
+		"erect",
+		"nightmare"
+	],
+	"icon": "whitty",
+	"color": "#F9CF51",
+	"needsVoices": false,
+	"opponentModeAllowed": false,
+	"coopAllowed": false,
+	"customValues": {
+		"artist": "ChuckySkullHead",
+		"charter": "LeGooey"
+	}
+}

@@ -40,6 +40,7 @@ None of these mods are ours. All songs, art, charts and code belong to the peopl
 | [Vs Sonic.exe (unofficial)](https://gamebanana.com/mods/504520), with songs from [the 2022 version](https://gamebanana.com/mods/316022) | RightBurstUltra (creator), Treno (lead director), MeDicenKay, Kiv.FLP, ComGamingNZ, Saster and team |
 | [Vs Tabi Revival (V-Slice port)](https://gamebanana.com/mods/587524) | The Vs Tabi team; port by SangMareZG |
 | [Voiid Chronicles](https://gamebanana.com/mods/372018) | LordVoiid (owner), RhysRJJ (co-director) and team |
+| [V.S. Whitty: X-PANSION (Demo)](https://gamebanana.com/mods/756858) (a V-Slice mod) | 2SALTY and swagsalt (directors), ADA_Funni and LeGooey (production managers) and the whit gang; Whitty by NateAnim8 and Sock.clip |
 | [VS Zardy](https://gamebanana.com/mods/44366) | SwankyBox (lead), Rozebud, StarnyArt and KadeDev; from Zardy's Maze |
 | [Wii Funkin' (VS Matt V2)](https://gamebanana.com/mods/44511) | TheOnlyVolume (creator, director), Sulayre and SamTheSly (directors) and team |
 
