@@ -80,7 +80,7 @@ function postCreate() {
 	// Pico's sheet is a sparrow one, so songs/whitty.hx leaves this on; his atlas animations (the mod's) need it off,
 	// or the cutscene ones draw far off screen
 	boyfriend.applyStageMatrix = false;
-	modchart = !Lan.connected || !strumLines.members[1].cpu;
+	modchart = !strumLines.members[1].cpu; // whoever plays Pico's line: solo, or LAN; not opponent mode or Whitty's LAN player
 	game.comboGroup.x -= 430; // comboPopUps.offsets [-430, 0]
 
 	setupRageMeter(); // under cameraDarken and fourthWall (zIndex 0, 2, 3)

@@ -187,9 +187,9 @@ function cameraPanel(v) {
 	else panelTween = FlxTween.tween(camPanel, {x: targetX}, duration, {ease: easeF});
 }
 
-/** MegaMix LAN: this game's player plays Whitty's line (not a watcher, not solo). The user asked for some of the mod's
- changes to the notes to apply only to the player they're meant for. **/
-public function lanPlaysWhitty():Bool return Lan.connected && !strumLines.members[0].cpu;
+/** MegaMix: this game's player plays Whitty's line (LAN, or opponent mode in solo; not a watcher). The user asked for some
+ of the mod's changes to the notes to apply only to the player they're meant for. **/
+public function lanPlaysWhitty():Bool return !strumLines.members[0].cpu;
 
 function scrollSpeed(v) {
 	var target:Float = v.scroll == null ? 1 : v.scroll;

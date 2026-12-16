@@ -132,6 +132,12 @@
   "stages/piracy.lua": "c25e78f6768de8b96395ed2c84e2fb822d19631088c4e0ef809fd5bd38c260f7",
   "weeks/megapack-extra.json": "105f1e182b3405dd1dc52f612f9c167c18aed19045c66dc1ba4444153d1bd88c"
  },
+ "VS Whitty X-PANSION": {
+  "data/characters/pico-whitty.hx": "a87881f187bca74cbf90c9c85013c8201d8789036340abaa5e0913e6748e31ab",
+  "megamix-fixes.txt": "b8ed1125af324cd20d57729afa915532531e8d2fb12f0d71d62889ae33a759a2",
+  "songs/overhead-pico/scripts/overhead-pico.hx": "da691c99d6f639095e3796df26cd8e098348a780cb48112e5c105c6c07ab9af6",
+  "songs/whitty.hx": "5d7d45ffa1027fb46d5803c548511771aa346fb48202caad05a27b3243867141"
+ },
  "Voiid Chronicles": {
   "custom_events/punch.lua": "9fe3299950c1ddae05fc46e11269c8b2dd073bdd0fefad70f0a4473e3b1d65d5",
   "megamix-fixes.txt": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
