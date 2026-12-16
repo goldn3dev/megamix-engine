@@ -84,7 +84,7 @@ class LineProcess
 		if(file == null || !ALLOWED.exists(name) || !matches(file, ALLOWED.get(name))) throw 'not one of Fatality\'s programs: $path';
 
 		proc = new Process(file, args);
-		stdin = proc.stdin;
+		stdin = new QueuedOutput(proc.stdin);
 		popups = name == 'PopUp.exe';
 		if(running.length == 0) lime.app.Application.current.onExit.add(_ -> for(p in running.copy()) p.kill());
 		running.push(this);
@@ -159,7 +159,55 @@ class LineProcess
 	public function kill()
 	{
 		running.remove(this);
+		(cast stdin:QueuedOutput).stop();
 		try proc.kill() catch(e:Dynamic) {}
 		#if (cpp && windows) if(popups) untyped __cpp__('forgetPopups()'); #end
+	}
+}
+
+/** What the scripts write to a program goes out on a thread of its own: a program that stops reading (as they do while they close) would otherwise stop the game on that line for good. **/
+class QueuedOutput extends haxe.io.Output
+{
+	var buffer:haxe.io.BytesBuffer = new haxe.io.BytesBuffer();
+	var queue:sys.thread.Deque<haxe.io.Bytes> = new sys.thread.Deque();
+	var waiting:Int = 0; // shortcut: lines past 2000 not yet taken are dropped (a program that hangs); fine for these programs' short commands
+
+	public function new(to:haxe.io.Output)
+	{
+		Thread.create(() -> {
+			while(true)
+			{
+				var line:haxe.io.Bytes = queue.pop(true);
+				waiting--;
+				if(line == null) break;
+				try { to.write(line); to.flush(); }
+				catch(e:Dynamic) break;
+			}
+		});
+	}
+
+	override function writeByte(c:Int)
+		buffer.addByte(c);
+
+	override function writeBytes(b:haxe.io.Bytes, pos:Int, len:Int):Int
+	{
+		buffer.addBytes(b, pos, len);
+		return len;
+	}
+
+	override function flush()
+	{
+		if(buffer.length == 0) return;
+		var bytes = buffer.getBytes();
+		buffer = new haxe.io.BytesBuffer();
+		if(waiting > 2000) return;
+		waiting++;
+		queue.add(bytes);
+	}
+
+	public function stop()
+	{
+		waiting++;
+		queue.add(null);
 	}
 }
