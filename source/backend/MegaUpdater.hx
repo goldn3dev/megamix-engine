@@ -178,6 +178,8 @@ class MegaUpdater
 		try
 		{
 			if(FileSystem.exists('$mod/$FROM')) return File.getContent('$mod/$FROM') != from.url;
+			var fixes:Dynamic = fixList(folder);
+			if(fixes != null && onlyFixes(mod, fixes)) return true; // a download that had nowhere to come from left just the fixes
 			// installed before mods remembered that: the pack.json it was made with tells
 			var made:String = '${dir()}/assets/sources/$folder/mod/pack.json', fixed:String = '${dir()}/assets/fixes/$folder/pack.json';
 			if(!FileSystem.exists(made) || !FileSystem.exists('$mod/pack.json')) return false;
@@ -189,6 +191,16 @@ class MegaUpdater
 		#else
 		return false;
 		#end
+	}
+
+	static function onlyFixes(dir:String, fixes:Dynamic, sub:String = ''):Bool
+	{
+		for (name in FileSystem.readDirectory('$dir$sub'))
+		{
+			var rel:String = sub.length > 0 ? '${sub.substr(1)}/$name' : name;
+			if(FileSystem.isDirectory('$dir$sub/$name') ? !onlyFixes(dir, fixes, '$sub/$name') : !Reflect.hasField(fixes, rel)) return false;
+		}
+		return true;
 	}
 
 	public static function outdatedMods():Array<String>
@@ -220,6 +232,7 @@ class MegaUpdater
 				return null;
 			}, progress, done);
 		#end
+		if(parts == null || parts.length == 0) return done('this version of the game does not know where to get it: update the game first');
 		var marker:String = '${dir()}/mods/$folder/$UNFINISHED';
 		try
 		{

@@ -73,6 +73,9 @@ if since:
         gone = {name for name in before if name not in after}
         for later in since[1:]:  # files added after the first release and gone since
             with zipfile.ZipFile(later) as other:
+                if 'deleted.txt' in other.namelist():  # an earlier MegaMixEngine-update.zip: what it deleted, so its full zips aren't needed
+                    gone.update(TOP + n for n in other.read('deleted.txt').decode().split('\n') if n and TOP + n not in after)
+                    continue
                 gone.update(name for name in other.namelist() if name not in after and not name.endswith('/') and name != TOP + 'version.txt')
         gone = sorted(name[len(TOP):] for name in gone)
         if gone:
