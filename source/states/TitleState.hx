@@ -107,7 +107,18 @@ class TitleState extends MusicBeatState
 			MusicBeatState.switchState(new SetupState(true));
 		}
 		else
+		{
+			// the updater leaves the old exe beside the new one until the main menu clears it: just restarted after an update, so straight to the menu
+			var updated:Bool = #if sys !initialized && sys.FileSystem.exists(Sys.programPath() + '.old') #else false #end;
 			startIntro();
+			if(updated)
+			{
+				closedState = true;
+				FlxG.sound.playMusic(Paths.music('freakyMenu'), 0.7);
+				FlxTransitionableState.skipNextTransIn = true;
+				MusicBeatState.switchState(new MainMenuState());
+			}
+		}
 		#end
 	}
 
@@ -315,6 +326,7 @@ class TitleState extends MusicBeatState
 	}
 
 	var transitioning:Bool = false;
+	var enterTimer:FlxTimer;
 	private static var playJingle:Bool = false;
 	
 	var newTitle:Bool = false;
@@ -358,6 +370,12 @@ class TitleState extends MusicBeatState
 
 		// EASTER EGG
 
+		if (enterTimer != null && enterTimer.active && pressedEnter) // pressed again: no waiting out the flash
+		{
+			enterTimer.cancel();
+			enterTimer.onComplete(enterTimer);
+		}
+
 		if (initialized && !transitioning && skippedIntro)
 		{
 			if (newTitle && !pressedEnter)
@@ -385,7 +403,7 @@ class TitleState extends MusicBeatState
 				transitioning = true;
 				// FlxG.sound.music.stop();
 
-				new FlxTimer().start(1, function(tmr:FlxTimer)
+				enterTimer = new FlxTimer().start(1, function(tmr:FlxTimer)
 				{
 					MusicBeatState.switchState(new MainMenuState());
 					closedState = true;
