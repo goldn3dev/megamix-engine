@@ -67,7 +67,7 @@ class LineProcess
 	];
 	static var checked:Map<String, Bool> = []; // a file's check, once a session: they're 15-20 MB each
 	static var running:Array<LineProcess> = [];
-	static final forceLan:Bool = #if SMOKE_TEST Sys.getEnv('SMOKE_FATAL_LAN') != null #else false #end; // tests: multiplayer's pop-up placement without a match
+	public static final forceLan:Bool = #if SMOKE_TEST Sys.getEnv('SMOKE_FATAL_LAN') != null #else false #end; // tests: multiplayer's pop-up placement without a match
 
 	public var stdin(default, null):haxe.io.Output;
 	var proc:Process;

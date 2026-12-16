@@ -2136,6 +2136,10 @@ class PlayState extends MusicBeatState
 				if (Math.abs(timeDiff) > 1000 * playbackRate)
 					Conductor.songPosition = Conductor.songPosition + 1000 * FlxMath.signOf(timeDiff);
 			}
+			// LAN: a script that pauses the song (Fatality does, before it closes the game) would stop this player's match; it plays on
+			if ((backend.Lan.connected || backend.LineProcess.forceLan) && !startingSong && !endingSong && FlxG.sound.music != null && !FlxG.sound.music.playing
+				&& FlxG.sound.music.time > 0 && FlxG.sound.music.time < FlxG.sound.music.length - 500)
+				resyncVocals();
 		}
 
 		if (startingSong)
