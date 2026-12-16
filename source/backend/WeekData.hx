@@ -149,7 +149,7 @@ class WeekData {
 			{
 				var weekFile:WeekData = new WeekData(week, weekToCheck);
 				weekFile.folder = folder;
-				if((PlayState.isStoryMode && !weekFile.hideStoryMode) || (!PlayState.isStoryMode && !weekFile.hideFreeplay))
+				if((PlayState.storyMode && !weekFile.hideStoryMode) || (!PlayState.storyMode && !weekFile.hideFreeplay))
 				{
 					weeksLoaded.set(key, weekFile);
 					weeksList.push(key);

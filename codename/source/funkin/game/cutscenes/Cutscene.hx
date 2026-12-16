@@ -38,7 +38,7 @@ class Cutscene extends MusicBeatSubstate {
 	public override function update(elapsed:Float) {
 		super.update(elapsed);
 		if (pauseCheck()) pauseCutscene();
-		else if (skippable && backend.Lan.connected) {
+		else if (skippable) { // megamix: hold Space to skip, solo too
 			__skipHeld = cutscenes.SkipHint.held() ? __skipHeld + elapsed : 0;
 			if (cutscenes.SkipHint.agreed(__skipAsked || __skipHeld >= 1)) {
 				__skipAsked = false;

@@ -357,7 +357,7 @@ class PauseSubState extends MusicBeatSubstate
 
 					PlayState.instance.canResync = false;
 					Mods.loadTopMod();
-					if(PlayState.isStoryMode)
+					if(PlayState.storyMode)
 						MusicBeatState.switchState(new StoryMenuState());
 					else 
 						MusicBeatState.switchState(new FreeplayState());

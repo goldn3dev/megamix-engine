@@ -113,7 +113,7 @@ class DialogueBox extends FlxSpriteGroup
 		swagDialogue.shadowOffset.set(2, 2);
 		add(swagDialogue);
 
-		skipText = new FlxText(FlxG.width - 320, FlxG.height - 30, 300, Language.getPhrase('dialogue_skip', 'Press BACK to Skip'), 16);
+		skipText = new FlxText(FlxG.width - 320, FlxG.height - 30, 300, Language.getPhrase('dialogue_skip', 'Hold SPACE to Skip'), 16);
 		skipText.setFormat(null, 16, FlxColor.WHITE, RIGHT, OUTLINE_FAST, FlxColor.BLACK);
 		skipText.borderSize = 2;
 		add(skipText);
@@ -150,7 +150,7 @@ class DialogueBox extends FlxSpriteGroup
 			dialogueStarted = true;
 		}
 
-		if(Controls.instance.BACK)
+		if(cutscenes.SkipHint.agreed(Controls.instance.BACK || cutscenes.SkipHint.heldLong(elapsed))) // multiplayer: both ask
 		{
 			if (dialogueStarted && !isEnding)
 			{
@@ -189,6 +189,7 @@ class DialogueBox extends FlxSpriteGroup
 	var isEnding:Bool = false;
 	function dialogueCompleted()
 	{
+		cutscenes.SkipHint.over(); // and multiplayer's skip vote
 		isEnding = true;
 		FlxG.sound.play(Paths.sound('clickText'), 0.8);	
 

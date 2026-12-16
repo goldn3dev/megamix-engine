@@ -26,9 +26,18 @@ class SkipHint
 	/** The cutscene is over **/
 	public static function over()
 	{
+		heldFor = 0;
 		hide();
 		hideVote();
 		backend.Lan.clearSkip();
+	}
+
+	static var heldFor:Float = 0;
+	/** Dialogue: a tap of Space is the next line, holding it a second skips it all **/
+	public static function heldLong(elapsed:Float):Bool
+	{
+		heldFor = FlxG.keys.pressed.SPACE || (Controls.instance.pressed('accept') && Controls.instance.controllerMode) ? heldFor + elapsed : 0;
+		return heldFor >= 1;
 	}
 
 	public static function held():Bool

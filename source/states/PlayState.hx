@@ -148,7 +148,12 @@ class PlayState extends MusicBeatState
 	}
 
 	public static var SONG:SwagSong = null;
-	public static var isStoryMode:Bool = false;
+	public static var storyMode:Bool = false; // picked from Story Mode, not Freeplay or multiplayer: the game goes by this
+	// What mods see: every song plays as in Story Mode, so its cutscenes and dialogue play in Freeplay and multiplayer too (not in a chart editor playtest)
+	public static var isStoryMode(get, set):Bool;
+	public static final cutscenesEverywhere:Bool = #if SMOKE_TEST Sys.getEnv('SMOKE_CUTSCENES') != null #else true #end; // test runs can't click through dialogue
+	static function get_isStoryMode():Bool return storyMode || (cutscenesEverywhere && Std.isOfType(FlxG.state, PlayState) && !chartingMode);
+	static function set_isStoryMode(v:Bool):Bool return storyMode = v;
 	public static var storyWeek:Int = 0;
 	public static var storyPlaylist:Array<String> = [];
 	public static var storyDifficulty:Int = 1;
@@ -582,7 +587,7 @@ class PlayState extends MusicBeatState
 		// String that contains the mode defined here so it isn't necessary to call changePresence for each mode
 		storyDifficultyText = Difficulty.getString();
 
-		if (isStoryMode)
+		if (storyMode)
 			detailsText = "Story Mode: " + WeekData.getCurrentWeek().weekName;
 		else
 			detailsText = "Freeplay";
@@ -1886,7 +1891,7 @@ class PlayState extends MusicBeatState
 
 			var babyArrow:StrumNote = new StrumNote(strumLineX, strumLineY, i, player);
 			babyArrow.downScroll = ClientPrefs.data.downScroll;
-			if (!isStoryMode && !skipArrowStartTween)
+			if (!storyMode && !skipArrowStartTween)
 			{
 				//babyArrow.y -= 10;
 				babyArrow.alpha = 0;
@@ -3119,7 +3124,7 @@ class PlayState extends MusicBeatState
 		instance.canResync = false;
 		#if DISCORD_ALLOWED DiscordClient.resetClientID(); #end
 		Mods.loadTopMod();
-		MusicBeatState.switchState(isStoryMode ? new StoryMenuState() : new FreeplayState());
+		MusicBeatState.switchState(storyMode ? new StoryMenuState() : new FreeplayState());
 		FlxG.sound.playMusic(Paths.music('freakyMenu'));
 		changedDifficulty = false;
 		chartingMode = false;
@@ -3183,7 +3188,7 @@ class PlayState extends MusicBeatState
 				return false;
 			}
 
-			if (isStoryMode)
+			if (storyMode)
 			{
 				campaignScore += songScore;
 				campaignMisses += songMisses;
@@ -4325,7 +4330,7 @@ class PlayState extends MusicBeatState
 			}
 			else // any FC achievements, name should be "weekFileName_nomiss", e.g: "week3_nomiss";
 			{
-				if(isStoryMode && campaignMisses + songMisses < 1 && Difficulty.getString().toUpperCase() == 'HARD'
+				if(storyMode && campaignMisses + songMisses < 1 && Difficulty.getString().toUpperCase() == 'HARD'
 					&& storyPlaylist.length <= 1 && !changedDifficulty && !usedPractice)
 					unlock = true;
 			}

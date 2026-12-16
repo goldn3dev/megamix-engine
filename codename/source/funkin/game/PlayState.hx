@@ -488,7 +488,7 @@ class PlayState extends MusicBeatState
 	/**
 	 * Whenever the game should play the cutscenes. Defaults to whenever the game is currently in Story Mode or not.
 	 */
-	public var playCutscenes:Bool = isStoryMode;
+	public var playCutscenes:Bool = isStoryMode || (states.PlayState.cutscenesEverywhere && !chartingMode); // megamix: cutscenes and dialogue play in Freeplay and multiplayer too, not only Story Mode
 	/**
 	 * Whenever the game has already played a specific cutscene for the current song. Check `startCutscene` for more details.
 	 */
