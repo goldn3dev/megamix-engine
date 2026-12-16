@@ -614,6 +614,7 @@ class SmokeTest
 			running = true;
 			elapsed = shot = 0;
 			everyAt = EVERY;
+			enterAt = ENTER_EVERY;
 			write('$out/smoke.log', 'CODENAME START	${codename[0]}	${backend.ModRuntime.detect(Paths.mods(item[0]))}');
 			backend.CodenameRuntime.start(item[0], item[1] == null ? null : {name: item[1], difficulty: item[2]});
 			return;
@@ -622,6 +623,11 @@ class SmokeTest
 		while(codenameKeys.length > 0) @:privateAccess FlxG.keys.getKey(codenameKeys.pop()).release();
 		var result:String = null;
 		var game = funkin.game.PlayState.instance;
+		if(ENTER_EVERY > 0 && elapsed >= enterAt) // SMOKE_ENTER: Enter every N seconds, through dialogue
+		{
+			enterAt += ENTER_EVERY;
+			pressKey(ENTER);
+		}
 		if(EVERY > 0 && elapsed >= everyAt) // SMOKE_EVERY: also a shot every N seconds, whatever is on screen (a story week, its cutscenes)
 		{
 			everyAt += EVERY;
@@ -995,6 +1001,8 @@ class SmokeTest
 		if(out != null) write('$out/smoke.log', 'CODENAME LOG	' + line.replace('\n', ' | '));
 
 	static var codenameKeys:Array<flixel.input.keyboard.FlxKey> = [];
+	static final ENTER_EVERY:Float = Sys.getEnv('SMOKE_ENTER') == null ? 0 : Std.parseFloat(Sys.getEnv('SMOKE_ENTER'));
+	static var enterAt:Float = 0;
 
 	static function pressKey(key:flixel.input.keyboard.FlxKey)
 	{
