@@ -71,7 +71,7 @@ class ResultsState extends MusicBeatState
 			misses: game.songMisses,
 			maxCombo: game.maxCombo,
 			points: game.totalNotesHit,
-			judged: Math.max(game.totalPlayed, sum(hits)) // the bot's notes aren't in the first
+			judged: Math.max(game.totalPlayed, sum(hits) + game.songMisses) // the bot's notes aren't in the first; a mod's own misses may not be either
 		};
 	}
 
@@ -148,8 +148,9 @@ class ResultsState extends MusicBeatState
 		this.results = results;
 		this.next = next;
 
-		percentage = Math.floor(accuracyOf(results) * 100);
 		rank = rankFor(results);
+		percentage = Math.floor(accuracyOf(results) * 100);
+		if(rank != 'PERFECT' && percentage >= 100) percentage = 99; // a miss or a bad isn't 100%, whatever a mod did to the points
 	}
 
 	static function accuracyOf(song:{points:Float, judged:Float}):Float
@@ -160,7 +161,7 @@ class ResultsState extends MusicBeatState
 		return rankOf(accuracyOf(song), song.misses + (song.hits.get('bad') ?? 0) + (song.hits.get('shit') ?? 0) == 0);
 
 	static function rankOf(accuracy:Float, clean:Bool):String
-		return accuracy == 1 || clean ? 'PERFECT' : accuracy >= 0.9 ? 'EXCELLENT' : accuracy >= 0.8 ? 'GREAT' : accuracy >= 0.6 ? 'GOOD' : 'SHIT';
+		return clean ? 'PERFECT' : accuracy >= 0.9 ? 'EXCELLENT' : accuracy >= 0.8 ? 'GREAT' : accuracy >= 0.6 ? 'GOOD' : 'SHIT';
 
 	static function versusOn():Bool
 		return backend.Lan.connected && backend.Lan.resultSides() != null && backend.Lan.me != null;
