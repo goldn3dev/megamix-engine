@@ -623,10 +623,10 @@ class SmokeTest
 		while(codenameKeys.length > 0) @:privateAccess FlxG.keys.getKey(codenameKeys.pop()).release();
 		var result:String = null;
 		var game = funkin.game.PlayState.instance;
-		if(ENTER_EVERY > 0 && elapsed >= enterAt) // SMOKE_ENTER: Enter every N seconds, through dialogue
+		if(ENTER_EVERY > 0 && elapsed >= enterAt) // SMOKE_ENTER: Enter every N seconds through dialogue, not in the song (its pause)
 		{
 			enterAt += ENTER_EVERY;
-			pressKey(ENTER);
+			if(funkin.game.PlayState.instance == null || funkin.game.PlayState.instance.inCutscene || FlxG.state.subState != null) pressKey(ENTER);
 		}
 		if(EVERY > 0 && elapsed >= everyAt) // SMOKE_EVERY: also a shot every N seconds, whatever is on screen (a story week, its cutscenes)
 		{

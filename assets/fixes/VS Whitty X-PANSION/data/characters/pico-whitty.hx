@@ -1,11 +1,10 @@
-// the base game's Pico atlas isn't in the download: Codename's Pico sheet stands in. It faces the other way
-// from the mod's own atlases (Pico's cutscene and alt animations), which V-Slice mirrors, so only those are mirrored.
-var SHEET = ["idle", "singUP", "singDOWN", "singDOWNmiss", "singUPmiss", "singRIGHT", "singLEFT", "singRIGHTmiss", "singLEFTmiss"];
-// Overhead's own poses (its alt idle and sings, cheese, eepy...) the dialogue's plain talk and idle, and his cocking and swag poses are drawn facing the other way from the cutscene atlases
-var OVERHEAD = ["lookAtThisCHUD", "yapping", "SUPERFUCKYOU", "dodge", "cheese", "eepy", "trans", "train", "picoTalk", "picoIdleRef",
-	"picoCocking", "picoTalk-cock", "picoCockToTalk", "picoTalk-swag", "picoSwagToIdle"]; // the overhead cutscene's second half
+// the base game's Pico atlas isn't in the download: Codename's Pico sheet stands in. The mod's own atlases are drawn
+// facing the same way as it (checked on screen: Overhead's cutscene, alt poses and dialogue, the Ballistic intro),
+// except Lo-Fight's aiming part, which V-Slice mirrors; the haymaker death is left mirrored as before (not checked).
+var MIRRORED = ["picoAiming", "picoShootGun", "picoShootGun-hold", "picoBro", "picoTalk-aim", "picoPhoneCall",
+	"firstDeath-haymaker", "deathLoop-haymaker", "deathConfirm-haymaker"];
 function onPlayAnim(e) {
-	var atlas = SHEET.indexOf(e.animName) < 0 && OVERHEAD.indexOf(e.animName) < 0 && e.animName.indexOf("-alt") < 0;
-	flipX = atlas;
-	__baseFlipped = atlas;
+	var mirrored = MIRRORED.indexOf(e.animName) >= 0;
+	flipX = mirrored;
+	__baseFlipped = mirrored;
 }

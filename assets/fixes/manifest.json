@@ -133,8 +133,8 @@
   "weeks/megapack-extra.json": "105f1e182b3405dd1dc52f612f9c167c18aed19045c66dc1ba4444153d1bd88c"
  },
  "VS Whitty X-PANSION": {
-  "data/characters/pico-whitty.hx": "a7b124ca5902b0378f63ec7d210adbdcc558da555620dc0db68d25b7561a08b3",
-  "megamix-fixes.txt": "06ec3a48c62366c1a5a2e83ce0645fde68c78f9983e678a6de058591b82ba700",
+  "data/characters/pico-whitty.hx": "6cbf72717385a46898893ad006bd46f5293b3e37091351e890ab1fb8d1beed6d",
+  "megamix-fixes.txt": "54db7970f4520d24893bf928aa34f83ef8e698a366f3a5a0cad30792c4bd1ef7",
   "songs/overhead-pico/scripts/overhead-pico.hx": "da691c99d6f639095e3796df26cd8e098348a780cb48112e5c105c6c07ab9af6",
   "songs/whitty.hx": "5d7d45ffa1027fb46d5803c548511771aa346fb48202caad05a27b3243867141"
  },
