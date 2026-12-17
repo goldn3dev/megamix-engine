@@ -566,7 +566,7 @@ function whittyBallisticCutscene() {
 	var bf = boyfriend;
 	// whittyEndCutsceneProps
 	if (gf.getAnimName() == null || gf.getAnimName().indexOf("dance") == -1) gf.dance();
-	if (dad.getAnimName() != "stabbed") dad.playAnim("stabbed", true, "LOCK");
+	if (dad.getAnimName() != "stabbed") dad.playAnim("stabbed", true, "LOCK"); else dad.lastAnimContext = "LOCK"; // still stabbing when the song ends: hold it (with the knife) instead of going back to idle
 	FlxTween.cancelTweensOf(camHUD);
 	FlxTween.tween(camHUD, {alpha: 0}, 0.5);
 	setRageMeter(false, 0, 0, false, null);
