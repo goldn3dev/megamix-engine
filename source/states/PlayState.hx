@@ -2332,6 +2332,8 @@ class PlayState extends MusicBeatState
 			for (note in notes.members) if(note != null && !note.mine) note.visible = duet;
 		}
 
+		// shortcut: undoes any speed a script gives the opponent's notes, also a deliberate one; mods use it to scatter notes nobody plays (Godspeed)
+		if(opponentPlay) for (note in notes.members) if(note != null && note.exists && note.mine && note.multSpeed != 1) note.multSpeed = 1;
 		var ownCameras:Bool = opponentPlay #if mobile && camNotes == null #end; // on top, whichever camera the mod put them on
 		for (note in notes.members)
 			if(note != null && note.exists && note.mine && (!note.ignoreNote || (opponentPlay && (note.noteType == null || note.noteType == ''))) && !note.wasGoodHit && !note.tooLate && note.strumTime - Conductor.songPosition < 1500 * playbackRate)

@@ -177,7 +177,7 @@ class MegaUpdater
 		var mod:String = '${dir()}/mods/$folder';
 		try
 		{
-			if(FileSystem.exists('$mod/$FROM')) return File.getContent('$mod/$FROM') != from.url;
+			if(FileSystem.exists('$mod/$FROM')) { var had:String = File.getContent('$mod/$FROM'); return had != from.url && (from.older == null || !from.older.contains(had)); }
 			var fixes:Dynamic = fixList(folder);
 			if(fixes != null && onlyFixes(mod, fixes)) return true; // a download that had nowhere to come from left just the fixes
 			// installed before mods remembered that: the pack.json it was made with tells
@@ -258,7 +258,7 @@ class MegaUpdater
 	}
 
 	/** Where the makers of a mod have it, if it isn't downloaded from our GitHub; assets/sources says which of its files to use. **/
-	public static function source(folder:String):{url:String, size:Float}
+	public static function source(folder:String):{url:String, size:Float, ?older:Array<String>} // older: earlier downloads its fixes still fit, so those installs stay
 	{
 		#if windows
 		var list:String = '${dir()}/assets/sources/sources.json';
@@ -313,9 +313,11 @@ class MegaUpdater
 				if(!failed) // Google Drive has a web page for it when a file was downloaded too much
 				{
 					var start = File.read(file);
-					failed = start.readByte() == '<'.code;
+					var first:Int = start.readByte();
+					while(first == ' '.code || first == '\t'.code || first == '\r'.code || first == '\n'.code) first = start.readByte(); // GameBanana's page starts with spaces
+					failed = first == '<'.code;
 					start.close();
-					why = 'its host says it was downloaded too much today';
+					why = 'its host sent a web page instead: it was downloaded too much today, or its makers replaced the file and the game needs an update';
 				}
 				if(failed) error = 'the download failed ($why), try again later';
 				else

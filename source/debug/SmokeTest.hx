@@ -97,6 +97,16 @@ class SmokeTest
 			FlxG.stage.window.resize(size[0], size[1]);
 		}
 		
+		if(Sys.getEnv('SMOKE_DOWNLOAD') != null) // a mod folder name: downloads and installs it as the mod list would, then quits
+		{
+			var folder:String = Sys.getEnv('SMOKE_DOWNLOAD');
+			write('$out/smoke.log', 'DOWNLOAD $folder');
+			return backend.MegaUpdater.downloadMod({folder: folder, parts: []}, _ -> {}, function(error:String)
+			{
+				write('$out/smoke.log', error == null ? 'DOWNLOAD OK' : 'DOWNLOAD FAILED: $error');
+				Sys.exit(0);
+			});
+		}
 		FlxG.signals.postUpdate.add(update);
 		if(Sys.getEnv('SMOKE_PERF') != null) perf();
 		if(Sys.getEnv('SMOKE_COMPILE') != null) // only compiles the shaders of every mod in a folder
