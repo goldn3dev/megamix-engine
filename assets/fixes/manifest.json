@@ -229,7 +229,8 @@
   "stages/xMasCityMallNastyAmTake.hx": "065d81dc4b63c37f0a8da860131a59d6ec8386be469a20dcb289c0260179c99f"
  },
  "bikini-horrors": {
-  "megamix-fixes.txt": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+  "data/stages/slender-forest.hx": "499f8f982258271215d755b65d5241180a185a40f92bab4da42bd491fe261c8d",
+  "megamix-fixes.txt": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
   "songs/made-in-china/scripts/megamix_icon.hx": "2350f449e8a10bd8ebd5ab2bdf06a2639695294bacec3183f222a78d8298d994"
  },
  "friday_night_dashing_102": {

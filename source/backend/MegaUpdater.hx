@@ -101,6 +101,8 @@ class MegaUpdater
 	/** Fixes to mods that come with the game: assets/fixes has a folder for each, whose megamix-fixes.txt is different in every version of them. **/
 	public static function fixMods()
 	{
+		var held:String = '${dir()}/$HELD';
+		if(FileSystem.isDirectory(held)) for (mod in FileSystem.readDirectory(held)) try restoreHeld(mod) catch(e:Dynamic) trace('putting back $mod: $e'); // the game closed during an update
 		var fixes:String = '${dir()}/assets/fixes';
 		if(FileSystem.exists(fixes)) for (mod in FileSystem.readDirectory(fixes)) if(FileSystem.isDirectory('$fixes/$mod')) try fixMod(mod) catch(e:Dynamic) trace('fixing $mod: $e');
 	}
@@ -178,6 +180,8 @@ class MegaUpdater
 		try
 		{
 			if(FileSystem.exists('$mod/$FROM')) { var had:String = File.getContent('$mod/$FROM'); return had != from.url && (from.older == null || !from.older.contains(had)); }
+			if(from.keepSongs == true && !FileSystem.exists('$mod/pack.json')) // its original, installed by hand or as the Codename version: old if it lacks a song the download has
+				return Lambda.exists(songsOf(folder), song -> !FileSystem.isDirectory('$mod/songs/$song'));
 			var fixes:Dynamic = fixList(folder);
 			if(fixes != null && onlyFixes(mod, fixes)) return true; // a download that had nowhere to come from left just the fixes
 			// installed before mods remembered that: the pack.json it was made with tells
@@ -212,6 +216,64 @@ class MegaUpdater
 		return [];
 	}
 
+	static var songLists:Map<String, Array<String>> = [];
+
+	// The song folders a mod's recipe makes
+	static function songsOf(folder:String):Array<String>
+	{
+		if(!songLists.exists(folder))
+		{
+			var songs:Array<String> = [];
+			for (line in File.getContent('${dir()}/assets/sources/$folder/files.txt').split('\n'))
+			{
+				var to:Array<String> = (line.split('\t')[1] ?? '').trim().split('/');
+				if(to.length > 2 && to[0] == 'songs' && !songs.contains(to[1])) songs.push(to[1]);
+			}
+			songLists.set(folder, songs);
+		}
+		return songLists.get(folder);
+	}
+
+	// Where replaceMod puts the old version of a mod that keeps its songs, until the new one is in
+	static inline var HELD:String = 'update-held';
+
+	/** Replacing an outdated mod: it goes, except one whose songs stay (sources.json's keepSongs), which waits aside for the new version. **/
+	public static function replaceMod(folder:String):String
+	{
+		var from = source(folder);
+		var mod:String = '${dir()}/mods/$folder', held:String = '${dir()}/$HELD/$folder';
+		if(from == null || from.keepSongs != true || !safeFolder(folder) || FileSystem.exists('$mod/pack.json')) return uninstallMod(folder); // a Psych port's songs don't fit the original
+		if(FileSystem.exists(held)) return 'its last update is unfinished: restart the game first';
+		try
+		{
+			FileSystem.createDirectory('${dir()}/$HELD');
+			FileSystem.rename(mod, held);
+		}
+		catch(e:Dynamic) return 'its folder is in use, or can\'t be changed';
+		return null;
+	}
+
+	// The old version replaceMod put aside: with the new one in, its songs replace the new one's; without it (the download failed), it goes back whole
+	static function restoreHeld(folder:String)
+	{
+		var mod:String = '${dir()}/mods/$folder', held:String = '${dir()}/$HELD/$folder';
+		if(!safeFolder(folder) || !FileSystem.isDirectory(held)) return;
+		if(!modInstalled(folder))
+		{
+			if(FileSystem.exists(mod)) uninstallMod(folder); // the rest of a download that stopped partway
+			FileSystem.rename(held, mod);
+			return;
+		}
+		if(FileSystem.isDirectory('$held/songs'))
+			for (song in FileSystem.readDirectory('$held/songs'))
+				if(FileSystem.isDirectory('$held/songs/$song'))
+				{
+					if(FileSystem.exists('$mod/songs/$song')) removeFolder('$mod/songs/$song');
+					FileSystem.rename('$held/songs/$song', '$mod/songs/$song');
+				}
+		removeFolder(held);
+	}
+
 	public static function modInstalled(folder:String):Bool
 		return FileSystem.isDirectory('${dir()}/mods/$folder') && !FileSystem.exists('${dir()}/mods/$folder/$UNFINISHED');
 
@@ -228,9 +290,14 @@ class MegaUpdater
 			{
 				ModInstaller.rebuild(file, folder, '${dir()}/assets/sources/$folder');
 				File.saveContent('${dir()}/mods/$folder/$FROM', from.url);
+				restoreHeld(folder);
 				fixMod(folder);
 				return null;
-			}, progress, done);
+			}, progress, function(error:String)
+			{
+				if(error != null) try restoreHeld(folder) catch(e:Dynamic) error += ', and its old version could not be put back: restart the game';
+				done(error);
+			});
 		#end
 		if(parts == null || parts.length == 0) return done('this version of the game does not know where to get it: update the game first');
 		var marker:String = '${dir()}/mods/$folder/$UNFINISHED';
@@ -258,7 +325,8 @@ class MegaUpdater
 	}
 
 	/** Where the makers of a mod have it, if it isn't downloaded from our GitHub; assets/sources says which of its files to use. **/
-	public static function source(folder:String):{url:String, size:Float, ?older:Array<String>} // older: earlier downloads its fixes still fit, so those installs stay
+	// older: earlier downloads its fixes still fit, so those installs stay; keepSongs: updating an install keeps the songs it has and adds the new ones
+	public static function source(folder:String):{url:String, size:Float, ?older:Array<String>, ?keepSongs:Bool}
 	{
 		#if windows
 		var list:String = '${dir()}/assets/sources/sources.json';
@@ -293,7 +361,7 @@ class MegaUpdater
 		{
 			try
 			{
-				var curl = new sys.io.Process(Sys.getEnv('SystemRoot') + '/System32/curl.exe', ['-fL#', '--retry', '3', '-o', file, url]);
+				var curl = new sys.io.Process(Sys.getEnv('SystemRoot') + '/System32/curl.exe', ['-fL#', '--retry', '3', '-o', file, url.startsWith('gamejolt:') ? gameJolt(url.substr(9)) : url]);
 				var number:String = '';
 				try while(true) // it draws a bar that ends in how many percent it has
 				{
@@ -341,6 +409,18 @@ class MegaUpdater
 	}
 	#end
 
+	// GameJolt gives out links that work for a while, so one is asked for each time (by the build's number)
+	static function gameJolt(build:String):String
+	{
+		var curl = new sys.io.Process(Sys.getEnv('SystemRoot') + '/System32/curl.exe', ['-sf', '--retry', '3', '-X', 'POST', '-H', 'Content-Type: application/json', '-d', '{}',
+			'https://gamejolt.com/site-api/web/discover/games/builds/get-download-url/$build']);
+		var answer:String = curl.stdout.readAll().toString();
+		curl.close();
+		var link:String = try haxe.Json.parse(answer).payload.url catch(e:Dynamic) null;
+		if(link == null) throw new haxe.Exception('GameJolt did not give its download link, try again later');
+		return link;
+	}
+
 	// What Windows' curl's exit code means, for the message a player can pass on
 	static function curlError(code:Int):String
 		return switch(code)
@@ -362,8 +442,13 @@ class MegaUpdater
 	{
 		if(!safeFolder(folder)) return 'the mod list has a bad folder name: $folder';
 		// moved out of mods first: that works for all of it or, if something in it is open, for nothing
+		return removeFolder('${dir()}/mods/$folder');
+	}
+
+	static function removeFolder(path:String):String
+	{
 		var trash:String = '${dir()}/uninstalled-${Std.int(Date.now().getTime() / 1000)}-${Std.random(100000)}';
-		try FileSystem.rename('${dir()}/mods/$folder', trash)
+		try FileSystem.rename(path, trash)
 		catch(e:Dynamic) return 'its folder is in use, or can\'t be changed';
 		// the system's own commands, which unlike a loop here don't follow a link to a folder elsewhere
 		#if windows new sys.io.Process('rmdir /s /q "' + Path.normalize(trash).split('/').join('\\') + '"');

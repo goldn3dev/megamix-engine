@@ -24,7 +24,6 @@ class ModDownloaderState extends MusicBeatState
 	#if (windows && CODENAME_ALLOWED)
 	// Mods that the list only has as ports to Psych Engine, and where their makers have the originals
 	public static final ORIGINALS:Map<String, {url:String, size:Float}> = [
-		'bikini-horrors' => {url: 'https://drive.usercontent.google.com/download?id=1tTSgo9ZBqrg5fjFUVGX0L2cQKBgXcUkx&export=download&confirm=t', size: 3021019661.0},
 		'gorefield' => {url: 'https://drive.usercontent.google.com/download?id=1ucAICcQ8VAZZIImKGcQB1FXM72gf94C_&export=download&confirm=t', size: 1502409138},
 		'MCM' => {url: 'https://drive.usercontent.google.com/download?id=16guQgAGUUU5xnK3uX8fztAAuU1VdMj0p&export=download&confirm=t', size: 901875054},
 		'TENNATUNES' => {url: 'https://gamebanana.com/dl/1494621', size: 121091626}
@@ -347,12 +346,12 @@ class ModDownloaderState extends MusicBeatState
 		Mods.loadTopMod();
 	}
 
-	// the old version goes and the new one downloads; scores and saves aren't in the mod's folder, so they stay
+	// the old version goes (or waits aside, for a mod that keeps its songs) and the new one downloads; scores and saves aren't in the mod's folder, so they stay
 	function replaceMod(card:ModCard)
 	{
 		replacing = null;
 		var error:String = null;
-		for (mod in card.mods()) if(error == null) error = MegaUpdater.uninstallMod(mod.folder);
+		for (mod in card.mods()) if(error == null) error = MegaUpdater.replaceMod(mod.folder);
 		if(error != null)
 		{
 			status.text = '${card.mod.title} could not be replaced: $error';

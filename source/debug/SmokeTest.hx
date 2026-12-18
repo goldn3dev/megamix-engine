@@ -101,6 +101,12 @@ class SmokeTest
 		{
 			var folder:String = Sys.getEnv('SMOKE_DOWNLOAD');
 			write('$out/smoke.log', 'DOWNLOAD $folder');
+			if(backend.MegaUpdater.modInstalled(folder)) // replaced as Mods does with an outdated one
+			{
+				write('$out/smoke.log', 'OUTDATED ${backend.MegaUpdater.modOutdated(folder)}');
+				var error:String = backend.MegaUpdater.replaceMod(folder);
+				if(error != null) { write('$out/smoke.log', 'REPLACE FAILED: $error'); Sys.exit(0); }
+			}
 			return backend.MegaUpdater.downloadMod({folder: folder, parts: []}, _ -> {}, function(error:String)
 			{
 				write('$out/smoke.log', error == null ? 'DOWNLOAD OK' : 'DOWNLOAD FAILED: $error');
