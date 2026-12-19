@@ -20,6 +20,7 @@ class LanProto
 		'side' => 's', 'ask' => 'ss', 'doing' => 's', 'pick' => '', 'wheel' => 'iss',
 		'iconask' => 's', // send me this icon's (mod|icon) picture, whoever has it on: my game doesn't have it (text: a whole number first would make it a song's)
 		'iconpng' => 'ss', // my icon (mod|icon) and its PNG in base64, for the games that don't have it (see iconPng)
+		'picture' => 's', // my picture, a small PNG in base64 (see iconPng): a song that shows its players sends it (Made in China)
 		// a song
 		'song' => 'isssn', 'missing' => 'is', 'cant' => 'is', 'quit' => 'i', 'ready' => 'i', 'go' => 'in', 'pos' => 'inn',
 		's' => 'iiin', 'final' => 'iiin', 'pausing' => 'ii', 'pause' => 'in', 'resume' => 'i', 'go3' => 'inn', 'desync' => 'i',

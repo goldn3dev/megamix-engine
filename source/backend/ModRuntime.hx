@@ -124,6 +124,11 @@ class ModRuntime
 			catch(e:haxe.Exception) trace('$folder: songs/$id/meta.json: ${e.message}');
 
 			var diffs:Array<String> = meta.difficulties;
+			if(diffs != null && isDir('$dir/$id/charts')) // some list one they have no chart for, which would open an empty song
+			{
+				var charts:Array<String> = [for (file in FileSystem.readDirectory('$dir/$id/charts')) file.toLowerCase()];
+				diffs = diffs.filter(diff -> charts.contains('${diff.toLowerCase()}.json'));
+			}
 			if(diffs == null || diffs.length < 1)
 			{
 				if(!isDir('$dir/$id/charts')) continue;

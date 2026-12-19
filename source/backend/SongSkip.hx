@@ -165,7 +165,7 @@ class SongSkip
 				if(child is Video)
 				{
 					var video:Video = cast child;
-					if(video.isPlaying) list.push(video);
+					if(video.isPlaying && !@:privateAccess video.paused) list.push(video); // a pause takes a moment: a clip that's only being preloaded isn't one
 				}
 				else if(child is openfl.display.DisplayObjectContainer) walk(cast child);
 			}

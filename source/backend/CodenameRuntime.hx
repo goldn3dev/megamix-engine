@@ -129,6 +129,14 @@ class CodenameRuntime
 		Main.fpsVar.parent.addChild(funkin.backend.system.Main.framerateSprite);
 		#if DISCORD_ALLOWED
 		DiscordClient.changePresence('Playing a Codename Engine mod', mod);
+		#if SMOKE_TEST
+		if(Sys.getEnv('SMOKE_PICTURE') != null) // tests: a file instead of the player's Discord picture
+		{
+			var picture = openfl.display.BitmapData.fromFile(Sys.getEnv('SMOKE_PICTURE'));
+			funkin.backend.utils.DiscordUtil.user = {getAvatar: Reflect.makeVarArgs(_ -> picture)};
+		}
+		else
+		#end
 		if(mod == 'bikini-horrors' && ClientPrefs.data.discordRPC && DiscordClient.avatar != null) // Made in China shows the player's picture: they get that, but not who it is
 			MegaUpdater.fetch(DiscordClient.avatar, _ -> {}, function(bytes, error)
 			{

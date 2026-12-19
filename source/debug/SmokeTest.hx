@@ -950,6 +950,18 @@ class SmokeTest
 			if(pos > 4000 && once('shot$lanRound')) save('lan_${role}_song$lanRound');
 			var end:Float = Sys.getEnv('SMOKE_LAN_END') == null ? 9000 : Std.parseFloat(Sys.getEnv('SMOKE_LAN_END')); // a later end: as far as a song's mechanic (Pasta Night's first slam is at 19.2 s)
 			var shotAt:Null<Float> = Sys.getEnv('SMOKE_LAN_SHOT') == null ? null : Std.parseFloat(Sys.getEnv('SMOKE_LAN_SHOT'));
+			if(Sys.getEnv('SMOKE_LAN_CLICK') != null) for (click in Sys.getEnv('SMOKE_LAN_CLICK').split(',')) // ms:x:y in the window's own pixels
+			{
+				var at:Array<Float> = click.split(':').map(Std.parseFloat);
+				if(!started || pos < at[0] || !once('click$click')) continue;
+				log('clicks $click at ${Math.round(pos)}');
+				var window = FlxG.stage.window;
+				window.onMouseMove.dispatch(at[1], at[2]);
+				haxe.Timer.delay(() -> window.onMouseDown.dispatch(at[1], at[2], lime.ui.MouseButton.LEFT), 100);
+				haxe.Timer.delay(() -> window.onMouseUp.dispatch(at[1], at[2], lime.ui.MouseButton.LEFT), 200);
+			}
+			if(Sys.getEnv('SMOKE_LAN_SHOTS') != null) for (at in Sys.getEnv('SMOKE_LAN_SHOTS').split(',')) // ms, any runtime
+				if(started && pos > Std.parseFloat(at) && pos < Std.parseFloat(at) + 3000 && once('shotAt$at')) save('lan_${role}_$at');
 			if(started && once('trio$lanRound')) log('TRIO ${backend.Lan.trio} part ${backend.Lan.part} watching ${backend.Lan.spectating}');
 			if(shotAt != null && pos > shotAt && FlxG.state is states.PlayState && once('extraShot$lanRound'))
 			{

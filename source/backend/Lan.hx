@@ -527,6 +527,27 @@ class Lan
 		catch(e:Dynamic) {}
 	}
 
+	static var pictures:Map<Int, openfl.display.BitmapData> = []; // by person, mine too: what their songs sent, in memory only
+
+	/** Called by a song's script: shows this player's picture to the lobby (the picture alone, made small), once. False while there's no match to send it in **/
+	public static function sendPicture(picture:openfl.display.BitmapData):Bool
+	{
+		if(!connected || !started) return false;
+		if(pictures.exists(myId)) return true;
+		var small = new openfl.display.BitmapData(128, 128, true, 0);
+		small.draw(picture, new openfl.geom.Matrix(128 / picture.width, 0, 0, 128 / picture.height), null, null, null, true);
+		pictures.set(myId, small);
+		send(['picture', haxe.crypto.Base64.encode(small.encode(small.rect, new openfl.display.PNGEncoderOptions()))]);
+		return true;
+	}
+
+	/** The picture of who plays a side (0 BF, 1 the opponent) in this song, or null **/
+	public static function pictureOf(slot:Int):openfl.display.BitmapData
+	{
+		for (p in match) if(p.slot == slot) return pictures.get(p.id);
+		return null;
+	}
+
 	public static function setIcon(spec:String)
 	{
 		icon = spec;
@@ -733,6 +754,7 @@ class Lan
 		iconPics = [];
 		iconAsked = [];
 		iconSent = [];
+		pictures = [];
 	}
 
 	/** To the others: a guest's go to the host, the host's to every guest **/
@@ -1218,7 +1240,7 @@ class Lan
 
 	/** What the host passes on from one guest to the others **/
 	static final RELAYED:Array<String> = ['library', 'doing', 'wheel', 'song', 'missing', 'cant', 'quit', 'ready', 's', 'final', 'pausing', 'pause', 'resume', 'desync',
-		'note', 'skip', 'ring', 'value', 'select', 'iconask', 'iconpng', 'getmod', 'sendme', 'filesgo'];
+		'note', 'skip', 'ring', 'value', 'select', 'iconask', 'iconpng', 'picture', 'getmod', 'sendme', 'filesgo'];
 	/** What only the host says **/
 	static final HOST_ONLY:Array<String> = ['go', 'go3', 'pos', 'settings', 'side', 'roster', 'pick'];
 
@@ -1353,6 +1375,7 @@ class Lan
 				if(inSong && states.PlayState.instance != null) states.PlayState.instance.callOnLuas('onRivalRing', [n(2), f(3)]);
 			case 'value':
 				if(inSong && states.PlayState.instance != null) states.PlayState.instance.callOnScripts('onRivalValue', [m[2], f(3)]);
+				#if CODENAME_ALLOWED if(inSong && FlxG.state is funkin.game.PlayState) cast(FlxG.state, funkin.game.PlayState).scripts.call('onRivalValue', [m[2], f(3)]); #end
 			case 'skip':
 				skipOf.set(from, true);
 			case 'final':
@@ -1405,6 +1428,12 @@ class Lan
 					iconPics.set(from, {spec: m[1], pic: pic}); // null if it didn't decode: LobbyState shows 'face'
 					#if SMOKE_TEST debug.SmokeTest.lanLog('ICON from ${nameOf(from)}: ${m[1]} ${pic == null ? "did not decode" : pic.width + "x" + pic.height}'); #end
 				}
+			case 'picture': // the first one counts: one person, one picture
+				var bytes:haxe.io.Bytes = person(from) == null || pictures.exists(from) ? null : LanProto.iconPng(m[1]);
+				var pic:openfl.display.BitmapData = bytes == null ? null : try openfl.display.BitmapData.fromBytes(openfl.utils.ByteArray.fromBytes(bytes)) catch(e:Dynamic) null;
+				if(pic == null) return false;
+				pictures.set(from, pic);
+				#if SMOKE_TEST debug.SmokeTest.lanLog('PICTURE from ${nameOf(from)}: ${pic.width}x${pic.height}'); #end
 			case 'getmod': // they didn't have the picked song's mod: what they're doing about it
 				#if SMOKE_TEST if(m[1] != 'downloading') debug.SmokeTest.lanLog('GETMOD got ${m[1]}'); #end
 				var song:String = lastPick != null ? lastPick[1] : 'the song';
@@ -1923,6 +1952,13 @@ class Lan
 	/** Called by a song's script: a number of this player's that the other game's scripts get in onRivalValue(name, value) **/
 	public static function sendValue(name:String, value:Float)
 		if(connected && started && !spectating) send(['value', seq, name, value]);
+
+	/** Called by a song's script that just moved the song, as the others' scripts do too: until theirs have, being apart isn't a desync **/
+	public static function jumped()
+	{
+		hostPos = null;
+		lastSync = now();
+	}
 
 	// ___ cutscenes: skipped only once every player wants to (those watching skip with them) ___
 
