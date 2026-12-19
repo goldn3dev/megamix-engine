@@ -230,8 +230,9 @@
  },
  "bikini-horrors": {
   "data/stages/slender-forest.hx": "499f8f982258271215d755b65d5241180a185a40f92bab4da42bd491fe261c8d",
-  "megamix-fixes.txt": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
-  "songs/made-in-china/scripts/megamix_icon.hx": "2350f449e8a10bd8ebd5ab2bdf06a2639695294bacec3183f222a78d8298d994"
+  "megamix-fixes.txt": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+  "songs/made-in-china/scripts/megamix_icon.hx": "2350f449e8a10bd8ebd5ab2bdf06a2639695294bacec3183f222a78d8298d994",
+  "songs/megamix_pack_data.hx": "361b78481ce4ffdb14bff0cf00cfb4b98f9b516ed4c9087a985534a4afc486b9"
  },
  "friday_night_dashing_102": {
   "custom_notetypes/Spike Note.lua": "9399dce34b768bd3d45bcfe9030b39a8072f85eb5230e71c0be3152c6dc2911f",
