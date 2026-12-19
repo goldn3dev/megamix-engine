@@ -11,6 +11,25 @@ class NotesCamera extends #if CODENAME_ALLOWED funkin.game.HudCamera #else FlxCa
 	{
 		super();
 		bgColor = 0;
+		FlxG.cameras.cameraAdded.add(place);
+		FlxG.cameras.cameraRemoved.add(place);
+	}
+
+	override function destroy()
+	{
+		FlxG.cameras.cameraAdded.remove(place);
+		FlxG.cameras.cameraRemoved.remove(place);
+		super.destroy();
+	}
+
+	// Songs find cameras by their number (Kekkan Draiton's third) or as the one under the HUD, so this one goes after both; but not last in the list: pause menus and videos go on that one
+	function place(_:FlxCamera)
+	{
+		var list:Array<FlxCamera> = FlxG.cameras.list;
+		if(list.length < 3 || !list.remove(this)) return;
+		var last:FlxCamera = list[list.length - 1];
+		list.insert(#if CODENAME_ALLOWED last is funkin.game.HudCamera ? 1 : #end list.length - 1, this);
+		for (i => camera in list) camera.ID = i;
 	}
 
 	var stays:Bool = false;
@@ -27,7 +46,7 @@ class NotesCamera extends #if CODENAME_ALLOWED funkin.game.HudCamera #else FlxCa
 	public function copy(hud:FlxCamera, due:Bool = false, ?mine:Array<Dynamic>, ?theirs:Array<Dynamic>)
 	{
 		if(!FlxG.cameras.list.contains(this)) return; // a script took it out
-		// shown last, but not last in the list: pause menus and videos go on that one
+		// shown last, wherever it is in the list
 		@:privateAccess FlxG.game.setChildIndex(flashSprite, FlxG.game.getChildIndex(FlxG.game._inputContainer) - 1);
 
 		if(width != hud.width || height != hud.height) setSize(hud.width, hud.height);

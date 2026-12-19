@@ -229,8 +229,10 @@
   "stages/xMasCityMallNastyAmTake.hx": "065d81dc4b63c37f0a8da860131a59d6ec8386be469a20dcb289c0260179c99f"
  },
  "bikini-horrors": {
+  "data/stages/island.hx": "b9914dddca3a4c5f2debc9e905b20b67a8e5710cea78f44352d51081711eb367",
+  "data/stages/perdizone.hx": "12abafcd33f5ab88696f8b7370dbaeeeb474f1f5b34c463471ad5cec950be63c",
   "data/stages/slender-forest.hx": "499f8f982258271215d755b65d5241180a185a40f92bab4da42bd491fe261c8d",
-  "megamix-fixes.txt": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+  "megamix-fixes.txt": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
   "songs/made-in-china/scripts/megamix_icon.hx": "5c1320cc1961213dee5e6c74dd4ee5e5a9612b02de7ae778912a32775da9cb85",
   "songs/made-in-china/scripts/t_bar.hx": "2704993bae88dade87d0a4a5246be3a9617e5cf90120e42a3fa7328faf214b34",
   "songs/megamix_pack_data.hx": "361b78481ce4ffdb14bff0cf00cfb4b98f9b516ed4c9087a985534a4afc486b9"
