@@ -135,7 +135,7 @@ class ModDownloaderState extends MusicBeatState
 		message.wordWrap = true;
 		add(message);
 
-		#if windows MegaUpdater.check(); #end // a new game version is offered here too, not only on the main menu
+		#if (windows || mac) MegaUpdater.check(); #end // a new game version is offered here too, not only on the main menu
 		load();
 		super.create();
 	}

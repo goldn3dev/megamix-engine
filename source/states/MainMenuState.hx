@@ -135,7 +135,7 @@ class MainMenuState extends MusicBeatState
 		#end
 		#end
 
-		#if windows // update.zip holds Windows files; Linux and Mac players download the new zip from the release page
+		#if (windows || mac) // Linux players download the new zip from the release page
 		if (!updateChecked) {
 			updateChecked = true;
 			backend.MegaUpdater.check();

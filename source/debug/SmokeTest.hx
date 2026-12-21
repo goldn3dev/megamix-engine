@@ -56,7 +56,7 @@ class SmokeTest
 		if(args[0] == '--update-test') // installs a local update.zip the way a downloaded one is
 		{
 			backend.MegaUpdater.latest = 'test';
-			write('update.log', '' + backend.MegaUpdater.install(sys.io.File.getBytes(args[1]), 'test'));
+			write('update.log', '' + #if mac backend.MegaUpdater.replaceApp(args[1]) #else backend.MegaUpdater.install(sys.io.File.getBytes(args[1]), 'test') #end);
 			Sys.exit(0);
 		}
 		if(args[0] == '--convert') // a Codename mod to a Psych one, as the installer did before the Codename runtime

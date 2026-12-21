@@ -34,7 +34,7 @@ class MegaUpdater
 			{
 				var release:Dynamic = haxe.Json.parse(body);
 				var assets:Array<Dynamic> = release.assets;
-				for (asset in assets) if(asset.name == 'MegaMixEngine-update.zip') zipUrl = asset.browser_download_url;
+				for (asset in assets) if(#if mac asset.name.endsWith('-mac.zip') #else asset.name == 'MegaMixEngine-update.zip' #end) zipUrl = asset.browser_download_url;
 				var tag:String = release.tag_name;
 				if(zipUrl != null && tag != null && tag != installed()) latest = tag;
 			}
@@ -56,17 +56,118 @@ class MegaUpdater
 		{
 			var tag:String = body == null ? '' : body.trim();
 			if(!~/^v[0-9A-Za-z.\-]{1,30}$/.match(tag) || tag == installed()) return; // a release without one gives GitHub's error page
-			zipUrl = 'https://github.com/$REPO/releases/latest/download/MegaMixEngine-update.zip';
+			zipUrl = #if mac 'https://github.com/$REPO/releases/download/$tag/MegaMix-Engine-$tag-mac.zip' #else 'https://github.com/$REPO/releases/latest/download/MegaMixEngine-update.zip' #end;
 			latest = tag;
 		}).onError(e -> trace('update check from the downloads failed: $e'));
 	}
 
 	public static function download(progress:Float->Void, done:String->Void)
+	{
+		#if mac // the release's whole Mac app: the update zip holds Windows files
+		var file:String = '${Path.directory(app())}/.megamix-update.zip';
+		var part:Float = 0;
+		var error:String = null;
+		var finished:Bool = false;
+		sys.thread.Thread.create(function()
+		{
+			try
+			{
+				try FileSystem.deleteFile(file) catch(e:haxe.Exception) {}
+				error = curlFile(zipUrl, file, p -> part = p);
+				if(error == null) error = replaceApp(file);
+			}
+			catch(e:haxe.Exception) error = e.message;
+			try FileSystem.deleteFile(file) catch(e:haxe.Exception) {}
+			finished = true;
+		});
+		var timer:haxe.Timer = new haxe.Timer(200);
+		timer.run = function()
+		{
+			if(!finished) return progress(part);
+			timer.stop();
+			done(error);
+		};
+		#else
 		fetch(zipUrl, progress, function(bytes:Bytes, error:String)
 		{
 			if(error == null) try error = install(bytes, latest) catch(e:Dynamic) error = '$e';
 			done(error);
 		});
+		#end
+	}
+
+	#if mac
+	/** The .app this game runs from: its binary is in Contents/MacOS. **/
+	static function app():String
+		return Path.directory(Path.directory(Path.directory(Sys.programPath())));
+
+	static inline var OLD_APP:String = '.megamix-old.app';
+
+	/**
+	 * Unpacks a release's Mac zip beside this app, moves this app's mods and everything else of the player's in Contents/Resources
+	 * (all a release doesn't ship, plus mods/ and modsList.txt) into it, and swaps the two apps. Returns an error, or null;
+	 * on an error the player's files are back where they were.
+	**/
+	public static function replaceApp(zip:String):String
+	{
+		var app:String = app();
+		if(!app.endsWith('.app')) return 'the game is not running from its .app';
+		var parent:String = Path.directory(app);
+		var stage:String = '$parent/.megamix-update';
+		Sys.command('/bin/rm', ['-rf', stage, '$parent/$OLD_APP']);
+		// ditto keeps the app's signature and file modes, which haxe.zip doesn't
+		if(Sys.command(tool('ditto'), ['-x', '-k', zip, stage]) != 0) return 'the download could not be unpacked: is the drive full?';
+		var fresh:String = null;
+		for (name in FileSystem.readDirectory(stage)) if(name.endsWith('.app')) fresh = '$stage/$name';
+		var res:String = dir();
+		var freshRes:String = '$fresh/Contents/Resources';
+		if(fresh == null || !FileSystem.exists('$freshRes/version.txt') || !FileSystem.exists('$fresh/Contents/MacOS'))
+		{
+			Sys.command('/bin/rm', ['-rf', stage]);
+			return 'the download is not a MegaMix app';
+		}
+
+		var moved:Array<String> = [];
+		function undo()
+		{
+			var back:Bool = true;
+			for (name in moved) try FileSystem.rename('$freshRes/$name', '$res/$name') catch(e:Dynamic) back = false;
+			if(back) Sys.command('/bin/rm', ['-rf', stage]); // otherwise some of the player's files are still in it
+		}
+		try
+		{
+			for (name in FileSystem.readDirectory(res))
+			{
+				var keep:Bool = name == 'mods' || name == 'modsList.txt' || !FileSystem.exists('$freshRes/$name');
+				if(!keep) continue;
+				if(FileSystem.exists('$freshRes/$name')) Sys.command('/bin/rm', ['-rf', '$freshRes/$name']);
+				FileSystem.rename('$res/$name', '$freshRes/$name');
+				moved.push(name);
+			}
+		}
+		catch(e:Dynamic)
+		{
+			undo();
+			return "the game's files could not be moved to the new version: " + e;
+		}
+
+		try FileSystem.rename(app, '$parent/$OLD_APP')
+		catch(e:Dynamic)
+		{
+			undo();
+			return "the game's app could not be changed: is it in a folder you can write to?";
+		}
+		try FileSystem.rename(fresh, app)
+		catch(e:Dynamic)
+		{
+			FileSystem.rename('$parent/$OLD_APP', app);
+			undo();
+			return 'the new version could not be put in place: $e';
+		}
+		Sys.command('/bin/rm', ['-rf', stage]);
+		return null; // the old app goes at the next start (cleanUp): this one still runs from it
+	}
+	#end
 
 	public static function fetch(url:String, progress:Float->Void, done:(Bytes, String)->Void)
 	{
@@ -362,35 +463,8 @@ class MegaUpdater
 			try
 			{
 				try FileSystem.deleteFile(file) catch(e:haxe.Exception) {} // a game closed mid-download leaves one, maybe of another mod: -C - would carry on from it
-				// a connection that goes quiet for a minute is dropped and picked up again where it stopped (-C -), not waited on forever
-				var curl = new sys.io.Process(tool('curl'), ['-fL#', '--retry', '5', '-C', '-', '--speed-limit', '1000', '--speed-time', '60', '-o', file, url.startsWith('gamejolt:') ? gameJolt(url.substr(9)) : url]);
-				var number:String = '';
-				try while(true) // it draws a bar that ends in how many percent it has
-				{
-					var char:String = String.fromCharCode(curl.stderr.readByte());
-					if('0123456789.'.contains(char)) number += char;
-					else
-					{
-						if(char == '%') part = Std.parseFloat(number) / 100;
-						number = '';
-					}
-				}
-				catch(e:haxe.io.Eof) {}
-				var code:Int = curl.exitCode();
-				curl.close();
-				var failed:Bool = code != 0;
-				var why:String = curlError(code);
-				if(!failed) // Google Drive has a web page for it when a file was downloaded too much
-				{
-					var start = File.read(file);
-					var first:Int = start.readByte();
-					while(first == ' '.code || first == '\t'.code || first == '\r'.code || first == '\n'.code) first = start.readByte(); // GameBanana's page starts with spaces
-					failed = first == '<'.code;
-					start.close();
-					why = 'its host sent a web page instead: it was downloaded too much today, or its makers replaced the file and the game needs an update';
-				}
-				if(failed) error = 'the download failed ($why), try again later';
-				else
+				error = curlFile(url.startsWith('gamejolt:') ? gameJolt(url.substr(9)) : url, file, p -> part = p);
+				if(error == null)
 				{
 					part = 1;
 					error = install(file);
@@ -408,6 +482,39 @@ class MegaUpdater
 			timer.stop();
 			done(error);
 		};
+	}
+
+	/** Downloads to a file with the system's own curl (on the calling thread); returns an error, or null. **/
+	static function curlFile(url:String, file:String, progress:Float->Void):String
+	{
+		// a connection that goes quiet for a minute is dropped and picked up again where it stopped (-C -), not waited on forever
+		var curl = new sys.io.Process(tool('curl'), ['-fL#', '--retry', '5', '-C', '-', '--speed-limit', '1000', '--speed-time', '60', '-o', file, url]);
+		var number:String = '';
+		try while(true) // it draws a bar that ends in how many percent it has
+		{
+			var char:String = String.fromCharCode(curl.stderr.readByte());
+			if('0123456789.'.contains(char)) number += char;
+			else
+			{
+				if(char == '%') progress(Std.parseFloat(number) / 100);
+				number = '';
+			}
+		}
+		catch(e:haxe.io.Eof) {}
+		var code:Int = curl.exitCode();
+		curl.close();
+		var failed:Bool = code != 0;
+		var why:String = curlError(code);
+		if(!failed) // Google Drive has a web page for it when a file was downloaded too much
+		{
+			var start = File.read(file);
+			var first:Int = start.readByte();
+			while(first == ' '.code || first == '\t'.code || first == '\r'.code || first == '\n'.code) first = start.readByte(); // GameBanana's page starts with spaces
+			failed = first == '<'.code;
+			start.close();
+			why = 'its host sent a web page instead: it was downloaded too much today, or its makers replaced the file and the game needs an update';
+		}
+		return failed ? 'the download failed ($why), try again later' : null;
 	}
 	#end
 
@@ -549,6 +656,7 @@ class MegaUpdater
 
 	static function cleanUp()
 	{
+		#if mac Sys.command('/bin/rm', ['-rf', '${Path.directory(app())}/$OLD_APP']); #end
 		var list:String = '${dir()}/update-cleanup.txt';
 		if(!FileSystem.exists(list)) return;
 		for (path in File.getContent(list).split('\n')) try if(path.length > 0 && FileSystem.exists(path)) FileSystem.deleteFile(path) catch(e:Dynamic) {}
@@ -557,7 +665,8 @@ class MegaUpdater
 
 	public static function restart()
 	{
-		new sys.io.Process(Sys.programPath(), []);
+		#if mac new sys.io.Process('/usr/bin/open', ['-n', app()]); // the swapped-in app, started the way Finder does
+		#else new sys.io.Process(Sys.programPath(), []); #end
 		Sys.exit(0);
 	}
 }
