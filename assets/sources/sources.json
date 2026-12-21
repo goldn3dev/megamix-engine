@@ -82,7 +82,8 @@
 		"older": ["https://gamebanana.com/dl/1938170"]
 	},
 	"BREAKER BUNDLE [V1]": {
-		"url": "https://gamebanana.com/dl/1003459",
-		"size": 347303880
+		"url": "https://github.com/goldn3dev/megamix-engine/releases/download/mods/BREAKER-BUNDLE-V1.zip",
+		"size": 347303880,
+		"older": ["https://gamebanana.com/dl/1003459"]
 	}
 }
