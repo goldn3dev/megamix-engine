@@ -21,6 +21,8 @@ typedef FoundMod = {dir:String, name:String, kind:ModKind};
 **/
 #if (cpp && windows)
 @:cppFileCode('extern "C" __declspec(dllimport) int __stdcall CreateHardLinkW(const wchar_t*, const wchar_t*, void*);')
+#elseif (cpp && (mac || linux))
+@:cppFileCode('#include <unistd.h>')
 #end
 class ModInstaller
 {
@@ -174,8 +176,8 @@ class ModInstaller
 		log('Extracting ${Path.withoutDirectory(archive)}...');
 		var target:String = '$TEMP/' + safeName(Path.withoutExtension(Path.withoutDirectory(archive)));
 		FileSystem.createDirectory(target);
-		// Windows' own tar.exe reads zip, rar and 7z, and refuses entries that point outside the target folder
-		if(run(Sys.getEnv('SystemRoot') + '\\System32\\tar.exe', ['-xf', archive, '-C', target]) != 0)
+		// the system's own tar (bsdtar on Windows and Mac) reads zip, rar and 7z, and refuses entries that point outside the target folder
+		if(run(MegaUpdater.tool('tar'), ['-xf', archive, '-C', target]) != 0)
 			throw new haxe.Exception('Could not extract that file. Extract it yourself and drop the folder instead.');
 		return target;
 	}
@@ -319,6 +321,8 @@ class ModInstaller
 	// Fails harmlessly (then the file is copied) when the mod is on another drive
 	#if (cpp && windows)
 	@:functionCode('return CreateHardLinkW(to.wchar_str(), from.wchar_str(), 0) != 0;')
+	#elseif (cpp && (mac || linux))
+	@:functionCode('return ::link(from.utf8_str(), to.utf8_str()) == 0;')
 	#end
 	static function hardLink(from:String, to:String):Bool
 		return false;
@@ -417,9 +421,9 @@ class ModInstaller
 		return (name.length < 1 || Mods.ignoreModFolders.contains(name.toLowerCase())) ? 'Mod $name' : name;
 	}
 
-	// Only ever given the two temporary folders above. rmdir because, unlike deleting by hand, it never follows a link out of the folder
+	// Only ever given the two temporary folders above. rmdir and rm because, unlike deleting by hand, they never follow a link out of the folder
 	static function deleteFolder(dir:String)
-		if(isDir(dir)) run('rmdir /s /q "$dir"');
+		if(isDir(dir)) #if windows run('rmdir /s /q "$dir"') #else run('/bin/rm', ['-rf', dir]) #end;
 
 	// Sys.command would open a console window over the game
 	static function run(program:String, ?args:Array<String>):Int

@@ -39,10 +39,8 @@ final class Mac
 
 	public static function setMouseCursorIcon(icon:CodeCursor):Void
 	{
-		final valid:Bool = external.ExternalMac.setCursorIcon(icon.toInt(), null, 0, 0);
-
-		if (!valid)
-			Mouse.cursor = icon.toOpenFL();
+		// MegaMix leaves out Codename's source/external (its native Mac cursors): OpenFL's cursor is what Codename falls back to anyway
+		Mouse.cursor = icon.toOpenFL();
 	}
 }
 #end

@@ -202,7 +202,7 @@
 	<!-- ____________________________ Codename runtime __________________________ -->
 
 	<!-- Codename Engine, for playing its mods as they are (docs/CODENAME_RUNTIME.md) -->
-	<define name="CODENAME_ALLOWED" if="MODS_ALLOWED windows" />
+	<define name="CODENAME_ALLOWED" if="MODS_ALLOWED desktop" />
 	<section if="CODENAME_ALLOWED">
 		<classpath name="codename/source" />
 		<assets path="assets/codename" />

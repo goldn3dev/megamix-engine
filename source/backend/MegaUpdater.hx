@@ -173,7 +173,7 @@ class MegaUpdater
 	/** True when the game now downloads another version of this mod than the one installed. **/
 	public static function modOutdated(folder:String):Bool
 	{
-		#if windows
+		#if desktop
 		var from = source(folder);
 		if(from == null || !modInstalled(folder)) return false; // runs before the save is loaded: nothing here may read it
 		var mod:String = '${dir()}/mods/$folder';
@@ -209,7 +209,7 @@ class MegaUpdater
 
 	public static function outdatedMods():Array<String>
 	{
-		#if windows
+		#if desktop
 		var list:String = '${dir()}/assets/sources/sources.json';
 		if(FileSystem.exists(list)) try return [for (folder in Reflect.fields(haxe.Json.parse(File.getContent(list)))) if(modOutdated(folder)) folder] catch(e:Dynamic) {}
 		#end
@@ -283,7 +283,7 @@ class MegaUpdater
 		var parts:Array<String> = mod.parts;
 		var folder:String = mod.folder;
 		if(!safeFolder(folder)) return done('the mod list has a bad folder name: $folder');
-		#if windows
+		#if desktop
 		var from = source(folder);
 		if(from != null)
 			return downloadArchive(folder, from.url, function(file:String)
@@ -328,14 +328,14 @@ class MegaUpdater
 	// older: earlier downloads its fixes still fit, so those installs stay; keepSongs: updating an install keeps the songs it has and adds the new ones
 	public static function source(folder:String):{url:String, size:Float, ?older:Array<String>, ?keepSongs:Bool}
 	{
-		#if windows
+		#if desktop
 		var list:String = '${dir()}/assets/sources/sources.json';
 		if(FileSystem.exists(list)) return Reflect.field(haxe.Json.parse(File.getContent(list)), folder);
 		#end
 		return null;
 	}
 
-	#if windows
+	#if desktop
 	/** Downloads the original of a Codename mod from its makers, and installs it as if it was dropped on the window. **/
 	public static function downloadOriginal(folder:String, url:String, progress:Float->Void, done:String->Void)
 		downloadArchive(folder, url, function(file:String)
@@ -353,7 +353,7 @@ class MegaUpdater
 		else if(FileSystem.exists('${dir()}/mods/$folder')) error = uninstallMod(folder); // the rest of a download that stopped partway
 		if(error != null) return done(error);
 
-		// to a file, with Windows' own curl: these are bigger than what fits in Bytes
+		// to a file, with the system's own curl: these are bigger than what fits in Bytes
 		var file:String = '${dir()}/original-download.zip';
 		var part:Float = 0;
 		var finished:Bool = false;
@@ -361,7 +361,7 @@ class MegaUpdater
 		{
 			try
 			{
-				var curl = new sys.io.Process(Sys.getEnv('SystemRoot') + '/System32/curl.exe', ['-fL#', '--retry', '3', '-o', file, url.startsWith('gamejolt:') ? gameJolt(url.substr(9)) : url]);
+				var curl = new sys.io.Process(tool('curl'), ['-fL#', '--retry', '3', '-o', file, url.startsWith('gamejolt:') ? gameJolt(url.substr(9)) : url]);
 				var number:String = '';
 				try while(true) // it draws a bar that ends in how many percent it has
 				{
@@ -412,7 +412,7 @@ class MegaUpdater
 	// GameJolt gives out links that work for a while, so one is asked for each time (by the build's number)
 	static function gameJolt(build:String):String
 	{
-		var curl = new sys.io.Process(Sys.getEnv('SystemRoot') + '/System32/curl.exe', ['-sf', '--retry', '3', '-X', 'POST', '-H', 'Content-Type: application/json', '-d', '{}',
+		var curl = new sys.io.Process(tool('curl'), ['-sf', '--retry', '3', '-X', 'POST', '-H', 'Content-Type: application/json', '-d', '{}',
 			'https://gamejolt.com/site-api/web/discover/games/builds/get-download-url/$build']);
 		var answer:String = curl.stdout.readAll().toString();
 		curl.close();
@@ -421,7 +421,7 @@ class MegaUpdater
 		return link;
 	}
 
-	// What Windows' curl's exit code means, for the message a player can pass on
+	// What curl's exit code means, for the message a player can pass on
 	static function curlError(code:Int):String
 		return switch(code)
 		{
@@ -433,6 +433,10 @@ class MegaUpdater
 			case 35 | 60: 'a secure connection failed: antivirus or an old Windows?';
 			default: 'curl error $code';
 		}
+
+	/** One of the system's own programs: Windows keeps them in System32, Mac and Linux in /usr/bin. **/
+	public static function tool(name:String):String
+		return #if windows Sys.getEnv('SystemRoot') + '/System32/$name.exe' #else '/usr/bin/$name' #end;
 
 	static function safeFolder(folder:String):Bool
 		return folder != null && folder.trim().length > 0 && folder != '.' && !folder.contains('/') && !folder.contains('\\') && safe('mods/$folder');

@@ -21,7 +21,7 @@ class ModDownloaderState extends MusicBeatState
 	static inline var BOTTOM:Int = 676; // where the footer starts
 	static inline var BAR:FlxColor = 0xFF15102A; // header and footer: FNF menus put black bars over the art
 
-	#if (windows && CODENAME_ALLOWED)
+	#if CODENAME_ALLOWED
 	// Mods that the list only has as ports to Psych Engine, and where their makers have the originals
 	public static final ORIGINALS:Map<String, {url:String, size:Float}> = [
 		'gorefield' => {url: 'https://drive.usercontent.google.com/download?id=1ucAICcQ8VAZZIImKGcQB1FXM72gf94C_&export=download&confirm=t', size: 1502409138},
@@ -296,7 +296,7 @@ class ModDownloaderState extends MusicBeatState
 			return;
 		}
 		if(!card.canDownload()) return;
-		#if (windows && CODENAME_ALLOWED)
+		#if CODENAME_ALLOWED
 		var original = ORIGINALS.get(card.mod.folder);
 		if(original != null)
 			return openSubState(new substates.ChoiceSubState(card.mod.title, 'Which version do you want?',
@@ -405,7 +405,7 @@ class ModDownloaderState extends MusicBeatState
 			}
 			next();
 		}
-		#if (windows && CODENAME_ALLOWED)
+		#if CODENAME_ALLOWED
 		if(card.original != null) return MegaUpdater.downloadOriginal(card.mod.folder, card.original, progress, done);
 		#end
 		var mods:Array<Dynamic> = card.mods().filter(mod -> !MegaUpdater.modInstalled(mod.folder));
@@ -560,7 +560,7 @@ class ModCard extends FlxSpriteGroup
 		outdated = installed && Lambda.exists(mods(), mod -> MegaUpdater.modOutdated(mod.folder));
 		var missing:Bool = installed && Lambda.exists(mods(), mod -> MegaUpdater.fixesMissing(mod.folder));
 		badge.visible = badgeText.visible = installed;
-		#if (windows && CODENAME_ALLOWED)
+		#if CODENAME_ALLOWED
 		engineText.text = installed ? 'Codename' : 'Psych or Codename';
 		engine.visible = engineText.visible = installed ? ModRuntime.of(mod.folder) == CODENAME : ModDownloaderState.ORIGINALS.exists(mod.folder);
 		#else
