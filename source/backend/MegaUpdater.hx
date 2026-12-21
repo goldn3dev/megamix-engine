@@ -361,7 +361,9 @@ class MegaUpdater
 		{
 			try
 			{
-				var curl = new sys.io.Process(tool('curl'), ['-fL#', '--retry', '3', '-o', file, url.startsWith('gamejolt:') ? gameJolt(url.substr(9)) : url]);
+				try FileSystem.deleteFile(file) catch(e:haxe.Exception) {} // a game closed mid-download leaves one, maybe of another mod: -C - would carry on from it
+				// a connection that goes quiet for a minute is dropped and picked up again where it stopped (-C -), not waited on forever
+				var curl = new sys.io.Process(tool('curl'), ['-fL#', '--retry', '5', '-C', '-', '--speed-limit', '1000', '--speed-time', '60', '-o', file, url.startsWith('gamejolt:') ? gameJolt(url.substr(9)) : url]);
 				var number:String = '';
 				try while(true) // it draws a bar that ends in how many percent it has
 				{
@@ -429,7 +431,8 @@ class MegaUpdater
 			case 18 | 56: 'the connection dropped partway';
 			case 22: 'its host refused it';
 			case 23: 'the file could not be written: is the drive full?';
-			case 28: 'it timed out';
+			case 28: 'its host stopped sending it';
+			case 33: 'its host cannot carry on a download that stopped';
 			case 35 | 60: 'a secure connection failed: antivirus or an old Windows?';
 			default: 'curl error $code';
 		}
