@@ -145,8 +145,12 @@ class Native
 		if(!changed) return;
 		Application.current.window.setIcon(new WindowIcon()); // having no icon again isn't enough: the taskbar keeps the last one, and SDL brings it back after fullscreen
 		untyped __cpp__('ownIcon = SendMessageW(curHandle, WM_GETICON, ICON_BIG, 0)');
+		#elseif (linux || mac)
+		if(ownImage == null) ownImage = lime.graphics.Image.fromFile('icon.png'); // what Main set at the start: there's no asking the Dock what it shows now
+		if(ownImage != null) Application.current.window.setIcon(ownImage);
 		#end
 	}
+	#if (linux || mac) static var ownImage:lime.graphics.Image; #end
 
 	#if SMOKE_TEST
 	public static function describeWindow():String

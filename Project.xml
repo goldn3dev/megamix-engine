@@ -48,6 +48,8 @@
 
 	<!--Desktop-specific-->
 	<window if="desktop" orientation="landscape" fullscreen="false" resizable="true" vsync="false"/>
+	<!-- Retina Macs: full resolution is ~4x the pixels for 1280x720 art, and the GPU could not keep up; macOS scales it up instead -->
+	<window if="mac" allow-high-dpi="false" />
 
 	<!--Mobile-specific-->
 	<window if="mobile" orientation="landscape" fullscreen="true" width="0" height="0" resizable="false"/>

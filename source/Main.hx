@@ -240,6 +240,21 @@ class Main extends Sprite
 		};
 		window.onKeyDown.add((key, modifier) -> if(backend.Native.sizeLocked && key == RETURN && modifier.altKey) window.onKeyDown.cancel(), false, 1000);
 
+		#if lime_openal
+		// lime's AudioManager.shutdown asks a context it just destroyed for its device: a use-after-free that crashed quitting on Mac.
+		// Shut it down in the right order just before lime (-1000), which then finds no current context and does nothing
+		Application.current.onExit.add(function(_)
+		{
+			if(Application.current.onExit.canceled) return;
+			var context = lime.media.openal.ALC.getCurrentContext();
+			if(context == null) return;
+			var device = lime.media.openal.ALC.getContextsDevice(context);
+			lime.media.openal.ALC.makeContextCurrent(null);
+			lime.media.openal.ALC.destroyContext(context);
+			if(device != null) lime.media.openal.ALC.closeDevice(device);
+		}, false, -999);
+		#end
+
 		// And what songs did to the window is undone after them. This is once the last state is gone, so a new song's scripts come later
 		var title:String = window.title;
 		FlxG.signals.preStateCreate.add(function(_)
