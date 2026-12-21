@@ -484,11 +484,27 @@ class MegaUpdater
 		};
 	}
 
+	// curl runs on its own: without this it would carry on downloading after the game closes
+	static var downloads:Array<sys.io.Process> = [];
+	static var downloadsLock:sys.thread.Mutex = new sys.thread.Mutex();
+
+	/** Stops every download curl is doing for the game (when it closes). **/
+	public static function stopDownloads()
+	{
+		downloadsLock.acquire();
+		for (curl in downloads) try curl.kill() catch(e:Dynamic) {}
+		downloads = [];
+		downloadsLock.release();
+	}
+
 	/** Downloads to a file with the system's own curl (on the calling thread); returns an error, or null. **/
 	static function curlFile(url:String, file:String, progress:Float->Void):String
 	{
 		// a connection that goes quiet for a minute is dropped and picked up again where it stopped (-C -), not waited on forever
 		var curl = new sys.io.Process(tool('curl'), ['-fL#', '--retry', '5', '-C', '-', '--speed-limit', '1000', '--speed-time', '60', '-o', file, url]);
+		downloadsLock.acquire();
+		downloads.push(curl);
+		downloadsLock.release();
 		var number:String = '';
 		try while(true) // it draws a bar that ends in how many percent it has
 		{
@@ -502,6 +518,9 @@ class MegaUpdater
 		}
 		catch(e:haxe.io.Eof) {}
 		var code:Int = curl.exitCode();
+		downloadsLock.acquire();
+		downloads.remove(curl);
+		downloadsLock.release();
 		curl.close();
 		var failed:Bool = code != 0;
 		var why:String = curlError(code);

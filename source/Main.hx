@@ -254,6 +254,7 @@ class Main extends Sprite
 			if(device != null) lime.media.openal.ALC.closeDevice(device);
 		}, false, -999);
 		#end
+		#if sys Application.current.onExit.add(_ -> backend.MegaUpdater.stopDownloads()); #end
 
 		// And what songs did to the window is undone after them. This is once the last state is gone, so a new song's scripts come later
 		var title:String = window.title;
