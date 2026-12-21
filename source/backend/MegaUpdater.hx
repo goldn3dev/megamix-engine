@@ -121,9 +121,21 @@ class MegaUpdater
 		var moved:Bool = false;
 		try
 		{
-			if(target == null && FileSystem.exists(link))
+			if(target == null && FileSystem.exists(link) && FileSystem.exists(outside))
 			{
-				if(FileSystem.exists(outside)) return; // two sets of mods: leave them as they are rather than pick one
+				// a fresh app beside the player's mods: its own files (the template, readme) go out; a mod in both places
+				// is never overwritten, and then the inside folder stays as it is
+				for (name in FileSystem.readDirectory(link))
+				{
+					var from:String = '$link/$name', to:String = '$outside/$name';
+					if(!FileSystem.exists(to)) FileSystem.rename(from, to);
+					else if(!FileSystem.isDirectory(from) && !FileSystem.isDirectory(to)) { FileSystem.deleteFile(to); FileSystem.rename(from, to); }
+				}
+				if(FileSystem.readDirectory(link).length > 0) throw 'a mod is both inside the app and in $MODS_FOLDER';
+				FileSystem.deleteDirectory(link);
+			}
+			else if(target == null && FileSystem.exists(link))
+			{
 				FileSystem.rename(link, outside);
 				moved = true;
 			}
