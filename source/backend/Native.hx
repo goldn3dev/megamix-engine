@@ -69,6 +69,57 @@ LRESULT CALLBACK stayLayered(HWND handle, UINT message, WPARAM wParam, LPARAM lP
 }
 ')
 #end
+#if (cpp && mac)
+@:buildXml('
+<target id="haxe">
+	<lib name="-lobjc"/>
+</target>
+')
+@:cppFileCode('
+#include <objc/runtime.h>
+#include <objc/message.h>
+
+// Whether any of the game\'s windows is in macOS fullscreen (NSWindowStyleMaskFullScreen), however it got there
+static bool macFullscreen() {
+	typedef void* (*SendObject)(void*, SEL);
+	typedef unsigned long (*SendLong)(void*, SEL);
+	typedef void* (*SendIndex)(void*, SEL, unsigned long);
+	void* app = ((SendObject)objc_msgSend)((void*)objc_getClass("NSApplication"), sel_registerName("sharedApplication"));
+	if (!app) return false;
+	void* windows = ((SendObject)objc_msgSend)(app, sel_registerName("windows"));
+	unsigned long count = windows ? ((SendLong)objc_msgSend)(windows, sel_registerName("count")) : 0;
+	for (unsigned long i = 0; i < count; i++) {
+		void* window = ((SendIndex)objc_msgSend)(windows, sel_registerName("objectAtIndex:"), i);
+		if (window && (((SendLong)objc_msgSend)(window, sel_registerName("styleMask")) & (1UL << 14))) return true;
+	}
+	return false;
+}
+
+// Lets the desktop show through where the game draws nothing: the windows stop being opaque and so does the OpenGL surface
+static void macSeeThrough(bool on) {
+	typedef void* (*SendObject)(void*, SEL);
+	typedef unsigned long (*SendLong)(void*, SEL);
+	typedef void* (*SendIndex)(void*, SEL, unsigned long);
+	typedef void (*SendBool)(void*, SEL, signed char);
+	typedef void (*SendPointer)(void*, SEL, void*);
+	typedef void (*SendValues)(void*, SEL, const int*, long);
+	void* app = ((SendObject)objc_msgSend)((void*)objc_getClass("NSApplication"), sel_registerName("sharedApplication"));
+	if (!app) return;
+	void* color = ((SendObject)objc_msgSend)((void*)objc_getClass("NSColor"), sel_registerName(on ? "clearColor" : "blackColor"));
+	void* windows = ((SendObject)objc_msgSend)(app, sel_registerName("windows"));
+	unsigned long count = windows ? ((SendLong)objc_msgSend)(windows, sel_registerName("count")) : 0;
+	for (unsigned long i = 0; i < count; i++) {
+		void* window = ((SendIndex)objc_msgSend)(windows, sel_registerName("objectAtIndex:"), i);
+		if (!window) continue;
+		((SendBool)objc_msgSend)(window, sel_registerName("setOpaque:"), on ? 0 : 1);
+		((SendPointer)objc_msgSend)(window, sel_registerName("setBackgroundColor:"), color);
+	}
+	void* context = ((SendObject)objc_msgSend)((void*)objc_getClass("NSOpenGLContext"), sel_registerName("currentContext"));
+	int opaque = on ? 0 : 1;
+	if (context) ((SendValues)objc_msgSend)(context, sel_registerName("setValues:forParameter:"), &opaque, 236); // NSOpenGLContextParameterSurfaceOpacity
+}
+')
+#end
 class Native
 {
 	public static function __init__():Void
@@ -117,6 +168,62 @@ class Native
 
 	public static var sizeLocked(default, null):Bool = false;
 	/** Whether the player can't maximise the window, or make it fullscreen with Alt+Enter (Main). The game and scripts still can. **/
+	/**
+		lime only knows about fullscreen that it set itself: after the green button or Ctrl+Cmd+F it thinks the window is normal, so a song's
+		FlxG.fullscreen = false does nothing and every window-moving song (Paranoia, No Party) stays fullscreen. Keeps lime and openfl in step.
+	**/
+	public static function syncFullscreen():Void
+	{
+		#if (cpp && mac)
+		var fullscreen:Bool = untyped __cpp__('macFullscreen()');
+		var window = FlxG.stage.window;
+		if (window == null || @:privateAccess window.__fullscreen == fullscreen) return;
+		@:privateAccess window.__fullscreen = fullscreen;
+		@:privateAccess FlxG.stage.__displayState = fullscreen ? openfl.display.StageDisplayState.FULL_SCREEN_INTERACTIVE : openfl.display.StageDisplayState.NORMAL;
+		#end
+	}
+
+	/**
+		A Windows colour key on Mac (SetLayeredWindowAttributes with LWA_COLORKEY, as Vs Rewrite's Trinity uses): pixels of this colour show
+		the desktop. null ends it. Applied once a frame by macUpdate, as scripts may turn it on and off again within one frame.
+	**/
+	public static var colorKey(default, null):Null<Int> = null;
+	public static function setColorKey(color:Null<Int>):Void
+		colorKey = color;
+
+	#if (cpp && mac)
+	static var keyShown:Null<Int> = null;
+	static var keyFilter:openfl.filters.ShaderFilter = null;
+	static var stageColor:Null<Int> = null;
+	#end
+	/** Every frame on Mac: fullscreen as macOS has it, and the colour key **/
+	public static function macUpdate():Void
+	{
+		#if (cpp && mac)
+		syncFullscreen();
+		if (FlxG.state != null && !(FlxG.state is states.PlayState) #if CODENAME_ALLOWED && !(FlxG.state is funkin.game.PlayState) #end) colorKey = null; // a song's, never the menus'
+		if (colorKey == keyShown) return;
+		var filters:Array<openfl.filters.BitmapFilter> = FlxG.game.filters != null ? FlxG.game.filters : [];
+		if (keyFilter != null) filters.remove(keyFilter);
+		if (colorKey == null)
+		{
+			FlxG.stage.color = stageColor;
+			keyFilter = null;
+		}
+		else
+		{
+			if (keyShown == null) stageColor = FlxG.stage.color;
+			FlxG.stage.color = null; // cleared to nothing, so what the key removes shows through
+			var shader = new ColorKeyShader();
+			shader.key.value = [((colorKey >> 16) & 0xFF) / 255, ((colorKey >> 8) & 0xFF) / 255, (colorKey & 0xFF) / 255];
+			filters.push(keyFilter = new openfl.filters.ShaderFilter(shader));
+		}
+		FlxG.game.filters = filters;
+		if ((colorKey == null) != (keyShown == null)) untyped __cpp__('macSeeThrough({0})', colorKey != null);
+		keyShown = colorKey;
+		#end
+	}
+
 	public static function lockSize(lock:Bool):Void
 	{
 		if (sizeLocked == lock) return;
@@ -155,6 +262,7 @@ class Native
 	#if SMOKE_TEST
 	public static function describeWindow():String
 	{
+		#if (cpp && mac) return (colorKey != null ? ' color-key ' + StringTools.hex(colorKey, 6) : '') + (FlxG.fullscreen ? ' fullscreen' : ''); #end
 		#if !(cpp && windows) return ''; #else
 		untyped __cpp__('getHandle()');
 		var maximize:Bool = untyped __cpp__('(GetWindowLongPtrW(curHandle, GWL_STYLE) & WS_MAXIMIZEBOX) != 0');
@@ -199,4 +307,24 @@ class Native
 
 #if (cpp && windows)
 @:image('art/icons/icon64.png') private class WindowIcon extends lime.graphics.Image {}
+#end
+
+#if (cpp && mac)
+class ColorKeyShader extends flixel.system.FlxAssets.FlxShader
+{
+	@:glFragmentSource('
+		#pragma header
+		uniform vec3 key;
+		void main()
+		{
+			vec4 color = flixel_texture2D(bitmap, openfl_TextureCoordv);
+			vec3 straight = color.a > 0.0 ? color.rgb / color.a : color.rgb;
+			gl_FragColor = all(lessThan(abs(straight - key), vec3(1.5 / 255.0))) ? vec4(0.0) : color;
+		}
+	')
+	public function new()
+	{
+		super();
+	}
+}
 #end

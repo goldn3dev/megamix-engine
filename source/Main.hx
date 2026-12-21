@@ -250,6 +250,7 @@ class Main extends Sprite
 		Application.current.onExit.add(function(_) if(!Application.current.onExit.canceled) lime.media.AudioManager.context = null, false, -999);
 		#end
 		#if sys Application.current.onExit.add(_ -> backend.MegaUpdater.stopDownloads()); #end
+		#if mac FlxG.signals.preUpdate.add(backend.Native.macUpdate); #end
 
 		// And what songs did to the window is undone after them. This is once the last state is gone, so a new song's scripts come later
 		var title:String = window.title;

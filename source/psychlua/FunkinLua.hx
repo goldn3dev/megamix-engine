@@ -1597,7 +1597,10 @@ class FunkinLua {
 		try{
 			var isString:Bool = !FileSystem.exists(scriptName);
 			var result:Dynamic = null;
-			if(!isString)
+			var windowsKey:String = #if mac isString ? null : macColorKeyScript(File.getContent(scriptName)) #else null #end;
+			if(windowsKey != null)
+				result = LuaL.dostring(lua, windowsKey);
+			else if(!isString)
 				result = LuaL.dofile(lua, scriptName);
 			else
 				result = LuaL.dostring(lua, scriptName);
@@ -1883,5 +1886,33 @@ class FunkinLua {
 		#end
 		return false;
 	}
+
+	#if mac
+	static var macLayered:Bool = false;
+	static var macKey:Null<Int> = null;
+	/**
+		Scripts made from Ralsi's TransparentWindow (Vs Rewrite's Trinity) make a colour see-through with Windows calls through LuaJIT's ffi,
+		and skip it anywhere but Windows. On Mac they run with an ffi of their own whose three calls drive Native's colour key instead.
+		shortcut: only the colour key (LWA_COLORKEY); LWA_ALPHA is ignored, add it if a song fades the whole window this way
+	**/
+	function macColorKeyScript(code:String):String
+	{
+		if(!code.contains('SetLayeredWindowAttributes') || !code.contains('ffi')) return null;
+		Lua_helper.add_callback(lua, 'megamixLayered', function(on:Bool) {
+			macLayered = on;
+			backend.Native.setColorKey(macLayered ? macKey : null);
+		});
+		Lua_helper.add_callback(lua, 'megamixLayeredAttributes', function(key:Int, alpha:Int, flags:Int) {
+			macKey = (flags & 1) != 0 ? ((key & 0xFF) << 16) | (key & 0xFF00) | ((key >> 16) & 0xFF) : null; // COLORREF is 0x00BBGGRR
+			backend.Native.setColorKey(macLayered ? macKey : null);
+		});
+		var ffi:String = "package.loaded.ffi = {cdef = function() end, C = {"
+			+ "GetActiveWindow = function() return 1 end, GetForegroundWindow = function() return 1 end, FindWindowA = function() return 1 end, "
+			+ "SetWindowLongA = function(h, i, style) if i == -20 then megamixLayered(bit.band(style, 0x80000) ~= 0) end return 0 end, "
+			+ "SetLayeredWindowAttributes = function(h, key, alpha, flags) megamixLayeredAttributes(key, alpha, flags) return 1 end}}; ";
+		code = code.replace("buildTarget ~= 'windows'", 'false').replace('buildTarget ~= "windows"', 'false');
+		return ffi + code;
+	}
+	#end
 }
 #end
