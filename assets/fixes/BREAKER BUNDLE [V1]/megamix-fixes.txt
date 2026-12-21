@@ -1,0 +1,1 @@
+BREAKER BUNDLE fixes 1: Psych 0.6 never gave 0 from getRandomInt without an exclude list, and the mod counts on it: gamebreaker crashed (glitch notes picked lane -1), Block Avalanche asked for a block0 image, and a game over could show nothing

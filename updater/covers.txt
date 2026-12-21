@@ -28,3 +28,4 @@ Wii Funkin' - VS Matt	https://images.gamebanana.com/img/ss/mods/67f1a7a030359.jp
 # Tricky Clowned Out: covers/Tricky-Clowned-Out.cover.jpg is the loading screen art the mod came with
 Vs Rewrite	https://images.gamebanana.com/img/ss/mods/684981c1d25d1.jpg
 VS Whitty X-PANSION	https://images.gamebanana.com/img/ss/mods/6b2039cc2508c.jpg
+BREAKER BUNDLE [V1]	https://images.gamebanana.com/img/ss/mods/648e49d7a0307.jpg
