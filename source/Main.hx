@@ -85,6 +85,8 @@ class Main extends Sprite
 		Sys.setCwd(Path.addTrailingSlash(Context.getExternalFilesDir()));
 		#elseif ios
 		backend.IOSFiles.init();
+		#elseif mac
+		backend.MegaUpdater.modsOutside(); // before anything reads the mods
 		#end
 		#if VIDEOS_ALLOWED
 		hxvlc.util.Handle.init(['--file-caching=60', '--avcodec-threads=1']); // more threads hold frames back for longer than that, and late ones are dropped: half of a 15 fps video's

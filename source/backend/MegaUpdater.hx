@@ -103,6 +103,54 @@ class MegaUpdater
 
 	static inline var OLD_APP:String = '.megamix-old.app';
 
+	static inline var MODS_FOLDER:String = 'MegaMix Mods';
+
+	/**
+	 * Keeps the mods in a "MegaMix Mods" folder beside the app, with Contents/Resources/mods a link to it, so every `mods/` path
+	 * still works. macOS checks every file of an app it hasn't opened before, and each update is a new app: with the mods inside,
+	 * that took many minutes. A mods folder inside the app is moved out once (same disk: a rename).
+	 */
+	public static function modsOutside()
+	{
+		var app:String = app();
+		if(!app.endsWith('.app')) return;
+		var outside:String = '${Path.directory(app)}/$MODS_FOLDER';
+		var link:String = '${dir()}/mods';
+		var target:String = linkTarget(link);
+		if(target != null && FileSystem.exists(target)) return; // already outside (also if the player put the folder elsewhere)
+		var moved:Bool = false;
+		try
+		{
+			if(target == null && FileSystem.exists(link))
+			{
+				if(FileSystem.exists(outside)) return; // two sets of mods: leave them as they are rather than pick one
+				FileSystem.rename(link, outside);
+				moved = true;
+			}
+			else
+			{
+				if(!FileSystem.exists(outside)) FileSystem.createDirectory(outside);
+				if(target != null) FileSystem.deleteFile(link); // points at a folder that's gone
+			}
+			if(Sys.command('/bin/ln', ['-s', outside, link]) != 0) throw 'the link could not be made';
+		}
+		catch(e:Dynamic)
+		{
+			if(moved && !FileSystem.exists(link)) try FileSystem.rename(outside, link) catch(_:Dynamic) {}
+			trace('mods stay inside the app: $e');
+		}
+	}
+
+	/** Where a symbolic link points, or null if the path isn't one. **/
+	static function linkTarget(path:String):String
+	{
+		var p = new sys.io.Process('/usr/bin/readlink', [path]);
+		var out:String = p.stdout.readAll().toString().trim();
+		var code:Int = p.exitCode();
+		p.close();
+		return code == 0 && out.length > 0 ? out : null;
+	}
+
 	/**
 	 * Unpacks a release's Mac zip beside this app, moves this app's mods and everything else of the player's in Contents/Resources
 	 * (all a release doesn't ship, plus mods/ and modsList.txt) into it, and swaps the two apps. Returns an error, or null;
