@@ -491,6 +491,14 @@ class FunkinLua {
 				else
 				{
 					var groupOrArray:Dynamic = CustomSubstate.instance != null ? CustomSubstate.instance : LuaUtils.getTargetInstance();
+					// Older Psych had the strums and notes in the state itself: take them out of noteGroup, or they're drawn twice (Gamebreaker's notes behind its pillar)
+					// shortcut: playing the opponent online, a moved group stays on the HUD rather than the opponent's own camera; handle it if a song needs both
+					var game:PlayState = PlayState.instance;
+					if(game != null && groupOrArray == game && game.noteGroup.members.contains(leObj))
+					{
+						game.noteGroup.remove(leObj, true);
+						if(@:privateAccess leObj._cameras == null) leObj.cameras = [game.camHUD];
+					}
 					groupOrArray.remove(leObj, true);
 					groupOrArray.insert(position, leObj);
 				}

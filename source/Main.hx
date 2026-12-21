@@ -243,18 +243,11 @@ class Main extends Sprite
 		window.onKeyDown.add((key, modifier) -> if(backend.Native.sizeLocked && key == RETURN && modifier.altKey) window.onKeyDown.cancel(), false, 1000);
 
 		#if lime_openal
-		// lime's AudioManager.shutdown asks a context it just destroyed for its device: a use-after-free that crashed quitting on Mac.
-		// Shut it down in the right order just before lime (-1000), which then finds no current context and does nothing
-		Application.current.onExit.add(function(_)
-		{
-			if(Application.current.onExit.canceled) return;
-			var context = lime.media.openal.ALC.getCurrentContext();
-			if(context == null) return;
-			var device = lime.media.openal.ALC.getContextsDevice(context);
-			lime.media.openal.ALC.makeContextCurrent(null);
-			lime.media.openal.ALC.destroyContext(context);
-			if(device != null) lime.media.openal.ALC.closeDevice(device);
-		}, false, -999);
+		// No OpenAL calls when quitting: the process ending frees the device. lime's ALC wrappers live in a table the GC can leave
+		// pointing at freed objects (lime_alc_create_context even files the context under the device's key), so asking it for the
+		// current context and destroying it crashed some Mac quits after playing a while, and lime's own AudioManager.shutdown
+		// crashed every one. Its shutdown does nothing without a context
+		Application.current.onExit.add(function(_) if(!Application.current.onExit.canceled) lime.media.AudioManager.context = null, false, -999);
 		#end
 		#if sys Application.current.onExit.add(_ -> backend.MegaUpdater.stopDownloads()); #end
 
