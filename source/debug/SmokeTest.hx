@@ -193,6 +193,44 @@ class SmokeTest
 			else @:privateAccess if(elapsed > 8) { write('$out/smoke.log', 'LISTEN	${menu.songs[FreeplayState.curSelected].songName}	codename ${menu.isCodename()}	player ${menu.player.playingMusic}	music ${FlxG.sound.music.playing} ${Std.int(FlxG.sound.music.time)}/${Std.int(FlxG.sound.music.length)}	vocals ${FreeplayState.vocals != null}'); Sys.exit(0); }
 			return;
 		}
+		if(Sys.getEnv('SMOKE_UI') == 'calibrate') // delay calibration: key taps 120 ms after each click must measure about 120; the player's own offset is put back
+		{
+			var menu = Std.downcast(FlxG.state, options.NoteOffsetState);
+			if(elapsed > 1 && !running)
+			{
+				running = true;
+				for (test in [{taps: [610., 1190, 1810, 2400], offset: 5}, {taps: [500., 1100, 1700], offset: -100}, {taps: [720., 1320, 1920, 2700, 3120], offset: 120}]) // the last has one wild tap
+				{
+					var got = options.NoteOffsetState.calibrate(test.taps, 600);
+					write('$out/smoke.log', (got.offset == test.offset ? 'CALIBRATE OK' : 'CALIBRATE WRONG') + ' $got');
+				}
+				calibrateFrom = ClientPrefs.data.noteOffset;
+				MusicBeatState.switchState(new options.NoteOffsetState());
+			}
+			if(menu == null || elapsed < 4) return;
+			@:privateAccess if(FlxG.keys.pressed.ENTER && !FlxG.keys.justPressed.ENTER) FlxG.keys.getKey(flixel.input.keyboard.FlxKey.ENTER).release();
+			@:privateAccess if(shot == 0) { shot = 1; pressKey(ENTER); }
+			else @:privateAccess if(shot == 1 && elapsed > 5) { shot = 2; save('calibrate_delay'); pressKey(ENTER); }
+			else @:privateAccess if(shot == 2 && menu.calibrating && menu.measured == null)
+			{
+				var beat:Int = Math.floor((FlxG.sound.music.time - 120) / Conductor.crochet);
+				if(beat == calibrateBeat) return;
+				calibrateBeat = beat;
+				if(menu.taps.length == 10) save('calibrate_tapping');
+				FlxG.keys.getKey(flixel.input.keyboard.FlxKey.SPACE).release();
+				FlxG.stage.dispatchEvent(new openfl.events.KeyboardEvent('keyDown', true, false, 32, 32));
+			}
+			else @:privateAccess if(shot == 2 && menu.measured != null) { shot = 3; elapsed = 10; write('$out/smoke.log', 'MEASURED ${menu.measured} (want about 120)'); }
+			else @:privateAccess if(shot == 3 && elapsed > 11) { shot = 4; save('calibrate_done'); pressKey(ENTER); }
+			else @:privateAccess if(shot == 4 && elapsed > 12)
+			{
+				save('calibrate_applied');
+				write('$out/smoke.log', 'APPLIED ${ClientPrefs.data.noteOffset} calibrating ${menu.calibrating} combo ${menu.onComboMenu}');
+				ClientPrefs.data.noteOffset = calibrateFrom;
+				Sys.exit(0);
+			}
+			return;
+		}
 		if(Sys.getEnv('SMOKE_UI') == 'mainmenu') // the main menu, then LEFT and UP to the multiplayer circle, then ENTER
 		{
 			if(elapsed > 1 && !running) { running = true; FlxG.sound.playMusic(Paths.music('freakyMenu'), 0); MusicBeatState.switchState(new states.MainMenuState()); }
@@ -1032,6 +1070,8 @@ class SmokeTest
 	static final ENTER_EVERY:Float = Sys.getEnv('SMOKE_ENTER') == null ? 0 : Std.parseFloat(Sys.getEnv('SMOKE_ENTER'));
 	static var enterAt:Float = 0;
 
+	static var calibrateFrom:Int = 0;
+	static var calibrateBeat:Int = -1;
 	static function pressKey(key:flixel.input.keyboard.FlxKey)
 	{
 		@:privateAccess FlxG.keys.getKey(key).press();

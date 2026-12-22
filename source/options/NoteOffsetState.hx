@@ -4,6 +4,8 @@ import backend.StageData;
 import objects.Character;
 import objects.Bar;
 import flixel.addons.display.shapes.FlxShapeCircle;
+import flixel.input.keyboard.FlxKey;
+import openfl.events.KeyboardEvent;
 
 import states.stages.StageWeek1 as BackgroundStage;
 
@@ -31,6 +33,16 @@ class NoteOffsetState extends MusicBeatState
 	var beatTween:FlxTween;
 
 	var changeModeText:FlxText;
+
+	// Calibration: tap along to clicks, and the usual distance from the click is the note delay
+	static inline var WARMUP:Int = 4; // taps that find the beat and don't count
+	static inline var TAPS:Int = 16;
+	static inline var UNEVEN:Int = 40; // ms off the middle tap that half the taps may be
+	var calibrating:Bool = false;
+	var taps:Array<Float> = [];
+	var measured:Null<Int> = null;
+	var calibrateText:FlxText;
+	var calibrateShade:FlxSprite;
 
 	var controllerPointer:FlxSprite;
 	var _lastControllerMode:Bool = false;
@@ -143,6 +155,21 @@ class NoteOffsetState extends MusicBeatState
 		add(timeBar);
 		add(timeTxt);
 
+		calibrateShade = new FlxSprite().makeGraphic(1, 1, FlxColor.BLACK);
+		calibrateShade.scale.set(FlxG.width, FlxG.height);
+		calibrateShade.updateHitbox();
+		calibrateShade.scrollFactor.set();
+		calibrateShade.alpha = 0.7;
+		calibrateShade.cameras = [camHUD];
+		add(calibrateShade);
+		calibrateText = new FlxText(0, 0, FlxG.width, '', 32);
+		calibrateText.setFormat(Paths.font("vcr.ttf"), 32, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		calibrateText.scrollFactor.set();
+		calibrateText.borderSize = 2;
+		calibrateText.cameras = [camHUD];
+		add(calibrateText);
+		FlxG.stage.addEventListener(KeyboardEvent.KEY_DOWN, onKeyDown);
+
 		///////////////////////
 
 		var blackBox:FlxSprite = new FlxSprite().makeGraphic(FlxG.width, 40, FlxColor.BLACK);
@@ -167,10 +194,83 @@ class NoteOffsetState extends MusicBeatState
 		updateMode();
 		_lastControllerMode = true;
 
-		Conductor.bpm = 128.0;
-		FlxG.sound.playMusic(Paths.music('offsetSong'), 1, true);
+		playModeMusic();
 
 		super.create();
+	}
+
+	override function destroy()
+	{
+		FlxG.stage.removeEventListener(KeyboardEvent.KEY_DOWN, onKeyDown);
+		super.destroy();
+	}
+
+	function playModeMusic()
+	{
+		Conductor.bpm = calibrating ? 100 : 128;
+		FlxG.sound.playMusic(Paths.music(calibrating ? 'calibration' : 'offsetSong'), 1, true);
+	}
+
+	// A key event, as in PlayState: taps are timed exactly like note hits
+	function onKeyDown(event:KeyboardEvent)
+	{
+		var key:FlxKey = event.keyCode;
+		if(!calibrating || !FlxG.keys.checkStatus(key, JUST_PRESSED)) return;
+		if(key != SPACE)
+			for (bind in ['accept', 'back', 'reset', 'volume_mute', 'volume_up', 'volume_down'])
+				if(ClientPrefs.keyBinds.get(bind).contains(key)) return;
+		tap();
+	}
+
+	function tap()
+	{
+		if(measured != null || FlxG.sound.music == null) return;
+		taps.push(FlxG.sound.music.time);
+		if(taps.length >= WARMUP + TAPS)
+		{
+			var result = calibrate(taps.slice(WARMUP), Conductor.crochet);
+			if(result.spread > UNEVEN)
+			{
+				startCalibration();
+				calibrateText.text = Language.getPhrase('calibrate_uneven', 'Those taps were too uneven to measure.') + '\n\n' + calibrateText.text;
+				return;
+			}
+			measured = result.offset;
+		}
+		updateCalibrateText();
+	}
+
+	/** The middle distance from each tap to its nearest beat, and how far from it the taps usually were (both in ms). **/
+	public static function calibrate(taps:Array<Float>, crochet:Float):{offset:Int, spread:Int}
+	{
+		function middle(values:Array<Float>):Float
+		{
+			values.sort((a, b) -> a < b ? -1 : a > b ? 1 : 0);
+			var half:Int = values.length >> 1;
+			return values.length % 2 == 1 ? values[half] : (values[half - 1] + values[half]) / 2;
+		}
+		var late:Array<Float> = [for (time in taps) time - Math.round(time / crochet) * crochet];
+		var offset:Float = middle(late);
+		return {offset: Math.round(offset), spread: Math.round(middle([for (time in late) Math.abs(time - offset)]))};
+	}
+
+	function startCalibration()
+	{
+		taps = [];
+		measured = null;
+		updateCalibrateText();
+	}
+
+	function updateCalibrateText()
+	{
+		if(measured != null)
+			calibrateText.text = Language.getPhrase('calibrate_done', 'Your offset: {1} ms (now {2} ms)\n\nAccept: use it\nReset: try again', [measured, ClientPrefs.data.noteOffset]);
+		else
+		{
+			calibrateText.text = Language.getPhrase('calibrate_tap', 'Close your eyes and tap a note key on every click') + '\n\n';
+			calibrateText.text += taps.length < WARMUP ? Language.getPhrase('calibrate_warmup', 'Find the beat...') : '${taps.length - WARMUP} / $TAPS';
+		}
+		calibrateText.screenCenter(Y);
 	}
 
 	var holdTime:Float = 0;
@@ -355,6 +455,12 @@ class NoteOffsetState extends MusicBeatState
 				repositionCombo();
 			}
 		}
+		else if(calibrating)
+		{
+			if(controls.RESET) startCalibration();
+			// polled like PlayState's buttons; Start and B keep their menu jobs
+			else if(FlxG.mouse.justPressed || (FlxG.gamepads.anyJustPressed(ANY) && !FlxG.gamepads.anyJustPressed(START) && !controls.BACK)) tap();
+		}
 		else
 		{
 			if(controls.UI_LEFT_P)
@@ -392,10 +498,20 @@ class NoteOffsetState extends MusicBeatState
 			}
 		}
 
-		if((!controls.controllerMode && controls.ACCEPT) ||
+		if((!controls.controllerMode && controls.ACCEPT && !(calibrating && FlxG.keys.justPressed.SPACE)) || // Space taps
 		(controls.controllerMode && FlxG.gamepads.anyJustPressed(START)))
 		{
-			onComboMenu = !onComboMenu;
+			// Combo > Delay > Calibration > Combo; a measured offset goes to Delay, to see and adjust it
+			var wasCalibrating:Bool = calibrating;
+			if(measured != null)
+			{
+				barPercent = measured;
+				updateNoteDelay();
+			}
+			calibrating = !onComboMenu && !calibrating;
+			onComboMenu = wasCalibrating && measured == null;
+			startCalibration();
+			if(calibrating != wasCalibrating) playModeMusic();
 			updateMode();
 		}
 
@@ -427,7 +543,7 @@ class NoteOffsetState extends MusicBeatState
 	{
 		super.beatHit();
 
-		if(lastBeatHit == curBeat)
+		if(lastBeatHit == curBeat || calibrating) // nothing to follow by eye
 		{
 			return;
 		}
@@ -519,9 +635,8 @@ class NoteOffsetState extends MusicBeatState
 		comboNums.visible = onComboMenu;
 		dumbTexts.visible = onComboMenu;
 		
-		timeBar.visible = !onComboMenu;
-		timeTxt.visible = !onComboMenu;
-		beatText.visible = !onComboMenu;
+		timeBar.visible = timeTxt.visible = beatText.visible = !onComboMenu && !calibrating;
+		calibrateShade.visible = calibrateText.visible = calibrating;
 
 		controllerPointer.visible = false;
 		FlxG.mouse.visible = false;
@@ -535,6 +650,8 @@ class NoteOffsetState extends MusicBeatState
 		var str2:String;
 		if(onComboMenu)
 			str = Language.getPhrase('combo_offset', 'Combo Offset');
+		else if(calibrating)
+			str = Language.getPhrase('calibrate', 'Calibrate Delay');
 		else
 			str = Language.getPhrase('note_delay', 'Note/Beat Delay');
 
