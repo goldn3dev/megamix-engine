@@ -86,6 +86,7 @@ function setupChar(c, name:String, isPlayer:Bool) {
 		}
 		c.useRenderTexture = true;
 	} else if (name == "gf") {
+		c.animOffsets.set("sad", FlxPoint.get(0, 0)); // Codename's own offset is for applyStageMatrix on, and lifts her speaker off the floor
 		// FPS Plus' Gf: "idleLoop" plays the whole dance on a loop
 		if (c.isAnimate) c.anim.addBySymbolIndices("idleLoop", "GF Dancing Beat", [for (i in 0...30) i], 24, true);
 		else c.animation.addByIndices("idleLoop", "GF Dancing Beat", [for (i in 0...30) i], "", 24, true);
