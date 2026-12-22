@@ -86,6 +86,13 @@ class Main extends Sprite
 		#elseif ios
 		backend.IOSFiles.init();
 		#elseif mac
+		if(!backend.MegaUpdater.writable())
+		{
+			// macOS runs a downloaded app that wasn't moved from a read-only copy (App Translocation): saving anything fails
+			#if SMOKE_TEST Sys.println('READ-ONLY, would alert'); #else // hidden test runs must not show a dialog
+			Application.current.window.alert('MegaMix can\'t save files where it is running from.\n\nMove MegaMixEngine.app out of the folder it was unzipped in (for example into Applications, or onto the Desktop) with Finder, then open it again.', 'MegaMix'); #end
+			Sys.exit(0);
+		}
 		backend.MegaUpdater.modsOutside(); // before anything reads the mods
 		#end
 		#if VIDEOS_ALLOWED
@@ -307,13 +314,15 @@ Playing the Codename Engine mod: " + backend.CodenameRuntime.mod; #end
 		#end
 		errMsg += "\n\n> Crash Handler written by: sqirra-rng";
 
-		if (!FileSystem.exists("./crash/"))
-			FileSystem.createDirectory("./crash/");
-
-		File.saveContent(path, errMsg + "\n");
-
 		Sys.println(errMsg);
-		Sys.println("Crash dump saved in " + Path.normalize(path));
+		try // a read-only folder must not stop the alert below
+		{
+			if (!FileSystem.exists("./crash/"))
+				FileSystem.createDirectory("./crash/");
+			File.saveContent(path, errMsg + "\n");
+			Sys.println("Crash dump saved in " + Path.normalize(path));
+		}
+		catch(_:Dynamic) {}
 
 		#if SMOKE_TEST debug.SmokeTest.crashed(errMsg); #end
 		Application.current.window.alert(errMsg, "Error!");

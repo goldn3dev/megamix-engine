@@ -18,6 +18,14 @@ class MegaUpdater
 	// mods load from the working folder; on Mac that is the app's Contents/Resources (lime moves there), not the binary's folder
 	public static function dir():String return #if windows Path.directory(Sys.programPath()) #else Path.removeTrailingSlashes(Sys.getCwd()) #end;
 
+	/** Whether the game can save files in its own folder (not when macOS runs the app from a read-only copy). **/
+	public static function writable():Bool
+	{
+		var test:String = '${dir()}/.megamix-write-test';
+		try { File.saveContent(test, ''); FileSystem.deleteFile(test); return true; }
+		catch(_:Dynamic) return false;
+	}
+
 	public static function installed():String
 		return FileSystem.exists('${dir()}/version.txt') ? File.getContent('${dir()}/version.txt').trim() : '';
 
