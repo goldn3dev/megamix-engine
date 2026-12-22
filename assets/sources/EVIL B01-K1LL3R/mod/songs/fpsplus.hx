@@ -7,11 +7,6 @@ import flixel.addons.effects.FlxSkewedSprite;
 import funkin.menus.PauseSubState;
 import funkin.game.GameOverSubstate;
 
-// PerspectiveSkewSprite's base: scripts may only extend flixel classes
-class SkewSprite extends FlxSkewedSprite {
-	override function isOnScreen(?camera:FlxCamera):Bool { return true; } // skewing breaks the bounds check
-}
-
 // ---------- characters (data/characters/*.hxc) ----------
 // anim: [name, frame label, looped, loop frame (negative counts from the end), start offset, length]
 var CHARS = [
@@ -681,7 +676,10 @@ function addLabel(s, name:String, label:String) s.anim.addByFrameLabel(name, lab
 
 // PerspectiveSkewSprite
 function makeSkew(path:String, bx:Float, by:Float, tx:Float, ty:Float, bs:Float, ts:Float, vertical:Bool) {
-	var s = new SkewSprite();
+	var s = new FlxSkewedSprite();
+	// always drawn: the on-screen check looks at the unskewed box, which can be off screen while the wall isn't
+	// (a script class can't override isOnScreen here: only methods the extended class itself declares)
+	s.onDraw = function(spr) for (c in spr.cameras) if (c.visible && c.exists) spr.drawComplex(c);
 	s.scrollFactor.set(1, 1);
 	s.loadGraphic(image(path));
 	s.matrixExposed = true;
@@ -799,11 +797,13 @@ function buildStage() {
 	if (stageName != "BkGarageSolo") for (s in fg) bgElements.push(s);
 	if (stageName != "BkGarageSolo") bgElements.push(vignette);
 
-	// layers: background, gf, dad, bf, the stage's own characters (dad friend, dummy), foreground; the overlay over the game, under the HUD
+	// layers: background, gf, dad, the dad friend, bf, the dummy, foreground; the overlay over the game, under the HUD
 	var gfIndex = game.members.indexOf(gfF.c);
 	for (s in bg) game.insert(gfIndex++, s);
 	var last = Std.int(Math.max(game.members.indexOf(dadF.c), game.members.indexOf(bf.c))) + 1;
+	if (dadFriend != null) last = game.members.indexOf(bf.c); // Daddy Dearest stands behind Boyfriend
 	for (s in chars) game.insert(last++, s);
+	if (dadFriend != null) last++; // past bf
 	if (songId == "launch-sequence-r") { // the script takes both out and adds the hidden one, then the player, after the stage's
 		game.remove(dadF.c, true); game.remove(bf.c, true);
 		last -= 2;
