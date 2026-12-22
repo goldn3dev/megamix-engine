@@ -1,0 +1,1 @@
+Breaker Bundle keeps its images on the graphics card: Gamebreaker has 2 GB of them, up to 8192x8192, and a second copy in memory slowed 16 GB PCs and Macs down

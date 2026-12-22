@@ -3,7 +3,8 @@
   "custom_events/Block Avalanche.lua": "1fba1158b1b88b53f0707c8c0e456502f615c71029731dd171aa9e3ac3dc7253",
   "custom_notetypes/fuck.lua": "e8ddf331d436a10a3460ba234c7bfc5a84c9a92520c2a8461a4912bd36dd5fd3",
   "data/gamebreaker/gameOverScript.lua": "d8fe350aa0c7ae01302edafe9faca8ae021051c4458d44dddcb90d6c0d55aede",
-  "megamix-fixes.txt": "ca5a72daf18651721d1591ae25eac98332d5ba7299f9d291f04fb0869b146bb1"
+  "megamix-fixes.txt": "ca5a72daf18651721d1591ae25eac98332d5ba7299f9d291f04fb0869b146bb1",
+  "megamix-gpu.txt": "682f269669b2303c9a92017875d84c691324183da57f33e968dcd6bf7f4db948"
  },
  "CHARA": {
   "data/megalo-strike-back/megamix.hx": "ea9aefe78f634259a0203d3be044323cb4e1df01cb70169b3c40cf2e6131b60c",
