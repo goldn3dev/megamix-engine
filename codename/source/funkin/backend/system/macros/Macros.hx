@@ -80,6 +80,7 @@ class Macros {
 		Compiler.addMetadata('@:build($macroPath.buildLimeAssetLibrary())', 'lime.utils.AssetLibrary');
 		Compiler.addMetadata('@:build($macroPath.buildLimeWindow())', 'lime.ui.Window');
 		Compiler.addMetadata('@:build($macroPath.buildOpenflAssets())', 'openfl.utils.Assets');
+		#if (mac && VIDEOS_ALLOWED) Compiler.addMetadata('@:build($macroPath.buildVideoTexture())', 'hxvlc.openfl.Texture'); #end
 
 		//Adds Compat for #if hscript blocks when you have hscript improved
 		if (Context.defined("hscript_improved") && !Context.defined("hscript")) {
@@ -124,11 +125,48 @@ class Macros {
 		fields.push({name: '__allowHardwareTextures', access: [APrivate, AStatic], pos: pos, kind: FVar(macro :Null<Bool>)});
 
 		fields.push({name: "get_allowHardwareTextures", access: [APublic, AStatic, AInline], pos: pos, kind: FFun({ret: macro :Bool, args: [], expr: macro {
-			return __allowHardwareTextures != null ? __allowHardwareTextures : flixel.FlxG.codename && !funkin.backend.system.Main.forceGPUOnlyBitmapsOff && funkin.options.Options.gpuOnlyBitmaps;
+			return __allowHardwareTextures != null ? __allowHardwareTextures : flixel.FlxG.codename && !funkin.backend.system.Main.forceGPUOnlyBitmapsOff && (funkin.options.Options.gpuOnlyBitmaps #if mac || #if SMOKE_TEST Sys.getEnv('SMOKE_GPU') != '0' #else true #end #end); // MegaMix: on Mac too, whatever the saved option (its default there was off, which kept every image in memory twice)
 		}})});
 		fields.push({name: "set_allowHardwareTextures", access: [APublic, AStatic, AInline], pos: pos, kind: FFun({ret: macro :Bool, args: [{name: "value", type: macro :Bool}], expr: macro {
 			__allowHardwareTextures = value;
 			return get_allowHardwareTextures();
+		}})});
+
+		return fields;
+	}
+
+	/**
+	 * MegaMix, Mac only: video frames go to the graphics card through a pixel buffer. Apple's OpenGL rearranges the pixels of a direct
+	 * upload on the main thread, up to 8 ms for a 1080p frame; from a buffer the GPU does it.
+	 */
+	public static function buildVideoTexture():Array<Field> {
+		final fields:Array<Field> = Context.getBuildFields(), pos:Position = Context.currentPos();
+		for (f in fields) if (f.name == "uploadFromTypedArray") switch (f.kind) {
+			case FFun(func):
+				final direct:Expr = func.expr;
+				func.expr = macro {
+					if (#if SMOKE_TEST Sys.getEnv('SMOKE_PBO') == '0' || #end data.length != __frameSize) {
+						$direct;
+						return;
+					}
+					if (__pixelBuffer == null) __pixelBuffer = lime.graphics.opengl.GL.createBuffer();
+					__context.__bindGLTexture2D(__textureID);
+					lime.graphics.opengl.GL.bindBuffer(lime.graphics.opengl.GL.PIXEL_UNPACK_BUFFER, __pixelBuffer);
+					lime.graphics.opengl.GL.bufferData(lime.graphics.opengl.GL.PIXEL_UNPACK_BUFFER, __frameSize, data, lime.graphics.opengl.GL.STREAM_DRAW);
+					@:nullSafety(Off) {
+						lime.graphics.opengl.GL.texSubImage2D(__textureTarget, 0, 0, 0, __width, __height, __format, lime.graphics.opengl.GL.UNSIGNED_BYTE, null); // null: from the start of the buffer
+						lime.graphics.opengl.GL.bindBuffer(lime.graphics.opengl.GL.PIXEL_UNPACK_BUFFER, null);
+						__context.__bindGLTexture2D(null);
+					}
+				};
+			default:
+		}
+
+		fields.push({name: "__pixelBuffer", access: [APrivate], pos: pos, kind: FVar(macro :Null<lime.graphics.opengl.GLBuffer>)});
+		fields.push({name: "dispose", access: [APublic, AOverride], pos: pos, kind: FFun({ret: macro :Void, args: [], expr: macro {
+			if (__pixelBuffer != null) lime.graphics.opengl.GL.deleteBuffer(__pixelBuffer);
+			__pixelBuffer = null;
+			super.dispose();
 		}})});
 
 		return fields;

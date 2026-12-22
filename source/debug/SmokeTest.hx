@@ -611,20 +611,21 @@ class SmokeTest
 		if(elapsed > 50 * SPEED + length + 10) finish(inSong > 0 ? 'OK' : 'STUCK');
 	}
 
-	// SMOKE_PERF: perf.log gets a line per second of song: frames, the worst frame, and time spent updating, drawing and presenting
+	// SMOKE_PERF: perf.log gets a line per second of song: frames, how many took over 10 ms, the worst frame, and time spent updating, drawing and presenting
 	static function perf()
 	{
-		var second:Int = -1, frames:Int = 0, worst:Float = 0, last:Float = 0, from:Float = 0, updating:Float = 0, drawing:Float = 0, rendering:Float = 0, fromRender:Float = 0;
+		var second:Int = -1, frames:Int = 0, late:Int = 0, worst:Float = 0, last:Float = 0, from:Float = 0, updating:Float = 0, drawing:Float = 0, rendering:Float = 0, fromRender:Float = 0;
 		function now():Float return haxe.Timer.stamp() * 1000;
 		FlxG.signals.preUpdate.add(function()
 		{
 			from = now();
 			if(last > 0) worst = Math.max(worst, from - last);
+			if(last > 0 && from - last > 10) late++;
 			last = from;
 			frames++;
-			var at:Int = inSong > 0 ? Math.floor(Conductor.songPosition / 1000) : -1;
+			var at:Int = inSong > 0 ? Math.floor(Conductor.songPosition / 1000) : (Sys.getEnv('SMOKE_CODENAME') != null ? Math.floor(from / 1000) : -1); // a Codename song has its own conductor: the clock's seconds
 			if(at == second) return;
-			if(second >= 0) write('$out/perf.log', '$second	$frames fps	worst ${Math.round(worst)}	update ${Math.round(updating)}	draw ${Math.round(drawing)}	music ${Math.round(FlxG.sound.music == null ? 0 : FlxG.sound.music.time - Conductor.songPosition)}	render ${Math.round(rendering)}	${Math.round(cpp.vm.Gc.memInfo64(cpp.vm.Gc.MEM_INFO_USAGE) / 1048576)} MB');
+			if(second >= 0) write('$out/perf.log', '$second	$frames fps	late $late	worst ${Math.round(worst)}	update ${Math.round(updating)}	draw ${Math.round(drawing)}	music ${Math.round(FlxG.sound.music == null ? 0 : FlxG.sound.music.time - Conductor.songPosition)}	render ${Math.round(rendering)}	${Math.round(cpp.vm.Gc.memInfo64(cpp.vm.Gc.MEM_INFO_USAGE) / 1048576)} MB');
 			second = at;
 			if(at == 60) // what is in memory
 			{
@@ -637,7 +638,7 @@ class SmokeTest
 				}
 				write('$out/images.log', 'ram $ram card $card gc reserved ${cpp.vm.Gc.memInfo64(cpp.vm.Gc.MEM_INFO_RESERVED) / 1048576} large ${cpp.vm.Gc.memInfo64(cpp.vm.Gc.MEM_INFO_LARGE) / 1048576}');
 			}
-			frames = 0;
+			frames = late = 0;
 			worst = updating = drawing = rendering = 0;
 		});
 		FlxG.signals.postUpdate.add(() -> updating += now() - from);
