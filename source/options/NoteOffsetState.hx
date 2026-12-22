@@ -267,7 +267,7 @@ class NoteOffsetState extends MusicBeatState
 			calibrateText.text = Language.getPhrase('calibrate_done', 'Your offset: {1} ms (now {2} ms)\n\nAccept: use it\nReset: try again', [measured, ClientPrefs.data.noteOffset]);
 		else
 		{
-			calibrateText.text = Language.getPhrase('calibrate_tap', 'Close your eyes and tap a note key on every click') + '\n\n';
+			calibrateText.text = Language.getPhrase('calibrate_tap', 'Tap a note key on every click') + '\n\n';
 			calibrateText.text += taps.length < WARMUP ? Language.getPhrase('calibrate_warmup', 'Find the beat...') : '${taps.length - WARMUP} / $TAPS';
 		}
 		calibrateText.screenCenter(Y);
