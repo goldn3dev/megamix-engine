@@ -95,28 +95,58 @@ static bool macFullscreen() {
 	return false;
 }
 
-// Lets the desktop show through where the game draws nothing: the windows stop being opaque and so does the OpenGL surface
-static void macSeeThrough(bool on) {
-	typedef void* (*SendObject)(void*, SEL);
-	typedef unsigned long (*SendLong)(void*, SEL);
-	typedef void* (*SendIndex)(void*, SEL, unsigned long);
-	typedef void (*SendBool)(void*, SEL, signed char);
-	typedef void (*SendPointer)(void*, SEL, void*);
-	typedef void (*SendValues)(void*, SEL, const int*, long);
-	void* app = ((SendObject)objc_msgSend)((void*)objc_getClass("NSApplication"), sel_registerName("sharedApplication"));
+// Lets the desktop show through where the game draws nothing: the windows, the view layers and the OpenGL surface stop being opaque.
+// SDL paints its view layer black again (updateLayer) after moves and resizes when the window was not made transparent, so while
+// see-through this runs every frame (full = false skips the window settings, which stay)
+#include <CoreGraphics/CoreGraphics.h>
+typedef void* (*SendObject)(void*, SEL);
+typedef unsigned long (*SendLong)(void*, SEL);
+typedef void* (*SendIndex)(void*, SEL, unsigned long);
+typedef void (*SendBool)(void*, SEL, signed char);
+typedef signed char (*GetBool)(void*, SEL);
+typedef void (*SendPointer)(void*, SEL, void*);
+typedef void (*SendValues)(void*, SEL, const int*, long);
+typedef void (*GetValues)(void*, SEL, int*, long);
+static void* macSend(void* to, const char* name) { return to ? ((SendObject)objc_msgSend)(to, sel_registerName(name)) : 0; }
+static void macSeeThrough(bool on, bool full) {
+	void* app = macSend((void*)objc_getClass("NSApplication"), "sharedApplication");
 	if (!app) return;
-	void* color = ((SendObject)objc_msgSend)((void*)objc_getClass("NSColor"), sel_registerName(on ? "clearColor" : "blackColor"));
-	void* windows = ((SendObject)objc_msgSend)(app, sel_registerName("windows"));
+	void* nsColor = macSend((void*)objc_getClass("NSColor"), on ? "clearColor" : "blackColor");
+	CGColorRef layerColor = CGColorGetConstantColor(on ? kCGColorClear : kCGColorBlack);
+	void* windows = macSend(app, "windows");
 	unsigned long count = windows ? ((SendLong)objc_msgSend)(windows, sel_registerName("count")) : 0;
 	for (unsigned long i = 0; i < count; i++) {
 		void* window = ((SendIndex)objc_msgSend)(windows, sel_registerName("objectAtIndex:"), i);
 		if (!window) continue;
-		((SendBool)objc_msgSend)(window, sel_registerName("setOpaque:"), on ? 0 : 1);
-		((SendPointer)objc_msgSend)(window, sel_registerName("setBackgroundColor:"), color);
+		if (full) {
+			((SendBool)objc_msgSend)(window, sel_registerName("setOpaque:"), on ? 0 : 1);
+			((SendPointer)objc_msgSend)(window, sel_registerName("setBackgroundColor:"), nsColor);
+			((SendBool)objc_msgSend)(window, sel_registerName("setHasShadow:"), on ? 0 : 1);
+		}
+		void* layer = macSend(macSend(window, "contentView"), "layer");
+		if (layer) {
+			((SendPointer)objc_msgSend)(layer, sel_registerName("setBackgroundColor:"), (void*)layerColor);
+			((SendBool)objc_msgSend)(layer, sel_registerName("setOpaque:"), on ? 0 : 1);
+		}
 	}
-	void* context = ((SendObject)objc_msgSend)((void*)objc_getClass("NSOpenGLContext"), sel_registerName("currentContext"));
+	void* context = macSend((void*)objc_getClass("NSOpenGLContext"), "currentContext");
 	int opaque = on ? 0 : 1;
 	if (context) ((SendValues)objc_msgSend)(context, sel_registerName("setValues:forParameter:"), &opaque, 236); // NSOpenGLContextParameterSurfaceOpacity
+}
+// For the test log: what macOS is told about the first window
+static const char* macSeeThroughState() {
+	static char text[128];
+	void* windows = macSend(macSend((void*)objc_getClass("NSApplication"), "sharedApplication"), "windows");
+	void* window = windows && ((SendLong)objc_msgSend)(windows, sel_registerName("count")) ? ((SendIndex)objc_msgSend)(windows, sel_registerName("objectAtIndex:"), 0) : 0;
+	void* layer = macSend(macSend(window, "contentView"), "layer");
+	void* context = macSend((void*)objc_getClass("NSOpenGLContext"), "currentContext");
+	int surface = -1;
+	if (context) ((GetValues)objc_msgSend)(context, sel_registerName("getValues:forParameter:"), &surface, 236);
+	CGColorRef color = layer ? (CGColorRef)macSend(layer, "backgroundColor") : 0;
+	snprintf(text, sizeof(text), "window-opaque %d layer %s layer-alpha %.2f surface-opaque %d",
+		window ? (int)((GetBool)objc_msgSend)(window, sel_registerName("isOpaque")) : -1, layer ? "yes" : "no",
+		color ? CGColorGetAlpha(color) : -1.0, surface);
+	return text;
 }
 ')
 #end
@@ -202,6 +232,7 @@ class Native
 		#if (cpp && mac)
 		syncFullscreen();
 		if (FlxG.state != null && !(FlxG.state is states.PlayState) #if CODENAME_ALLOWED && !(FlxG.state is funkin.game.PlayState) #end) colorKey = null; // a song's, never the menus'
+		if (colorKey != null && colorKey == keyShown) untyped __cpp__('macSeeThrough(true, false)');
 		if (colorKey == keyShown) return;
 		var filters:Array<openfl.filters.BitmapFilter> = FlxG.game.filters != null ? FlxG.game.filters : [];
 		if (keyFilter != null) filters.remove(keyFilter);
@@ -219,7 +250,7 @@ class Native
 			filters.push(keyFilter = new openfl.filters.ShaderFilter(shader));
 		}
 		FlxG.game.filters = filters;
-		if ((colorKey == null) != (keyShown == null)) untyped __cpp__('macSeeThrough({0})', colorKey != null);
+		if ((colorKey == null) != (keyShown == null)) untyped __cpp__('macSeeThrough({0}, true)', colorKey != null);
 		keyShown = colorKey;
 		#end
 	}
@@ -262,7 +293,7 @@ class Native
 	#if SMOKE_TEST
 	public static function describeWindow():String
 	{
-		#if (cpp && mac) return (colorKey != null ? ' color-key ' + StringTools.hex(colorKey, 6) : '') + (FlxG.fullscreen ? ' fullscreen' : ''); #end
+		#if (cpp && mac) return (colorKey != null ? ' color-key ' + StringTools.hex(colorKey, 6) + ' ' + (untyped __cpp__('::String(macSeeThroughState())') : String) : '') + (FlxG.fullscreen ? ' fullscreen' : ''); #end
 		#if !(cpp && windows) return ''; #else
 		untyped __cpp__('getHandle()');
 		var maximize:Bool = untyped __cpp__('(GetWindowLongPtrW(curHandle, GWL_STYLE) & WS_MAXIMIZEBOX) != 0');
