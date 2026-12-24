@@ -249,6 +249,23 @@ class SmokeTest
 			else if(elapsed > 20 && shot == 3) { save('outdated_replacing'); Sys.exit(0); }
 			return;
 		}
+		#if mac
+		if(Sys.getEnv('SMOKE_UI') == 'aspect') // the Mac Aspect Ratio option as it starts, on Full, and back; not saved
+		{
+			while(codenameKeys.length > 0) @:privateAccess FlxG.keys.getKey(codenameKeys.pop()).release();
+			if(elapsed > 1 && !running) { running = true; ClientPrefs.data.macAspectRatio = ClientPrefs.defaultData.macAspectRatio; if(FlxG.sound.music == null) FlxG.sound.playMusic(Paths.music('freakyMenu'), 0); MusicBeatState.switchState(new options.OptionsState()); }
+			else if(elapsed > 4 && shot == 0) { shot = 1; FlxG.state.openSubState(new options.GameplaySettingsSubState()); }
+			else if(elapsed > 5 && shot >= 1 && shot <= 3 && elapsed > 4 + shot * 2) @:privateAccess
+			{
+				var menu = (cast FlxG.state.subState:options.GameplaySettingsSubState);
+				if(shot == 1) menu.changeSelection([for (o in menu.optionsArray) o.variable].indexOf('macAspectRatio') - menu.curSelected);
+				else pressKey(RIGHT);
+				shot++;
+			}
+			else if(shot >= 2 && shot <= 4 && elapsed > 3.5 + shot * 2 && index < shot) { index = shot; save('aspect_$shot'); write('$out/smoke.log', 'ASPECT ${ClientPrefs.data.macAspectRatio} bar ${backend.Native.barHeight()}'); if(shot == 4) Sys.exit(0); }
+			return;
+		}
+		#end
 		if(Sys.getEnv('SMOKE_UI') != null) // mods/<mod>, freeplay/<search> or story/<week number>: that menu, ENTER, then F10
 		{
 			while(codenameKeys.length > 0) @:privateAccess FlxG.keys.getKey(codenameKeys.pop()).release();
@@ -376,7 +393,7 @@ class SmokeTest
 		}
 		if(Sys.getEnv('SMOKE_FREEPLAY') != null) // screenshots of freeplay: every song, one mod, a search, its second song starred, the favorites
 		{
-			if(elapsed > 1 && !running) { running = true; MusicBeatState.switchState(new states.FreeplayState()); }
+			if(elapsed > 1 && !running) { running = true; if(FlxG.sound.music == null) FlxG.sound.playMusic(Paths.music('freakyMenu'), 0); MusicBeatState.switchState(new states.FreeplayState()); }
 			else if(elapsed > 4 && shot == 0) { save('freeplay_all'); shot = 1; @:privateAccess (cast FlxG.state:states.FreeplayState).pickMod(3); }
 			else if(elapsed > 7 && shot == 1) { save('freeplay_mod'); shot = 2; @:privateAccess { var f = (cast FlxG.state:states.FreeplayState); f.search.text = 'sonic'; f.refreshList(true); } }
 			else if(elapsed > 10 && shot == 2) { save('freeplay_search'); shot = 3; FlxG.save.data.favorites = null; @:privateAccess (cast FlxG.state:states.FreeplayState).toggleFavorite(1); }

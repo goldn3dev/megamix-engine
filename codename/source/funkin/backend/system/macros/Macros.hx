@@ -81,6 +81,10 @@ class Macros {
 		Compiler.addMetadata('@:build($macroPath.buildLimeWindow())', 'lime.ui.Window');
 		Compiler.addMetadata('@:build($macroPath.buildOpenflAssets())', 'openfl.utils.Assets');
 		#if (mac && VIDEOS_ALLOWED) Compiler.addMetadata('@:build($macroPath.buildVideoTexture())', 'hxvlc.openfl.Texture'); #end
+		#if mac // megamix: cameras draw into fullscreen's bars
+		Compiler.addMetadata('@:build($macroPath.buildCamera())', 'flixel.FlxCamera');
+		for (c in ['animate.internal.elements.AtlasInstance', 'modchart.backend.graphics.CtxRenderer']) Compiler.addMetadata('@:build($macroPath.buildCameraCulling())', c);
+		#end
 
 		//Adds Compat for #if hscript blocks when you have hscript improved
 		if (Context.defined("hscript_improved") && !Context.defined("hscript")) {
@@ -139,6 +143,69 @@ class Macros {
 	 * MegaMix, Mac only: video frames go to the graphics card through a pixel buffer. Apple's OpenGL rearranges the pixels of a direct
 	 * upload on the main thread, up to 8 ms for a 1080p frame; from a buffer the GPU does it.
 	 */
+	// megamix: what a camera counts as in view reaches into the bars (Native.barHeight)
+	static function tallerView(e:Expr):Expr {
+		return switch (e.expr) {
+			case EConst(CIdent('viewMarginTop')): macro (viewMarginTop - __barView());
+			case EConst(CIdent('viewMarginBottom')): macro (viewMarginBottom + __barView());
+			case EConst(CIdent('viewHeight')): macro (viewHeight + 2 * __barView());
+			case EField(cam, 'viewMarginTop'): macro ($cam.viewMarginTop - $cam.__barView());
+			case EField(cam, 'viewMarginBottom'): macro ($cam.viewMarginBottom + $cam.__barView());
+			case EField(cam, 'viewHeight'): macro ($cam.viewHeight + 2 * $cam.__barView());
+			case EBinop(OpMult, {expr: EConst(CIdent('height'))}, {expr: EConst(CIdent('initialZoom'))}): // how tall the picture is cut, and the size filters' shaders get
+				macro (height * initialZoom + 2 * __bar() / flixel.FlxG.scaleMode.scale.y);
+			default: ExprTools.map(e, tallerView);
+		}
+	}
+
+	public static function buildCameraCulling():Array<Field> {
+		final fields:Array<Field> = Context.getBuildFields();
+		for (f in fields) switch (f.kind) {
+			case FFun(func) if (func.expr != null): func.expr = tallerView(func.expr);
+			default:
+		}
+		return fields;
+	}
+
+	public static function buildCamera():Array<Field> {
+		final fields:Array<Field> = Context.getBuildFields();
+		final taller:Array<String> = ['render', 'update', 'updateScrollRect', 'fill', 'drawTriangles', 'containsPoint', 'containsRect', 'getViewMarginRect'];
+		for (f in fields) switch (f.kind) {
+			case FFun(func):
+				final body:Expr = func.expr;
+				if (taller.contains(f.name)) func.expr = tallerView(body);
+				else if (f.name == 'updateInternalSpritePositions') func.expr = macro { $body; if (canvas != null) canvas.y += __bar(); };
+				else if (f.name == 'drawPixels') func.expr = macro { if (frame != null) __coverBars(frame.frame.width, frame.frame.height, matrix); $body; };
+			default:
+		}
+
+		return fields.concat((macro class {
+			// Screen pixels; none for a camera that is only a part of the screen
+			@:noCompletion public function __bar():Float
+				return width * initialZoom < flixel.FlxG.width - 1 || height * initialZoom < flixel.FlxG.height - 1 ? 0 : backend.Native.barHeight();
+			// The same in what the camera shows, zoom included
+			@:noCompletion public function __barView():Float {
+				final bar:Float = __bar();
+				return bar > 0 ? bar / totalScaleY : 0;
+			}
+			// Pictures as wide as the screen that end at the game's edge (menu backgrounds, fades, cinematic bars) go on to the screen's
+			@:noCompletion function __coverBars(w:Float, h:Float, matrix:flixel.math.FlxMatrix):Void {
+				final bar:Float = __barView();
+				if (bar <= 0 || matrix.b != 0 || matrix.c != 0) return;
+				final fullW:Float = Math.abs(matrix.a) * w, fullH:Float = Math.abs(matrix.d) * h;
+				if (fullH < viewHeight / 30) return; // a line, like a time bar; menus' text bars are 26 of 720
+				final left:Float = matrix.tx + (matrix.a < 0 ? -fullW : 0), top:Float = matrix.ty + (matrix.d < 0 ? -fullH : 0), bottom:Float = top + fullH;
+				if (left > viewMarginLeft + 1 || left + fullW < viewMarginRight - 1 || bottom <= viewMarginTop || top >= viewMarginBottom) return;
+				final newTop:Float = top <= viewMarginTop + 1 ? Math.min(top, viewMarginTop - bar) : top;
+				final newBottom:Float = bottom >= viewMarginBottom - 1 ? Math.max(bottom, viewMarginBottom + bar) : bottom;
+				final scale:Float = (newBottom - newTop) / fullH;
+				if (scale == 1) return;
+				matrix.ty = newTop + (matrix.ty - top) * scale;
+				matrix.d *= scale;
+			}
+		}).fields);
+	}
+
 	public static function buildVideoTexture():Array<Field> {
 		final fields:Array<Field> = Context.getBuildFields(), pos:Position = Context.currentPos();
 		for (f in fields) if (f.name == "uploadFromTypedArray") switch (f.kind) {

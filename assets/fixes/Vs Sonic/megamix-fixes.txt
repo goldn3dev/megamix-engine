@@ -1,2 +1,3 @@
 3
 Vs Sonic fixes 4: mods list icon (pack.png, Xeno from the HOG pack)
+Vs Sonic fixes 5: Deception, Boyfriend goes back to idle while running from Requital

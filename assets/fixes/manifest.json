@@ -154,11 +154,12 @@
   "megamix-fixes.txt": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
  },
  "Vs Sonic": {
-  "megamix-fixes.txt": "a64a0bf274965be8026ec74e6dbad79469a2e36c37aaa3d4ae571c0688c8dcef",
+  "megamix-fixes.txt": "ba488f4a61aff37fe807a973b9409f69fa4e44dced36ac7ef177fa2ed5bf385c",
   "pack.png": "8fa5c0209ad9332370cf18cc54823cdec7b2831b24b7f435ab97f812f04c9aa1",
   "packs/FLEETWAY/data/chaos-2022/emeralds.hx": "f2e2d0ba6603fa79b00d962075dec45ca04ac668202dededf70f498d0e41a94f",
   "packs/FLEETWAY/data/chaos/chaos-2022.json": "cb706e2a6beef0884ce2da8299d5c1c0ea959e6860c68154f4549c301bdf2ae3",
   "packs/FLEETWAY/data/chaos/emeralds.hx": "4b0d6c3ed56c5fd6d4e003c567f24fc0f07a35ca5721cf48540b160294c7d34d",
+  "packs/REQUITAL/data/deception/run.hx": "36ff38c30b448682b3fa4baf193ec0635d600159f71acd2175bb3ad1593832e6",
   "packs/STORY MODE/custom_notetypes/Phantom Note.lua": "ac0c66bbf99d74a13d33beb3399a4c62c37239b97455ea791c5e8137163feced",
   "packs/STORY MODE/custom_notetypes/Static Note.lua": "a9d9586cd13dbcb101d097878cfae28420c17dd32d807777383c49e65f4ffec6",
   "packs/STORY MODE/data/triple-trouble-2022/ringstrum.lua": "da5611bae76c071d65034ec4763cc2d093e00c101c4d0e5900e331a50cba5208",

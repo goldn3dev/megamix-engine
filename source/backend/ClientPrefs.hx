@@ -80,6 +80,7 @@ import states.TitleState;
 	public var discordRPC:Bool = true;
 	public var loadingScreen:Bool = true;
 	public var startFullscreen:Bool = false;
+	#if mac public var macAspectRatio:String = 'Faithful (16:9)'; #end // what fullscreen shows above and below the 16:9 game: Native.barHeight
 	public var modsCanClose:Bool = true; // mods may close the game, or else they go to the menu
 	public var language:String = 'en-US';
 }

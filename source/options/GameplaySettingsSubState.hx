@@ -55,6 +55,24 @@ class GameplaySettingsSubState extends BaseOptionsMenu
 		addOption(option);
 		option.onChange = () -> FlxG.fullscreen = ClientPrefs.data.startFullscreen;
 
+		#if mac
+		var option:Option = new Option('Mac Aspect Ratio',
+			'What fullscreen does on screens taller than 16:9, as MacBooks have.\nFull shows more of the stage, Faithful leaves black bars.',
+			'macAspectRatio',
+			STRING,
+			['Faithful (16:9)', 'Full (Fill)']);
+		addOption(option);
+		var about:String = option.description, note:String = Language.getPhrase('mac_aspect_ratio_note', 'Note: some mods might look a little weird in Full.');
+		var describe = () -> option.description = ClientPrefs.data.macAspectRatio == 'Full (Fill)' ? '$about\n$note' : about;
+		describe();
+		option.onChange = function()
+		{
+			describe();
+			changeSelection(); // shows the new description
+			@:privateAccess FlxG.game.onResize(null); // the cameras measure themselves again
+		}
+		#end
+
 		var option:Option = new Option('Mods Can Close the Game',
 			'Some songs close the game, like Megalo Strike Back.\nIf unchecked, they go back to the menu instead.',
 			'modsCanClose',

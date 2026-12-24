@@ -79,21 +79,10 @@ LRESULT CALLBACK stayLayered(HWND handle, UINT message, WPARAM wParam, LPARAM lP
 #include <objc/runtime.h>
 #include <objc/message.h>
 
-// Whether any of the game\'s windows is in macOS fullscreen (NSWindowStyleMaskFullScreen), however it got there
-static bool macFullscreen() {
-	typedef void* (*SendObject)(void*, SEL);
-	typedef unsigned long (*SendLong)(void*, SEL);
-	typedef void* (*SendIndex)(void*, SEL, unsigned long);
-	void* app = ((SendObject)objc_msgSend)((void*)objc_getClass("NSApplication"), sel_registerName("sharedApplication"));
-	if (!app) return false;
-	void* windows = ((SendObject)objc_msgSend)(app, sel_registerName("windows"));
-	unsigned long count = windows ? ((SendLong)objc_msgSend)(windows, sel_registerName("count")) : 0;
-	for (unsigned long i = 0; i < count; i++) {
-		void* window = ((SendIndex)objc_msgSend)(windows, sel_registerName("objectAtIndex:"), i);
-		if (window && (((SendLong)objc_msgSend)(window, sel_registerName("styleMask")) & (1UL << 14))) return true;
-	}
-	return false;
-}
+// Fullscreen of the whole screen, beside the notch too: macOS\'s own kind (a Space) always stays below it. SDL reads this when it starts,
+// before any of the game\'s code
+#include <stdlib.h>
+__attribute__((constructor)) static void macWholeScreen() { setenv("SDL_VIDEO_MAC_FULLSCREEN_SPACES", "0", 1); }
 
 // Lets the desktop show through where the game draws nothing: the windows, the view layers and the OpenGL surface stop being opaque.
 // SDL paints its view layer black again (updateLayer) after moves and resizes when the window was not made transparent, so while
@@ -132,6 +121,30 @@ static void macSeeThrough(bool on, bool full) {
 	void* context = macSend((void*)objc_getClass("NSOpenGLContext"), "currentContext");
 	int opaque = on ? 0 : 1;
 	if (context) ((SendValues)objc_msgSend)(context, sel_registerName("setValues:forParameter:"), &opaque, 236); // NSOpenGLContextParameterSurfaceOpacity
+}
+// Without Spaces the green button only makes the window bigger: it reports to the game instead. Whether it was pressed since the last call
+static bool macGreen = false;
+static void macGreenPress(void*, SEL, void*) { macGreen = true; }
+static bool macGreenPressed() {
+	static void* target = 0;
+	if (!target) {
+		Class type = objc_allocateClassPair((Class)objc_getClass("NSObject"), "MegaMixGreenButton", 0);
+		class_addMethod(type, sel_registerName("press:"), (IMP)macGreenPress, "v@:@");
+		objc_registerClassPair(type);
+		target = macSend((void*)type, "new");
+	}
+	void* windows = macSend(macSend((void*)objc_getClass("NSApplication"), "sharedApplication"), "windows");
+	unsigned long count = windows ? ((SendLong)objc_msgSend)(windows, sel_registerName("count")) : 0;
+	for (unsigned long i = 0; i < count; i++) {
+		void* window = ((SendIndex)objc_msgSend)(windows, sel_registerName("objectAtIndex:"), i);
+		void* button = window ? ((SendIndex)objc_msgSend)(window, sel_registerName("standardWindowButton:"), 2) : 0; // NSWindowZoomButton
+		if (!button || macSend(button, "target") == target) continue; // a new button after each fullscreen
+		((SendPointer)objc_msgSend)(button, sel_registerName("setTarget:"), target);
+		((SendPointer)objc_msgSend)(button, sel_registerName("setAction:"), (void*)sel_registerName("press:"));
+	}
+	bool pressed = macGreen;
+	macGreen = false;
+	return pressed;
 }
 // For the test log: what macOS is told about the first window
 static const char* macSeeThroughState() {
@@ -198,19 +211,18 @@ class Native
 
 	public static var sizeLocked(default, null):Bool = false;
 	/** Whether the player can't maximise the window, or make it fullscreen with Alt+Enter (Main). The game and scripts still can. **/
+	#if SMOKE_TEST static final SMOKE_FILL:Bool = Sys.getEnv('SMOKE_FILL') != null; #end // a hidden run can't be fullscreen
 	/**
-		lime only knows about fullscreen that it set itself: after the green button or Ctrl+Cmd+F it thinks the window is normal, so a song's
-		FlxG.fullscreen = false does nothing and every window-moving song (Paranoia, No Party) stays fullscreen. Keeps lime and openfl in step.
+		Screen pixels above (and as many below) the 16:9 game that the cameras draw into too, as MacBook screens are taller than that:
+		more of the stage instead of black bars. The game itself keeps its size and place, so scripts notice nothing.
+		At most a tenth of the game's height: stages aren't made for more. The cameras' part is Macros.buildCamera.
 	**/
-	public static function syncFullscreen():Void
+	public static function barHeight():Float
 	{
-		#if (cpp && mac)
-		var fullscreen:Bool = untyped __cpp__('macFullscreen()');
-		var window = FlxG.stage.window;
-		if (window == null || @:privateAccess window.__fullscreen == fullscreen) return;
-		@:privateAccess window.__fullscreen = fullscreen;
-		@:privateAccess FlxG.stage.__displayState = fullscreen ? openfl.display.StageDisplayState.FULL_SCREEN_INTERACTIVE : openfl.display.StageDisplayState.NORMAL;
+		#if mac
+		if (ClientPrefs.data.macAspectRatio == 'Full (Fill)' && (FlxG.fullscreen #if SMOKE_TEST || SMOKE_FILL #end)) return Math.max(0, Math.min(FlxG.scaleMode.offset.y, FlxG.scaleMode.gameSize.y * 0.1));
 		#end
+		return 0;
 	}
 
 	/**
@@ -226,11 +238,11 @@ class Native
 	static var keyFilter:openfl.filters.ShaderFilter = null;
 	static var stageColor:Null<Int> = null;
 	#end
-	/** Every frame on Mac: fullscreen as macOS has it, and the colour key **/
+	/** Every frame on Mac: the green button, and the colour key **/
 	public static function macUpdate():Void
 	{
 		#if (cpp && mac)
-		syncFullscreen();
+		if (untyped __cpp__('macGreenPressed()') && !sizeLocked) FlxG.fullscreen = true;
 		if (FlxG.state != null && !(FlxG.state is states.PlayState) #if CODENAME_ALLOWED && !(FlxG.state is funkin.game.PlayState) #end) colorKey = null; // a song's, never the menus'
 		if (colorKey != null && colorKey == keyShown) untyped __cpp__('macSeeThrough(true, false)');
 		if (colorKey == keyShown) return;
