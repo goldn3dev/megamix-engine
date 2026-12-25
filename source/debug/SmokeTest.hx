@@ -115,6 +115,18 @@ class SmokeTest
 		}
 		FlxG.signals.postUpdate.add(update);
 		if(Sys.getEnv('SMOKE_PERF') != null) perf();
+		if(Sys.getEnv('SMOKE_TAPS') != null) // key taps inside one frame (d press, u release, . a frame) and what the game sees each frame (2 just pressed, 1 pressed, -1 just released, 0 up)
+			for (taps => wanted in ['du...' => '2 -1 0', 'd.u..' => '2 -1 0', 'd..u..' => '2 1 -1 0', 'dud...' => '2 1 1', 'du.d.u..' => '2 2 -1 0', 'd..ud..' => '2 1 2 1', 'dudu...' => '2 -1 0'])
+			{
+				var key = new flixel.input.FlxInput<Int>(0), seen:Array<Int> = [];
+				for (c in taps.split('')) switch (c)
+				{
+					case 'd': key.press();
+					case 'u': key.release();
+					default: key.update(); seen.push(cast key.current);
+				}
+				write('$out/smoke.log', 'TAPS $taps ${seen.join(' ') == wanted ? 'ok' : 'WRONG: ' + seen.join(' ')}');
+			}
 		if(Sys.getEnv('SMOKE_COMPILE') != null) // only compiles the shaders of every mod in a folder
 		{
 			var mods:String = Sys.getEnv('SMOKE_COMPILE');
@@ -633,8 +645,16 @@ class SmokeTest
 	{
 		var second:Int = -1, frames:Int = 0, late:Int = 0, worst:Float = 0, last:Float = 0, from:Float = 0, updating:Float = 0, drawing:Float = 0, rendering:Float = 0, fromRender:Float = 0;
 		function now():Float return haxe.Timer.stamp() * 1000;
+		var gcAt:Array<String> = (Sys.getEnv('SMOKE_GC') ?? '').split(','), since:Int = 0; // SMOKE_GC=1,30: full collections that many frames after each state switch, with what they free and take
+		FlxG.signals.postStateSwitch.add(() -> since = 0);
 		FlxG.signals.preUpdate.add(function()
 		{
+			if(gcAt.contains('${++since}'))
+			{
+				var before:Float = cpp.vm.Gc.memInfo64(cpp.vm.Gc.MEM_INFO_USAGE), start:Float = now();
+				cpp.vm.Gc.run(true);
+				write('$out/perf.log', 'GC ${Type.getClassName(Type.getClass(FlxG.state))} frame $since	${Math.round(before / 1048576)} to ${Math.round(cpp.vm.Gc.memInfo64(cpp.vm.Gc.MEM_INFO_USAGE) / 1048576)} MB	${Math.round(now() - start)} ms');
+			}
 			from = now();
 			if(last > 0) worst = Math.max(worst, from - last);
 			if(last > 0 && from - last > 10) late++;

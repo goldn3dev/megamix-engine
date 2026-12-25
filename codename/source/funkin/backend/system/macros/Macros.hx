@@ -80,6 +80,7 @@ class Macros {
 		Compiler.addMetadata('@:build($macroPath.buildLimeAssetLibrary())', 'lime.utils.AssetLibrary');
 		Compiler.addMetadata('@:build($macroPath.buildLimeWindow())', 'lime.ui.Window');
 		Compiler.addMetadata('@:build($macroPath.buildOpenflAssets())', 'openfl.utils.Assets');
+		Compiler.addMetadata('@:build($macroPath.buildInput())', 'flixel.input.FlxInput');
 		#if (mac && VIDEOS_ALLOWED) Compiler.addMetadata('@:build($macroPath.buildVideoTexture())', 'hxvlc.openfl.Texture'); #end
 		#if mac // megamix: cameras draw into fullscreen's bars
 		Compiler.addMetadata('@:build($macroPath.buildCamera())', 'flixel.FlxCamera');
@@ -204,6 +205,48 @@ class Macros {
 				matrix.d *= scale;
 			}
 		}).fields);
+	}
+
+	// megamix: a key let go before the game saw it pressed (a tap during one long frame) lost the press: the release waits a frame
+	public static function buildInput():Array<Field> {
+		final fields:Array<Field> = Context.getBuildFields();
+		for (f in fields) switch (f.kind) {
+			case FFun(func):
+				final body:Expr = func.expr;
+				switch (f.name) {
+					case "press": func.expr = macro {
+						if (__released) { // tapped again already
+							__released = false;
+							last = JUST_RELEASED;
+							current = JUST_PRESSED;
+							return;
+						}
+						$body;
+					};
+					case "release": func.expr = macro {
+						if (current == JUST_PRESSED && last != JUST_PRESSED) {
+							__released = true;
+							return;
+						}
+						$body;
+					};
+					case "update": func.expr = macro {
+						$body;
+						if (__released && current == PRESSED) {
+							__released = false;
+							last = current = JUST_RELEASED;
+						}
+					};
+					case "reset": func.expr = macro {
+						__released = false;
+						$body;
+					};
+					default:
+				}
+			default:
+		}
+		fields.push({name: "__released", access: [APrivate], pos: Context.currentPos(), kind: FVar(macro :Bool, macro false)});
+		return fields;
 	}
 
 	public static function buildVideoTexture():Array<Field> {

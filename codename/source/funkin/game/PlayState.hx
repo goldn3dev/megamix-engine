@@ -1080,7 +1080,10 @@ class PlayState extends MusicBeatState
 		__afterSkip = null;
 	}
 
+	// megamix: the first frame leaves about 100 MB behind; collected on its own a few seconds into the song it froze the game for 0.2 s
+	@:dox(hide) var __frames:Int = 0;
 	@:dox(hide) override function tryUpdate(elapsed:Float) {
+		if (++__frames == 2 #if SMOKE_TEST && Sys.getEnv('SMOKE_GC') != '0' #end) cpp.vm.Gc.run(true);
 		if (__skip != null && __skip.running()) __skip.update();
 		else __updateOnce(elapsed);
 	}
