@@ -110,13 +110,12 @@ class PsychUIInputText extends FlxSpriteGroup
 		}
 
 		// Control key actions
-		if(e.controlKey)
+		if(e.ctrlKey) // Cmd too, on a Mac
 		{
 			switch(flxKey)
 			{
 				case A: //select all text
-					selectIndex = Std.int(Math.min(0, text.length - 1));
-					caretIndex = text.length;
+					selectAll();
 
 				case X, C: //cut/copy selected text to clipboard
 					if(caretIndex >= 0 && selectIndex != 0 && caretIndex != selectIndex)
@@ -127,16 +126,7 @@ class PsychUIInputText extends FlxSpriteGroup
 					}
 
 				case V: //paste from clipboard
-					if(Clipboard.text == null) return;
-
-					if(selectIndex > -1 && selectIndex != caretIndex)
-						deleteSelection();
-
-					var lastText = text;
-					text = text.substring(0, caretIndex) + Clipboard.text + text.substring(caretIndex);
-					caretIndex += Clipboard.text.length;
-					if(onChange != null) onChange(lastText, text);
-					if(broadcastInputTextEvent) PsychUIEventHandler.event(CHANGE_EVENT, this);
+					paste();
 
 				case BACKSPACE:
 					if(selectIndex < 0 || selectIndex == caretIndex)
@@ -532,6 +522,29 @@ class PsychUIInputText extends FlxSpriteGroup
 			}
 		}
 		else if(text.length > 0) textObj.removeFormat(selectedFormat);
+	}
+
+	public function selectAll()
+	{
+		selectIndex = Std.int(Math.min(0, text.length - 1));
+		caretIndex = text.length;
+	}
+
+	/** Puts the clipboard's text in place of the selection, or at the caret: as much of it as fits **/
+	public function paste()
+	{
+		var pasted:String = Clipboard.text;
+		if(pasted == null) return;
+
+		if(selectIndex > -1 && selectIndex != caretIndex)
+			deleteSelection();
+
+		if(maxLength > 0) pasted = pasted.substr(0, Std.int(Math.max(0, maxLength - text.length)));
+		var lastText = text;
+		text = text.substring(0, caretIndex) + pasted + text.substring(caretIndex);
+		caretIndex += pasted.length;
+		if(onChange != null) onChange(lastText, text);
+		if(broadcastInputTextEvent) PsychUIEventHandler.event(CHANGE_EVENT, this);
 	}
 
 	function deleteSelection()

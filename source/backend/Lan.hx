@@ -626,6 +626,7 @@ class Lan
 			return;
 		}
 		hosting = true;
+		LanUdp.serve(PORT, () -> hosting);
 		myId = 0;
 		people = [{id: 0, name: myName(), icon: myIcon(), slot: 0, bot: false}];
 		#if ACHIEVEMENTS_ALLOWED MegaAchievements.lobbyEntered(true); #end
@@ -686,7 +687,9 @@ class Lan
 		joinPort = lobby.port != null ? lobby.port : PORT;
 		var g:Int = gen;
 		Thread.create(() -> {
-			var s = new Socket();
+			var s:Socket = lobby.port == null ? null : LanUdp.connect(lobby.ip, lobby.port); // an address typed in can be a UDP tunnel's; first, as a TCP one there could be someone else's
+			if(s != null) return inbox.add([g, 'connected', s]);
+			s = new Socket();
 			try s.connect(new Host(lobby.ip), lobby.port != null ? lobby.port : PORT) // Host looks a name up, on this thread
 			catch(e:Dynamic)
 			{

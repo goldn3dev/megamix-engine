@@ -261,6 +261,46 @@ class SmokeTest
 			else if(elapsed > 20 && shot == 3) { save('outdated_replacing'); Sys.exit(0); }
 			return;
 		}
+		if(Sys.getEnv('SMOKE_UI') == 'address') // Join by address: pasting replaces what is there, by Ctrl+V, Cmd+V and the button. Only reads the clipboard, and never shows or logs it
+		{
+			if(elapsed > 1 && !running) { running = true; FlxG.sound.playMusic(Paths.music('freakyMenu'), 0); MusicBeatState.switchState(new states.MultiplayerState()); }
+			else if(elapsed > 4 && shot == 0) @:privateAccess
+			{
+				shot = 1;
+				var menu = (cast FlxG.state:states.MultiplayerState), box = menu.nameBox;
+				menu.setMode('address');
+				box.text = 'old.ply.gg:12345';
+				box.selectAll();
+			}
+			else if(elapsed > 5 && shot == 1) @:privateAccess
+			{
+				shot = 2;
+				save('address');
+				var menu = (cast FlxG.state:states.MultiplayerState), box = menu.nameBox, clip:String = lime.system.Clipboard.text;
+				if(clip != null) clip = clip.substr(0, 80);
+				function key(cmd:Bool) box.onKeyDown(new openfl.events.KeyboardEvent('keyDown', true, true, 0, 86, null, true, false, false, !cmd, cmd));
+				for (cmd in [false, true])
+				{
+					box.text = 'old.ply.gg:12345';
+					box.selectAll();
+					key(cmd);
+					write('$out/smoke.log', 'ADDRESS ${cmd ? 'Cmd' : 'Ctrl'}+V: ${clip == null || clip.length < 1 ? 'nothing to paste' : box.text == clip ? 'ok' : 'WRONG'}');
+				}
+				box.text = 'x';
+				box.selectAll();
+				var window = FlxG.stage.window, x:Float = FlxG.game.x + (menu.pasteButton.x + 20) * FlxG.scaleMode.scale.x, y:Float = FlxG.game.y + (menu.pasteButton.y + 10) * FlxG.scaleMode.scale.y;
+				window.onMouseMove.dispatch(x, y);
+				haxe.Timer.delay(() -> window.onMouseDown.dispatch(x, y, lime.ui.MouseButton.LEFT), 100);
+				haxe.Timer.delay(() -> window.onMouseUp.dispatch(x, y, lime.ui.MouseButton.LEFT), 200);
+			}
+			else if(elapsed > 5.5 && shot == 2) @:privateAccess
+			{
+				var clip:String = lime.system.Clipboard.text;
+				write('$out/smoke.log', 'ADDRESS button: ${clip == null || clip.length < 1 ? 'nothing to paste' : (cast FlxG.state:states.MultiplayerState).nameBox.text == clip.substr(0, 80) ? 'ok' : 'WRONG'}');
+				Sys.exit(0);
+			}
+			return;
+		}
 		#if mac
 		if(Sys.getEnv('SMOKE_UI') == 'aspect') // the Mac Aspect Ratio option as it starts, on Full, and back; not saved
 		{

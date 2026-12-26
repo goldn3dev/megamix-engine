@@ -15,6 +15,7 @@ class MultiplayerState extends MusicBeatState
 	var info:FlxText;
 	var panel:FlxText; // the lobby list, or the name prompt
 	var nameBox:PsychUIInputText;
+	var pasteButton:FlxText; // Join by address: the clipboard's in place of what is in the box (a phone has no Ctrl+V)
 	var joinSelected:Int = 0;
 	var backButton:FlxText; // the mouse's way out of the lobby list and the name prompt
 
@@ -46,6 +47,10 @@ class MultiplayerState extends MusicBeatState
 		nameBox = new PsychUIInputText(FlxG.width / 2 - 250, 330, 500, '', 32);
 		nameBox.maxLength = 20;
 		add(nameBox);
+		pasteButton = new FlxText(0, 275, 0, #if mobile '[ PASTE AND JOIN ]' #else '[ PASTE ]' #end, 26); // on a phone the tap is ENTER too
+		pasteButton.setFormat(Paths.font('vcr.ttf'), 26, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		pasteButton.screenCenter(X);
+		add(pasteButton);
 
 		info = new FlxText(0, FlxG.height - 60, FlxG.width, '', 20);
 		info.setFormat(Paths.font('vcr.ttf'), 20, 0xFFFFD84A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
@@ -66,6 +71,7 @@ class MultiplayerState extends MusicBeatState
 		for (item in items) item.visible = mode == 'menu';
 		nameBox.visible = nameBox.active = mode == 'name' || mode == 'address';
 		nameBox.maxLength = mode == 'address' ? 80 : 20;
+		pasteButton.visible = mode == 'address';
 		backButton.visible = #if mobile false #else mode == 'join' || mode == 'address' || (mode == 'name' && FlxG.save.data.lanName != null) #end;
 		panel.text = '';
 		info.text = mode == 'menu' ? 'You are "${Lan.myName()}"' : '';
@@ -79,7 +85,8 @@ class MultiplayerState extends MusicBeatState
 		{
 			nameBox.text = FlxG.save.data.lanAddress != null ? FlxG.save.data.lanAddress : '';
 			PsychUIInputText.focusOn = nameBox;
-			panel.text = 'JOIN BY ADDRESS\nThe host\'s address and port, as playit.gg shows it\n(the host points a TCP tunnel at port ${Lan.PORT})';
+			nameBox.selectAll(); // typing or pasting replaces the last one
+			panel.text = 'JOIN BY ADDRESS\nThe host\'s address and port, as playit.gg shows it\n(the host points a UDP or TCP tunnel at port ${Lan.PORT})';
 		}
 		else PsychUIInputText.focusOn = null;
 		ClientPrefs.toggleVolumeKeys(mode != 'name' && mode != 'address');
@@ -150,6 +157,13 @@ class MultiplayerState extends MusicBeatState
 
 			case 'address':
 				PsychUIInputText.focusOn = nameBox;
+				var overPaste:Bool = FlxG.mouse.overlaps(pasteButton);
+				pasteButton.color = overPaste ? 0xFFFFD84A : FlxColor.WHITE;
+				if(overPaste && FlxG.mouse.justPressed)
+				{
+					nameBox.selectAll();
+					nameBox.paste();
+				}
 				var typed:String = nameBox.text.trim();
 				if(Lan.connected) MusicBeatState.switchState(new LobbyState());
 				else if(FlxG.keys.justPressed.ENTER || (pressed && FlxG.mouse.overlaps(info)))
