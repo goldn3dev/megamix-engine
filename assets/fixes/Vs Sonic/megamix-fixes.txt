@@ -1,3 +1,4 @@
 3
 Vs Sonic fixes 4: mods list icon (pack.png, Xeno from the HOG pack)
 Vs Sonic fixes 5: Deception, Boyfriend goes back to idle while running from Requital
+Vs Sonic fixes 6: Requital's songs, icons without their white boxes; Forestall Desire, a knife dodge counts for as long as its arrows can be hit
