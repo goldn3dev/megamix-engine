@@ -132,6 +132,7 @@ class Song
 	{
 		if(folder == null) folder = jsonInput;
 		PlayState.SONG = getChart(jsonInput, folder);
+		if(PlayState.SONG != null && Mods.root(Mods.currentModDirectory) == 'Vs Sonic') PlayState.SONG.disableNoteRGB = true; // its engine shows note pictures as they are, in color already
 		loadedSongName = folder;
 		chartPath = _lastPath;
 		#if windows

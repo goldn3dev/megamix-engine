@@ -32,7 +32,8 @@ class StrumNote extends FlxSprite
 		rgbShader.enabled = false;
 		if(PlayState.SONG != null && PlayState.SONG.disableNoteRGB) useRGBShader = false;
 		
-		var arr:Array<FlxColor> = Note.colors(leData);
+		var arr:Array<FlxColor> = ClientPrefs.data.arrowRGB[leData];
+		if(PlayState.isPixelStage) arr = ClientPrefs.data.arrowRGBPixel[leData];
 		
 		if(arr != null && leData <= arr.length)
 		{
@@ -54,7 +55,7 @@ class StrumNote extends FlxSprite
 		if(PlayState.SONG != null && PlayState.SONG.arrowSkin != null && PlayState.SONG.arrowSkin.length > 1) skin = PlayState.SONG.arrowSkin;
 		else skin = Note.defaultNoteSkin;
 
-		var customSkin:String = skin + Note.getNoteSkinPostfix(skin);
+		var customSkin:String = skin + Note.getNoteSkinPostfix((PlayState.isPixelStage ? 'pixelUI/' : '') + skin);
 		// The opponent's don't follow the settings. Menus make theirs as the opponent's too, but do
 		if((player != 0 || !(FlxG.state is PlayState)) && Paths.fileExists('images/$customSkin.png', IMAGE)) skin = customSkin;
 
