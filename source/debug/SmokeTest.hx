@@ -1133,6 +1133,14 @@ class SmokeTest
 			}
 			if(Sys.getEnv('SMOKE_LAN_SHOTS') != null) for (at in Sys.getEnv('SMOKE_LAN_SHOTS').split(',')) // ms, any runtime
 				if(started && pos > Std.parseFloat(at) && pos < Std.parseFloat(at) + 3000 && once('shotAt$at')) save('lan_${role}_$at');
+			if(Sys.getEnv('SMOKE_LAN_CHAT') != null && started && pos > 3000) // types it into the chat, the key's own letter first, and sends it a second later
+			{
+				var keys = FlxG.stage.window;
+				if(once('chat')) { keys.onKeyDown.dispatch(Y, 0); keys.onTextInput.dispatch('y'); keys.onKeyUp.dispatch(Y, 0); }
+				else if(once('chatText')) { keys.onTextInput.dispatch(Sys.getEnv('SMOKE_LAN_CHAT') + 'x'); keys.onKeyDown.dispatch(BACKSPACE, 0); keys.onKeyUp.dispatch(BACKSPACE, 0); }
+				else if(pos > 4000 && once('chatSend')) { save('lan_${role}_chat'); log('CHAT typing ${backend.LanChat.typing}'); keys.onKeyDown.dispatch(RETURN, 0); keys.onKeyUp.dispatch(RETURN, 0); log('CHAT sent, typing ${backend.LanChat.typing}'); }
+				else if(pos > 6000 && once('chatSeen')) save('lan_${role}_chatSeen');
+			}
 			if(started && once('trio$lanRound')) log('TRIO ${backend.Lan.trio} part ${backend.Lan.part} watching ${backend.Lan.spectating}');
 			if(shotAt != null && pos > shotAt && FlxG.state is states.PlayState && once('extraShot$lanRound'))
 			{

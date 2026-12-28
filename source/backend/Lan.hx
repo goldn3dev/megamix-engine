@@ -604,6 +604,7 @@ class Lan
 		if(hooked) return;
 		hooked = true;
 		now(); // its clock starts here
+		LanChat.start();
 		FlxG.signals.preUpdate.add(update);
 		FlxG.signals.postUpdate.add(followHost); // after the song's update: its position is this frame's
 	}
@@ -719,6 +720,7 @@ class Lan
 		#if ACHIEVEMENTS_ALLOWED MegaAchievements.lobbyLeft(); #end
 		gen++;
 		closeAll();
+		LanChat.clear();
 		hosting = connected = false;
 		status = '';
 		me = null;
@@ -760,6 +762,13 @@ class Lan
 		iconAsked = [];
 		iconSent = [];
 		pictures = [];
+	}
+
+	/** A line in the chat, from me **/
+	public static function say(text:String)
+	{
+		send(['chat', text]);
+		LanChat.add(myName(), text);
 	}
 
 	/** To the others: a guest's go to the host, the host's to every guest **/
@@ -1275,7 +1284,7 @@ class Lan
 
 	/** What the host passes on from one guest to the others **/
 	static final RELAYED:Array<String> = ['library', 'doing', 'wheel', 'song', 'missing', 'cant', 'quit', 'ready', 's', 'final', 'pausing', 'pause', 'resume', 'desync',
-		'note', 'skip', 'ring', 'value', 'select', 'iconask', 'iconpng', 'picture', 'getmod', 'sendme', 'filesgo'];
+		'chat', 'note', 'skip', 'ring', 'value', 'select', 'iconask', 'iconpng', 'picture', 'getmod', 'sendme', 'filesgo'];
 	/** What only the host says **/
 	static final HOST_ONLY:Array<String> = ['go', 'go3', 'pos', 'settings', 'side', 'roster', 'pick'];
 
@@ -1391,6 +1400,8 @@ class Lan
 				readyOf.set(from, true);
 			case 'go':
 				if(!hosting) goAt = sync.known ? sync.toLocal(f(2)) : now() + START_LEAD; // no clock yet (no ping came back): as if it came at once
+			case 'chat':
+				LanChat.add(nameOf(from), shown(m[1], LanChat.MAX));
 			case 'pos':
 				if(!leads() && sync.known) hostPos = {at: sync.toLocal(f(2)), pos: f(3)};
 			case 's':
@@ -1542,6 +1553,7 @@ class Lan
 	static function update()
 	{
 		clock += FlxG.elapsed;
+		LanChat.update();
 		#if SMOKE_TEST flushDelayed(); #end
 		var m:Array<Dynamic>;
 		while((m = inbox.pop(false)) != null) handle(m);

@@ -45,6 +45,11 @@ Custom TCP also works with MegaMix, but playit only offers it with Premium. You 
 
 Anyone with the address can join while your lobby is open, so only give it to people you want to play with.
 
+## Chat
+
+Press **Y** to type to everyone in the lobby, also during a song, **Enter** to send and **Escape** to cancel. The key can be changed in
+**Options > Controls**. Everyone needs hf18 or newer to see it.
+
 ## Friends who join
 
 1. Choose **Multiplayer > Join Lobby > Join by address...**

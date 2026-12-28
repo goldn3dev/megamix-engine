@@ -17,6 +17,7 @@ class LanProto
 	static final SHAPES:Map<String, String> = [
 		// the lobby
 		'hello' => 'sss', 'bye' => '', 'ping' => 'n', 'pong' => 'nnn', 'library' => 's', 'icon' => 's', 'settings' => 's',
+		'chat' => 's', // a line of theirs (LanChat)
 		'side' => 's', 'ask' => 'ss', 'doing' => 's', 'pick' => '', 'wheel' => 'iss',
 		'iconask' => 's', // send me this icon's (mod|icon) picture, whoever has it on: my game doesn't have it (text: a whole number first would make it a song's)
 		'iconpng' => 'ss', // my icon (mod|icon) and its PNG in base64, for the games that don't have it (see iconPng)

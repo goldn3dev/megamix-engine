@@ -246,7 +246,7 @@ class LobbyState extends MusicBeatState
 			default: 'ENTER: select';
 		}
 		var result:String = Lan.lastResult();
-		info.text = Lan.pickText() + '   ' + Lan.status + (result != null ? '\n' + result : '') + '\n' + hint + '   UP/DOWN: move';
+		info.text = Lan.pickText() + '   ' + Lan.status + (result != null ? '\n' + result : '') + '\n' + hint + '   UP/DOWN: move' + (Lan.connected ? '   ${backend.LanChat.key()}: chat' : '');
 
 		// controls
 		if(controls.UI_UP_P) select(-1);

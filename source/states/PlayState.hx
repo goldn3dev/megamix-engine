@@ -2349,6 +2349,12 @@ class PlayState extends MusicBeatState
 				var least:Float = note.isSustainNote ? (opponentPlay ? 0.5 : 0.2) : (opponentPlay ? 0.8 : 0.3);
 				if(note.alpha < least) note.alpha = least;
 				if(ownCameras) note.cameras = null;
+				if(ownCameras && lanScene[note.noteData]) // and the size it had there, with holds in one piece
+				{
+					var size:Float = lanHomes[note.noteData].scale;
+					var piece:Bool = note.isSustainNote && note.animation.name != null && !note.animation.name.endsWith('end');
+					note.scale.set(size, piece ? 0.46 * Conductor.stepCrochet * songSpeed / playbackRate / note.frameHeight : size);
+				}
 			}
 		if(ownCameras) for (i => strum in myStrums().members) // a mod that put the opponent's arrows in its scene keeps moving them to places there (Gamebreaker)
 		{
