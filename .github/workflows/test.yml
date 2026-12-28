@@ -1,0 +1,26 @@
+name: Test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # the game itself isn't built here: see docs/TESTING.md for what needs it
+  multiplayer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Haxe
+        run: |
+          curl -sSfL https://github.com/HaxeFoundation/haxe/releases/download/4.3.6/haxe-4.3.6-linux64.tar.gz | tar xz -C "$RUNNER_TEMP"
+          dir=$(echo "$RUNNER_TEMP"/haxe_*)
+          echo "$dir" >> "$GITHUB_PATH"
+          echo "HAXE_STD_PATH=$dir/std" >> "$GITHUB_ENV"
+      - name: Protocol, UDP stream, records and bot
+        run: PYTHON=python3 sh tools/lantest/run.sh
