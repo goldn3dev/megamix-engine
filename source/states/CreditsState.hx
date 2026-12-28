@@ -36,6 +36,7 @@ class CreditsState extends MusicBeatState
 		#if MODS_ALLOWED
 		for (mod in Mods.parseList().enabled) pushModCreditsToList(mod);
 		#end
+		pushCreditsFile(Paths.getSharedPath('data/modCredits.txt')); // the same people as in README.md
 
 		var defaultList:Array<Array<String>> = [ //Name - Icon name - Description - Link - BG Color
 			["Psych Engine Team"],
@@ -84,11 +85,13 @@ class CreditsState extends MusicBeatState
 
 			if(isSelectable)
 			{
+				if(curSelected == -1) curSelected = i;
+				if(credit[1] == '') continue; // no icon
 				if(credit[5] != null)
 					Mods.currentModDirectory = credit[5];
 
 				var str:String = 'credits/missing_icon';
-				if(credit[1] != null && credit[1].length > 0)
+				if(credit[1] != null)
 				{
 					var fileName = 'credits/' + credit[1];
 					if (Paths.fileExists('images/$fileName.png', IMAGE)) str = fileName;
@@ -104,8 +107,6 @@ class CreditsState extends MusicBeatState
 				iconArray.push(icon);
 				add(icon);
 				Mods.currentModDirectory = '';
-
-				if(curSelected == -1) curSelected = i;
 			}
 			else optionText.alignment = CENTERED;
 		}
@@ -262,17 +263,21 @@ class CreditsState extends MusicBeatState
 
 		if (#if TRANSLATIONS_ALLOWED (FileSystem.exists(translatedCredits) && (creditsFile = translatedCredits) == translatedCredits) || #end FileSystem.exists(creditsFile))
 		{
-			var firstarray:Array<String> = File.getContent(creditsFile).split('\n');
-			for(i in firstarray)
-			{
-				var arr:Array<String> = i.replace('\\n', '\n').split("::");
-				if(arr.length >= 5) arr.push(folder);
-				creditsStuff.push(arr);
-			}
-			creditsStuff.push(['']);
+			pushCreditsFile(creditsFile, folder);
 		}
 	}
 	#end
+
+	function pushCreditsFile(file:String, ?folder:String)
+	{
+		for(i in File.getContent(file).split('\n'))
+		{
+			var arr:Array<String> = i.replace('\\n', '\n').split("::");
+			if(folder != null && arr.length >= 5) arr.push(folder);
+			creditsStuff.push(arr);
+		}
+		creditsStuff.push(['']);
+	}
 
 	private function unselectableCheck(num:Int):Bool {
 		return creditsStuff[num].length <= 1;

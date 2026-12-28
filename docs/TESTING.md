@@ -25,7 +25,7 @@ It writes pictures, `smoke.log` and errors to `SMOKE_OUT`, and exits with 1 if a
 | `SMOKE_END=1`, `SMOKE_END=song` | pauses and dies after the last picture; or plays to the end |
 | `SMOKE_CODENAME=mod,mod/song/difficulty` | Codename mods, then Psych's songs. Without a song, ENTER is pressed in the mod's menus |
 | `SMOKE_WALK=DOWN,ENTER` | keys to press in those menus |
-| `SMOKE_UI=mods/<mod>`, `freeplay/<search>`, `scroll`... | menus |
+| `SMOKE_UI=mods/<mod>`, `freeplay/<search>`, `scroll`, `credits`... | menus |
 | `SMOKE_LAN=host` or `join` | a match between two copies of the game; the others are listed above `updateLan()` |
 | `SMOKE_SAVES=<empty folder>` | tests the save file and the files that multiplayer sends. Those of the mod converter, note modifiers and achievements always run |
 

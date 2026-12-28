@@ -356,6 +356,19 @@ class SmokeTest
 			return;
 		}
 		#end
+		if(Sys.getEnv('SMOKE_UI') == 'credits') // walks the whole list, with a screenshot of every third row
+		{
+			if(elapsed > 1 && !running) { running = true; MusicBeatState.switchState(new states.CreditsState()); }
+			else if(elapsed > 3 + shot * 0.7) @:privateAccess
+			{
+				var credits = (cast FlxG.state:states.CreditsState);
+				if(shot > 0 && credits.curSelected == 1 || shot > 150) { write('$out/smoke.log', 'CREDITS	$shot'); Sys.exit(0); }
+				if(shot % 3 == 0) save('credits_$shot');
+				credits.changeSelection(1);
+				shot++;
+			}
+			return;
+		}
 		if(Sys.getEnv('SMOKE_UI') != null) // mods/<mod>, freeplay/<search> or story/<week number>: that menu, ENTER, then F10
 		{
 			while(codenameKeys.length > 0) @:privateAccess FlxG.keys.getKey(codenameKeys.pop()).release();
