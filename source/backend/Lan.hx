@@ -478,7 +478,7 @@ class Lan
 	{
 		var name:String = Sys.getEnv('MEGAMIX_LAN_NAME'); // tests: tell two games on one PC apart
 		if(name != null) return name;
-		if(FlxG.save.data.lanName != null) return FlxG.save.data.lanName;
+		if(Achievements.saveSlot.data.lanName != null) return Achievements.saveSlot.data.lanName; // not FlxG.save, which is a Codename mod's while that runs
 		return try Host.localhost() catch(e:Dynamic) 'MegaMix';
 	}
 
@@ -490,7 +490,7 @@ class Lan
 
 	public static function myIcon():String
 	{
-		if(icon == null) icon = FlxG.save.data.lanIcon != null ? FlxG.save.data.lanIcon : '|icon-bf';
+		if(icon == null) icon = Achievements.saveSlot.data.lanIcon != null ? Achievements.saveSlot.data.lanIcon : '|icon-bf';
 		return icon;
 	}
 
@@ -1525,7 +1525,7 @@ class Lan
 		if(connected && people.length > 1 && !librarySent) // what I have, for the songs all can play and the wheel
 		{
 			librarySent = true;
-			var favorites:Array<String> = FlxG.save.data.favorites;
+			var favorites:Array<String> = Achievements.saveSlot.data.favorites;
 			send(['library', haxe.Json.stringify({favorites: favorites == null ? [] : favorites, songs: songKeys(), files: 1,
 				stale: [for (folder in Mods.getModDirectories()) if(['outdated', 'fixes'].contains(whyMissing(folder))) folder]})]); // files: it takes a song's files (LanFiles)
 		}

@@ -37,15 +37,18 @@ class ModRuntime
 		var map:Map<String, String> = overrides();
 		if(runtime == null) map.remove(folder);
 		else map.set(folder, runtime);
-		FlxG.save.data.modRuntimes = map;
-		FlxG.save.flush();
+		Achievements.saveSlot.data.modRuntimes = map;
+		Achievements.saveSlot.flush();
 	}
 
 	public static function picked(folder:String):Bool
 		return overrides().exists(folder);
 
 	static function overrides():Map<String, String>
-		return FlxG.save.data.modRuntimes == null ? [] : FlxG.save.data.modRuntimes;
+	{
+		var map:Map<String, String> = Achievements.saveSlot.data.modRuntimes; // not FlxG.save, which is a Codename mod's while that runs
+		return map == null ? [] : map;
+	}
 
 	public static function detect(dir:String):Detected
 	{
