@@ -422,9 +422,8 @@ class ModInstaller
 
 	static function safeName(name:String):String
 	{
-		name = ~/[<>:"\/\\|?*]/g.replace(name, '').trim();
-		while(name.endsWith('.')) name = name.substr(0, name.length - 1);
-		return (name.length < 1 || Mods.ignoreModFolders.contains(name.toLowerCase())) ? 'Mod $name' : name;
+		name = ~/[. ]+$/.replace(~/[<>:"\/\\|?*]/g.replace(name, '').ltrim(), '');
+		return name.length < 1 ? 'Mod' : Mods.ignoreModFolders.contains(name.toLowerCase()) ? 'Mod $name' : name;
 	}
 
 	// Only ever given the two temporary folders above. rmdir and rm because, unlike deleting by hand, they never follow a link out of the folder

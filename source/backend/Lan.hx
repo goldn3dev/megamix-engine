@@ -166,7 +166,6 @@ class Lan
 	static var lastSync:Float = -99;
 	/** The games came apart: both pause, and go on together by themselves once both have **/
 	public static var syncing(default, null):Bool = false;
-	static var pitch:Float = 1;
 	public static var drift(default, null):Float = 0; // ms the guest's song is behind the host's
 
 	/** The other player's notes as they hit or miss them (hit, the note's time, its lane, its Codename strumline or -1): each PlayState sets its own **/
@@ -887,7 +886,7 @@ class Lan
 			swapAsked = pickAsked = false;
 			watching = false;
 			LanFiles.stop();
-			setPitch(1);
+			LanSong.setPitch(1);
 			forgetPicks();
 		}
 		if(p != null)
@@ -977,7 +976,7 @@ class Lan
 		swapAsked = pickAsked = false;
 		watching = false;
 		LanFiles.stop();
-		setPitch(1);
+		LanSong.setPitch(1);
 		status = 'Lost the connection to $who';
 		people = [];
 		forgetPicks();
@@ -1400,7 +1399,7 @@ class Lan
 					watching = true;
 					if(trio) line = -10 - slot; // Psych: whose part's
 					else if(spectating && slot == 0 && line < 0) line = -2; // Psych: BF's notes, which are "mine" for one watching
-					if(onRivalNote != null && stats() != null) onRivalNote(m[2] == '1', f(3), n(4), line); // a note can outlast the song
+					if(onRivalNote != null && LanSong.stats() != null) onRivalNote(m[2] == '1', f(3), n(4), line); // a note can outlast the song
 				}
 			case 'select':
 				selected(from, n(2), n(3) == 1);
@@ -1567,7 +1566,7 @@ class Lan
 			send(['ping', lastPing]);
 		}
 
-		var live:LanStats = stats();
+		var live:LanStats = LanSong.stats();
 		var over:Bool = (FlxG.state is states.ResultsState) || (myFinal != null && !(FlxG.state is states.LobbyState) && !(FlxG.state is states.FreeplayState));
 		if(connected) setDoing(gettingModNow ? 'downloading' : live != null ? songDoing() : over ? 'done' : loadingSong ? 'loading' : 'menus');
 		if(connected && FlxG.autoPause) // a game that stops when it isn't the focused window falls behind the other; unfocused it still drops to focusLostFramerate
@@ -1603,7 +1602,7 @@ class Lan
 			var ours:LanStats = sideStats(view), theirs:LanStats = sideStats(view, true);
 			var winning:Float = ours == null || theirs == null ? 1 : 1 + 0.9 * LanProto.lead(ours, theirs, settings.winBy);
 			health += (winning - health) * (1 - Math.exp(-FlxG.elapsed * 4));
-			if(connected && started && myFinal == null && rival != null && rival.score > 0 && songEnd() > 0 && rawPos() >= songEnd() / 2)
+			if(connected && started && myFinal == null && rival != null && rival.score > 0 && LanSong.length() > 0 && LanSong.pos() >= LanSong.length() / 2)
 				behind = Math.max(behind, 1 - live.score / rival.score);
 			inSong = true;
 			loadingSong = false;
@@ -1660,9 +1659,9 @@ class Lan
 		if(goAt >= 0 && t >= goAt)
 		{
 			started = true;
-			var late:Float = (t - goAt) * 1000 * rate();
+			var late:Float = (t - goAt) * 1000 * LanSong.rate();
 			release();
-			setPos(rawPos() + late - FlxG.elapsed * 1000 * rate()); // started a frame (or a stall) after the moment: as if on it, less the frame the song's update adds
+			LanSong.setPos(LanSong.pos() + late - FlxG.elapsed * 1000 * LanSong.rate()); // started a frame (or a stall) after the moment: as if on it, less the frame the song's update adds
 			return;
 		}
 		if(hosting && loading.length > 0 && t - waitSince > LOAD_TIMEOUT)
@@ -1674,36 +1673,18 @@ class Lan
 		else if(!hosting && goAt < 0 && t - waitSince > LOAD_TIMEOUT + GO_TIMEOUT) giveUp('${nameOf(0)} never started the song');
 	}
 
-	static function stats():LanStats
-	{
-		function exact(f:Float):Float return Math.isNaN(f) || f < 0 ? 0 : f * 100;
-		function percent(f:Float):Float return Math.isNaN(f) || f < 0 ? 0 : Math.floor(f * 10000) / 100;
-		if(FlxG.state is states.PlayState)
-		{
-			var game:states.PlayState = cast FlxG.state;
-			return {score: game.songScore, misses: game.songMisses, accuracy: percent(game.ratingPercent), exact: exact(game.ratingPercent)};
-		}
-		#if CODENAME_ALLOWED
-		if(FlxG.state is funkin.game.PlayState)
-		{
-			var game:funkin.game.PlayState = cast FlxG.state;
-			return {score: game.songScore, misses: game.misses, accuracy: percent(game.accuracy), exact: exact(game.accuracy)};
-		}
-		#end
-		return null;
-	}
 
 	/** The song ended here: how it went, for both results screens **/
 	public static function finish()
 	{
 		if(!connected || myFinal != null || !started) return;
-		var done:LanStats = stats();
+		var done:LanStats = LanSong.stats();
 		if(done == null) return;
-		done.rank = rank();
+		done.rank = LanSong.rank();
 		me = myFinal = done;
 		finishedAt = now();
-		songLength = songEnd();
-		longestCombo = maxCombo();
+		songLength = LanSong.length();
+		longestCombo = LanSong.maxCombo();
 		if(!spectating) // one watching only sees the results
 		{
 			finalOf.set(myId, done);
@@ -1746,37 +1727,8 @@ class Lan
 		status = 'King of the Hill: ${king.name} stays, ${people[0].name} takes them on';
 	}
 
-	// how long the song is
-	static function songEnd():Float
-	{
-		#if CODENAME_ALLOWED
-		if(FlxG.state is funkin.game.PlayState)
-		{
-			var inst = cast(FlxG.state, funkin.game.PlayState).inst;
-			return inst == null ? 0 : inst.length;
-		}
-		#end
-		return @:privateAccess cast(FlxG.state, states.PlayState).songLength;
-	}
 
-	static function maxCombo():Int
-	{
-		#if CODENAME_ALLOWED if(FlxG.state is funkin.game.PlayState) return @:privateAccess cast(FlxG.state, funkin.game.PlayState).__maxCombo; #end
-		return cast(FlxG.state, states.PlayState).maxCombo;
-	}
 
-	// my rank, decided here once, so both results screens show the same
-	static function rank():String
-	{
-		#if CODENAME_ALLOWED
-		if(FlxG.state is funkin.game.PlayState)
-		{
-			var game:funkin.game.PlayState = cast FlxG.state;
-			return states.ResultsState.rankFor({hits: game.hits, misses: game.misses, points: game.totalAccuracyAmount, judged: game.accuracyPressedNotes});
-		}
-		#end
-		return states.ResultsState.rankFor(states.ResultsState.fromSong(cast FlxG.state));
-	}
 
 	/** The results wait for the other player's, while they're still playing **/
 	public static function awaitingFinal():Bool
@@ -1848,102 +1800,20 @@ class Lan
 		return started ? 'playing' : 'waiting';
 	}
 
-	// ___ the song's clock, in whichever engine plays it: the same for both players, whatever their own note offset ___
+	// ___ keeping the songs in step ___
 
-	static function rate():Float
-		return FlxG.state is states.PlayState ? cast(FlxG.state, states.PlayState).playbackRate : 1;
 
-	@:access(states.PlayState)
-	static function songRunning():Bool
-	{
-		if(FlxG.state is states.PlayState)
-		{
-			var game:states.PlayState = cast FlxG.state;
-			return game.startedCountdown && !game.paused && !game.endingSong && (game.startingSong || FlxG.sound.music != null && FlxG.sound.music.playing);
-		}
-		#if CODENAME_ALLOWED
-		if(FlxG.state is funkin.game.PlayState)
-		{
-			var game:funkin.game.PlayState = cast FlxG.state;
-			return game.startedCountdown && !game.paused && !game.endingSong && (game.startingSong || FlxG.sound.music != null && FlxG.sound.music.playing);
-		}
-		#end
-		return false;
-	}
 
-	static function countingDown():Bool
-	{
-		#if CODENAME_ALLOWED if(FlxG.state is funkin.game.PlayState) return cast(FlxG.state, funkin.game.PlayState).startingSong; #end
-		return FlxG.state is states.PlayState && cast(FlxG.state, states.PlayState).startingSong;
-	}
 
-	/** Where the song is, in its audio's time: Codename's songPosition takes the player's own note offset off, which isn't the song's **/
-	static function rawPos():Float
-	{
-		#if CODENAME_ALLOWED
-		if(FlxG.state is funkin.game.PlayState)
-		{
-			var pos:Float = funkin.backend.system.Conductor.songPosition; // its getter sets songOffset
-			return pos + funkin.backend.system.Conductor.songOffset;
-		}
-		#end
-		return Conductor.songPosition;
-	}
 
-	/** Moves the song's clock alone: in the countdown, or paused, before its audio plays from there **/
-	@:access(states.PlayState)
-	static function setPos(time:Float)
-	{
-		#if CODENAME_ALLOWED
-		if(FlxG.state is funkin.game.PlayState) { funkin.backend.system.Conductor.songPosition = time; return; } // sets it without the offset
-		#end
-		if(!(FlxG.state is states.PlayState)) return;
-		var game:states.PlayState = cast FlxG.state;
-		if(!game.startingSong && FlxG.sound.music != null) FlxG.sound.music.time = time - Conductor.offset;
-		Conductor.songPosition = time;
-	}
 
-	/** Jumps the playing song there: only for a drift too big to catch up on **/
-	static function seek(time:Float)
-	{
-		if(FlxG.state is states.PlayState) cast(FlxG.state, states.PlayState).setSongTime(time);
-		#if CODENAME_ALLOWED
-		else if(FlxG.state is funkin.game.PlayState)
-		{
-			funkin.backend.system.Conductor.songPosition = time;
-			cast(FlxG.state, funkin.game.PlayState).resyncVocals();
-		}
-		#end
-	}
-
-	/** Plays the song's audio a little faster or slower (times its speed) **/
-	static function setPitch(to:Float)
-	{
-		if(to == pitch) return;
-		pitch = to;
-		var sounds:Array<flixel.sound.FlxSound> = [FlxG.sound.music];
-		if(FlxG.state is states.PlayState)
-		{
-			var game:states.PlayState = cast FlxG.state;
-			sounds = sounds.concat([game.vocals, game.opponentVocals]);
-		}
-		#if CODENAME_ALLOWED
-		else if(FlxG.state is funkin.game.PlayState)
-		{
-			var game:funkin.game.PlayState = cast FlxG.state;
-			sounds.push(game.vocals);
-			for (line in game.strumLines.members) if(line != null) sounds.push(line.vocals);
-		}
-		#end
-		#if FLX_PITCH for (sound in sounds) if(sound != null) sound.pitch = rate() * to; #end
-	}
 
 	/** Each frame, after the song's update: the host (or a game against the bot) tells where its song is, the other follows **/
 	static function followHost()
 	{
-		if(!connected || !started || myFinal != null || !songRunning())
+		if(!connected || !started || myFinal != null || !LanSong.running())
 		{
-			if(pitch != 1 && FlxG.sound.music != null) setPitch(1);
+			if(LanSong.pitch != 1 && FlxG.sound.music != null) LanSong.setPitch(1);
 			return;
 		}
 		var t:Float = now();
@@ -1952,27 +1822,27 @@ class Lan
 			if(t - lastPos > 0.25)
 			{
 				lastPos = t;
-				send(['pos', seq, t, rawPos()]);
+				send(['pos', seq, t, LanSong.pos()]);
 			}
 			return;
 		}
 		if(hostPos == null) return;
-		drift = hostPos.pos + (t - hostPos.at) * 1000 * rate() - rawPos();
-		#if SMOKE_TEST if(Math.floor(t) != Math.floor(t - FlxG.elapsed)) debug.SmokeTest.lanLog('SYNC drift ${Math.round(drift)} pitch $pitch countdown ${countingDown()}'); #end
-		if(countingDown()) // no audio yet: just its clock
+		drift = hostPos.pos + (t - hostPos.at) * 1000 * LanSong.rate() - LanSong.pos();
+		#if SMOKE_TEST if(Math.floor(t) != Math.floor(t - FlxG.elapsed)) debug.SmokeTest.lanLog('SYNC drift ${Math.round(drift)} pitch ${LanSong.pitch} countdown ${LanSong.countingDown()}'); #end
+		if(LanSong.countingDown()) // no audio yet: just its clock
 		{
-			if(Math.abs(drift) > LanProto.STILL_DRIFT) setPos(rawPos() + drift);
+			if(Math.abs(drift) > LanProto.STILL_DRIFT) LanSong.setPos(LanSong.pos() + drift);
 			return;
 		}
 		if(Math.abs(drift) > LanProto.PAUSE_DRIFT && t - lastSync > 10) // a freeze or a dropped connection: both pause and count back in
 		{
 			lastSync = t;
-			setPitch(1);
+			LanSong.setPitch(1);
 			syncing = pauseWanted = true;
 			send(['desync', seq]);
 			return;
 		}
-		setPitch(LanProto.nudge(drift));
+		LanSong.setPitch(LanProto.nudge(drift));
 	}
 
 	/** This player hit or missed a note (its time, lane, and Codename strumline): the other game shows it **/
@@ -2070,8 +1940,8 @@ class Lan
 		resumeAt = -1;
 		resumePos = null;
 		hostPos = null;
-		setPitch(1);
-		pausePos = rawPos();
+		LanSong.setPitch(1);
+		pausePos = LanSong.pos();
 		send(['pause', seq, pausePos]);
 		#if SMOKE_TEST debug.SmokeTest.lanLog('PAUSED at $pausePos'); #end
 		if(spectating) readyToResume(); // the players decide
@@ -2129,7 +1999,7 @@ class Lan
 	public static function resumed()
 	{
 		var pos:Null<Float> = resumePos != null ? resumePos : pausePos;
-		if(pos != null) setPos(pos + Math.max(0, now() - resumeAt) * 1000 * rate());
+		if(pos != null) LanSong.setPos(pos + Math.max(0, now() - resumeAt) * 1000 * LanSong.rate());
 		pausedNow = wantResume = syncing = false;
 		resumeOf.clear();
 		pauseAt.clear();

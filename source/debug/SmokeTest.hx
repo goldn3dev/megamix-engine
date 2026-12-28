@@ -6,6 +6,7 @@ import backend.ModInstaller;
 import backend.Song;
 import backend.WeekData;
 import states.FreeplayState;
+import states.SongMetadata;
 
 /**
  * Developer tool, only in builds made with -DSMOKE_TEST:
@@ -95,6 +96,10 @@ class SmokeTest
 		psychlua.ModCompat.ModManager.selfTest();
 		backend.ModConverter.selfTest();
 		MegaAchievements.selfTest();
+		@:privateAccess for (name => safe in ['A mod (v1.2)' => true, 'Vs Sonic.exe' => true, '' => false, '.' => false, '..' => false, '.. ' => false, 'a/b' => false, 'a\\..' => false, 'C:' => false])
+			if(backend.MegaUpdater.safeFolder(name) != safe) throw 'safeFolder: "$name" should be $safe';
+		@:privateAccess for (name => folder in ['A: mod?' => 'A mod', '..' => 'Mod', 'a. .' => 'a', ' b ' => 'b', '../../c' => '....c', 'songs' => 'Mod songs'])
+			if(ModInstaller.safeName(name) != folder) throw 'safeName: "$name" gives "${ModInstaller.safeName(name)}", not "$folder"';
 		if(Sys.getEnv('SMOKE_SAVES') != null) { backend.SaveFile.selfTest(Sys.getEnv('SMOKE_SAVES')); backend.LanFiles.selfTest(); write('$out/smoke.log', 'SAVES OK'); }
 		if(args[1] != null) index = Std.parseInt(args[1]);
 		only = args[2];
@@ -1078,7 +1083,7 @@ class SmokeTest
 					haxe.Timer.delay(() -> FlxG.stage.window.onKeyUp.dispatch(key, 0), 100);
 				}
 			}
-			var pos:Float = @:privateAccess backend.Lan.rawPos();
+			var pos:Float = backend.LanSong.pos();
 			var started:Bool = @:privateAccess backend.Lan.started;
 			if(started && Sys.time() - lanLastPos > 0.5) { lanLastPos = Sys.time(); log('POS ${Sys.time()} $pos'); }
 			if(FlxG.state.subState is substates.LanPauseSubState)
@@ -1096,7 +1101,7 @@ class SmokeTest
 			#if CODENAME_ALLOWED
 			if(host && lanRound == 1 && FlxG.state is funkin.game.PlayState && pos > 2500 && once('pause')) (cast FlxG.state:funkin.game.PlayState).pauseGame();
 			#end
-			if(!host && Sys.getEnv('SMOKE_LAN_DESYNC') != null && pos > 5000 && once('desync')) { log('jumps ahead'); @:privateAccess backend.Lan.seek(pos + 3500); } // out of step: both should pause by themselves
+			if(!host && Sys.getEnv('SMOKE_LAN_DESYNC') != null && pos > 5000 && once('desync')) { log('jumps ahead'); backend.LanSong.seek(pos + 3500); } // out of step: both should pause by themselves
 			var drop:Null<Float> = Sys.getEnv('SMOKE_LAN_DROP') == null ? null : Std.parseFloat(Sys.getEnv('SMOKE_LAN_DROP'));
 			if(drop != null && pos > drop && once('drop')) { log('drops out of the match'); backend.Lan.leave(); chaptersAt = elapsed; }
 			if(drop != null && lanFlags.exists('drop') && elapsed - chaptersAt > 5) { log('done'); Sys.exit(0); }

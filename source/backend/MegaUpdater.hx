@@ -635,8 +635,8 @@ class MegaUpdater
 	public static function tool(name:String):String
 		return #if windows Sys.getEnv('SystemRoot') + '/System32/$name.exe' #else '/usr/bin/$name' #end;
 
-	static function safeFolder(folder:String):Bool
-		return folder != null && folder.trim().length > 0 && folder != '.' && !folder.contains('/') && !folder.contains('\\') && safe('mods/$folder');
+	static function safeFolder(folder:String):Bool // Windows drops a name's last dots and spaces: "mods/.. " is the game's own folder
+		return folder != null && folder.length > 0 && !~/[\/\\:]|[. ]$/.match(folder);
 
 	/** Deletes a mod's folder; returns an error, or null. **/
 	public static function uninstallMod(folder:String):String
