@@ -2213,6 +2213,11 @@ class PlayState extends MusicBeatState
 
 				var index:Int = unspawnNotes.indexOf(dunceNote);
 				unspawnNotes.splice(index, 1);
+				if(backend.Lan.connected && (!dunceNote.mine || backend.Lan.spectating) && (dunceNote.noteType != backend.Lan.cpuPart || dunceNote.noteType == ''))
+				{
+					dunceNote.lanLate = dunceNote.isSustainNote && dunceNote.parent != null ? dunceNote.parent.lanLate : backend.Lan.late();
+					dunceNote.strumTime += dunceNote.lanLate;
+				}
 			}
 		}
 
@@ -2448,13 +2453,13 @@ class PlayState extends MusicBeatState
 		for (note in notes.members)
 		{
 			if(note == null || !note.exists || (part != null ? note.noteType != part : note.mine != bfSide) || (part != null ? note.noteData % 4 : note.noteData) != lane) continue;
-			if(Math.abs(note.strumTime - time) < 2)
+			if(Math.abs(note.strumTime - note.lanLate - time) < 2)
 			{
 				if(hit && (note.isSustainNote || note.hitByOpponent || (note.mine && note.wasGoodHit))) continue;
 				found = note;
 				if(!note.isSustainNote) break;
 			}
-			else if(!hit && note.isSustainNote && !note.lanMissed && note.parent != null && note.parent.strumTime < time + 2 && note.strumTime > time) found = note; // what's left of a hold whose start was hit here, before word of the miss
+			else if(!hit && note.isSustainNote && !note.lanMissed && note.parent != null && note.parent.strumTime - note.parent.lanLate < time + 2 && note.strumTime - note.lanLate > time) found = note; // what's left of a hold whose start was hit here, before word of the miss
 		}
 		if(part != null) bfSide = found != null && found.mine; // the part one watching sees as theirs
 		if(hit)
@@ -2484,7 +2489,7 @@ class PlayState extends MusicBeatState
 			if(found.gfNote) char = gf;
 			noteScripts('Miss', found);
 		}
-		else for (note in lanHits) if(note.noteData == lane && Math.abs(note.strumTime - time) < 2 && note.gfNote) char = gf;
+		else for (note in lanHits) if(note.noteData == lane && Math.abs(note.strumTime - note.lanLate - time) < 2 && note.gfNote) char = gf;
 		if(char == null || !char.hasMissAnimations || (found != null && found.noMissAnimation)) return;
 		char.playAnim(char.singAnim(singAnimations[lane] + 'miss' + (found == null ? '' : found.animSuffix)), true);
 		char.holdTimer = 0;

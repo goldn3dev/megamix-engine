@@ -36,6 +36,20 @@ class Note extends FlxSprite
 	public var tooLate:Bool = false;
 	public var wasGoodHit:Bool = false;
 	public var lanMissed:Bool = false; // megamix LAN: the other player missed it
+	public var lanLate:Float = 0; // megamix LAN: how much was added to strumTime for the connection's lag (Lan.late)
+	var lanDelayed:Bool = false;
+
+	/** megamix LAN: puts the other player's note (a hold with its start) later by the connection's lag, once **/
+	public function lanDelay() {
+		if (lanDelayed) return;
+		lanDelayed = true;
+		if (sustainParent == null) lanLate = backend.Lan.late();
+		else {
+			sustainParent.lanDelay();
+			lanLate = sustainParent.lanLate;
+		}
+		strumTime += lanLate;
+	}
 
 	/**
 	 * Whenever that note should be avoided by Botplay.

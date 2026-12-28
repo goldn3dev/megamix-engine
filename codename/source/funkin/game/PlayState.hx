@@ -1517,7 +1517,7 @@ class PlayState extends MusicBeatState
 			for (note in line.notes.members.copy()) {
 				if (note == null || !note.exists || note.strumID != lane) continue;
 				var head = note.sustainParent == null ? note : note.sustainParent;
-				if (Math.abs(head.strumTime - time) >= 2) continue;
+				if (Math.abs(head.strumTime - head.lanLate - time) >= 2) continue;
 				found = true;
 				if (!hit) {
 					note.lanMissed = true;

@@ -173,9 +173,31 @@ class Lan
 	/** Their notes are being told this song, in time to be seen: their side waits for those instead of hitting everything by itself.
 		Over a slow connection it does hit everything, and what they missed is shown once that is known. **/
 	public static var watching(get, never):Bool;
-	static inline function get_watching():Bool return told && lateness < 40;
+	static inline function get_watching():Bool return told && lateness < MAX_LATE;
 	static var told:Bool = false;
 	static var lateness:Float = 0; // ms after a note's time that word of their hit comes, on average
+	static inline var MAX_LATE:Float = 250; // slower than this and their side plays by itself
+
+	/** How much later than the song their notes run here, in song ms, so each reaches its arrow as word of its hit comes: the same look as with no lag.
+		shortcut: one value for everyone, with 3 players in a song make it one per player if their pings differ a lot **/
+	public static function late():Float
+	{
+		if(!connected) return 0;
+		var by:Float = told ? lateness : firstLateness();
+		return by < 15 || by >= MAX_LATE ? 0 : by * matchSpeed;
+	}
+
+	// half the way there and back, until there are notes to go by
+	static function firstLateness():Float
+	{
+		var most:Float = 0;
+		for (clock in clocks()) most = Math.max(most, clock.known ? clock.rtt : clock.last);
+		return most * 500;
+	}
+
+	// a guest only has the host's; the host has everyone's
+	static function clocks():Array<LanClock>
+		return hosting ? [for (id in others()) if(linkOf(id) != null) linkOf(id).sync] : [sync];
 	static var skipVoted:Bool = false; // this player wants to skip the cutscene
 
 	// pausing: held for 2 seconds pauses both games; both resume together, 3 seconds after both said so, at the same spot
@@ -1411,7 +1433,7 @@ class Lan
 				// the first player of each side but mine is seen playing (whoever watches sees both)
 				if(slot >= 0 && Lambda.find(match, p -> p.slot == slot).id == from && (spectating || slot != slotNow()))
 				{
-					if(!told) lateness = (hosting ? linkOf(from).sync : sync).rtt * 500; // half the way there and back, until there are notes to go by
+					if(!told) lateness = firstLateness();
 					told = true;
 					if(m[2] == '1' && LanSong.stats() != null) lateness += ((LanSong.pos() - f(3)) / matchSpeed - lateness) * 0.1;
 					if(trio) line = -10 - slot; // Psych: whose part's
@@ -1773,6 +1795,7 @@ class Lan
 		var text:String = match.length == 2 && !spectating ? line('YOU', me) + '\n' + line(rivalName.length > 0 ? rivalName.toUpperCase() : 'RIVAL', rival)
 			: (spectating ? 'WATCHING\n' : '') + [for (p in match) (trio ? (selectDone ? LanProto.TRIO_PARTS[p.slot].toUpperCase() + ' ' : '') : p.slot == 0 ? 'BF ' : 'OPP ') + line(p.id == myId ? 'YOU' : p.name.toUpperCase(), statsOf(p.id))].join('\n');
 		if(connected && rivalDoing != 'playing' && rivalDoing.length > 0) text += '  (' + doingText(rivalDoing) + ')';
+		if(connected) text += '\nPING ' + [for (clock in clocks()) clock.last > 0 ? Std.string(Math.ceil(clock.last * 1000)) : '-'].join(' / ') + ' ms';
 		var loading:Array<String> = [for (id in others()) if(!readyOf.exists(id)) nameOf(id)];
 		if(!started && connected) text += startFn == null ? '' : goAt >= 0 ? '\nStarting together...' : loading.length == 0 ? '\nStarting...' : '\nWaiting for ${loading.join(", ")} to load...\n(ESCAPE: leave)';
 		else if(!connected) text += '\n(disconnected)';

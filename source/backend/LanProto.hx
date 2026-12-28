@@ -293,6 +293,8 @@ class LanClock
 	public var offset(default, null):Float = 0;
 	/** The shortest recent round trip, in seconds **/
 	public var rtt(default, null):Float = 0;
+	/** The last round trip, in seconds: what's shown as the ping **/
+	public var last(default, null):Float = 0;
 	public var known(get, never):Bool;
 
 	public function new() {}
@@ -304,6 +306,7 @@ class LanClock
 	public function add(t0:Float, t1:Float, t2:Float, t3:Float):Bool
 	{
 		var trip:Float = (t3 - t0) - (t2 - t1);
+		if(LanProto.finite(trip) && trip >= 0) last = trip;
 		if(!LanProto.finite(trip) || trip < 0 || trip > MAX_RTT || t3 - t0 > 5) return false;
 		samples.push({offset: ((t1 - t0) + (t2 - t3)) / 2, rtt: trip});
 		if(samples.length > KEEP) samples.shift();

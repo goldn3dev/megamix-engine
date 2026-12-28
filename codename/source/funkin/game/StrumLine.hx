@@ -235,6 +235,7 @@ class StrumLine extends FlxTypedGroup<Strum> {
 	public function updateNote(daNote:Note) {
 		__updateNote_strum = members[daNote.noteData];
 		if (__updateNote_strum == null) return;
+		if (cpu && backend.Lan.connected && PlayState.instance != null && PlayState.instance.lanTheirs(this)) daNote.lanDelay(); // the first time it's near
 
 		__updateNote_event.recycle(daNote, FlxG.elapsed, __updateNote_strum);
 		onNoteUpdate.dispatch(__updateNote_event);

@@ -63,6 +63,7 @@ class Note extends FlxSprite
 
 	public var wasGoodHit:Bool = false;
 	public var lanMissed:Bool = false; // LAN: the other player missed it
+	public var lanLate:Float = 0; // LAN: how much was added to strumTime for the connection's lag (Lan.late)
 	public var missed:Bool = false;
 
 	public var ignoreNote:Bool = false;
