@@ -9,7 +9,7 @@ import sys.io.File;
 /**
 	Every save of the game is a section of one file, and a Codename mod can only get to its own (`FlxSave.room`).
 
-	A save goes to `.new` first and only then takes the file's place, so a crash can't leave half a file.
+	A save goes to a `.new` file first and only then takes the file's place, so a crash can't leave half a file.
 	`.backup` is the file as it was when the game was last opened.
 	shortcut: two copies of the game open at once overwrite each other's, as the file is only read when one starts
 **/
@@ -18,6 +18,7 @@ class SaveFile
 	static var path:String;
 	static var sections:DynamicAccess<String>;
 	static var unsaved:Bool = false;
+	static final temp:String = StringTools.hex(Std.random(0x7FFFFFFF)) + '.new'; // its own for each copy of the game that is open
 
 	public static function init(folder:String)
 	{
@@ -26,7 +27,11 @@ class SaveFile
 		unsaved = false;
 		try if(!FileSystem.exists(folder)) FileSystem.createDirectory(folder) catch(e:haxe.Exception) trace('Save folder: ${e.message}');
 
-		for (file in [path, '$path.new', '$path.backup'])
+		var files:Array<String> = [path];
+		try for (file in FileSystem.readDirectory(folder)) if(file.startsWith('save.json.') && file.endsWith('new')) files.push('$folder/$file')
+		catch(e:haxe.Exception) trace('Save folder: ${e.message}');
+		files.push('$path.backup');
+		for (file in files)
 			if((sections = load(file)) != null)
 			{
 				try if(file == path) File.copy(path, '$path.backup') catch(e:haxe.Exception) trace('Save backup: ${e.message}');
@@ -42,8 +47,11 @@ class SaveFile
 
 	static function load(file:String):DynamicAccess<String>
 	{
-		try return FileSystem.exists(file) ? Json.parse(File.getContent(file)) : null
-		catch(e:haxe.Exception) trace('$file: ${e.message}');
+		if(!FileSystem.exists(file)) return null;
+		var text:String = null;
+		for (_ in 0...20) // another program, such as an antivirus, can have it for a moment
+			try { text = File.getContent(file); break; } catch(e:haxe.Exception) Sys.sleep(0.05);
+		try return Json.parse(text) catch(e:haxe.Exception) trace('$file: ${e.message}');
 		return null;
 	}
 
@@ -54,9 +62,9 @@ class SaveFile
 		unsaved = true;
 		try
 		{
-			File.saveContent('$path.new', Json.stringify(sections));
+			File.saveContent('$path.$temp', Json.stringify(sections));
 			if(FileSystem.exists(path)) FileSystem.deleteFile(path);
-			FileSystem.rename('$path.new', path);
+			FileSystem.rename('$path.$temp', path);
 			unsaved = false;
 		}
 		catch(e:haxe.Exception) trace('Cannot save, the next save tries again: ${e.message}');
@@ -94,6 +102,19 @@ class SaveFile
 		init(folder);
 		check(open('mods/a').data.x == 'a' && FileSystem.exists('$path.broken'), 'the backup was not used');
 		for (room in [null, 'mods/a', 'mods/b']) open(room).destroy();
+
+		function change(value:String) { var save:FlxSave = open('mods/a'); save.data.y = value; save.flush(); }
+		change('saved over the broken one');
+		FileSystem.deleteFile('$path.backup');
+		for (name in ['1234.new', 'new']) // closed after the file was deleted, before the new one took its place; by this version, and by older ones
+		{
+			FileSystem.rename(path, '$path.$name');
+			init(folder);
+			check(open('mods/a').data.x == 'a', '$name was not used');
+			change(name);
+			check(FileSystem.exists(path), 'not saved again after $name');
+			FileSystem.deleteFile('$path.$name');
+		}
 
 		FlxSave.room = null;
 		path = cast was[0];
