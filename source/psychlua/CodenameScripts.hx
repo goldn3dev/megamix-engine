@@ -586,7 +586,7 @@ class CodenameScripts
 				for (name => char in ['dad' => game.dad, 'opponent' => game.dad, 'boyfriend' => game.boyfriend, 'bf' => game.boyfriend, 'player' => game.boyfriend, 'girlfriend' => game.gf, 'gf' => game.gf])
 					for (node in root.elementsNamed(name)) if(char != null && node.get('alpha') != null) char.alpha = Std.parseFloat(node.get('alpha'));
 			}
-			catch(e:haxe.Exception) {}
+			catch(e:haxe.Exception) trace('$path: ${e.message}');
 		for (name => char in ['dad' => game.dad, 'boyfriend' => game.boyfriend, 'girlfriend' => game.gf])
 			if(char != null) poses.set(name, {x: char.x, y: char.y, camxoffset: 0, camyoffset: 0});
 
@@ -954,7 +954,7 @@ class CodenameScripts
 
 	public function setField(object:Dynamic, field:String, value:Dynamic)
 	{
-		if(object == FlxG.stage.window && ['x', 'y', 'width', 'height'].contains(field)) PlayState.windowResized = true;
+		PlayState.scriptSets(object, field);
 		if(object == null) missing('.$field of nothing');
 		else if(object == game && gameSet(field, value)) {}
 		else if(Std.isOfType(object, CodenameShader)) cast(object, CodenameShader).set(field, value);
@@ -1010,7 +1010,7 @@ class CodenameScripts
 			setField(object, 'y', args[1] == null ? 0 : args[1]);
 			return object;
 		}
-		else if(object == FlxG.stage.window && (name == 'resize' || name == 'move')) PlayState.windowResized = true;
+		else if(object == FlxG.stage.window) PlayState.scriptSets(object, name);
 		else if(object == flixel.math.FlxPoint.FlxBasePoint && name == 'get') return FlxPoint.get(args[0] == null ? 0 : args[0], args[1] == null ? 0 : args[1]);
 		else if(object == CustomFlxColor && name == 'interpolate') return (FlxColor.interpolate(args[0], args[1], args[2] == null ? 0.5 : args[2]) : Int);
 		else if(Std.isOfType(object, haxe.Constraints.IMap))

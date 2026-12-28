@@ -160,7 +160,21 @@ class ClientPrefs {
 		defaultButtons = gamepadBinds.copy();
 	}
 
+	// What a song's scripts change here is for that song, unless they save it, as Hypno's Lullaby V2's own options menu does.
+	// shortcut: not the settings of the gameplay changers (gameplaySettings), nor the keys
+	static var beforeSong:Map<String, Dynamic> = null;
+
+	public static function keepForSong()
+		beforeSong = [for (key in Reflect.fields(data)) if(key != 'gameplaySettings') key => Reflect.field(data, key)];
+
+	public static function restoreAfterSong()
+	{
+		if(beforeSong != null) for (key => value in beforeSong) Reflect.setField(data, key, value);
+		beforeSong = null;
+	}
+
 	public static function saveSettings() {
+		if(beforeSong != null) keepForSong();
 		for (key in Reflect.fields(data))
 			Reflect.setField(FlxG.save.data, key, Reflect.field(data, key));
 

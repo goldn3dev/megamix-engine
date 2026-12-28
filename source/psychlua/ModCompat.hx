@@ -237,9 +237,15 @@ class ModManager
 	public function getValue(name:String, player:Int):Float
 		return values.exists(name) ? values.get(name)[player] : 0;
 
+	static final MODIFIERS:EReg = ~/^(opponentSwap|flip|reverse|drunk|tipsy|tipsySpeed|alpha|sudden|boost|transform[0-3]?[XYZ])$/;
+
 	public function setValue(name:String, value:Float, player:Int = -1)
 	{
-		if(!values.exists(name)) values.set(name, [0, 0]);
+		if(!values.exists(name))
+		{
+			if(!MODIFIERS.match(name)) trace('Note modifier "$name" is not supported: it does nothing here');
+			values.set(name, [0, 0]);
+		}
 		for (i in 0...2) if(player < 0 || player == i) values.get(name)[i] = value;
 	}
 

@@ -44,6 +44,14 @@ class SmokeTest
 	static var timeSkip:Float = 0;
 	static var ending:String = null; // SMOKE_END: pause after the last screenshot, then die
 	static var windowState:String;
+	static var failed:Bool = false; // the run exits with 1: something wasn't put back, or a test mod says FAIL
+	static var songBefore:String = null; // the settings and the window before a song, which are to be the same after it
+
+	static function songSurroundings():String
+	{
+		var w = FlxG.stage.window;
+		return (w.fullscreen ? 'fullscreen ' : 'window ${w.x},${w.y} ') + ' ${w.width}x${w.height} "${w.title}" ${w.borderless} ${w.opacity} settings ' + haxe.Serializer.run(ClientPrefs.data);
+	}
 	static var resting:Bool = false;
 	static var restingIn:flixel.FlxState = null;
 	static var stuckNoted:Bool = false;
@@ -85,8 +93,9 @@ class SmokeTest
 		var args:Array<String> = Sys.getEnv('SMOKE_ARGS') != null ? Sys.getEnv('SMOKE_ARGS').split(' ') : Sys.args(); // SMOKE_ARGS: where a launch can't pass arguments (iOS simulator)
 		if(args[0] != '--smoke') return;
 		psychlua.ModCompat.ModManager.selfTest();
+		backend.ModConverter.selfTest();
 		MegaAchievements.selfTest();
-		if(Sys.getEnv('SMOKE_SAVES') != null) { backend.SaveFile.selfTest(Sys.getEnv('SMOKE_SAVES')); write('$out/smoke.log', 'SAVES OK'); }
+		if(Sys.getEnv('SMOKE_SAVES') != null) { backend.SaveFile.selfTest(Sys.getEnv('SMOKE_SAVES')); backend.LanFiles.selfTest(); write('$out/smoke.log', 'SAVES OK'); }
 		if(args[1] != null) index = Std.parseInt(args[1]);
 		only = args[2];
 		if(Sys.getEnv('SMOKE_HIDE') != null) FlxG.stage.window.x = -4000;
@@ -182,7 +191,18 @@ class SmokeTest
 		if(Sys.getEnv('SMOKE_UI') == 'scroll') // Freeplay: every song one a frame, then every mod; frames over 0.25 s go to smoke.log with what was picked
 		{
 			var menu = Std.downcast(FlxG.state, states.FreeplayState);
-			if(elapsed > 1 && !running) { running = true; FlxG.sound.playMusic(Paths.music('freakyMenu'), 0); MusicBeatState.switchState(new states.FreeplayState()); }
+			if(elapsed > 1 && !running)
+			{
+				running = true;
+				for (time in ['first', 'second']) // what every opening of Freeplay asks
+				{
+					var from:Float = haxe.Timer.stamp();
+					var found:Array<String> = [for (folder in Mods.getModDirectories()) if(backend.MegaUpdater.fixesMissing(folder) || backend.MegaUpdater.modOutdated(folder)) folder];
+					write('$out/smoke.log', 'FIXES CHECK	$time ${Math.round((haxe.Timer.stamp() - from) * 1000)} ms	${found.length} mods need something');
+				}
+				FlxG.sound.playMusic(Paths.music('freakyMenu'), 0);
+				MusicBeatState.switchState(new states.FreeplayState());
+			}
 			if(menu == null || elapsed < 4) return;
 			var now:Float = haxe.Timer.stamp();
 			if(scrollLast > 0 && now - scrollLast > 0.25) write('$out/smoke.log', 'SLOW	${Math.round((now - scrollLast) * 1000)} ms	$scrollNote');
@@ -1048,6 +1068,7 @@ class SmokeTest
 				if(turn != lanTurn) { lanTurn = turn; lanTurnAt = inSong; log('SELECT turn ${backend.Lan.selectName} picked ${backend.Lan.selectPicked} hover ${backend.Lan.selectHovered} mine ${backend.Lan.selectMine}'); }
 				if(inSong - lanTurnAt > 0.6 && once('selectShot$turn')) save('lan_${role}_select${backend.Lan.selectPicked == "" ? 0 : backend.Lan.selectPicked.split(",").length}');
 				var key:Null<lime.ui.KeyCode> = null; // the one picking: Right once a second into the turn, Enter from two seconds on
+				if(Sys.getEnv('SMOKE_LAN_DROP') == 'select' && inSong > 4) { log('leaves while parts are being picked'); Sys.exit(0); }
 				if(backend.Lan.selectMine && inSong > 5 && inSong - lanTurnAt > 1 && Sys.getEnv('SMOKE_LAN_RIGHT') == '1' && once('right$turn')) key = RIGHT;
 				else if(backend.Lan.selectMine && inSong > 6 && inSong - lanTurnAt > 2 && Math.floor(inSong / 1.5) != Math.floor((inSong - FlxG.elapsed) / 1.5)) key = RETURN;
 				if(key != null)
@@ -1250,8 +1271,6 @@ class SmokeTest
 
 	static var firsts:Map<String, Dynamic> = [];
 
-	static var failed:Bool = false; // what the run exits with
-
 	static function checkRestored()
 	{
 		var now:Map<String, String> = snapshot();
@@ -1316,6 +1335,13 @@ class SmokeTest
 	{
 		running = resting = false;
 		shot = preShot = 0;
+		var around:String = songSurroundings();
+		if(songBefore != null && around != songBefore)
+		{
+			failed = true;
+			write('$out/smoke.log', 'NOT PUT BACK	$songBefore -> $around');
+		}
+		songBefore = around;
 		stuckNoted = false;
 		ending = null;
 		windowX = FlxG.stage.window.x;
@@ -1323,8 +1349,8 @@ class SmokeTest
 		windowState = 'WINDOW 1280x720 "MegaMix Engine"';
 		if(index >= queue.length || (LAST != null && index > LAST))
 		{
-			write('$out/smoke.log', 'END "${FlxG.stage.window.title}" ${FlxG.stage.window.width}x${FlxG.stage.window.height}' + backend.Native.describeWindow() #if CODENAME_ALLOWED + (failed ? '	FAILED: something was not put back, or a test mod says FAIL' : '') #end);
-			Sys.exit(#if CODENAME_ALLOWED failed ? 1 : #end 0);
+			write('$out/smoke.log', 'END "${FlxG.stage.window.title}" ${FlxG.stage.window.width}x${FlxG.stage.window.height}' + backend.Native.describeWindow() + (failed ? '	FAILED: something was not put back, or a test mod says FAIL' : ''));
+			Sys.exit(failed ? 1 : 0);
 		}
 
 		var song:SongMetadata = queue[index];
@@ -1357,6 +1383,11 @@ class SmokeTest
 	public static function note(text:String)
 	{
 		text = text.replace('\n', ' ').replace('\r', ' ').replace('\t', ' ');
+		if(text.startsWith('FAIL ')) // of tools/testmods
+		{
+			failed = true;
+			write('$out/smoke.log', text);
+		}
 		if(notes.length < 25 && !notes.contains(text)) notes.push(text);
 	}
 

@@ -349,6 +349,10 @@ class PlayState extends MusicBeatState
 	}
 
 	static var windowResized:Bool = false;
+	/** A script sets this of the window: it's put back after the song, unlike where the player moves it **/
+	public static function scriptSets(object:Dynamic, field:String)
+		if(object == FlxG.stage.window && ['x', 'y', 'width', 'height', 'move', 'resize'].contains(field)) windowResized = true;
+
 	// Songs may move, resize or rename the window, but not for the rest of the game
 	var windowBefore:{x:Int, y:Int, width:Int, height:Int, title:String, borderless:Bool, opacity:Float, fullscreen:Bool, maximized:Bool, scaleMode:flixel.system.scaleModes.BaseScaleMode};
 	function restoreWindow()
@@ -529,6 +533,7 @@ class PlayState extends MusicBeatState
 
 		// for lua
 		instance = this;
+		ClientPrefs.keepForSong();
 
 		PauseSubState.songName = null; //Reset to default
 		playbackRate = backend.Lan.connected ? backend.Lan.matchSpeed : ClientPrefs.getGameplaySetting('songspeed'); // LAN: the match's speed, the same for both
@@ -3919,6 +3924,7 @@ class PlayState extends MusicBeatState
 		#end
 		stagesFunc(function(stage:BaseStage) stage.destroy());
 		restoreWindow();
+		ClientPrefs.restoreAfterSong();
 
 		#if VIDEOS_ALLOWED
 		if(videoCutscene != null)

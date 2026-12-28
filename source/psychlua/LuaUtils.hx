@@ -98,6 +98,7 @@ class LuaUtils
 			MusicBeatState.getVariables().set(variable, value);
 			return value;
 		}
+		PlayState.scriptSets(instance, variable);
 		Reflect.setProperty(instance, variable, value);
 		return value;
 	}

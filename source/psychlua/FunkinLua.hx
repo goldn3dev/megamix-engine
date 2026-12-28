@@ -702,6 +702,9 @@ class FunkinLua {
 			game.songHits = value;
 			game.RecalculateRating();
 		});
+		Lua_helper.add_callback(lua, "getScore", function() return game.songScore);
+		Lua_helper.add_callback(lua, "getMisses", function() return game.songMisses);
+		Lua_helper.add_callback(lua, "getHits", function() return game.songHits);
 		Lua_helper.add_callback(lua, "setHealth", function(value:Float = 1) game.health = value);
 		Lua_helper.add_callback(lua, "addHealth", function(value:Float = 0) game.health += value);
 		Lua_helper.add_callback(lua, "getHealth", function() return game.health);
@@ -710,7 +713,7 @@ class FunkinLua {
 		Lua_helper.add_callback(lua, "FlxColor", function(color:String) return FlxColor.fromString(color));
 		Lua_helper.add_callback(lua, "getColorFromName", function(color:String) return FlxColor.fromString(color));
 		Lua_helper.add_callback(lua, "getColorFromString", function(color:String) return FlxColor.fromString(color));
-		Lua_helper.add_callback(lua, "getColorFromHex", function(color:String) return FlxColor.fromString('#$color'));
+		Lua_helper.add_callback(lua, "getColorFromHex", function(color:String) return FlxColor.fromString(color.startsWith('0x') || color.startsWith('#') ? color : '#$color')); // with 0x too, as before 0.7
 
 		// precaching
 		Lua_helper.add_callback(lua, "addCharacterToList", function(name:String, type:String) {

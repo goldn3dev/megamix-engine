@@ -13,7 +13,8 @@ class ExtraFunctions
 	public static function getLyricsData(song:String, ?pack:String):Dynamic
 	{
 		var file:String = Paths.getTextFromFile('data/${Paths.formatToSongPath(song)}/lyrics.json');
-		try return file == null ? null : haxe.Json.parse(file) catch(e:Dynamic) return null;
+		try return file == null ? null : haxe.Json.parse(file) catch(e:Dynamic) trace('The lyrics of $song: $e');
+		return null;
 	}
 
 	public static function resolveLyricsLangData(data:Dynamic, lang:String):Dynamic
@@ -33,7 +34,7 @@ class ExtraFunctions
 		Lua_helper.add_callback(lua, "keyboardReleased", function(name:String) return Reflect.getProperty(FlxG.keys.justReleased, name));
 
 		Lua_helper.add_callback(lua, "anyGamepadJustPressed", function(name:String) return FlxG.gamepads.anyJustPressed(name));
-		Lua_helper.add_callback(lua, "anyGamepadPressed", function(name:String) FlxG.gamepads.anyPressed(name));
+		Lua_helper.add_callback(lua, "anyGamepadPressed", function(name:String) return FlxG.gamepads.anyPressed(name));
 		Lua_helper.add_callback(lua, "anyGamepadReleased", function(name:String) return FlxG.gamepads.anyJustReleased(name));
 
 		Lua_helper.add_callback(lua, "gamepadAnalogX", function(id:Int, ?leftStick:Bool = true)

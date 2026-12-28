@@ -257,10 +257,9 @@ class SonicCompat
 			if(lyricsOf != song)
 			{
 				lyricsOf = song;
-				var file:String = Paths.getTextFromFile('data/$song/lyrics.json');
-				lyrics = file == null ? {} : haxe.Json.parse(file);
+				lyrics = ExtraFunctions.resolveLyricsLangData(ExtraFunctions.getLyricsData(song), 'en-US');
 			}
-			var found:Dynamic = Reflect.field(Reflect.field(lyrics, "en-US"), key);
+			var found:Dynamic = Reflect.field(lyrics, key);
 			return found == null ? text : found;
 		});
 	}

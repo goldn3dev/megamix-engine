@@ -602,6 +602,7 @@ class CustomInterp extends crowplexus.hscript.Interp
 			return v;
 		}
 		if(o == FlxG && f == 'fullscreen') @:privateAccess PlayState.windowResized = true; // to be put back after the song
+		PlayState.scriptSets(o, f);
 		return super.set(o, f, v);
 	}
 
@@ -612,6 +613,7 @@ class CustomInterp extends crowplexus.hscript.Interp
 			PlayState.closeGame();
 			return null;
 		}
+		PlayState.scriptSets(o, funcToRun);
 		for (_using in usings) {
 			var v = _using.call(o, funcToRun, args);
 			if (v != null)
@@ -651,7 +653,7 @@ class CustomInterp extends crowplexus.hscript.Interp
 
 		// Psych Engine 0.6 ran every Lua script's runHaxeCode in one shared interpreter, so scripts used each other's variables
 		#if LUA_ALLOWED
-		if(PlayState.instance != null)
+		if(PlayState.instance != null && PlayState.instance.luaArray != null) // null once the song is being closed
 			@:privateAccess for (script in PlayState.instance.luaArray)
 				if(script.hscript != null && script.hscript.interp != this && script.hscript.interp.variables.exists(id))
 					return script.hscript.interp.variables.get(id);
