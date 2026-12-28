@@ -261,6 +261,19 @@ class SmokeTest
 			else if(elapsed > 20 && shot == 3) { save('outdated_replacing'); Sys.exit(0); }
 			return;
 		}
+		if(Sys.getEnv('SMOKE_UI') == 'onlinehelp') // the Multiplayer menu's online guide by keys, and back. Never opens its links: they'd come up in the real browser
+		{
+			if(elapsed > 1 && !running) { running = true; FlxG.sound.playMusic(Paths.music('freakyMenu'), 0); MusicBeatState.switchState(new states.MultiplayerState()); }
+			else if(elapsed > 6 && shot == 0) { shot = -1; @:privateAccess (cast FlxG.state:states.MultiplayerState).setMode('menu'); } // a new save asks for a name first
+			else if(elapsed > 7 && shot == -1) { shot = 1; pressKey(DOWN); }
+			else if(elapsed > 7.5 && shot == 1) { shot = 10; @:privateAccess FlxG.keys.getKey(flixel.input.keyboard.FlxKey.DOWN).release(); } // pressKey holds it
+			else if(elapsed > 8 && shot == 10) { shot = 2; pressKey(DOWN); }
+			else if(elapsed > 9 && shot == 2) { shot = 3; save('onlinehelp_menu'); pressKey(ENTER); }
+			else if(elapsed > 10 && shot == 3) { shot = 4; save('onlinehelp'); pressKey(RIGHT); }
+			else if(elapsed > 11 && shot == 4) { shot = 5; save('onlinehelp_right'); pressKey(ESCAPE); }
+			else if(elapsed > 12 && shot == 5) { save('onlinehelp_back'); Sys.exit(0); }
+			return;
+		}
 		if(Sys.getEnv('SMOKE_UI') == 'address') // Join by address: pasting replaces what is there, by Ctrl+V, Cmd+V and the button. Only reads the clipboard, and never shows or logs it
 		{
 			if(elapsed > 1 && !running) { running = true; FlxG.sound.playMusic(Paths.music('freakyMenu'), 0); MusicBeatState.switchState(new states.MultiplayerState()); }

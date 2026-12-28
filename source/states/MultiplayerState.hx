@@ -7,16 +7,23 @@ import objects.Alphabet;
 // The main menu's Multiplayer: make a LAN lobby, join one found on the network (as Minecraft's Open to LAN), or set the name others see
 class MultiplayerState extends MusicBeatState
 {
-	static final OPTIONS:Array<String> = ['Create Lobby', 'Join Lobby', 'Set Username', 'Back'];
+	static final OPTIONS:Array<String> = ['Create Lobby', 'Join Lobby', #if !mobile 'How to Play Online', #end 'Set Username', 'Back'];
+	static final LINKS:Array<Array<String>> = [ // the online guide's buttons
+		['GET PLAYIT', #if mac 'https://github.com/playit-cloud/playit-agent/releases/latest' #else 'https://playit.gg/download' #end], // its site has no Mac installer, its releases do
+		['MAKE THE TUNNEL', 'https://playit.gg/account/setup/new-tunnel'],
+		['FULL GUIDE', 'https://github.com/goldn3dev/megamix-engine/blob/main/docs/PLAY_ONLINE.md']
+	];
 
 	var items:Array<Alphabet> = [];
 	var curSelected:Int = 0;
-	var mode:String = 'menu'; // menu, join, name or address (Join by address: over the internet, through a tunnel such as playit.gg)
+	var mode:String = 'menu'; // menu, join, name, help (how to host over the internet) or address (Join by address: over the internet, through a tunnel such as playit.gg)
 	var info:FlxText;
 	var panel:FlxText; // the lobby list, or the name prompt
 	var nameBox:PsychUIInputText;
 	var pasteButton:FlxText; // Join by address: the clipboard's in place of what is in the box (a phone has no Ctrl+V)
 	var joinSelected:Int = 0;
+	var links:Array<FlxText> = [];
+	var linkSelected:Int = 0;
 	var backButton:FlxText; // the mouse's way out of the lobby list and the name prompt
 
 	override function create()
@@ -35,7 +42,7 @@ class MultiplayerState extends MusicBeatState
 
 		for (i => option in OPTIONS)
 		{
-			var item:Alphabet = new Alphabet(0, 170 + i * 110, option, true);
+			var item:Alphabet = new Alphabet(0, 130 + i * 100, option, true);
 			item.screenCenter(X);
 			items.push(item);
 			add(item);
@@ -51,6 +58,14 @@ class MultiplayerState extends MusicBeatState
 		pasteButton.setFormat(Paths.font('vcr.ttf'), 26, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		pasteButton.screenCenter(X);
 		add(pasteButton);
+
+		for (i => link in LINKS)
+		{
+			var button:FlxText = new FlxText(80 + i * 373, 575, 373, '[ ${link[0]} ]', 26);
+			button.setFormat(Paths.font('vcr.ttf'), 26, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+			links.push(button);
+			add(button);
+		}
 
 		info = new FlxText(0, FlxG.height - 60, FlxG.width, '', 20);
 		info.setFormat(Paths.font('vcr.ttf'), 20, 0xFFFFD84A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
@@ -72,7 +87,11 @@ class MultiplayerState extends MusicBeatState
 		nameBox.visible = nameBox.active = mode == 'name' || mode == 'address';
 		nameBox.maxLength = mode == 'address' ? 80 : 20;
 		pasteButton.visible = mode == 'address';
-		backButton.visible = #if mobile false #else mode == 'join' || mode == 'address' || (mode == 'name' && FlxG.save.data.lanName != null) #end;
+		backButton.visible = #if mobile false #else mode == 'join' || mode == 'address' || mode == 'help' || (mode == 'name' && FlxG.save.data.lanName != null) #end;
+		for (link in links) link.visible = mode == 'help';
+		panel.size = mode == 'help' ? 22 : 30;
+		panel.alignment = mode == 'help' ? LEFT : CENTER;
+		panel.y = mode == 'help' ? 95 : 150;
 		panel.text = '';
 		info.text = mode == 'menu' ? 'You are "${Lan.myName()}"' : '';
 		if(mode == 'name')
@@ -89,6 +108,18 @@ class MultiplayerState extends MusicBeatState
 			panel.text = 'JOIN BY ADDRESS\nThe host\'s address and port, as playit.gg shows it\n(the host points a UDP or TCP tunnel at port ${Lan.PORT})';
 		}
 		else PsychUIInputText.focusOn = null;
+		if(mode == 'help')
+		{
+			panel.text = 'PLAY ONLINE WITH PLAYIT.GG\nOnly the host needs it. It\'s free, and steps 1 to 3 are only for the first time.\n\n'
+				+ '1. Get playit, install it and open it.\n'
+				#if mac + '   macOS blocks it at first, because playit doesn\'t sign it. To allow it:\n   System Settings > Privacy & Security > Open Anyway.\n' #end
+				+ '2. Open the link playit shows and sign in, so it knows this computer.\n'
+				+ '3. Make a tunnel: pick Custom UDP (or Other software, then UDP), port ${Lan.PORT},\n   and this computer. Its local address must be 127.0.0.1, port ${Lan.PORT}.\n'
+				+ '4. Choose Create Lobby here. Keep playit running while you play.\n'
+				+ '5. Copy the tunnel\'s address (like name.ply.gg:12345) and send it to your friends.\n\n'
+				+ 'YOUR FRIENDS only need MegaMix: Join Lobby > Join by address...';
+			info.text = 'LEFT/RIGHT: pick   ENTER: open in your browser   ESCAPE: back';
+		}
 		ClientPrefs.toggleVolumeKeys(mode != 'name' && mode != 'address');
 		if(mode == 'join') Lan.find() else if(mode != 'address') Lan.stopFinding();
 		select(0);
@@ -183,6 +214,23 @@ class MultiplayerState extends MusicBeatState
 				}
 				else info.text = (Lan.status.length > 0 ? Lan.status + '\n' : '') + (typed.length > 0 ? #if mobile 'ENTER: join' #else 'ENTER or click here: join' #end : 'Type the address');
 
+			case 'help':
+				var picked:Int = linkSelected;
+				if(controls.UI_LEFT_P) picked--;
+				if(controls.UI_RIGHT_P) picked++;
+				for (i => link in links)
+					if(moved && FlxG.mouse.overlaps(link))
+					{
+						picked = i;
+						clicked = pressed;
+					}
+				picked = FlxMath.wrap(picked, 0, links.length - 1);
+				if(picked != linkSelected) FlxG.sound.play(Paths.sound('scrollMenu'));
+				linkSelected = picked;
+				for (i => link in links) link.color = i == linkSelected ? 0xFFFFD84A : FlxColor.WHITE;
+				if(controls.BACK || clickedBack) setMode('menu');
+				else if(controls.ACCEPT || clicked) CoolUtil.browserLoad(LINKS[linkSelected][1]);
+
 			default:
 				if(controls.UI_UP_P) select(-1);
 				if(controls.UI_DOWN_P) select(1);
@@ -204,6 +252,8 @@ class MultiplayerState extends MusicBeatState
 							else info.text = Lan.status;
 						case 'Join Lobby':
 							setMode('join');
+						case 'How to Play Online':
+							setMode('help');
 						case 'Set Username':
 							setMode('name');
 						default:
