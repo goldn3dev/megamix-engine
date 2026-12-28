@@ -37,6 +37,7 @@ class Note extends FlxSprite
 	public var wasGoodHit:Bool = false;
 	public var lanMissed:Bool = false; // megamix LAN: the other player missed it
 	public var lanLate:Float = 0; // megamix LAN: how much was added to strumTime for the connection's lag (Lan.late)
+	public var lanSang:Bool = false; // megamix LAN: their character sang it already, on time
 	var lanDelayed:Bool = false;
 
 	/** megamix LAN: puts the other player's note (a hold with its start) later by the connection's lag, once **/

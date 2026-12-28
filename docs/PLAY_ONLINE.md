@@ -63,4 +63,6 @@ Press **Y** to type to everyone in the lobby, also during a song, **Enter** to s
   `192.168.65.254` (Docker Desktop's address for your computer), or use playit's own installer from step 1 instead.
 - **"That isn't an address":** copy it again from playit, without spaces.
 - **A song is missing from the list:** you can only play songs that both of you have.
+- **`PING` under the scores** is how long a message takes to the other game and back. Their notes run later by about half of it,
+  so hits and misses look right; above about 500 ms their side plays by itself and only misses are shown.
 - **It stutters or pauses:** the internet path is slow. Try another playit region, or let someone else host.

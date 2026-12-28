@@ -2255,6 +2255,15 @@ class PlayState extends MusicBeatState
 							daNote.followStrumNote(strum, fakeCrochet, songSpeed / playbackRate);
 							if(!noModcharts) modManager.placeNote(this, daNote, strum);
 
+							// LAN: the other player's character sings along with the song, only their notes wait for word of a hit
+							if(daNote.lanLate > 0 && !daNote.lanSang && !daNote.lanMissed && !daNote.wasGoodHit && !daNote.ignoreNote && !daNote.hitCausesMiss && !lanOwnAnims
+								&& daNote.strumTime - daNote.lanLate <= Conductor.songPosition)
+							{
+								daNote.lanSang = true;
+								if(daNote.mine) playerSing(daNote);
+								else opponentSing(daNote);
+							}
+
 							if(daNote.mine)
 							{
 								if(cpuControlled && !daNote.blockHit && daNote.canBeHit && (daNote.isSustainNote || daNote.strumTime <= Conductor.songPosition)
@@ -2494,6 +2503,7 @@ class PlayState extends MusicBeatState
 		char.playAnim(char.singAnim(singAnimations[lane] + 'miss' + (found == null ? '' : found.animSuffix)), true);
 		char.holdTimer = 0;
 	}
+	var lanOwnAnims:Bool = false; // a script picks their character's animations when a note is hit: they wait for that then
 	var lanHits:Array<Note> = []; // the last ones the other side hit, which are destroyed by now: they may turn out to be missed
 	var lanRivalTag:objects.LanNameTag;
 	var lanMyTag:objects.LanNameTag;
@@ -3748,13 +3758,9 @@ class PlayState extends MusicBeatState
 		myVocals().volume = 0;
 	}
 
-	function opponentNoteHit(note:Note):Void
+	// their character does what the note is for
+	function opponentSing(note:Note):Void
 	{
-		if(noteScripts('HitPre', note) == LuaUtils.Function_Stop) return;
-
-		if (songName != 'tutorial')
-			camZooming = true;
-
 		if(note.noteType == 'Hey!' && opponentChar().hasAnimation('hey'))
 		{
 			opponentChar().playAnim('hey', true);
@@ -3782,12 +3788,66 @@ class PlayState extends MusicBeatState
 				char.holdTimer = 0;
 			}
 		}
+	}
+
+	function playerSing(note:Note):Void
+	{
+		if(!note.noAnimation)
+		{
+			var animToPlay:String = singAnimations[Std.int(Math.abs(Math.min(singAnimations.length-1, note.noteData)))] + note.animSuffix;
+
+			var char:Character = playerChar();
+			var animCheck:String = 'hey';
+			if(note.gfNote)
+			{
+				char = gf;
+				animCheck = 'cheer';
+			}
+
+			if(char != null)
+			{
+				var canPlay:Bool = true;
+				animToPlay = char.singAnim(animToPlay);
+				if(note.isSustainNote)
+				{
+					var holdAnim:String = animToPlay + '-hold';
+					if(char.animation.exists(holdAnim)) animToPlay = holdAnim;
+					if(char.getAnimationName() == holdAnim || char.getAnimationName() == holdAnim + '-loop') canPlay = false;
+				}
+
+				if(canPlay) char.playAnim(animToPlay, true);
+				char.holdTimer = 0;
+
+				if(note.noteType == 'Hey!')
+				{
+					if(char.hasAnimation(animCheck))
+					{
+						char.playAnim(animCheck, true);
+						char.specialAnim = true;
+						char.heyTimer = 0.6;
+					}
+				}
+			}
+		}
+	}
+
+	function opponentNoteHit(note:Note):Void
+	{
+		if(noteScripts('HitPre', note) == LuaUtils.Function_Stop) return;
+
+		if (songName != 'tutorial')
+			camZooming = true;
+
+		if(!note.lanSang) opponentSing(note);
 
 		if(opponentVocals.length <= 0) vocals.volume = 1;
 		strumPlayAnim(!note.mustPress, Std.int(Math.abs(note.noteData)), Conductor.stepCrochet * 1.25 / 1000 / playbackRate);
 		note.hitByOpponent = true;
 		
+		var sings:Character = note.gfNote ? gf : opponentChar();
+		var singing:String = sings == null ? null : sings.getAnimationName();
 		noteScripts('Hit', note);
+		if(note.lanSang && sings != null && sings.getAnimationName() != singing) lanOwnAnims = true;
 
 		if(backend.Lan.connected && !note.isSustainNote && lanHits.push(note) > 32) lanHits.shift();
 		if (!note.isSustainNote) invalidateNote(note);
@@ -3809,43 +3869,7 @@ class PlayState extends MusicBeatState
 
 		if(!note.hitCausesMiss) //Common notes
 		{
-			if(!note.noAnimation)
-			{
-				var animToPlay:String = singAnimations[Std.int(Math.abs(Math.min(singAnimations.length-1, note.noteData)))] + note.animSuffix;
-
-				var char:Character = playerChar();
-				var animCheck:String = 'hey';
-				if(note.gfNote)
-				{
-					char = gf;
-					animCheck = 'cheer';
-				}
-
-				if(char != null)
-				{
-					var canPlay:Bool = true;
-					animToPlay = char.singAnim(animToPlay);
-					if(note.isSustainNote)
-					{
-						var holdAnim:String = animToPlay + '-hold';
-						if(char.animation.exists(holdAnim)) animToPlay = holdAnim;
-						if(char.getAnimationName() == holdAnim || char.getAnimationName() == holdAnim + '-loop') canPlay = false;
-					}
-	
-					if(canPlay) char.playAnim(animToPlay, true);
-					char.holdTimer = 0;
-
-					if(note.noteType == 'Hey!')
-					{
-						if(char.hasAnimation(animCheck))
-						{
-							char.playAnim(animCheck, true);
-							char.specialAnim = true;
-							char.heyTimer = 0.6;
-						}
-					}
-				}
-			}
+			if(!note.lanSang) playerSing(note);
 
 			if(!cpuControlled)
 			{

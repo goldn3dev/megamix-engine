@@ -2448,7 +2448,12 @@ class PlayState extends MusicBeatState
 
 			if (strumLine != null) strumLine.addHealth(event.healthGain);
 
-			if (!event.animCancelled)
+			var sang:Bool = note.lanSang; // megamix LAN: on time, before word of the hit; a script that wants another animation gets it from now on
+			if (sang && (event.animCancelled || event.characters != strumLine.characters || event.direction != note.strumID || event.animSuffix != strumLine.lanSuffix(note))) {
+				strumLine.lanOwnAnims = true;
+				sang = false;
+			}
+			if (!event.animCancelled && !sang)
 				for(char in event.characters)
 					if (char != null)
 						char.playSingAnim(event.direction, event.animSuffix, SING, event.forceAnim);

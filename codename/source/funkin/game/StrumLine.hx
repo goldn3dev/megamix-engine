@@ -225,6 +225,11 @@ class StrumLine extends FlxTypedGroup<Strum> {
 		notes.forEach(updateNote);
 	}
 
+	/** megamix LAN: a script picks the characters' animations when a note is hit: they wait for that then **/
+	public var lanOwnAnims:Bool = false;
+	public function lanSuffix(note:Note):String
+		return note.animSuffix.getDefault(note.strumID < members.length ? members[note.strumID].animSuffix : animSuffix);
+
 	var __updateNote_strum:Strum;
 	var __updateNote_songPos:Float;
 	var __updateNote_event:NoteUpdateEvent;
@@ -235,7 +240,15 @@ class StrumLine extends FlxTypedGroup<Strum> {
 	public function updateNote(daNote:Note) {
 		__updateNote_strum = members[daNote.noteData];
 		if (__updateNote_strum == null) return;
-		if (cpu && backend.Lan.connected && PlayState.instance != null && PlayState.instance.lanTheirs(this)) daNote.lanDelay(); // the first time it's near
+		if (cpu && backend.Lan.connected && PlayState.instance != null && PlayState.instance.lanTheirs(this)) {
+			daNote.lanDelay(); // the first time it's near
+			// their character sings along with the song, only their notes wait for word of a hit
+			if (daNote.lanLate > 0 && !daNote.lanSang && !daNote.lanMissed && !daNote.wasGoodHit && !daNote.avoid && !lanOwnAnims && daNote.noteType == null
+				&& daNote.strumTime - daNote.lanLate <= __updateNote_songPos) {
+				daNote.lanSang = true;
+				for (char in characters) if (char != null) char.playSingAnim(daNote.strumID, lanSuffix(daNote), SING, true);
+			}
+		}
 
 		__updateNote_event.recycle(daNote, FlxG.elapsed, __updateNote_strum);
 		onNoteUpdate.dispatch(__updateNote_event);
