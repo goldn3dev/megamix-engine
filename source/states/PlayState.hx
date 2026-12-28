@@ -2253,7 +2253,7 @@ class PlayState extends MusicBeatState
 							if(daNote.mine)
 							{
 								if(cpuControlled && !daNote.blockHit && daNote.canBeHit && (daNote.isSustainNote || daNote.strumTime <= Conductor.songPosition)
-									&& (!backend.Lan.spectating || (daNote.isSustainNote && daNote.parent != null && daNote.parent.wasGoodHit && !daNote.lanMissed))) // LAN, watching: BF's player hits the heads
+									&& (!backend.Lan.spectating || (!backend.Lan.watching && !daNote.lanMissed) || (daNote.isSustainNote && daNote.parent != null && daNote.parent.wasGoodHit && !daNote.lanMissed))) // LAN, watching: BF's player hits the heads
 									goodNoteHit(daNote);
 							}
 							else if (daNote.wasGoodHit && !daNote.hitByOpponent && !daNote.ignoreNote)
@@ -2350,6 +2350,18 @@ class PlayState extends MusicBeatState
 				if(note.alpha < least) note.alpha = least;
 				if(ownCameras) note.cameras = null;
 			}
+		if(ownCameras) for (i => strum in myStrums().members) // a mod that put the opponent's arrows in its scene keeps moving them to places there (Gamebreaker)
+		{
+			if(strum == null || lanHomes[i] == null) continue;
+			if(@:privateAccess strum._cameras != null) lanScene[i] = strum.camera != camHUD && strum.camera != camOther;
+			if(!lanScene[i]) continue;
+			var home = lanHomes[i];
+			strum.setPosition(home.x, home.y);
+			strum.scale.set(home.scale, home.scale);
+			strum.direction = 90;
+			strum.downScroll = ClientPrefs.data.downScroll;
+			strum.cameras = null;
+		}
 		if(!myNotesDue) return;
 
 		if(backend.Lan.connected && !backend.Lan.spectating) cpuControlled = false;
@@ -2362,17 +2374,7 @@ class PlayState extends MusicBeatState
 		{
 			if(strum == null) continue;
 			var home = lanHomes[i];
-			if(ownCameras)
-			{
-				if(home != null && strum.camera != camHUD && strum.camera != camOther && @:privateAccess strum._cameras != null) // in the mod's scene
-				{
-					strum.setPosition(home.x, home.y);
-					strum.scale.set(home.scale, home.scale);
-					strum.direction = 90;
-					strum.downScroll = ClientPrefs.data.downScroll;
-				}
-				strum.cameras = null;
-			}
+			if(ownCameras) strum.cameras = null;
 			if(!ownCameras) for (cam in [camHUD, strum.camera]) // the opponent's own camera stays by itself
 			{
 				if(cam == null || cam == camGame) continue;
@@ -2427,6 +2429,7 @@ class PlayState extends MusicBeatState
 	var camMine:backend.NotesCamera = null;
 
 	var lanHomes:Array<{x:Float, y:Float, scale:Float}> = []; // where this player's strums started
+	var lanScene:Array<Bool> = []; // which of them a mod put in its scene
 
 	// LAN: the other player hit or missed this note of theirs. line -2: BF's player's, for one watching, whose own notes those are.
 	// -10 and below: a 3-way song's part (-10 - its slot), whose notes have its name as their type, on whichever lanes its script put them
@@ -2437,12 +2440,16 @@ class PlayState extends MusicBeatState
 		var bfSide:Bool = line == -2;
 		var found:Note = null;
 		for (note in notes.members)
-			if(note != null && note.exists && (part != null ? note.noteType == part : note.mine == bfSide) && (part != null ? note.noteData % 4 : note.noteData) == lane && Math.abs(note.strumTime - time) < 2
-				&& (!hit || (!note.isSustainNote && !note.hitByOpponent && !(note.mine && note.wasGoodHit))))
+		{
+			if(note == null || !note.exists || (part != null ? note.noteType != part : note.mine != bfSide) || (part != null ? note.noteData % 4 : note.noteData) != lane) continue;
+			if(Math.abs(note.strumTime - time) < 2)
 			{
+				if(hit && (note.isSustainNote || note.hitByOpponent || (note.mine && note.wasGoodHit))) continue;
 				found = note;
 				if(!note.isSustainNote) break;
 			}
+			else if(!hit && note.isSustainNote && !note.lanMissed && note.parent != null && note.parent.strumTime < time + 2 && note.strumTime > time) found = note; // what's left of a hold whose start was hit here, before word of the miss
+		}
 		if(part != null) bfSide = found != null && found.mine; // the part one watching sees as theirs
 		if(hit)
 		{
@@ -2471,10 +2478,12 @@ class PlayState extends MusicBeatState
 			if(found.gfNote) char = gf;
 			noteScripts('Miss', found);
 		}
+		else for (note in lanHits) if(note.noteData == lane && Math.abs(note.strumTime - time) < 2 && note.gfNote) char = gf;
 		if(char == null || !char.hasMissAnimations || (found != null && found.noMissAnimation)) return;
 		char.playAnim(char.singAnim(singAnimations[lane] + 'miss' + (found == null ? '' : found.animSuffix)), true);
 		char.holdTimer = 0;
 	}
+	var lanHits:Array<Note> = []; // the last ones the other side hit, which are destroyed by now: they may turn out to be missed
 	var lanRivalTag:objects.LanNameTag;
 	var lanMyTag:objects.LanNameTag;
 	var lanTrioTags:Array<objects.LanNameTag> = [];
@@ -3769,6 +3778,7 @@ class PlayState extends MusicBeatState
 		
 		noteScripts('Hit', note);
 
+		if(backend.Lan.connected && !note.isSustainNote && lanHits.push(note) > 32) lanHits.shift();
 		if (!note.isSustainNote) invalidateNote(note);
 	}
 

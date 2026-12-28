@@ -170,8 +170,12 @@ class Lan
 
 	/** The other player's notes as they hit or miss them (hit, the note's time, its lane, its Codename strumline or -1): each PlayState sets its own **/
 	public static var onRivalNote:(Bool, Float, Int, Int)->Void = null;
-	/** Their notes are being told this song: their side waits for those instead of hitting everything by itself **/
-	public static var watching(default, null):Bool = false;
+	/** Their notes are being told this song, in time to be seen: their side waits for those instead of hitting everything by itself.
+		Over a slow connection it does hit everything, and what they missed is shown once that is known. **/
+	public static var watching(get, never):Bool;
+	static inline function get_watching():Bool return told && lateness < 40;
+	static var told:Bool = false;
+	static var lateness:Float = 0; // ms after a note's time that word of their hit comes, on average
 	static var skipVoted:Bool = false; // this player wants to skip the cutscene
 
 	// pausing: held for 2 seconds pauses both games; both resume together, 3 seconds after both said so, at the same spot
@@ -884,7 +888,7 @@ class Lan
 				release();
 			}
 			swapAsked = pickAsked = false;
-			watching = false;
+			told = false;
 			LanFiles.stop();
 			LanSong.setPitch(1);
 			forgetPicks();
@@ -974,7 +978,7 @@ class Lan
 		pausingOf.clear();
 		picker = 0;
 		swapAsked = pickAsked = false;
-		watching = false;
+		told = false;
 		LanFiles.stop();
 		LanSong.setPitch(1);
 		status = 'Lost the connection to $who';
@@ -1067,7 +1071,7 @@ class Lan
 	static function clearMatch()
 	{
 		started = sentReady = aborted = false;
-		watching = skipVoted = false;
+		told = skipVoted = false;
 		liveOf.clear(); finalOf.clear(); readyOf.clear(); outOf.clear(); waitOn.clear(); skipOf.clear(); resumeOf.clear(); pauseAt.clear(); pausingOf.clear();
 		health = 1;
 		startFn = null;
@@ -1396,7 +1400,9 @@ class Lan
 				// the first player of each side but mine is seen playing (whoever watches sees both)
 				if(slot >= 0 && Lambda.find(match, p -> p.slot == slot).id == from && (spectating || slot != slotNow()))
 				{
-					watching = true;
+					if(!told) lateness = (hosting ? linkOf(from).sync : sync).rtt * 500; // half the way there and back, until there are notes to go by
+					told = true;
+					if(m[2] == '1' && LanSong.stats() != null) lateness += ((LanSong.pos() - f(3)) / matchSpeed - lateness) * 0.1;
 					if(trio) line = -10 - slot; // Psych: whose part's
 					else if(spectating && slot == 0 && line < 0) line = -2; // Psych: BF's notes, which are "mine" for one watching
 					if(onRivalNote != null && LanSong.stats() != null) onRivalNote(m[2] == '1', f(3), n(4), line); // a note can outlast the song

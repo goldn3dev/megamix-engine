@@ -250,7 +250,7 @@ class StrumLine extends FlxTypedGroup<Strum> {
 				daNote.tooLate = true;
 		}
 
-		var lanWait:Bool = cpu && backend.Lan.watching && PlayState.instance != null && PlayState.instance.lanTheirs(this) // megamix LAN: the other player hits their own notes
+		var lanWait:Bool = cpu && (daNote.lanMissed || backend.Lan.watching) && PlayState.instance != null && PlayState.instance.lanTheirs(this) // megamix LAN: the other player hits their own notes
 			&& (daNote.lanMissed || !daNote.isSustainNote || !daNote.sustainParent.wasGoodHit);
 		if (cpu && !lanWait && __updateNote_event.__autoCPUHit && !daNote.avoid && !daNote.wasGoodHit && daNote.strumTime < __updateNote_songPos) {
 			if (PlayState.instance != null) PlayState.instance.goodNoteHit(this, daNote);

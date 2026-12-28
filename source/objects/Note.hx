@@ -542,7 +542,7 @@ class Note extends FlxSprite
 		{
 			canBeHit = false;
 
-			if (!wasGoodHit && strumTime <= Conductor.songPosition && (!backend.Lan.watching || ignoreNote || (isSustainNote && !lanMissed) || (noteType == backend.Lan.cpuPart && noteType != ''))) // LAN: the other player hits their own (the computer, a part nobody plays)
+			if (!wasGoodHit && !lanMissed && strumTime <= Conductor.songPosition && (!backend.Lan.watching || ignoreNote || isSustainNote || (noteType == backend.Lan.cpuPart && noteType != ''))) // LAN: the other player hits their own (the computer, a part nobody plays)
 			{
 				if(!isSustainNote || (prevNote.wasGoodHit && !ignoreNote))
 					wasGoodHit = true;
