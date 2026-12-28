@@ -114,7 +114,7 @@ class MultiplayerState extends MusicBeatState
 				+ '1. Get playit, install it and open it.\n'
 				#if mac + '   macOS blocks it at first, because playit doesn\'t sign it. To allow it:\n   System Settings > Privacy & Security > Open Anyway.\n' #end
 				+ '2. Open the link playit shows and sign in, so it knows this computer.\n'
-				+ '3. Make a tunnel: pick Custom UDP (or Other software, then UDP), port ${Lan.PORT},\n   and this computer. Its local address must be 127.0.0.1, port ${Lan.PORT}.\n'
+				+ '3. Make a tunnel: pick Custom UDP (or Other software, then UDP), port ${Lan.PORT},\n   and this computer. Its local address must be 127.0.0.1, port ${Lan.PORT}\n   (192.168.65.254 if playit runs in Docker).\n'
 				+ '4. Choose Create Lobby here. Keep playit running while you play.\n'
 				+ '5. Copy the tunnel\'s address (like name.ply.gg:12345) and send it to your friends.\n\n'
 				+ 'YOUR FRIENDS only need MegaMix: Join Lobby > Join by address...';

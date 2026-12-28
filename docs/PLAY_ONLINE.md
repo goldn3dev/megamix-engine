@@ -54,6 +54,8 @@ Anyone with the address can join while your lobby is open, so only give it to pe
 
 - **Nobody can join:** the lobby has to be open and playit has to be running, on the same computer.
 - **Still nothing:** check that the tunnel is **UDP**, that both ports are **7766** and that Proxy Protocol is **None**.
+- **playit runs in Docker on a Mac or Windows PC:** `127.0.0.1` is Docker's own virtual machine there, not your computer. Set **Local IP** to
+  `192.168.65.254` (Docker Desktop's address for your computer), or use playit's own installer from step 1 instead.
 - **"That isn't an address":** copy it again from playit, without spaces.
 - **A song is missing from the list:** you can only play songs that both of you have.
 - **It stutters or pauses:** the internet path is slow. Try another playit region, or let someone else host.

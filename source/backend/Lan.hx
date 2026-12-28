@@ -1246,7 +1246,7 @@ class Lan
 				stopFinding();
 				start(m[2]);
 			case 'failed':
-				status = 'Could not join ${m[2]}';
+				status = 'Could not join ${m[2]}: no lobby answers there';
 			case 'lost':
 				dropped(m[2]);
 			case 'msg':
