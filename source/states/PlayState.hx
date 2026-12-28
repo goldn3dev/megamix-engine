@@ -2351,7 +2351,7 @@ class PlayState extends MusicBeatState
 		canPress = true;
 		if(strumsBlocked.contains(true)) strumsBlocked = [];
 		noteGroup.visible = strumLineNotes.visible = notes.visible = true;
-		if(ownCameras) strumLineNotes.cameras = notes.cameras = null;
+		if(ownCameras) for (group in [(strumLineNotes:FlxBasic), notes]) group.cameras = noteGroup.members.contains(group) ? null : [camHUD]; // one a mod took out of it has no other camera
 		for (i => strum in myStrums().members)
 		{
 			if(strum == null) continue;
@@ -2411,7 +2411,10 @@ class PlayState extends MusicBeatState
 		for (spr in hidden) spr.visible = false;
 		var was = @:privateAccess noteGroup._cameras;
 		noteGroup.cameras = [camMine];
+		var moved:Array<FlxBasic> = [for (group in [(strumLineNotes:FlxBasic), notes]) if(group != null && !noteGroup.members.contains(group)) group]; // a mod can take them out of noteGroup, to put them behind something (Gamebreaker)
+		for (group in moved) group.cameras = [camMine];
 		super.draw();
+		for (group in moved) group.cameras = [camHUD];
 		noteGroup.cameras = was;
 		for (spr in hidden) spr.visible = true;
 	}
