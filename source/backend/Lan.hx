@@ -1350,7 +1350,7 @@ class Lan
 					mergeLibraries();
 					someoneLeft();
 				}
-				catch(e:Dynamic) {}
+				catch(e:Dynamic) trace('LAN: the list of players could not be read: $e');
 			case 'ping':
 				if(hosting) sendTo(linkOf(from), ['pong', m[1], arrived, now()]);
 				else send(['pong', m[1], arrived, now()]);
