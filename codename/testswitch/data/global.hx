@@ -30,6 +30,14 @@ function postStateSwitch() {
 	FlxG.stage.window.resizable = false;
 	FlxG.stage.window.opacity = 0.5;
 	FlxG.stage.window.resize(640, 480);
+	FlxG.maxElapsed = 0.5;
+	FlxG.mouse.enabled = false;
 	FlxG.signals.postUpdate.add(() -> {});
 	trace("PASS everything changed");
 }
+
+var save = FlxG.save;
+lime.app.Application.current.onExit.add(function(_) {
+	save.data.closed = true;
+	trace((FlxG.save == save ? "PASS" : "FAIL") + " closed while the save is still this mod's");
+});

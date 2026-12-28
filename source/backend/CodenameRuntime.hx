@@ -159,6 +159,7 @@ class CodenameRuntime
 	static function leave():FlxState
 	{
 		var what:String = song != null ? song.name : mod;
+		closeMod();
 		try
 		{
 			Options.save();
@@ -167,20 +168,20 @@ class CodenameRuntime
 		catch(e:haxe.Exception) trace('Codename\'s saves: ${e.message}');
 
 		// what its scripts and caches still hold on to
-		try
-		{
-			funkin.backend.scripting.GlobalScript.destroy();
-			funkin.backend.assets.ModsFolder.onModSwitch.removeAll();
-			funkin.backend.assets.Paths.assetsTree.unloadLibraries();
-			funkin.backend.system.modules.FunkinCache.instance.clear();
-		}
-		catch(e:haxe.Exception) trace('Codename\'s cleanup: ${e.details()}');
-		funkin.backend.utils.MemoryUtil.disableCount = 0;
-		funkin.backend.utils.MemoryUtil.enable();
-
+		undo.push(() -> funkin.backend.system.modules.FunkinCache.instance.clear());
+		undo.push(() -> funkin.backend.assets.Paths.assetsTree.unloadLibraries());
+		undo.push(() -> funkin.backend.assets.ModsFolder.onModSwitch.removeAll());
+		undo.push(() -> funkin.backend.scripting.Script.staticVariables.clear());
+		undo.push(() -> funkin.backend.scripting.GlobalScript.destroy());
 		states.PlayState.skipTarget = -1; // in case it was left while restarting a song for Skip Time
 		SongSkip.hide();
-		while(undo.length > 0) undo.pop()();
+		while(undo.length > 0) // one that fails, such as for what a script broke, doesn't keep the others from being put back
+		{
+			var step = undo.pop();
+			try step() catch(e:haxe.Exception) trace('Codename\'s cleanup: ${e.details()}');
+		}
+		funkin.backend.utils.MemoryUtil.disableCount = 0;
+		funkin.backend.utils.MemoryUtil.enable();
 		FlxG.codename = false;
 		mod = null;
 		song = null;
@@ -199,6 +200,8 @@ class CodenameRuntime
 	{
 		FlxG.game.onError = null;
 		trace(e.details());
+
+		for (signal in signals()) Reflect.setProperty(signal, 'handlers', []); // none of the mod's runs until leave() puts these back
 
 		// the state may be half made
 		try FlxG.state.destroy() catch(e:haxe.Exception) trace(e.message);
@@ -234,18 +237,46 @@ ${e.details()}', 'Codename Engine mod');
 		openfl.Assets.cache.clear();
 	}
 
-	/** Remembers everything that Codename changes about the game. **/
 	/** Every Codename mod has a part of the save file for itself. Codename's settings, which are opened before, are for all of them. **/
 	public static function openSave(mod:String)
 	{
 		FlxG.save.flush();
 		if(FunkinSave.save != null) FunkinSave.flush();
 		FunkinSave.highscores.clear();
+		if(mod != null) CodenameRuntime.mod = mod; // Codename can go from a mod to another by itself
 		FlxSave.room = 'mods/$mod';
 		FlxG.save.bind('mods', SAVE_PATH);
 		if(mod == 'bikini-horrors') FlxG.save.data.adUnlocked = true; // Made in China's skip button, which the song has to be played through for otherwise
 	}
 
+	/** What runs when the game closes, without what a mod's scripts add: Event's three lists **/
+	static var onExit:Array<Array<Dynamic>> = null;
+	static final EVENT_FIELDS:Array<String> = ['__listeners', '__repeat', '__priorities'];
+
+	/** Before a mod's scripts load. Not earlier: Codename adds its own two just once, and those are to stay. **/
+	public static function keepExit()
+		onExit = [for (field in EVENT_FIELDS) (Reflect.field(Application.current.onExit, field):Array<Dynamic>).copy()];
+
+	/** For a mod, leaving it is the game closing: Gorefield saves the week's progress then. While the save is still its own. **/
+	public static function closeMod()
+	{
+		if(onExit == null) return;
+		var own = onExit;
+		var added:Array<Dynamic> = [for (listener in (cast Application.current.onExit.__listeners:Array<Dynamic>)) if(!own[0].contains(listener)) listener];
+		onExit = null;
+		for (i => field in EVENT_FIELDS) Reflect.setField(Application.current.onExit, field, own[i]);
+		for (listener in added)
+			try listener(0) catch(e:haxe.Exception) trace('What $mod does when the game closes: ${e.message}');
+	}
+
+	static function signals():Array<Dynamic>
+		return [FlxG.signals.preStateSwitch, FlxG.signals.postStateSwitch, FlxG.signals.preStateCreate, FlxG.signals.gameResized,
+			FlxG.signals.preUpdate, FlxG.signals.postUpdate, FlxG.signals.preDraw, FlxG.signals.postDraw, FlxG.signals.focusGained, FlxG.signals.focusLost,
+			FlxG.signals.preGameReset, FlxG.signals.postGameReset, FlxG.signals.preGameStart, FlxG.signals.postGameStart,
+			FlxG.cameras.cameraAdded, FlxG.cameras.cameraRemoved, FlxG.cameras.cameraResized, FlxG.cameras.preCameraResized,
+			FlxG.sound.onVolumeChange];
+
+	/** Remembers everything that Codename changes about the game. **/
 	static function keep()
 	{
 		clearCaches();
@@ -263,21 +294,7 @@ ${e.details()}', 'Codename Engine mod');
 			FlxSave.room = null;
 		});
 
-		// everything that was listened to: whatever either Codename or a mod's script adds goes away again
-		var signals:Array<Dynamic> = [FlxG.signals.preStateSwitch, FlxG.signals.postStateSwitch, FlxG.signals.preStateCreate, FlxG.signals.gameResized,
-			FlxG.signals.preUpdate, FlxG.signals.postUpdate, FlxG.signals.preDraw, FlxG.signals.postDraw, FlxG.signals.focusGained, FlxG.signals.focusLost,
-			FlxG.signals.preGameReset, FlxG.signals.postGameReset, FlxG.signals.preGameStart, FlxG.signals.postGameStart,
-			FlxG.cameras.cameraAdded, FlxG.cameras.cameraRemoved, FlxG.cameras.cameraResized, FlxG.cameras.preCameraResized,
-			FlxG.sound.onVolumeChange];
-		for (signal in signals) keepField(signal, 'handlers', true);
-
 		var window = Application.current.window;
-		var events:Array<Dynamic> = [window.onClose, window.onFocusIn, window.onFocusOut, window.onResize, window.onMove, window.onKeyDown, window.onKeyUp,
-			window.onMouseMove, window.onMouseDown, window.onMouseUp, window.onMouseWheel, window.onTextInput, window.onDropFile, window.onFullscreen];
-		for (event in events)
-			for (field in ['__listeners', '__repeat', '__priorities'])
-				keepField(event, field, true);
-
 		var title:String = window.title;
 		var resizable:Bool = window.resizable, borderless:Bool = window.borderless, fullscreen:Bool = window.fullscreen, maximized:Bool = window.maximized;
 		var opacity:Float = window.opacity, x:Int = window.x, y:Int = window.y, w:Int = window.width, h:Int = window.height;
@@ -290,6 +307,7 @@ ${e.details()}', 'Codename Engine mod');
 			if(window.opacity != opacity) window.opacity = opacity;
 			if(window.borderless != borderless) window.borderless = borderless;
 			if(window.resizable != resizable) window.resizable = resizable;
+			if((fullscreen || maximized) && (window.width != w || window.height != h)) window.fullscreen = window.maximized = false; // resized in it
 			if(fullscreen || maximized) states.PlayState.normalWindow();
 			if(window.fullscreen != fullscreen) window.fullscreen = fullscreen;
 			if(window.maximized != maximized) window.maximized = maximized;
@@ -307,7 +325,7 @@ ${e.details()}', 'Codename Engine mod');
 
 		for (field in ['defaultTransIn', 'defaultTransOut', 'skipNextTransIn', 'skipNextTransOut'])
 			keepField(FlxTransitionableState, field);
-		for (field in ['autoPause', 'enableAntialiasing', 'fixedTimestep', 'timeScale', 'animationTimeScale'])
+		for (field in ['autoPause', 'enableAntialiasing', 'fixedTimestep', 'timeScale', 'animationTimeScale', 'maxElapsed'])
 			keepField(FlxG, field);
 		for (field in ['volume', 'muted', 'volumeUpKeys', 'volumeDownKeys', 'muteKeys', 'soundTrayEnabled', 'keysAllowed', 'applySoundCurve', 'reverseSoundCurve'])
 			keepField(FlxG.sound, field);
@@ -316,6 +334,8 @@ ${e.details()}', 'Codename Engine mod');
 		keepField(FlxG.mouse, 'useSystemCursor');
 		keepField(FlxG.mouse, 'visible');
 		keepField(FlxG.keys, 'preventDefaultKeys', true);
+		keepField(FlxG.keys, 'enabled');
+		keepField(FlxG.mouse, 'enabled');
 		keepField(FlxG.stage, 'quality');
 		keepField(Main.fpsVar, 'visible');
 		keepField(FlxG.stage, 'color');
@@ -385,6 +405,16 @@ ${e.details()}', 'Codename Engine mod');
 			var fps = funkin.backend.system.Main.framerateSprite;
 			if(fps != null && fps.parent != null) fps.parent.removeChild(fps);
 		});
+
+		// everything that was listened to: whatever either Codename or a mod's script adds goes away again. Last here, so that it's
+		// undone first: what the others change doesn't call a mod's scripts any more
+		for (signal in signals()) keepField(signal, 'handlers', true);
+
+		var events:Array<Dynamic> = [window.onClose, window.onFocusIn, window.onFocusOut, window.onResize, window.onMove, window.onKeyDown, window.onKeyUp,
+			window.onMouseMove, window.onMouseDown, window.onMouseUp, window.onMouseWheel, window.onTextInput, window.onDropFile, window.onFullscreen];
+		for (event in events)
+			for (field in EVENT_FIELDS)
+				keepField(event, field, true);
 	}
 
 	static function keepField(object:Dynamic, field:String, copy:Bool = false)

@@ -109,6 +109,7 @@ class MainState extends FlxState {
 		}
 		#end
 
+		backend.CodenameRuntime.closeMod();
 		#if GLOBAL_SCRIPT
 		funkin.backend.scripting.GlobalScript.destroy();
 		#end
@@ -154,6 +155,7 @@ class MainState extends FlxState {
 		WindowUtils.resetIcon();
 		WindowUtils.resetAffixes(false);
 		WindowUtils.setWindow();
+		backend.CodenameRuntime.keepExit();
 		ModsFolder.onModSwitch.dispatch(ModsFolder.currentModFolder); // Loads global.hx
 		DiscordUtil.init();
 		EventsData.reloadEvents();

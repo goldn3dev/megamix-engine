@@ -916,13 +916,16 @@ class SmokeTest
 		if(result == null && elapsed > SHOTS[SHOTS.length - 1] + 60) result = 'STUCK in ${Type.getClassName(Type.getClass(FlxG.state))}';
 		if(result == null) return;
 
+		if(result != 'OK' && result != 'BACK') failed = true;
 		write('$out/smoke.log', 'CODENAME $result	${codename[0]}	${runtime()}	fps ${Main.fpsVar.currentFPS}' + (game == null || backend.CodenameRuntime.mod == null ? '' : '	${game.curStage} ${[for (line in game.strumLines) [for (char in line.characters) char.curCharacter]]} score ${game.songScore} misses ${game.misses} scripts ${game.scripts.scripts.length}'));
 		codename.shift();
 		codenameStep++;
 		running = false;
 		ending = null;
 		elapsed = 0;
-		if(backend.CodenameRuntime.mod != null) pressKey(backend.CodenameRuntime.EXIT_KEY);
+		if(backend.CodenameRuntime.mod == null) return;
+		if(item[0] == 'testswitch') @:privateAccess backend.CodenameRuntime.undo.push(() -> throw 'a step that fails, for the others to be undone after it');
+		pressKey(backend.CodenameRuntime.EXIT_KEY);
 	}
 
 	#end // the LAN tests and the key helpers below work without Codename too
@@ -1155,7 +1158,10 @@ class SmokeTest
 
 	/** Codename's warnings and errors, such as a script's **/
 	public static function codenameLog(line:String)
+	{
+		if(line.contains('FAIL ')) failed = true; // of codename/testmod
 		if(out != null) write('$out/smoke.log', 'CODENAME LOG	' + line.replace('\n', ' | '));
+	}
 
 	static var codenameKeys:Array<flixel.input.keyboard.FlxKey> = [];
 	static final ENTER_EVERY:Float = Sys.getEnv('SMOKE_ENTER') == null ? 0 : Std.parseFloat(Sys.getEnv('SMOKE_ENTER'));
@@ -1205,9 +1211,9 @@ class SmokeTest
 		}
 
 		var window = FlxG.stage.window;
-		add('FlxG', FlxG, 'codename width height initialWidth initialHeight updateFramerate drawFramerate fixedTimestep timeScale animationTimeScale');
+		add('FlxG', FlxG, 'codename width height initialWidth initialHeight updateFramerate drawFramerate fixedTimestep timeScale animationTimeScale maxElapsed');
 		add('FlxG.sound', FlxG.sound, 'volume soundTrayEnabled keysAllowed volumeUpKeys volumeDownKeys muteKeys');
-		add('FlxG.mouse', FlxG.mouse, 'useSystemCursor');
+		add('FlxG.mouse', FlxG.mouse, 'useSystemCursor enabled');
 		add('FlxG.keys', FlxG.keys, 'preventDefaultKeys enabled');
 		add('FlxG.game', FlxG.game, 'focusLostFramerate numChildren');
 		add('FlxG.stage', FlxG.stage, 'quality color numChildren');
@@ -1225,6 +1231,7 @@ class SmokeTest
 			all.set('signals.$signal', '' + (Reflect.field(Reflect.getProperty(FlxG.signals, signal), 'handlers'):Array<Dynamic>).length);
 		for (event in ['onClose', 'onFocusIn', 'onFocusOut', 'onResize', 'onKeyDown', 'onKeyUp', 'onMouseMove', 'onTextInput', 'onDropFile'])
 			all.set('window.$event', '' + (Reflect.field(Reflect.getProperty(window, event), '__listeners'):Array<Dynamic>).length);
+		all.set('onExit', '' + (Reflect.field(lime.app.Application.current.onExit, '__listeners'):Array<Dynamic>).length);
 		all.set('signals.onVolumeChange', '' + (Reflect.field(FlxG.sound.onVolumeChange, 'handlers'):Array<Dynamic>).length);
 		all.set('plugins', '' + FlxG.plugins.list.length);
 		all.set('inputs', '' + FlxG.inputs.list.length);
@@ -1243,11 +1250,17 @@ class SmokeTest
 
 	static var firsts:Map<String, Dynamic> = [];
 
+	static var failed:Bool = false; // what the run exits with
+
 	static function checkRestored()
 	{
 		var now:Map<String, String> = snapshot();
+		if(codenameStep == 1) before.set('onExit', '' + (Std.parseInt(before.get('onExit')) + 2)); // Codename's own two (Options, FunkinSave) are added once and stay
 		var changed:Array<String> = [for (name => value in before) if(now.get(name) != value) '$name: $value -> ${now.get(name)}'];
-		write('$out/smoke.log', changed.length < 1 ? 'RESTORED	${runtime()}	${Lambda.count(before)} settings are as before' : 'NOT RESTORED	${runtime()}	${changed.join(', ')}');
+		if(changed.length > 0) failed = true;
+		for (_ in 0...2) cpp.vm.Gc.run(true);
+		var memory:String = '	${Math.round(cpp.vm.Gc.memInfo64(cpp.vm.Gc.MEM_INFO_USAGE) / 1048576)} MB'; // to see whether going back and forth adds up
+		write('$out/smoke.log', changed.length < 1 ? 'RESTORED	${runtime()}	${Lambda.count(before)} settings are as before$memory' : 'NOT RESTORED	${runtime()}	${changed.join(', ')}$memory');
 	}
 	#end
 
@@ -1310,8 +1323,8 @@ class SmokeTest
 		windowState = 'WINDOW 1280x720 "MegaMix Engine"';
 		if(index >= queue.length || (LAST != null && index > LAST))
 		{
-			write('$out/smoke.log', 'END "${FlxG.stage.window.title}" ${FlxG.stage.window.width}x${FlxG.stage.window.height}' + backend.Native.describeWindow());
-			Sys.exit(0);
+			write('$out/smoke.log', 'END "${FlxG.stage.window.title}" ${FlxG.stage.window.width}x${FlxG.stage.window.height}' + backend.Native.describeWindow() #if CODENAME_ALLOWED + (failed ? '	FAILED: something was not put back, or a test mod says FAIL' : '') #end);
+			Sys.exit(#if CODENAME_ALLOWED failed ? 1 : #end 0);
 		}
 
 		var song:SongMetadata = queue[index];

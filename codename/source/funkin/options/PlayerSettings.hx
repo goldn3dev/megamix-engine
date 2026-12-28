@@ -57,30 +57,13 @@ class  PlayerSettings
 			++numPlayers;
 		}
 
-		var numGamepads = FlxG.gamepads.numActiveGamepads;
-		if (numGamepads > 0)
-		{
-			var gamepad = FlxG.gamepads.getByID(0);
-			if (gamepad == null)
-				throw 'Unexpected null gamepad. id:0';
+		// megamix: this runs for every mod that is started, and the first controller can be gone while the second is still there
+		for (player in [player1, player2])
+			for (id in player.controls.gamepadsAdded.copy()) player.controls.removeGamepad(id);
 
-			player1.controls.addDefaultGamepad(0);
-		}
-
-		if (numGamepads > 1)
-		{
-			if (player2 == null)
-			{
-				player2 = new PlayerSettings(1, None);
-				++numPlayers;
-			}
-
-			var gamepad = FlxG.gamepads.getByID(1);
-			if (gamepad == null)
-				throw 'Unexpected null gamepad. id:0';
-
-			player2.controls.addDefaultGamepad(1);
-		}
+		@:privateAccess var gamepads = [for (gamepad in FlxG.gamepads._gamepads) if (gamepad != null) gamepad.id];
+		if (gamepads.length > 0) player1.controls.addDefaultGamepad(gamepads[0]);
+		if (gamepads.length > 1) player2.controls.addDefaultGamepad(gamepads[1]);
 
 		// DeviceManager.init();
 	}
