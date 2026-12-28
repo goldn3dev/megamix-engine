@@ -119,7 +119,7 @@ class ModConverter
 							if(!Std.isOfType(p[1], Float)) continue;
 							var speed:Float = p[1];
 							var steps:Float = or(p[2], 4);
-							addEvent(chart, time, 'Change Scroll Speed', p[5] == true ? speed : speed / chart.speed, p[0] == true ? steps * 15 / chart.bpm : 0);
+							addEvent(chart, time, 'Change Scroll Speed', p[5] == true ? speed : speed / chart.speed, p[0] == true ? steps * 15 / bpmAt(chart, time) : 0);
 					}
 				}
 
@@ -349,7 +349,7 @@ class ModConverter
 							case 'ZoomCamera':
 								if(event.v.zoom == null) continue;
 								var steps:Float = event.v.ease == 'INSTANT' ? 0 : or(event.v.duration, 4);
-								addEvent(chart, event.t, 'Mega Pack Zoom', (event.v.mode == 'stage' ? 'x' : '') + event.v.zoom, steps * 15 / chart.bpm);
+								addEvent(chart, event.t, 'Mega Pack Zoom', (event.v.mode == 'stage' ? 'x' : '') + event.v.zoom, steps * 15 / bpmAt(chart, event.t));
 						}
 					}
 					saveChart('$out/data/$id/$id${diffSuffix(diff)}.json', chart);
@@ -715,6 +715,31 @@ class ModConverter
 			player1: or(chart.player, 'bf'), player2: or(chart.opponent, 'dad'), gfVersion: or(chart.gf, 'gf'), stage: chart.stage, format: 'psych_v1_convert'});
 	}
 
+	// The tempo at a time: an event's length is in steps
+	static function bpmAt(chart:PortChart, time:Float):Float
+	{
+		var bpm:Float = chart.bpm, since:Float = Math.NEGATIVE_INFINITY;
+		for (change in chart.bpms)
+			if(change.bpm > 0 && change.time <= time + 1 && change.time >= since)
+			{
+				bpm = change.bpm;
+				since = change.time;
+			}
+		return bpm;
+	}
+
+	#if SMOKE_TEST
+	public static function selfTest()
+	{
+		for (name => want in ['normal' => '', 'Hurt Note' => 'Hurt Note', 'FireNote' => 'Hurt Note', 'landmine' => 'Hurt Note', 'weekend-1-firegun' => 'weekend-1-firegun', 'skill' => 'skill',
+			'No Anim Note' => 'No Animation', 'alt' => 'Alt Animation', 'mom' => 'Alt Animation', 'Gold Note' => 'Gold Note'])
+			if(noteType(name) != want) throw 'ModConverter: the note type "$name" becomes "${noteType(name)}"';
+		var chart:PortChart = cast {bpm: 100, bpms: [{time: 2000, bpm: 200}, {time: 1000, bpm: 150}, {time: 3000, bpm: 0}]};
+		for (time => want in [0 => 100, 1000 => 150, 1999 => 200, 5000 => 200])
+			if(bpmAt(chart, time) != want) throw 'ModConverter: the tempo at $time is ${bpmAt(chart, time)}';
+	}
+	#end
+
 	static function addEvent(chart:PortChart, time:Float, name:String, value1:Dynamic, value2:Dynamic)
 		chart.events.push([time, [[name, value1 == null ? '' : '$value1', value2 == null ? '' : '$value2']]]);
 
@@ -722,7 +747,8 @@ class ModConverter
 	static function noteType(name:String):String
 	{
 		if(name == null || name == 'normal') return '';
-		if(~/hurt|fire|death|bomb|halo|mine|spike|danger|poison|kill/i.match(name)) return 'Hurt Note';
+		var harm:String = ~/firegun|skill|minecraft|halloween|determine/ig.replace(name, ''); // Darnell's "weekend-1-firegun" is to be hit
+		if(~/hurt|fire|death|bomb|halo|mine|spike|danger|poison|kill/i.match(harm)) return 'Hurt Note';
 		if(~/no ?anim/i.match(name)) return 'No Animation';
 		if(~/alt ?anim|^alt$|^mom$/i.match(name)) return 'Alt Animation';
 		return name;
