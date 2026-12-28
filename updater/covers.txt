@@ -1,6 +1,6 @@
 # Cover art for the mod downloader: mod folder, then the art. Official art from the mod's GameBanana page where it has one
 # (an image URL, optionally #x,y,w,h to crop it), else an image inside the mod. Cropped to fit the card.
-# make_mods.py turns each into updater/covers/<id>.cover.jpg; delete that jpg to redo one.
+# Each is updater/covers/<id>.cover.jpg, 480x270.
 animania060	https://images.gamebanana.com/img/ss/mods/6a78e0722a60a.jpg
 bikini-horrors	https://images.gamebanana.com/img/ss/mods/6a2e222f87291.jpg
 CAR	images/stagecurtains.png
