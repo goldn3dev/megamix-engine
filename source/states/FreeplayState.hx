@@ -603,6 +603,7 @@ class FreeplayState extends MusicBeatState
 			ratingSplit[1] += '0';
 
 		// typing in the search box: keys are letters, not menu controls (and ESCAPE/ENTER only leave the box)
+		if(PsychUIInputText.focusOn == search && (backend.Lan.pendingSong != null || backend.Lan.pendingWheel != null)) PsychUIInputText.focusOn = null; // LAN play: their song starts
 		var searching:Bool = PsychUIInputText.focusOn == search;
 		if(searching || searchWasOn)
 		{

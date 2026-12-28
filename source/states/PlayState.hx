@@ -788,7 +788,8 @@ class PlayState extends MusicBeatState
 		{
 			uiGroup.add(backend.Lan.scoreboard());
 			// each player's name over the character they play, whichever that is by then
-			if(!backend.Lan.trio) // a 3-way song's, once its players picked their parts: lanTrioBar
+			lanTrio = backend.Lan.trio;
+			if(!lanTrio) // a 3-way song's, once its players picked their parts: lanTrioBar
 			{
 			add(lanMyTag = new objects.LanNameTag(backend.Lan.spectating ? backend.Lan.sideNames(0) : backend.Lan.myName(), 0xFFFFD84A, () -> opponentPlay ? dad : boyfriend));
 			add(lanRivalTag = new objects.LanNameTag(backend.Lan.rivalName, FlxColor.WHITE, () -> opponentPlay ? boyfriend : dad));
@@ -2296,7 +2297,7 @@ class PlayState extends MusicBeatState
 		setOnScripts('botPlay', cpuControlled);
 		if(!noModcharts) modManager.update(this);
 		callOnScripts('onUpdatePost', [elapsed]);
-		if(backend.Lan.trio) lanTrioBar();
+		if(lanTrio) lanTrioBar();
 		if(noModcharts) holdStrums();
 		keepPlayable(); // after the scripts, as it's drawn
 		if(camMine != null) camMine.copy(camHUD, myNotesDue, opponentStrums.members, playerStrums.members);
@@ -2477,6 +2478,7 @@ class PlayState extends MusicBeatState
 	function trioChar(slot:Int):Character
 		return slot == 0 ? gf : slot == 1 ? dad : boyfriend;
 
+	var lanTrio:Bool = false; // this song is played 3-way; Lan.trio stays after it
 	// a 3-way song's health bar: each part's share (Lan.shares) in its character's colour, mine on the right, each icon over the middle of its own
 	function lanTrioBar()
 	{

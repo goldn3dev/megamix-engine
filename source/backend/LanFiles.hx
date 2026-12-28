@@ -57,7 +57,8 @@ class LanFiles
 	public static function songList(folder:String, song:String, codename:Bool):String
 	{
 		if(folder == null || folder.length < 1) return '';
-		try return Json.stringify(list(folder, song, codename, false)) catch(e:Dynamic) return '';
+		try return Json.stringify(list(folder, song, codename, false)) catch(e:Dynamic) trace('The files of $folder/$song can\'t be listed, so the other game can\'t check its copy: $e');
+		return '';
 	}
 
 	/** Whether the picker's game could send me its song: it gave its list, and the match is over this network **/
@@ -127,7 +128,7 @@ class LanFiles
 			var wanted:Array<Array<Dynamic>> = toGet(folder, Json.parse(readBlock(s)));
 			var bytes:Float = 0;
 			for (f in wanted) bytes += f[1];
-			post(g, ['offer', folder, song, have, wanted.length, bytes, [for (f in wanted) if(LanProto.isScript(f[0])) f].length]);
+			if(wanted.length > 0) post(g, ['offer', folder, song, have, wanted.length, bytes, [for (f in wanted) if(LanProto.isScript(f[0])) f].length]);
 			var answer:Int = wanted.length < 1 ? -2 : answers.pop(true); // -2: nothing differs after all
 			writeBlock(s, Json.stringify(answer == 0 ? [for (f in wanted) f[0]] : []));
 			if(answer != 0)
@@ -245,7 +246,11 @@ class LanFiles
 			s.output.flush();
 			s.input.readByte(); // the receiver closes once it has all
 		}
-		catch(e:Dynamic) if(input != null) try input.close() catch(_:Dynamic) {}
+		catch(e:Dynamic)
+		{
+			trace('Sending $folder: $e');
+			if(input != null) try input.close() catch(_:Dynamic) {}
+		}
 		close(s);
 	}
 
@@ -495,19 +500,17 @@ class LanFiles
 	static function install(folder:String, files:Array<{path:String, temp:String}>)
 	{
 		var ledger:Array<Dynamic> = readLedger();
+		var known:Map<String, Bool> = [for (e in ledger) if(e.mod == folder) (e.path:String).toLowerCase() => true]; // came earlier this match: their originals are kept already
+		for (f in files)
+			if(!known.exists(f.path.toLowerCase())) ledger.push({mod: folder, path: f.path, original: FileSystem.exists('${Paths.mods(folder)}/${f.path}')});
+		writeLedger(ledger);
+		swapped = true;
 		for (f in files)
 		{
 			var target:String = '${Paths.mods(folder)}/${f.path}', kept:String = 'lan/originals/$folder/${f.path}';
-			var known:Bool = Lambda.exists(ledger, e -> e.mod == folder && (e.path:String).toLowerCase() == f.path.toLowerCase()); // came earlier this match: its original is kept already
-			if(!known)
-			{
-				ledger.push({mod: folder, path: f.path, original: FileSystem.exists(target)});
-				File.saveContent(LEDGER, Json.stringify(ledger));
-			}
-			swapped = true;
 			if(FileSystem.exists(target))
 			{
-				if(known) FileSystem.deleteFile(target);
+				if(known.exists(f.path.toLowerCase())) FileSystem.deleteFile(target);
 				else move(target, kept);
 			}
 			move(f.temp, target);
@@ -519,7 +522,8 @@ class LanFiles
 	public static function restore()
 	{
 		swapped = false;
-		if(!FileSystem.exists(LEDGER)) return;
+		if(FileSystem.exists('lan/incoming')) for (name in FileSystem.readDirectory('lan/incoming')) try FileSystem.deleteFile('lan/incoming/$name') catch(e:Dynamic) {}
+		if(!FileSystem.exists(LEDGER) && !FileSystem.exists('$LEDGER.new')) return;
 		var left:Array<Dynamic> = [];
 		for (e in readLedger())
 		{
@@ -542,9 +546,8 @@ class LanFiles
 			}
 			catch(err:Dynamic) left.push(e); // in use: next time
 		}
-		if(left.length > 0) File.saveContent(LEDGER, Json.stringify(left));
-		else FileSystem.deleteFile(LEDGER);
-		if(FileSystem.exists('lan/incoming')) for (name in FileSystem.readDirectory('lan/incoming')) try FileSystem.deleteFile('lan/incoming/$name') catch(e:Dynamic) {}
+		if(left.length > 0) writeLedger(left);
+		else for (file in [LEDGER, '$LEDGER.new']) if(FileSystem.exists(file)) FileSystem.deleteFile(file);
 		Lan.myKeys = null;
 		Mods.updatedOnState = false;
 		#if SMOKE_TEST debug.SmokeTest.lanLog('FILES restored the mods (${left.length} left for next time)'); #end
@@ -552,9 +555,54 @@ class LanFiles
 
 	static function readLedger():Array<Dynamic>
 	{
-		var ledger:Dynamic = try Json.parse(File.getContent(LEDGER)) catch(e:Dynamic) null;
-		return ledger is Array ? ledger : [];
+		var file:String = FileSystem.exists(LEDGER) ? LEDGER : '$LEDGER.new'; // closed between the two steps of writeLedger
+		if(!FileSystem.exists(file)) return [];
+		var ledger:Dynamic = try Json.parse(File.getContent(file)) catch(e:Dynamic) null;
+		if(ledger is Array) return ledger;
+		trace('$file can\'t be read: what a match replaced stays in lan/originals'); // kept, to put back by hand
+		File.copy(file, '$LEDGER.broken');
+		return [];
 	}
+
+	// All of it or none, as with the save file
+	static function writeLedger(ledger:Array<Dynamic>)
+	{
+		File.saveContent('$LEDGER.new', Json.stringify(ledger));
+		if(FileSystem.exists(LEDGER)) FileSystem.deleteFile(LEDGER);
+		FileSystem.rename('$LEDGER.new', LEDGER);
+	}
+
+	#if SMOKE_TEST
+	/** A song's files come in twice and leave again: what they replaced is back, also after a crash halfway. In a mod folder of its own **/
+	public static function selfTest()
+	{
+		function check(ok:Bool, what:String) if(!ok) throw 'LanFiles: $what';
+		var mod:String = '__lantest', dir:String = Paths.mods(mod);
+		if(FileSystem.exists(dir) || FileSystem.exists(LEDGER)) throw 'LanFiles: a match, or an earlier test, was not cleaned up';
+		function put(path:String, text:String) { FileSystem.createDirectory(Path.directory(path)); File.saveContent(path, text); }
+		function has(name:String):String return FileSystem.exists('$dir/$name') ? File.getContent('$dir/$name') : null;
+		function came(files:Map<String, String>) install(mod, [for (name => text in files) { var temp:String = 'lan/incoming/${name.split('/').join('_')}.part'; put(temp, text); {path: name, temp: temp}; }]);
+
+		put('$dir/songs/a/Inst.ogg', 'mine');
+		put('$dir/scripts/keep.lua', 'mine too');
+		came(['songs/a/Inst.ogg' => 'theirs', 'songs/a/new/extra.lua' => 'new']);
+		check(has('songs/a/Inst.ogg') == 'theirs' && has('songs/a/new/extra.lua') == 'new' && swapped, 'not installed');
+		came(['songs/a/Inst.ogg' => 'theirs, later']);
+		put('lan/incoming/left.part', 'of a download that stopped');
+		restore();
+		check(has('songs/a/Inst.ogg') == 'mine' && has('scripts/keep.lua') == 'mine too', 'the player\'s own files are not back');
+		check(!FileSystem.exists('$dir/songs/a/new') && !FileSystem.exists(LEDGER) && !FileSystem.exists('lan/incoming/left.part'), 'something stayed');
+
+		// closed after the ledger was written: one file moved, the other didn't
+		writeLedger([{mod: mod, path: 'songs/a/Inst.ogg', original: true}, {mod: mod, path: 'scripts/keep.lua', original: true}, {mod: '../out', path: 'x', original: false}]);
+		FileSystem.rename(LEDGER, '$LEDGER.new');
+		move('$dir/songs/a/Inst.ogg', 'lan/originals/$mod/songs/a/Inst.ogg');
+		restore();
+		check(has('songs/a/Inst.ogg') == 'mine' && has('scripts/keep.lua') == 'mine too', 'not put back after a crash');
+		for (name in ['songs/a/Inst.ogg', 'scripts/keep.lua']) { FileSystem.deleteFile('$dir/$name'); prune(Path.directory('$dir/$name'), 'mods'); }
+		check(!FileSystem.exists(dir), 'the test\'s mod stayed');
+	}
+	#end
 
 	static function move(from:String, to:String)
 	{

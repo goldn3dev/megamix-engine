@@ -419,6 +419,12 @@ class ModDownloaderState extends MusicBeatState
 		nextPart(null);
 	}
 
+	override function destroy()
+	{
+		leaving = true; // also for a file dropped on the window: downloads go on, but have nothing here to show it on
+		super.destroy();
+	}
+
 	function leave()
 	{
 		leaving = true;

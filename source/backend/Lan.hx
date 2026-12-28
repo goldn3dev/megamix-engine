@@ -17,7 +17,7 @@ typedef LanStats = {score:Int, misses:Int, accuracy:Float, ?exact:Null<Float>, ?
 typedef LanSettings = {speed:Float, winBy:String, mode:String, koth:Bool} // winBy: one of LanProto.WIN_BY; mode: one of LanProto.MODES; koth: King of the Hill. Nobody dies in a match
 /** Someone in the lobby. slot: the side they play (0 BF, 1 the opponent; a song with more strumlines can use more), -1 watching **/
 typedef LanPerson = {id:Int, name:String, icon:String, slot:Int, bot:Bool}
-typedef LanLink = {id:Int, socket:Socket, sync:LanClock} // the host's connection to one guest
+typedef LanLink = {id:Int, socket:Socket, sync:LanClock, since:Float} // the host's connection to one guest
 
 /**
 	LAN play, as Psych Online plays. A player opens a lobby, which the games of the others on the network find by themselves
@@ -551,8 +551,7 @@ class Lan
 	public static function setIcon(spec:String)
 	{
 		icon = spec;
-		FlxG.save.data.lanIcon = spec;
-		FlxG.save.flush();
+		Achievements.saveSlot.data.lanIcon = spec; // written to the disk when LobbyState closes: a held key goes through 20 a second
 		if(person(myId) != null) person(myId).icon = spec;
 		if(hosting) sendRoster();
 		else send(['icon', spec]);
@@ -831,7 +830,7 @@ class Lan
 				seq = 0; // a new lobby counts its songs from the start
 				picker = 0;
 			}
-			links.push(link = {id: nextId++, socket: s, sync: new LanClock()});
+			links.push(link = {id: nextId++, socket: s, sync: new LanClock(), since: clock});
 		}
 		else
 		{
@@ -889,6 +888,7 @@ class Lan
 			watching = false;
 			LanFiles.stop();
 			setPitch(1);
+			forgetPicks();
 		}
 		if(p != null)
 		{
@@ -897,6 +897,33 @@ class Lan
 		}
 		mergeLibraries();
 		status = p == null ? status : '$who left. The lobby is still open'; // its thread accepts the next one
+		someoneLeft();
+	}
+
+	// Nobody is left to play what was picked
+	static function forgetPicks()
+	{
+		pendingSong = null;
+		pendingWheel = null;
+		lastPick = repick = null;
+		ModRuntime.lan.clear();
+	}
+
+	/** What waits for a player who isn't in the lobby any more **/
+	static function someoneLeft()
+	{
+		// a 3-way song whose parts are still being picked: its turn would never come
+		if(trio && !selectDone && !aborted && (inSong || loadingSong || startFn != null) && Lambda.exists(selectTurns, id -> id != myId && person(id) == null))
+			abort('A player left while the parts were being picked');
+
+		// the picked song, which they were still downloading
+		var gone:Array<Int> = [for (id in waitOn.keys()) if(person(id) == null) id];
+		for (id in gone) waitOn.remove(id);
+		if(gone.length > 0 && connected && lastPick != null && !waitOn.keys().hasNext())
+		{
+			repick = lastPick;
+			lastPick = null;
+		}
 	}
 
 	/** Runs once the mod list is in (fetched once per game); not at all if it can't be **/
@@ -953,6 +980,8 @@ class Lan
 		setPitch(1);
 		status = 'Lost the connection to $who';
 		people = [];
+		forgetPicks();
+		someoneLeft();
 	}
 
 	/** Whether this game picks the next song: the host does, unless it handed the pick to the guest; not while the other is still in a song **/
@@ -1320,6 +1349,7 @@ class Lan
 					people = got;
 					if(mySlot() != was) status = sideText();
 					mergeLibraries();
+					someoneLeft();
 				}
 				catch(e:Dynamic) {}
 			case 'ping':
@@ -1521,6 +1551,7 @@ class Lan
 			try announcer.sendTo(bytes, 0, bytes.length, to) catch(e:Dynamic) {}
 		}
 		lobbies = [for (l in lobbies) if(clock - l.seen < 5) l];
+		for (link in links.copy()) if(person(link.id) == null && clock - link.since > 10) dropLink(link); // never said hello, such as a port scanner: it would keep a player's place
 		if(LanFiles.swapped && !connected && !inSong && !loadingSong) LanFiles.restore(); // the match is over: another game's files leave my mods
 		if(connected && people.length > 1 && !librarySent) // what I have, for the songs all can play and the wheel
 		{

@@ -27,6 +27,7 @@ typedef FoundMod = {dir:String, name:String, kind:ModKind};
 class ModInstaller
 {
 	static final TEMP:String = 'install_temp';
+	static final installing:sys.thread.Mutex = new sys.thread.Mutex(); // a dropped file and a download use the same temporary folders
 	static final BUILDING:String = 'install_temp_build';
 
 	static final LINKED:Array<String> = ['png', 'jpg', 'ogg', 'mp3', 'wav', 'mp4', 'webm', 'mkv', 'ttf', 'otf'];
@@ -38,6 +39,7 @@ class ModInstaller
 	/** Returns the names of the installed mods. `log` is called from the installing thread. **/
 	public static function install(source:String, log:String->Void):Array<String>
 	{
+		installing.acquire();
 		var installed:Array<String> = [];
 		try
 		{
@@ -61,6 +63,7 @@ class ModInstaller
 			trace(e.details());
 		}
 		deleteFolder(TEMP);
+		installing.release();
 		return installed;
 	}
 
@@ -136,6 +139,7 @@ class ModInstaller
 	**/
 	public static function rebuild(archive:String, name:String, recipe:String)
 	{
+		installing.acquire();
 		deleteFolder(TEMP);
 		deleteFolder(BUILDING);
 		try
@@ -154,9 +158,11 @@ class ModInstaller
 		{
 			deleteFolder(TEMP);
 			deleteFolder(BUILDING);
+			installing.release();
 			throw e;
 		}
 		deleteFolder(TEMP);
+		installing.release();
 	}
 
 	static function folderWith(dir:String, file:String, depth:Int):String
@@ -429,6 +435,9 @@ class ModInstaller
 	static function run(program:String, ?args:Array<String>):Int
 	{
 		var process = new sys.io.Process(program, args);
+		// what it prints has to be read, or it waits forever once the pipe is full
+		sys.thread.Thread.create(() -> try process.stderr.readAll() catch(e:Dynamic) {});
+		process.stdout.readAll();
 		var code:Int = process.exitCode();
 		process.close();
 		return code;

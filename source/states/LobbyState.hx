@@ -322,6 +322,7 @@ class LobbyState extends MusicBeatState
 	override function destroy()
 	{
 		FlxG.mouse.visible = false;
+		FlxG.save.flush(); // the icon
 		super.destroy();
 	}
 

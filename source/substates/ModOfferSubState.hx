@@ -145,7 +145,7 @@ class ModOfferSubState extends MusicBeatSubstate
 		progress(0);
 		for (mod in mods) if(MegaUpdater.modOutdated(mod.folder)) // the old version goes first, as the mod downloader replaces it
 		{
-			var error:String = MegaUpdater.uninstallMod(mod.folder);
+			var error:String = MegaUpdater.replaceMod(mod.folder);
 			if(error != null) return failed('could not remove the old version: $error');
 		}
 		function finished(error:String)

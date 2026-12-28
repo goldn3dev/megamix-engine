@@ -184,7 +184,11 @@ class MultiplayerState extends MusicBeatState
 				}
 				if(controls.ACCEPT || clicked) Lan.join(lobbies[joinSelected]);
 				if(Lan.connected) MusicBeatState.switchState(new LobbyState());
-				else if(controls.BACK || clickedBack) setMode('menu');
+				else if(controls.BACK || clickedBack)
+				{
+					Lan.leave(); // stops a join still trying
+					setMode('menu');
+				}
 
 			case 'address':
 				PsychUIInputText.focusOn = nameBox;

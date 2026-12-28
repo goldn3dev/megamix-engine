@@ -104,7 +104,8 @@ class ChartRating
 		while(true)
 		{
 			var job:Array<Dynamic> = jobs.pop(true);
-			var rating:Float = try rate(job[1], job[2]) catch(e:Dynamic) 0;
+			var rating:Float = 0;
+			try rating = rate(job[1], job[2]) catch(e:Dynamic) trace('No difficulty rating for ${job[1]}: $e');
 			results.add([job[0], rating]);
 		}
 	}

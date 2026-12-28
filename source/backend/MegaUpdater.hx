@@ -278,13 +278,24 @@ class MegaUpdater
 
 	static function fixList(mod:String):Dynamic
 	{
-		try return Reflect.field(haxe.Json.parse(File.getContent('${dir()}/assets/fixes/manifest.json')), mod)
+		try return Reflect.field(once('${dir()}/assets/fixes/manifest.json', File.getContent, haxe.Json.parse), mod)
 		catch(e:Dynamic) return null;
+	}
+
+	static var read:Map<String, {stamp:String, made:Dynamic}> = [];
+
+	// What `make` gets out of a file, again only when the file has changed: Freeplay asks for every mod each time it opens
+	static function once<T>(file:String, load:String->T, make:T->Dynamic):Dynamic
+	{
+		var stat = FileSystem.stat(file), stamp:String = '${stat.size}|${stat.mtime.getTime()}';
+		var had = read.get(file);
+		if(had == null || had.stamp != stamp) read.set(file, had = {stamp: stamp, made: make(load(file))});
+		return had.made;
 	}
 
 	static function matches(file:String, hash:String):Bool
 	{
-		try return FileSystem.exists(file) && haxe.crypto.Sha256.make(File.getBytes(file)).toHex() == hash
+		try return FileSystem.exists(file) && once(file, File.getBytes, bytes -> haxe.crypto.Sha256.make(bytes).toHex()) == hash
 		catch(e:Dynamic) return false;
 	}
 
@@ -380,7 +391,7 @@ class MegaUpdater
 	{
 		#if desktop
 		var list:String = '${dir()}/assets/sources/sources.json';
-		if(FileSystem.exists(list)) try return [for (folder in Reflect.fields(haxe.Json.parse(File.getContent(list)))) if(modOutdated(folder)) folder] catch(e:Dynamic) {}
+		if(FileSystem.exists(list)) try return [for (folder in Reflect.fields(once(list, File.getContent, haxe.Json.parse))) if(modOutdated(folder)) folder] catch(e:Dynamic) {}
 		#end
 		return [];
 	}
@@ -499,7 +510,7 @@ class MegaUpdater
 	{
 		#if desktop
 		var list:String = '${dir()}/assets/sources/sources.json';
-		if(FileSystem.exists(list)) return Reflect.field(haxe.Json.parse(File.getContent(list)), folder);
+		if(FileSystem.exists(list)) return Reflect.field(once(list, File.getContent, haxe.Json.parse), folder);
 		#end
 		return null;
 	}
