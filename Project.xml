@@ -119,7 +119,7 @@
 
 	<!-- _______________________________ Libraries ______________________________ -->
 
-	<!-- flixel, openfl, lime, hxcpp and hxvlc are Codename Engine's forks, at the commits docs/libraries.txt lists -->
+	<!-- flixel, openfl, lime, hxcpp and hxvlc are Codename Engine's forks, at the commits in setup/libraries.sh -->
 	<define name="disable-version-check" />
 	<haxedef name="disable-version-check" />
 	<haxelib name="flixel"/>

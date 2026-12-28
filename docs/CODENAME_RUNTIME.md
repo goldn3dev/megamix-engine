@@ -1,7 +1,7 @@
 # Codename runtime
 
 MegaMix Engine plays Codename Engine mods as they are, next to Psych's. Codename Engine **1.1** (8f56593a) is compiled into the same program, and the two engines take turns. It plays mods made for 1.0.1 too.
-What works and what doesn't is in [CODENAME_COMPATIBILITY.md](CODENAME_COMPATIBILITY.md). The task this came from is [CODENAME_RUNTIME_BRIEF.md](CODENAME_RUNTIME_BRIEF.md).
+What works and what doesn't is in [CODENAME_COMPATIBILITY.md](CODENAME_COMPATIBILITY.md); the rest of the game is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Playing a Codename mod
 
@@ -12,13 +12,11 @@ What works and what doesn't is in [CODENAME_COMPATIBILITY.md](CODENAME_COMPATIBI
 
 If the engine was guessed wrong, **C** in the Mods menu changes it. That is kept in the game's save, never in the mod.
 
-## Before publishing
+## Licences
 
-No build with this has been released. Two things to settle first:
-
-- **Ask the Codename team.** The licences allow this (Codename is Apache-2.0; FunkinModchart too; flixel and the other libraries are MIT).
+- **Codename's code.** The licences allow this (Codename is Apache-2.0; FunkinModchart too; flixel and the other libraries are MIT).
   But Codename's README asks people not to make a "side/new" engine with its code, and not to release all of Codename. It asks to be contacted about anything else, and their CONTRIBUTING refuses AI-generated code (for pull requests).
-  That is not part of the licence, but a public release of this is arguably what they ask not to do.
+  That is not part of the licence, but this game is arguably what they ask not to do, and they haven't been asked.
 - **The art and music in `assets/codename`** (what mods expect to find in the base game) are mostly Friday Night Funkin's, which no code licence covers.
 
 Apache-2.0 also wants changed files to be marked as such: `git log -p 882568a.. -- codename` is every change, and `codename/README.md` says where each folder is from.
@@ -31,17 +29,11 @@ Psych's states ── CodenameRuntime.start(mod, song?, back) ──> CodenameSw
       └───────── back() <── CodenameSwitchState <── CodenameRuntime.stop() <── F10, mod switch menu, end of the one song, an error
 ```
 
-| Brief's name | Here |
-|---|---|
-| RuntimeManager, CodenameRuntime, RuntimeContext | `source/backend/CodenameRuntime.hx` |
-| ModDetector | `source/backend/ModRuntime.hx` |
-| PsychRuntime | Psych itself, which is not wrapped in anything: it's what is there whenever `CodenameRuntime.mod` is null |
+`source/backend/CodenameRuntime.hx` switches, and `source/backend/ModRuntime.hx` tells which engine a mod is for. Psych isn't wrapped in anything: it's what is there whenever `CodenameRuntime.mod` is null.
 
-There is no interface that both implement. With two engines, one of which is the host, it would have one implementation. A third engine would add a value to `ModRuntime.Runtime`, a rule in `detect()`, and a class with the same `start`/`stop`.
+**Switching.** `CodenameSwitchState` is an empty state, so neither engine has anything on screen. `enter()` first records everything Codename will change (listeners on signals and window events, sound and mouse settings, scale mode, frame rate, plugins, the asset library and cache, the save, the transition, `trace`), each as a function in `undo`. `leave()` runs them backwards, and goes on if one fails, so one error can't leave the rest changed. What the mod does when the game closes (its save, for example) is done on leaving. Both clear the graphics and sound caches, because neither engine can use the other's.
 
-**Switching.** `CodenameSwitchState` is an empty state, so neither engine has anything on screen. `enter()` first records everything Codename will change (listeners on signals and window events, sound and mouse settings, scale mode, frame rate, plugins, the asset library and cache, the save, the transition, `trace`), each as a function in `undo`; `leave()` runs them backwards. Both clear the graphics and sound caches, because neither engine can use the other's.
-
-**Errors.** Codename reports mistakes in scripts and files in the log and goes on. Those that it doesn't catch used to end the game; they now go back to Psych with a message (`CodenameRuntime.failed`).
+**Errors.** Codename reports mistakes in scripts and files in the log and goes on. Those that it doesn't catch go back to Psych with a message (`CodenameRuntime.failed`), if they happen in the game loop. One in a window or thread callback still ends the game.
 
 **Saves and settings.** Every save is a section of one file, `ShadowMario/MegaMixEngine/save.json` (`SaveFile`), apart from any Codename Engine installed on its own. While a Codename mod runs, all that it opens goes to its own sections (`FlxSave.room`), so it can't see, change or erase another mod's or Psych's. Psych's settings and keys are copied over every time Codename starts (`syncSettings`); what is changed in Codename's options is not copied back.
 
@@ -75,8 +67,8 @@ Both at once count as Psych, so that no mod that worked stops working, and the M
 
 - *Putting 1.1 on Psych's libraries* was the other way. It needs flixel 6, SDL 3, openfl's new shaders and 3D, ImGui and streamed sound all rewritten for versions that their authors have left, again for every version of Codename. The other way round, Psych needed edits in about 40 places once.
 - *Both 1.0.1 and 1.1*: not needed. 1.1 has a compatibility mode of its own for mods without `MOD_API_VERSION` (`Flags.MOD_API_VERSION`), which is how it tells 1.0.1's.
-- *Two programs behind one menu*, the brief's fallback: the window closes and opens on every switch. There was no need.
-- *Converting mods* (`ModConverter`, `CodenameScripts`): what the game did before. It's still there for mods that were installed that way, and on platforms other than Windows.
+- *Two programs behind one menu*: the window closes and opens on every switch. There was no need.
+- *Converting mods* (`ModConverter`, `CodenameScripts`): what the game did before. It's still there for mods that were installed that way.
 
 **MeguminBOT's [FNF-PsychEngine-Template](https://github.com/MeguminBOT/FNF-PsychEngine-Template)** has moved Psych to flixel 6 too, and was read for this. Taken from it: hxvlc's own options at the start, and the caret that can't be past the end of a text. Not taken: its libraries (the usual flixel, which Codename doesn't run on), and its script libraries (hxluajit, hxscript), which would change how Psych's mods run. Its [SCRIPT_MIGRATION.md](https://github.com/MeguminBOT/FNF-PsychEngine-Template/blob/main/docs/SCRIPT_MIGRATION.md) tells modders what to change; here nothing has to be, because Codename's flixel has kept most of what flixel 6 removed, and the rest was put back.
 
@@ -101,25 +93,11 @@ Not put back, and not used by any of the 54 installed mods: `FlxG.addPostProcess
 
 ## Limits that are about the design
 
-- **Windows only** (`CODENAME_ALLOWED` in `Project.xml`). Nothing is known to prevent the others, it's untested.
+- **Windows and Mac** are tested. `CODENAME_ALLOWED` in `Project.xml` has it on for Linux too, where nobody has tried it.
 - **Mods' scripts can do anything the game can**, files and network included, as in Codename itself. Psych's scripts are no different. Only play mods you trust.
 - What a mod's script adds to the openfl stage stays after leaving.
 - `-dce no` keeps all classes for scripts to use, and makes the program bigger.
 
 ## Testing
 
-The smoke bot (`source/debug/SmokeTest.hx`, builds with `-DSMOKE_TEST`) plays Codename mods with `SMOKE_CODENAME`, and Psych's songs after them in the same run:
-
-| Variable | |
-|---|---|
-| `SMOKE_CODENAME=mod,mod/song/difficulty,...` | what to play. Without a song, ENTER is pressed in its menus |
-| `SMOKE_KEYS=1` | plays the notes with the bound keys instead of the bot |
-| `SMOKE_WALK=DOWN,ENTER,...` | keys to press in the menus, one after every shot |
-| `SMOKE_END=1`, `SMOKE_END=song` | pauses and dies after the last shot; or plays the song to its end |
-| `SMOKE_PROBE=1` | what is on screen at each shot also in numbers, which can be compared with another engine's; the player doesn't die |
-| `SMOKE_UI=mods/<mod>`, `SMOKE_UI=freeplay/<search>` | starts it from that menu with ENTER, and leaves with F10 |
-
-A build with `-DRUNTIME_LOG` instead is for playing by hand: everything goes to `logs/<when>/log.txt`, with the events, misses and slow frames of Codename's songs, and F8 saves a picture and the numbers of what is on screen.
-
-`codename/testmod` is a Codename 1.0.1 mod made for this, and with `codename/testmod11` copied over it, a 1.1 one. Copy it to `mods`; its scripts write `PASS` or `FAIL` to the output for each thing that they try.
-`--detect <mods folder> <output file>` tells which engine each mod is for.
+See [TESTING.md](TESTING.md): the smoke bot, and the test mods in `codename`.
