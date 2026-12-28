@@ -199,8 +199,7 @@ class Note extends FlxSprite
 
 	public function defaultRGB()
 	{
-		var arr:Array<FlxColor> = ClientPrefs.data.arrowRGB[noteData];
-		if(PlayState.isPixelStage) arr = ClientPrefs.data.arrowRGBPixel[noteData];
+		var arr:Array<FlxColor> = colors(noteData);
 
 		if (arr != null && noteData > -1 && noteData <= arr.length)
 		{
@@ -357,12 +356,22 @@ class Note extends FlxSprite
 		x += offsetX;
 	}
 
+	/** The colors of a direction: the player's, or the mod's own engine's defaults while the player never changed them **/
+	public static function colors(noteData:Int):Array<FlxColor>
+	{
+		if(PlayState.isPixelStage) return ClientPrefs.data.arrowRGBPixel[noteData];
+		var mine:Array<FlxColor> = ClientPrefs.data.arrowRGB[noteData];
+		if(mine == null || Mods.root(Mods.currentModDirectory) != 'Vs Sonic') return mine;
+		for (i => color in ClientPrefs.defaultData.arrowRGB[noteData]) if(mine[i] != color) return mine;
+		return psychlua.SonicCompat.NOTE_COLORS[noteData];
+	}
+
 	public static function initializeGlobalRGBShader(noteData:Int)
 	{
 		if(globalRgbShaders[noteData] == null)
 		{
 			var newRGB:RGBPalette = new RGBPalette();
-			var arr:Array<FlxColor> = (!PlayState.isPixelStage) ? ClientPrefs.data.arrowRGB[noteData] : ClientPrefs.data.arrowRGBPixel[noteData];
+			var arr:Array<FlxColor> = colors(noteData);
 			
 			if (arr != null && noteData > -1 && noteData <= arr.length)
 			{

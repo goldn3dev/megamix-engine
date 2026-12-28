@@ -18,6 +18,13 @@ class SonicCompat
 	static final KEPT:Array<Class<Dynamic>> = [backend.EXEAchievements, states.SoundTest, states.stages.Hijacked, minigames.preymini.PreyMini, minigames.preymini.map.SongFloors, minigames.preymini.map.SkyParade,
 		minigames.preymini.map.MapLights, animate.internal.elements.FlxSpriteElement, shaders.AdjustColorShader, backend.LineProcess, backend.EXEMouse];
 
+	/** The default note colors of its engine, read from its program: stronger than Psych's. Its pixel ones are Psych's. **/
+	public static final NOTE_COLORS:Array<Array<FlxColor>> = [
+		[0xFFFF00DC, 0xFFFFFFFF, 0xFF3C1F56],
+		[0xFF0026FF, 0xFFFFFFFF, 0xFF1542B7],
+		[0xFF00FF21, 0xFFFFFFFF, 0xFF0A4447],
+		[0xFFFF0000, 0xFFFFFFFF, 0xFF651038]];
+
 	public static function made(file:String):Bool
 		return file != null && file.contains('mods/Vs Sonic/');
 
